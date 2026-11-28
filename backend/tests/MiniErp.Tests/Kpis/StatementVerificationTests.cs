@@ -85,6 +85,21 @@ AND e.IsDeleted=0 AND l.IsDeleted=0 AND a.IsDeleted=0 AND e.EntryDate<='{to}' {t
                 Assert.Equal(assets, (double)position.Value.Totals.TotalAssets, 1);
             Assert.Equal(position.Value.Totals.TotalAssets, position.Value.Totals.TotalLiabilitiesAndEquity);
             if (Math.Abs(revenue - expense) > 0.01 || Math.Abs(assets) > 0.01) nonZero++;
+
+            var tb = await service.GetTrialBalanceAsync(new TrialBalanceFilterRequest(fy.StartDate, fy.EndDate, fy.Id,
+                AdjustmentView: TrialBalanceAdjustmentView.AfterAdjustments, IncludeZeroBalances: true));
+            Assert.True(tb.IsSuccess);
+            string Side(string col) => $@"SELECT COALESCE(SUM(CAST(l.{col} AS REAL)),0)
+FROM JournalEntryLines l JOIN JournalEntries e ON e.Id=l.JournalEntryId JOIN Accounts a ON a.Id=l.AccountId
+WHERE l.CompanyId={fy.CompanyId} AND e.FiscalYearId={fy.Id} AND e.Status={(int)JournalEntryStatus.Posted} AND e.ReversalOfEntryId IS NULL
+AND e.IsDeleted=0 AND l.IsDeleted=0 AND a.IsDeleted=0 AND e.EntryDate>='{from}' AND e.EntryDate<='{to}'";
+            var t = tb.Value.Totals;
+            output.WriteLine($"company {fy.CompanyId}: trial balance period debit {t.PeriodDebit:N2}/credit {t.PeriodCredit:N2}, SQL {Scalar(connection, Side("Debit")):N2}/{Scalar(connection, Side("Credit")):N2}; closing {t.ClosingDebit:N2}/{t.ClosingCredit:N2}");
+            Assert.Equal(Scalar(connection, Side("Debit")), (double)t.PeriodDebit, 1);
+            Assert.Equal(Scalar(connection, Side("Credit")), (double)t.PeriodCredit, 1);
+            Assert.Equal(t.PeriodDebit, t.PeriodCredit);
+            Assert.Equal(t.ClosingDebit, t.ClosingCredit);
+            Assert.Equal(t.OpeningDebit, t.OpeningCredit);
             checkedYears++;
         }
 

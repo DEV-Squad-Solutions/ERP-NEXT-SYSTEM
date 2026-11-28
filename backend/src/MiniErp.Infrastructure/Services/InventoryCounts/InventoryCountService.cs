@@ -103,11 +103,10 @@ public sealed class InventoryCountService(
             return Result<InventoryCountResponse>.Failure(fiscalYear.Errors);
         }
 
-        var response = await ProjectResponseQuery(
-                id,
-                fiscalYear.Value.FiscalYearId)
-            .AsNoTracking()
-            .FirstOrDefaultAsync(cancellationToken);
+        var response = await LoadResponseAsync(
+            id,
+            fiscalYear.Value.FiscalYearId,
+            cancellationToken);
 
         return response is null
             ? Result<InventoryCountResponse>.Failure(NotFound(id))
@@ -199,9 +198,10 @@ public sealed class InventoryCountService(
         dbContext.InventoryCounts.Add(requested);
         await dbContext.SaveChangesAsync(cancellationToken);
 
-        var response = await ProjectResponseQuery(requested.Id)
-            .AsNoTracking()
-            .FirstAsync(cancellationToken);
+        var response = (await LoadResponseAsync(
+            requested.Id,
+            null,
+            cancellationToken))!;
 
         await transaction.CommitAsync(cancellationToken);
         return Result<InventoryCountResponse>.Success(response);
@@ -285,9 +285,10 @@ public sealed class InventoryCountService(
             return Result<InventoryCountResponse>.Failure(Concurrency());
         }
 
-        var response = await ProjectResponseQuery(id)
-            .AsNoTracking()
-            .FirstAsync(cancellationToken);
+        var response = (await LoadResponseAsync(
+            id,
+            null,
+            cancellationToken))!;
 
         await transaction.CommitAsync(cancellationToken);
         return Result<InventoryCountResponse>.Success(response);
@@ -562,9 +563,10 @@ public sealed class InventoryCountService(
             return Result<InventoryCountResponse>.Failure(Concurrency());
         }
 
-        var response = await ProjectResponseQuery(id)
-            .AsNoTracking()
-            .FirstAsync(cancellationToken);
+        var response = (await LoadResponseAsync(
+            id,
+            null,
+            cancellationToken))!;
 
         await transaction.CommitAsync(cancellationToken);
         return Result<InventoryCountResponse>.Success(response);
@@ -639,6 +641,32 @@ public sealed class InventoryCountService(
 
         await transaction.CommitAsync(cancellationToken);
         return Result.Success();
+    }
+
+    // Loads the count with its lines and maps in memory. The old single projection
+    // (ProjectToType with a nested ordered Lines collection) took about 10 s for 100 lines.
+    private async Task<InventoryCountResponse?> LoadResponseAsync(
+        int id,
+        int? fiscalYearId,
+        CancellationToken cancellationToken)
+    {
+        var entity = await dbContext.InventoryCounts
+            .AsNoTracking()
+            .AsSplitQuery()
+            .Include(count => count.FiscalYear)
+            .Include(count => count.Store)
+            .Include(count => count.GeneratedStockAdjustments)
+            .Include(count => count.Lines)
+                .ThenInclude(line => line.Item)
+            .Include(count => count.Lines)
+                .ThenInclude(line => line.ItemUnit)
+            .Where(count =>
+                count.CompanyId == companyId &&
+                count.Id == id &&
+                (!fiscalYearId.HasValue ||
+                 count.FiscalYearId == fiscalYearId.Value))
+            .FirstOrDefaultAsync(cancellationToken);
+        return entity?.Adapt<InventoryCountResponse>();
     }
 
     private IQueryable<InventoryCountResponse> ProjectResponseQuery(

@@ -434,6 +434,36 @@ public sealed class InventoryDocumentServiceTests
     }
 
     [Fact]
+    public async Task InventoryCount_ResponseLinesAreOrderedByItemNameAndCarryNamesAndDifference()
+    {
+        await using var database =
+            await InventoryDocumentTestDatabase.CreateAsync();
+        var service = database.CreateInventoryCountService();
+
+        var created = (await service.AddAsync(CountRequest())).Value;
+        var names = created.Lines.Select(line => line.ItemName).ToList();
+        Assert.Equal(names.OrderBy(n => n, StringComparer.Ordinal).ToList(), names);
+        Assert.All(created.Lines, line =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(line.ItemCode));
+            Assert.False(string.IsNullOrWhiteSpace(line.ItemUnitName));
+            Assert.Null(line.Difference);
+        });
+        Assert.False(string.IsNullOrWhiteSpace(created.StoreName));
+        Assert.False(string.IsNullOrWhiteSpace(created.FiscalYearName));
+
+        var lines = created.Lines
+            .Select(line => new InventoryCountLineUpdateRequest(
+                line.ItemId, line.SystemQuantity + 3m, null))
+            .ToList();
+        var updated = (await service.UpdateAsync(
+            created.Id,
+            new InventoryCountUpdateRequest(created.Notes, lines, created.RowVersion))).Value;
+        Assert.All(updated.Lines, line => Assert.Equal(3m, line.Difference));
+        Assert.Equal(names, updated.Lines.Select(line => line.ItemName).ToList());
+    }
+
+    [Fact]
     public async Task InventoryCount_GetAllDefaultsToCurrentFiscalYear()
     {
         await using var database =

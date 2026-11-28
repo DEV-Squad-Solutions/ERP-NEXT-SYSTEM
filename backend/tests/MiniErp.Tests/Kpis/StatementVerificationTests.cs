@@ -4,6 +4,8 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using MiniErp.Application.Common.Authentication;
+using MiniErp.Application.Common.Models;
+using MiniErp.Application.Features.ProfitabilityReports;
 using MiniErp.Application.Features.Statements;
 using MiniErp.Domain.Enums;
 using MiniErp.Infrastructure.Persistence;
@@ -100,6 +102,23 @@ AND e.IsDeleted=0 AND l.IsDeleted=0 AND a.IsDeleted=0 AND e.EntryDate>='{from}' 
             Assert.Equal(t.PeriodDebit, t.PeriodCredit);
             Assert.Equal(t.ClosingDebit, t.ClosingCredit);
             Assert.Equal(t.OpeningDebit, t.OpeningCredit);
+
+            var profit = await scope.ServiceProvider.GetRequiredService<IProfitabilityReportService>().GetInvoicesAsync(
+                new PaginationRequest { PageNumber = 1, PageSize = 100 },
+                new ProfitabilityReportFilterRequest(IncludeReturns: true, FiscalYearId: fy.Id));
+            Assert.True(profit.IsSuccess);
+            string P(string x) => $@"SELECT {x} FROM InvoiceLines l JOIN Invoices i ON i.Id=l.InvoiceId
+WHERE l.CompanyId={fy.CompanyId} AND i.FiscalYearId={fy.Id} AND l.ItemId IS NOT NULL AND i.ContentType={(int)InvoiceContentType.Items}
+AND i.InvoiceType IN ({(int)InvoiceType.Sales},{(int)InvoiceType.SalesReturn}) AND l.IsDeleted=0 AND i.IsDeleted=0";
+            var netSql = Scalar(connection, P($"COALESCE(SUM((CASE WHEN i.InvoiceType={(int)InvoiceType.Sales} THEN 1.0 ELSE -1.0 END) * (CAST(l.BaseTotal AS REAL) - CASE WHEN CAST(i.BaseSubtotal AS REAL)=0 THEN 0 ELSE CAST(i.BaseDiscountAmount AS REAL)*CAST(l.BaseTotal AS REAL)/CAST(i.BaseSubtotal AS REAL) END)),0)"));
+            var invSql = Scalar(connection, P("COUNT(DISTINCT i.Id)"));
+            var lineSql = Scalar(connection, P("COUNT(*)"));
+            var ps = profit.Value.Summary;
+            output.WriteLine($"company {fy.CompanyId}: profitability net revenue {ps.NetRevenue:N2} / invoices {ps.InvoiceCount} / lines {ps.LineCount}; SQL {netSql:N2} / {invSql} / {lineSql}");
+            Assert.Equal(netSql, (double)ps.NetRevenue, 1);
+            Assert.Equal((int)invSql, ps.InvoiceCount);
+            Assert.Equal((int)lineSql, ps.LineCount);
+            Assert.Equal(ps.SalesRevenue - ps.ReturnRevenue, ps.NetRevenue);
             checkedYears++;
         }
 

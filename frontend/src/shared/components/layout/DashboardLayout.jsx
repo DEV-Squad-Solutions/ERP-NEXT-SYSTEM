@@ -54,7 +54,7 @@ export default function DashboardLayout() {
     <div
       dir={getDir()}
       className={[
-        "h-screen",
+        "app-shell-h",
         "w-full",
         "overflow-hidden",
         "bg-paper",

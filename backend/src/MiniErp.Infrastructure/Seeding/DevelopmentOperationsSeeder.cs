@@ -27,6 +27,12 @@ internal static class DevelopmentOperationsSeeder
     private const string DriverMarker = "SEED-DOB-";
     private static readonly DateOnly FirstDate = new(2026, 7, 5);
 
+    private static void Log(string n, System.Diagnostics.Stopwatch sw)
+    {
+        if (Environment.GetEnvironmentVariable("ERP_SEED_TIMING") == "1")
+            Console.Error.WriteLine($"SEEDPHASE ops.{n} {sw.Elapsed.TotalSeconds:0.00}s");
+    }
+
     private static async Task Timed(string name, Func<Task> action)
     {
         var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -298,12 +304,14 @@ internal static class DevelopmentOperationsSeeder
 
             try
             {
+                var swc = System.Diagnostics.Stopwatch.StartNew();
                 var created = await service.AddAsync(
                     new InventoryCountRequest(
                         storeId,
                         new DateOnly(2026, 7, 28 + index),
                         $"{marker} development stocktake"),
                     cancellationToken);
+                Log("count.Add", swc);
                 if (created.IsFailure)
                 {
                     continue;
@@ -320,10 +328,12 @@ internal static class DevelopmentOperationsSeeder
                                 : line.SystemQuantity,
                         position % 7 == 3 ? "Shortage found" : null))
                     .ToList();
+                swc.Restart();
                 var updated = await service.UpdateAsync(
                     count.Id,
                     new InventoryCountUpdateRequest(count.Notes, lines, count.RowVersion),
                     cancellationToken);
+                Log("count.Update", swc);
                 if (updated.IsFailure || index != 1)
                 {
                     // Leave the second stocktake open so the screen shows both states.
@@ -334,10 +344,12 @@ internal static class DevelopmentOperationsSeeder
                     .Where(line => line.Difference > 0m)
                     .Select(line => new InventoryCountIncreaseCostRequest(line.ItemId, 10m))
                     .ToList();
-                await service.ReconcileAsync(
+                swc.Restart();
+                var rec = await service.ReconcileAsync(
                     updated.Value.Id,
                     new InventoryCountReconcileRequest(updated.Value.RowVersion, costs),
                     cancellationToken);
+                Log("count.Reconcile", swc);
             }
             catch (Exception)
             {

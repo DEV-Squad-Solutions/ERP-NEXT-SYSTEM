@@ -27,6 +27,14 @@ internal static class DevelopmentOperationsSeeder
     private const string DriverMarker = "SEED-DOB-";
     private static readonly DateOnly FirstDate = new(2026, 7, 5);
 
+    private static async Task Timed(string name, Func<Task> action)
+    {
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        await action();
+        if (Environment.GetEnvironmentVariable("ERP_SEED_TIMING") == "1")
+            Console.Error.WriteLine($"SEEDPHASE ops.{name} {sw.Elapsed.TotalSeconds:0.00}s");
+    }
+
     public static async Task SeedAsync(
         IServiceProvider services,
         ApplicationDbContext dbContext,
@@ -62,10 +70,10 @@ internal static class DevelopmentOperationsSeeder
 
         try
         {
-            await SeedTransfersAsync(scope.ServiceProvider, dbContext, companyId, cancellationToken);
-            await SeedRevaluationsAsync(scope.ServiceProvider, dbContext, companyId, cancellationToken);
-            await SeedDriverBalancesAsync(scope.ServiceProvider, dbContext, companyId, cancellationToken);
-            await SeedCountsAsync(scope.ServiceProvider, dbContext, companyId, cancellationToken);
+            await Timed("SeedTransfersAsync", () => SeedTransfersAsync(scope.ServiceProvider, dbContext, companyId, cancellationToken));
+            await Timed("SeedRevaluationsAsync", () => SeedRevaluationsAsync(scope.ServiceProvider, dbContext, companyId, cancellationToken));
+            await Timed("SeedDriverBalancesAsync", () => SeedDriverBalancesAsync(scope.ServiceProvider, dbContext, companyId, cancellationToken));
+            await Timed("SeedCountsAsync", () => SeedCountsAsync(scope.ServiceProvider, dbContext, companyId, cancellationToken));
         }
         finally
         {

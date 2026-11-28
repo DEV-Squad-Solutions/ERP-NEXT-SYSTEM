@@ -329,6 +329,15 @@ public static class DevelopmentDataSeeder
         new(Key: "20", Name: "Sameh Yassin", JobTitle: "Loading Worker", Type: EmployeeType.Daily, Salary: 310m)
     ];
 
+
+    private static async Task TimedPhase(string name, Func<Task> action)
+    {
+        if (Environment.GetEnvironmentVariable("ERP_SEED_TIMING") != "1") { await action(); return; }
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        await action();
+        Console.Error.WriteLine($"SEEDPHASE {name} {sw.Elapsed.TotalSeconds:0.00}s");
+    }
+
     public static async Task SeedAsync(
         IServiceProvider services,
         IConfiguration configuration,
@@ -353,7 +362,7 @@ public static class DevelopmentDataSeeder
         var userManager = scope.ServiceProvider
             .GetRequiredService<UserManager<ApplicationUser>>();
 
-        await SeedCountriesAsync(dbContext, cancellationToken);
+        await TimedPhase("SeedCountriesAsync", () => SeedCountriesAsync(dbContext, cancellationToken));
 
         var primaryCompany = await SeedCompaniesAsync(
             dbContext,
@@ -363,157 +372,157 @@ public static class DevelopmentDataSeeder
             dbContext,
             cancellationToken));
 
-        await SeedCompanySettingsAsync(
+        await TimedPhase("SeedCompanySettingsAsync", () => SeedCompanySettingsAsync(
             dbContext,
             companies,
-            cancellationToken);
+            cancellationToken));
 
-        await SeedFiscalYearsAsync(
+        await TimedPhase("SeedFiscalYearsAsync", () => SeedFiscalYearsAsync(
             dbContext,
             companies,
-            cancellationToken);
+            cancellationToken));
 
-        await SeedAccountingSetupAsync(
+        await TimedPhase("SeedAccountingSetupAsync", () => SeedAccountingSetupAsync(
             dbContext,
             companies,
-            cancellationToken);
+            cancellationToken));
 
-        await SeedExchangeRatesAsync(
+        await TimedPhase("SeedExchangeRatesAsync", () => SeedExchangeRatesAsync(
             dbContext,
             companies,
-            cancellationToken);
+            cancellationToken));
 
-        await SeedIdentityAsync(
+        await TimedPhase("SeedIdentityAsync", () => SeedIdentityAsync(
             dbContext,
             userManager,
             roleManager,
             password,
             companies,
-            cancellationToken);
+            cancellationToken));
 
         foreach (var company in companies)
         {
-            await SeedBusinessPartnersAsync(
+            await TimedPhase("SeedBusinessPartnersAsync", () => SeedBusinessPartnersAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedPartnerOpeningBalancesAsync(
+            await TimedPhase("SeedPartnerOpeningBalancesAsync", () => SeedPartnerOpeningBalancesAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedStoresAsync(
+            await TimedPhase("SeedStoresAsync", () => SeedStoresAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedContainerStoreAsync(
+            await TimedPhase("SeedContainerStoreAsync", () => SeedContainerStoreAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedContainersAsync(
+            await TimedPhase("SeedContainersAsync", () => SeedContainersAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedStoreContainersAsync(
+            await TimedPhase("SeedStoreContainersAsync", () => SeedStoreContainersAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedDriversAsync(
+            await TimedPhase("SeedDriversAsync", () => SeedDriversAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedCatalogAsync(
+            await TimedPhase("SeedCatalogAsync", () => SeedCatalogAsync(
                 dbContext,
                 company.Id,
                 itemCount,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedItemsCategoriesAsync(
+            await TimedPhase("SeedItemsCategoriesAsync", () => SeedItemsCategoriesAsync(
                 dbContext,
                 company.Id,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedStockOpeningBalancesAsync(
+            await TimedPhase("SeedStockOpeningBalancesAsync", () => SeedStockOpeningBalancesAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedInvoicesAsync(
+            await TimedPhase("SeedInvoicesAsync", () => SeedInvoicesAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedNonSalesInvoicesAsync(
+            await TimedPhase("SeedNonSalesInvoicesAsync", () => SeedNonSalesInvoicesAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
             await RecalculateSeedInventoryCostingAsync(
                 dbContext,
                 company.Id,
                 cancellationToken);
 
-            await DevelopmentStockDocumentsSeeder.SeedAsync(
+            await TimedPhase("DevelopmentStockDocumentsSeeder.SeedAsync", () => DevelopmentStockDocumentsSeeder.SeedAsync(
                 dbContext,
                 company.Id,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedCashManagementAsync(
+            await TimedPhase("SeedCashManagementAsync", () => SeedCashManagementAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
             // The operations seeder adds two extra cashboxes. Create them
             // before the account mappings so they get a mapping on the first
             // run (transfers/revaluations need it); the call is idempotent.
-            await DevelopmentOperationsSeeder.EnsureCashboxesAsync(
+            await TimedPhase("DevelopmentOperationsSeeder.EnsureCashboxesAsync", () => DevelopmentOperationsSeeder.EnsureCashboxesAsync(
                 dbContext,
                 company.Id,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedAccountMappingsAsync(
+            await TimedPhase("SeedAccountMappingsAsync", () => SeedAccountMappingsAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await DevelopmentOperationsSeeder.SeedAsync(
+            await TimedPhase("DevelopmentOperationsSeeder.SeedAsync", () => DevelopmentOperationsSeeder.SeedAsync(
                 scope.ServiceProvider,
                 dbContext,
                 company.Id,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedEmployeesAsync(
+            await TimedPhase("SeedEmployeesAsync", () => SeedEmployeesAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedAttendanceAsync(
+            await TimedPhase("SeedAttendanceAsync", () => SeedAttendanceAsync(
                 dbContext,
                 company,
-                cancellationToken);
+                cancellationToken));
 
             var payrollStartDate = new DateOnly(2026, 7, 1);
             var payrollEndDate = new DateOnly(2026, 7, 31);
 
-            await SeedPayrollEntriesAsync(
+            await TimedPhase("SeedPayrollEntriesAsync", () => SeedPayrollEntriesAsync(
                 dbContext,
                 company,
                 payrollStartDate,
                 payrollEndDate,
-                cancellationToken);
+                cancellationToken));
 
-            await SeedEmployeeAccountDataAsync(
+            await TimedPhase("SeedEmployeeAccountDataAsync", () => SeedEmployeeAccountDataAsync(
                 dbContext,
                 company,
                 payrollStartDate,
                 payrollEndDate,
-                cancellationToken);
+                cancellationToken));
 
         }
     }

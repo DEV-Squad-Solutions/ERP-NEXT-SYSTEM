@@ -1,0 +1,64 @@
+# API test results
+
+Run date 2026-11-29. Environment: the real API (all controllers, auth, validation, middleware) hosted in-process over a seeded throw-away SQLite database with synthetic data, on the dev machine. No SQL Server, no live site, no real company data.
+
+## Statistics
+
+- Endpoints discovered: **301** ({'GET': 149, 'POST': 67, 'PUT': 48, 'DELETE': 37})
+- Role matrix (EndpointMatrixTests): every endpoint called anonymous and as Admin, Accountant, User, Cashier. Anonymous must be 401, a role outside [Authorize] must be 403, an allowed role never 401 or 5xx. Rows in the matrix: 301. Violations at last run: 0 (the test fails on any).
+- Negative and boundary probes (EndpointProbeTests): **1667 requests**. Pass 1663, observed-by-design 4, FAIL 0.
+- HTTP 5xx or connection error across all probes: **0**.
+
+### Probes per category
+
+| Probe | Requests | What it checks |
+|---|---|---|
+| garbage-token | 292 | invalid bearer token must be 401 |
+| baseline | 149 | valid-shaped GET as Admin (required query values filled), median of 3, status and time recorded |
+| path-wrong-type | 119 | non-numeric id in the route, must not succeed |
+| path-missing-record | 119 | id that does not exist, writes must not succeed |
+| path-negative-id | 119 | negative id, writes must not succeed |
+| body-malformed-json | 115 | broken JSON, must be rejected (not 2xx) |
+| body-empty-object | 115 | {} body, must not succeed on a non-existent id |
+| body-wrong-types | 115 | fields with wrong JSON types, must not succeed where a body is required |
+| body-null | 115 | null body, must not succeed where a body is required |
+| body-huge-string | 115 | 200,000-character string in a body, must not 5xx |
+| query-wrong-type | 98 | every query parameter set to a value of the wrong type, must not 5xx |
+| query-boundary-low | 98 | min/zero/negative/old-date values, must not 5xx |
+| query-boundary-high-or-injection | 98 | max values, 5000-char strings and an SQL-injection-looking string, must not 5xx |
+
+### Status codes returned (all probes)
+
+| Status | Count |
+|---|---|
+| 200 | 101 |
+| 400 | 961 |
+| 401 | 292 |
+| 403 | 6 |
+| 404 | 303 |
+| 409 | 4 |
+
+### Valid GET baseline (149 GET endpoints, Admin, seeded company)
+
+| Status | Count | Meaning |
+|---|---|---|
+| 200 | 84 | returned data |
+| 400 | 28 | needs a precondition or parameter the generic probe cannot know (fiscal year, filter, setup) |
+| 403 | 1 | Admin is refused (see matrix) |
+| 404 | 36 | id 1 does not exist for that entity in the seed |
+
+## Observed (reviewed by hand, not counted as crashes)
+
+- `PUT /api/v1/AuditLogs/retention` [body-wrong-types] -> 200. RetentionDays is nullable and null means retention off, so a body without it is read as 'off' and returns 200. Product decision whether a missing field should be rejected.
+- `PUT /api/v1/Theme/me` [body-wrong-types] -> 200. All ThemeRequest fields are optional, so a body with unknown fields is accepted and returns 200.
+- `DELETE /api/v1/Ai/history/{id}` [path-missing-record] -> 200. Delete is idempotent and scoped to the caller's own rows: a missing id returns 200 with nothing deleted.
+- `DELETE /api/v1/Ai/history/{id}` [path-negative-id] -> 200. Same idempotent delete: a negative id matches nothing and returns 200.
+
+## What is NOT proven by these runs
+
+- Business correctness of write endpoints over HTTP. POST/PUT/DELETE with valid data are covered by the service-level tests (about 1,500 xUnit tests), by PartnerLifecycleHttpTests, AiEntityHttpTests, StockReportVerificationTests, and by the SQL-checked report tests (KPIs, cash flow, trial balance, income statement, financial position, profitability). The generic probes only prove rejection of bad input and no crash.
+- SQL Server behaviour (SQLite is used here), real data volumes beyond the opt-in 3,000-invoice volume test, concurrency, and the live Windows/Docker install.
+- File upload and download endpoints are exercised only with bad input here; a successful upload or download is not part of this run.
+- Company isolation over HTTP is covered by service tests, not by a dedicated cross-company HTTP test in this run.
+- Database-failure and unexpected-exception paths: not injected. We only know the endpoints never returned 5xx for the inputs above.
+- Security tests beyond auth, role and malformed input (no penetration testing, no fuzzing campaign). See docs/SECURITY-REVIEW.md for the code review.

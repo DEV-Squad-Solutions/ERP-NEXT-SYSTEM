@@ -1,0 +1,26 @@
+# API bug report
+
+Source: EndpointMatrixTests, EndpointProbeTests (this run) plus fixes already pushed earlier. Synthetic data, SQLite, dev machine.
+
+## New defects found by this run
+
+None that crash. 1,667 negative and boundary requests across 301 endpoints produced no HTTP 5xx and no dropped connection, and the role matrix has no violations.
+
+## Observed behaviour that needs a product decision (not changed)
+
+| Endpoint | Observation | Why it is not a crash |
+|---|---|---|
+| PUT `/api/v1/AuditLogs/retention` | A body without `retentionDays` returns 200 and is read as "retention off" (the field is nullable, null means off). | Valid by the current contract. Decide whether a missing field should be rejected. Needs Ahmed. |
+| PUT `/api/v1/Theme/me` | A body with unknown or wrong-typed fields returns 200 because every field is optional. | Valid by the current contract. |
+| DELETE `/api/v1/Ai/history/{id}` | A non-existent or negative id returns 200 with nothing deleted. | Idempotent delete scoped to the caller's own rows. |
+
+## Defects found and fixed earlier (commits on main)
+
+- Cash voucher bulk delete opened a second transaction inside the batch transaction and returned a failure with no error on success (d94147a).
+- InventoryCountService loaded each row again per save; add, update and reconcile took about 10 s at 100 items, now 0.04-0.23 s (270cb12).
+- Phone top bar scrolled away on mobile browsers (7c13fe9, needs Vercel redeploy; real phone untested).
+- Test-schema gaps behind about 70 false failures (see docs/QA-NOTES.md).
+
+## Still open
+
+- `StockTransferServiceTests.Create_InOpenNonCurrentFiscalYear_CostsTheTransferInItsOwnYear` fails. It waits on a product decision about fiscal-year scope for stock transfers. The guard code is unchanged.

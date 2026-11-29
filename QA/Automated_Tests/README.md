@@ -1,0 +1,18 @@
+# Automated tests
+
+Backend tests live in `backend/tests/MiniErp.Tests` (xUnit). Build: `dotnet build tests/MiniErp.Tests`, then `dotnet test --no-build --filter ...`.
+
+| Test | What it covers |
+|---|---|
+| Http/EndpointMatrixTests | Every endpoint x anonymous/Admin/Accountant/User/Cashier. Writes `docs/endpoint-coverage.md` when `ENDPOINT_MATRIX_OUT` is set. |
+| Http/EndpointProbeTests | 13 negative/boundary probe types on every endpoint, timing, inventory. Writes JSON when `QA_PROBE_OUT` is set. |
+| Http/PartnerLifecycleHttpTests, AiEntityHttpTests, StockReportVerificationTests, ApiSmokeTests | Real HTTP success and failure flows for those areas. |
+| Kpis/* | KPIs, cash flow, trial balance, income statement, financial position, profitability checked against independent SQL. |
+| Other folders | About 1,500 service-level tests (accounting, inventory, payroll, partners, security, company isolation). |
+
+Regenerate the reports after a run:
+
+    QA_PROBE_OUT=QA/Automated_Tests/probe-results.json dotnet test --no-build --filter FullyQualifiedName~EndpointProbeTests
+    python3 QA/Automated_Tests/gen_qa.py
+
+`ERP_API.postman_collection.json` lists every endpoint with `{{baseUrl}}` and `{{token}}` variables. Bodies are empty placeholders, not tested examples.

@@ -153,3 +153,35 @@ public sealed class RestoreFromCopyTests
         Assert.Equal("v1", h.ReadContent());
     }
 }
+
+public sealed class DestinationRetentionTests
+{
+    [Fact]
+    public async Task NasKeepsOnlyItsOwnCount_NewestAlwaysKept_OtherDestinationsUntouched()
+    {
+        using var h = new BackupHarness();
+        var nas = Path.Combine(h.Dir, "nas");
+        await using (var db0 = h.NewContext())
+            await new StorageDestinationService(db0, new TestUser("Admin"), h.Clock).AddAsync(new("NAS", StorageProviderType.Network, nas, null, true, true, false, 100, 2, null));
+        for (var i = 0; i < 4; i++)
+        {
+            h.SetContent("v" + i); h.Clock.Now = h.Clock.Now.AddHours(1);
+            await using var db = h.NewContext();
+            var svc = h.NewService(db);
+            var r = await svc.CreateManualBackupAsync(new CreateBackupRequest(null, true));
+            var rec = await db.BackupRecords.FirstAsync(x => x.Id == r.Value.Id);
+            rec.Type = BackupType.Scheduled; await db.SaveChangesAsync();   // retention only touches scheduled backups
+        }
+        await using (var db = h.NewContext())
+        {
+            var m = typeof(BackupService).GetMethod("ApplyRetentionAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+            var settings = await db.BackupSettings.FirstAsync();
+            settings.RetentionCount = 55;
+            await (Task)m.Invoke(h.NewService(db), [settings, CancellationToken.None, null])!;
+        }
+        Assert.Equal(2, Directory.EnumerateFiles(nas, "*.bak.enc", SearchOption.AllDirectories).Count());
+        Assert.Equal(4, Directory.EnumerateFiles(h.Options.LocalRoot, "*.bak.enc", SearchOption.AllDirectories).Count()); // local policy unchanged
+        await using var db2 = h.NewContext();
+        Assert.Equal(2, await db2.BackupCopies.CountAsync(c => c.UploadStatus == BackupDestinationStatus.Deleted));
+    }
+}

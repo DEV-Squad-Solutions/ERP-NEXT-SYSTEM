@@ -481,7 +481,43 @@ public sealed class BackupService(
             }
             Audit("RetentionDeleted", r.Id, $"{d.Reason}; removed: {string.Join(",", details)}", "system");
         }
+        await ApplyDestinationRetentionAsync(all, protectedIds, ct);
         if (plan.Count > 0) await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>Per-destination retention (count and/or days) for folder destinations. A copy is removed only when it is outside
+    /// that destination's policy AND the same backup still has another verified copy elsewhere. Manual, pre-restore, running and
+    /// protected backups are never touched, and the newest copy of each destination is always kept.</summary>
+    private async Task ApplyDestinationRetentionAsync(List<BackupRecord> all, IReadOnlySet<Guid>? protectedIds, CancellationToken ct)
+    {
+        var dests = await db.BackupStorageDestinations.Where(d => d.RetentionCount != null || d.RetentionDays != null).ToListAsync(ct);
+        if (dests.Count == 0) return;
+        var byId = all.ToDictionary(x => x.Id);
+        var allCopies = await db.BackupCopies.Where(c => c.UploadStatus == BackupDestinationStatus.Succeeded).ToListAsync(ct);
+        var changed = false;
+        foreach (var d in dests.Where(x => x.ProviderType != StorageProviderType.GoogleDrive))
+        {
+            var mine = allCopies.Where(c => c.StorageDestinationId == d.Id && byId.ContainsKey(c.BackupId))
+                .OrderByDescending(c => byId[c.BackupId].CreatedAtUtc).ToList();
+            for (var i = 1; i < mine.Count; i++)   // index 0 = newest copy here: always kept
+            {
+                var c = mine[i]; var r = byId[c.BackupId];
+                if (r.Type != BackupType.Scheduled || r.OverallStatus == BackupOverallStatus.Running || protectedIds?.Contains(r.Id) == true) continue;
+                var overCount = d.RetentionCount is { } n && i >= n;
+                var overAge = d.RetentionDays is { } days && r.CreatedAtUtc < Now.AddDays(-days);
+                if (!overCount && !overAge) continue;
+                var otherCopy = allCopies.Any(o => o.BackupId == c.BackupId && o.StorageDestinationId != d.Id)
+                    || (r.LocalStatus == BackupDestinationStatus.Succeeded && LocalFileExists(r))
+                    || (r.GoogleDriveStatus == BackupDestinationStatus.Succeeded && r.GoogleDriveFileId is not null);
+                if (!otherCopy || c.Location is null) continue;
+                var full = Path.GetFullPath(Path.Combine(d.Path, c.Location));
+                if (!full.StartsWith(Path.GetFullPath(d.Path), StringComparison.Ordinal)) continue;
+                TryDelete(full);
+                c.UploadStatus = BackupDestinationStatus.Deleted; changed = true;
+                Audit("RetentionDeletedCopy", r.Id, $"{d.DisplayName}: {(overCount ? "count" : "age")} policy", "system");
+            }
+        }
+        if (changed) await db.SaveChangesAsync(ct);
     }
 
     // ---------- restore ----------

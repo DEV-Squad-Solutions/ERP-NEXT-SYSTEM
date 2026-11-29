@@ -564,13 +564,18 @@ export const navigationItems = [
     roles: ["Admin"],
   },
 
-  {
-    label: t("النسخ الاحتياطي"),
-    path: "/dashboard/backups",
-    icon: ClipboardList,
-    end: true,
-    roles: ["Admin"],
-  },
+  // مخفي لحد ما الباك إند (endpoints النسخ الاحتياطي) يتنشر؛ فعّله بـ VITE_SHOW_BACKUPS_NAV=true.
+  ...(import.meta.env.VITE_SHOW_BACKUPS_NAV === "true"
+    ? [
+        {
+          label: t("النسخ الاحتياطي"),
+          path: "/dashboard/backups",
+          icon: ClipboardList,
+          end: true,
+          roles: ["Admin"],
+        },
+      ]
+    : []),
 
   {
     label: t("سجل العمليات"),

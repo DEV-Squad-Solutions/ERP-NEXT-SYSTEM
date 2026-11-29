@@ -478,11 +478,11 @@ public sealed class BackupService(
     public async Task<Result<RestoreResultResponse>> RestoreAsync(Guid id, RestoreBackupRequest request, CancellationToken ct = default)
     {
         var user = CurrentUserName();
-        if (!currentUser.GetRoles().Contains("Admin", StringComparer.OrdinalIgnoreCase))
+        if (!currentUser.GetRoles().Contains("SuperAdmin", StringComparer.OrdinalIgnoreCase))
         {
-            Audit("RestoreRejected", id, "Caller is not an Admin.");
+            Audit("RestoreRejected", id, "Caller is not a SuperAdmin.");
             await db.SaveChangesAsync(ct);
-            return Result<RestoreResultResponse>.Failure(Error.Forbidden("Backups.RestoreForbidden", "الاستعادة متاحة للمدير فقط."));
+            return Result<RestoreResultResponse>.Failure(Error.Forbidden("Backups.RestoreForbidden", "الاستعادة متاحة لـ SuperAdmin فقط."));
         }
         if (!_o.RestoreEnabled)
         {

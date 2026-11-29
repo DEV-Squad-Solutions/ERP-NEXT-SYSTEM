@@ -54,6 +54,15 @@ public static class UserErrors
     public static Error NotFound(Guid id) =>
         Error.NotFound("Users.NotFound", $"لم يتم العثور على المستخدم رقم {id}.");
 
+    public static Error SuperAdminChangeForbidden() =>
+        Error.Forbidden("Users.SuperAdminChangeForbidden", "منح أو سحب دور SuperAdmin متاح لـ SuperAdmin فقط.");
+
+    public static Error SuperAdminNeedsAdmin() =>
+        Error.Validation("Users.SuperAdminNeedsAdmin", "مستخدم SuperAdmin يجب أن يحمل دور Admin أيضاً.", "roles");
+
+    public static Error LastSuperAdminError() =>
+        Error.Conflict("Users.LastSuperAdmin", "لا يمكن سحب دور SuperAdmin من آخر مستخدم يحمله.");
+
     public static Error LastAdminError() =>
         Error.Conflict(
             "Users.LastAdmin",

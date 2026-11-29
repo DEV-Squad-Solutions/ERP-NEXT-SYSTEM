@@ -132,6 +132,12 @@ public sealed class UserService(
             return Result<UserResponse>.Failure(rolesResult.Error);
         }
 
+        var superAdminError = await ValidateSuperAdminChangeAsync(null, rolesResult.Value);
+        if (superAdminError is not null)
+        {
+            return Result<UserResponse>.Failure(superAdminError);
+        }
+
         var companiesResult = await GetCompaniesAsync(
             request.CompanyIds,
             cancellationToken);
@@ -204,6 +210,12 @@ public sealed class UserService(
         if (rolesResult.IsFailure)
         {
             return Result<UserResponse>.Failure(rolesResult.Error);
+        }
+
+        var superAdminError = await ValidateSuperAdminChangeAsync(user, rolesResult.Value);
+        if (superAdminError is not null)
+        {
+            return Result<UserResponse>.Failure(superAdminError);
         }
 
         var adminRoleError = await ValidateAdminRoleChangeAsync(
@@ -513,6 +525,39 @@ public sealed class UserService(
         }
 
         return Result.Success();
+    }
+
+    /// <summary>SuperAdmin rules: only a SuperAdmin grants or removes it, it always comes with Admin, and the last holder cannot lose it.</summary>
+    private async Task<Error?> ValidateSuperAdminChangeAsync(
+        ApplicationUser? user,
+        IReadOnlyCollection<string> requestedRoles)
+    {
+        var wants = requestedRoles.Contains(ApplicationRoles.SuperAdmin, StringComparer.OrdinalIgnoreCase);
+        var has = user is not null && await userManager.IsInRoleAsync(user, ApplicationRoles.SuperAdmin);
+        if (wants && !requestedRoles.Contains(ApplicationRoles.Admin, StringComparer.OrdinalIgnoreCase))
+        {
+            return SuperAdminNeedsAdmin();
+        }
+
+        if (wants == has)
+        {
+            return null;
+        }
+
+        var callerIsSuperAdmin = currentUserService.GetRoles()
+            .Contains(ApplicationRoles.SuperAdmin, StringComparer.OrdinalIgnoreCase);
+        if (!callerIsSuperAdmin)
+        {
+            return SuperAdminChangeForbidden();
+        }
+
+        if (has && !wants)
+        {
+            var holders = await userManager.GetUsersInRoleAsync(ApplicationRoles.SuperAdmin);
+            return holders.Count <= 1 ? LastSuperAdminError() : null;
+        }
+
+        return null;
     }
 
     private async Task<Error?> ValidateAdminRoleChangeAsync(

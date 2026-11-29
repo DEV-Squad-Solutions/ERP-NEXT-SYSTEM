@@ -168,7 +168,7 @@ public sealed class BackupHarness : IDisposable
         new(new DbContextOptionsBuilder<ApplicationDbContext>().UseSqlite($"Data Source={DbPath};Pooling=False").Options);
 
     public BackupService NewService(ApplicationDbContext db, params string[] roles) => new(db, Engine, Cloud, new AesGcmBackupEncryptor(Microsoft.Extensions.Options.Options.Create(Options)),
-        Maintenance, Microsoft.Extensions.Options.Options.Create(Options), new TestUser(roles.Length == 0 ? ["Admin"] : roles), Clock, new TestEnv(Dir), NullLogger<BackupService>.Instance);
+        Maintenance, Microsoft.Extensions.Options.Options.Create(Options), new TestUser(roles.Length == 0 ? ["Admin", "SuperAdmin"] : roles), Clock, new TestEnv(Dir), NullLogger<BackupService>.Instance);
 
     public void SetContent(string note)
     {

@@ -36,7 +36,8 @@ public static class DevelopmentDataSeeder
                 ApplicationRoles.Admin,
                 ApplicationRoles.User,
                 ApplicationRoles.Accountant,
-                ApplicationRoles.Cashier
+                ApplicationRoles.Cashier,
+                ApplicationRoles.SuperAdmin
             ],
             "System",
             "Administrator"),

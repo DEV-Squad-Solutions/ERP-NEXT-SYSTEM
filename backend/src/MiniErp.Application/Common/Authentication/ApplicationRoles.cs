@@ -10,6 +10,9 @@ public static class ApplicationRoles
 
     public const string Cashier = "Cashier";
 
+    /// <summary>Extra privilege on top of Admin (a SuperAdmin always also holds Admin). Only needed for destructive operations such as restoring a backup.</summary>
+    public const string SuperAdmin = "SuperAdmin";
+
     public const string Authenticated =
         Admin + "," + User + "," + Accountant + "," + Cashier;
 
@@ -20,5 +23,5 @@ public static class ApplicationRoles
         Admin + "," + User + "," + Accountant;
 
     public static readonly IReadOnlyList<string> All =
-    [Admin, User, Accountant, Cashier];
+    [Admin, User, Accountant, Cashier, SuperAdmin];
 }

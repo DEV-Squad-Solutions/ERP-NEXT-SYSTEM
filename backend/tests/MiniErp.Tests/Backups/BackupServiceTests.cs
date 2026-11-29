@@ -197,6 +197,8 @@ public sealed class BackupServiceTests
         {
             var r = await h.NewService(db, "Accountant").RestoreAsync(b.Id, Confirm(b.Id));
             Assert.True(r.IsFailure); Assert.Equal(ErrorTypeOf(r), "Forbidden");
+            var plainAdmin = await h.NewService(db, "Admin").RestoreAsync(b.Id, Confirm(b.Id)); // Admin alone is not enough
+            Assert.True(plainAdmin.IsFailure); Assert.Equal("Backups.RestoreForbidden", plainAdmin.Error.Code);
         }
         await using (var db = h.NewContext())
         {

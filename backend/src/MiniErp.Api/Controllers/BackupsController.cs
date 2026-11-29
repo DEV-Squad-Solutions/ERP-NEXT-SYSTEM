@@ -7,7 +7,7 @@ using MiniErp.Domain.Entities.Backups;
 
 namespace MiniErp.Api.Controllers;
 
-/// <summary>Admin-only backup scheduling, history and restore. Restore additionally needs Backup:RestoreEnabled and a typed confirmation.</summary>
+/// <summary>Admin-only backup scheduling and history. Restore needs the SuperAdmin role, Backup:RestoreEnabled and a typed confirmation.</summary>
 [Authorize(Roles = "Admin")]
 public sealed class BackupsController(IBackupService service) : ApiControllerBase
 {
@@ -36,6 +36,8 @@ public sealed class BackupsController(IBackupService service) : ApiControllerBas
     public async Task<IActionResult> RestorePreview(Guid id, [FromQuery] BackupRestoreSource? source, CancellationToken ct) =>
         this.ToActionResult(await service.PreviewRestoreAsync(id, source, ct));
 
+    /// <summary>SuperAdmin only. Also needs Backup:RestoreEnabled and the typed confirmation phrase.</summary>
+    [Authorize(Roles = "SuperAdmin")]
     [HttpPost("{id:guid}/restore")]
     public async Task<IActionResult> Restore(Guid id, [FromBody] RestoreBackupRequest request, CancellationToken ct) =>
         this.ToActionResult(await service.RestoreAsync(id, request, ct));

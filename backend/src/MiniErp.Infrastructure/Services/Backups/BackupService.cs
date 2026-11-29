@@ -235,6 +235,7 @@ public sealed class BackupService(
 
     public async Task<Result<BackupHistoryItem>> CreateManualBackupAsync(CreateBackupRequest request, CancellationToken ct = default)
     {
+        if (!request.Confirm) return Result<BackupHistoryItem>.Failure(BackupErrors.InvalidSettings("أكد النسخ الاحتياطي اليدوي (confirm = true).", nameof(request.Confirm)));
         var s = await LoadSettingsAsync(ct);
         if (!s.LocalEnabled && !s.GoogleDriveEnabled) return Result<BackupHistoryItem>.Failure(BackupErrors.NoDestination());
         using var op = maintenance.TryBeginOperation();

@@ -77,6 +77,7 @@ const ADMIN_ONLY = [
   "/dashboard/permissions",
   "/dashboard/ai-center",
   "/dashboard/price-changes",
+  "/dashboard/backups",
   "/dashboard/audit-log",
 ];
 

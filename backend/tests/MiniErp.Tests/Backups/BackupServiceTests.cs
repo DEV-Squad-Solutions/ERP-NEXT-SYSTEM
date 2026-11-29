@@ -13,7 +13,7 @@ public sealed class BackupServiceTests
         h.SetContent(content);
         h.Clock.Now = h.Clock.Now.AddHours(1);
         await using var db = h.NewContext();
-        var r = await h.NewService(db).CreateManualBackupAsync(new CreateBackupRequest(note));
+        var r = await h.NewService(db).CreateManualBackupAsync(new CreateBackupRequest(note, true));
         Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
         return r.Value;
     }
@@ -61,7 +61,7 @@ public sealed class BackupServiceTests
         var s = (await svc.GetSettingsAsync()).Value;
         var req = new BackupSettingsRequest(s.Frequency, s.TimeOfDay, s.TimeZoneId, s.WeeklyDay, s.MonthlyDay, s.ThreeDayAnchor, true, false, 55, 120, null, true);
         Assert.True((await svc.UpdateSettingsAsync(req)).IsSuccess);
-        var b = (await svc.CreateManualBackupAsync(new CreateBackupRequest(null))).Value;
+        var b = (await svc.CreateManualBackupAsync(new CreateBackupRequest(null, true))).Value;
         Assert.Equal(BackupDestinationStatus.NotRequested, b.GoogleDriveStatus);
         Assert.Equal(BackupOverallStatus.Succeeded, b.OverallStatus);
         Assert.True((await svc.UpdateSettingsAsync(req with { LocalEnabled = false, GoogleDriveEnabled = false })).IsFailure);
@@ -272,7 +272,7 @@ public sealed class BackupServiceTests
         await using var db = h.NewContext();
         var svc = h.NewService(db);
         Assert.Equal("Backups.Busy", (await svc.RestoreAsync(b.Id, Confirm(b.Id))).Error.Code);
-        Assert.Equal("Backups.Busy", (await svc.CreateManualBackupAsync(new CreateBackupRequest(null))).Error.Code);
+        Assert.Equal("Backups.Busy", (await svc.CreateManualBackupAsync(new CreateBackupRequest(null, true))).Error.Code);
     }
 
     [Fact]

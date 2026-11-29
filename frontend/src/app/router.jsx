@@ -96,6 +96,9 @@ const AiCenterPage = lazy(
 const InvoicePriceChangesPage = lazy(
   () => import("../features/invoicePriceChanges/pages/InvoicePriceChangesPage"),
 );
+const BackupsPage = lazy(
+  () => import("../features/backups/pages/BackupsPage"),
+);
 const AuditLogsPage = lazy(
   () => import("../features/auditLogs/pages/AuditLogsPage"),
 );
@@ -1131,6 +1134,16 @@ export const router = createBrowserRouter([
           <LazyPage>
             <Role roles={[ROLES.ADMIN]}>
               <InvoicePriceChangesPage />
+            </Role>
+          </LazyPage>
+        ),
+      },
+      {
+        path: "backups",
+        element: (
+          <LazyPage>
+            <Role roles={[ROLES.ADMIN]}>
+              <BackupsPage />
             </Role>
           </LazyPage>
         ),

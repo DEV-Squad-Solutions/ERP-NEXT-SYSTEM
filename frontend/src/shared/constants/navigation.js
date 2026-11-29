@@ -565,6 +565,14 @@ export const navigationItems = [
   },
 
   {
+    label: t("النسخ الاحتياطي"),
+    path: "/dashboard/backups",
+    icon: ClipboardList,
+    end: true,
+    roles: ["Admin"],
+  },
+
+  {
     label: t("سجل العمليات"),
     path: "/dashboard/audit-log",
     icon: ClipboardList,

@@ -84,7 +84,8 @@ public sealed record BackupDashboardResponse(
     bool RestoreEnabled,
     bool IsRestoring);
 
-public sealed record CreateBackupRequest(string? Note);
+/// <summary>A manual backup is heavy, so the caller must say so explicitly (Confirm = true).</summary>
+public sealed record CreateBackupRequest(string? Note, bool Confirm = false);
 
 public sealed record RestorePreviewResponse(
     Guid BackupId,

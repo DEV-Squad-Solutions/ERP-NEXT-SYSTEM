@@ -565,7 +565,7 @@ export const navigationItems = [
   },
 
   // مخفي لحد ما الباك إند (endpoints النسخ الاحتياطي) يتنشر؛ فعّله بـ VITE_SHOW_BACKUPS_NAV=true.
-  ...(import.meta.env.VITE_SHOW_BACKUPS_NAV === "true"
+  ...(import.meta.env?.VITE_SHOW_BACKUPS_NAV === "true"
     ? [
         {
           label: t("النسخ الاحتياطي"),

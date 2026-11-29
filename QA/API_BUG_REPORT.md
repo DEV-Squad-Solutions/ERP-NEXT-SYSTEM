@@ -18,6 +18,11 @@ None that crash. 1,667 negative and boundary requests across 301 endpoints produ
 | Cashboxes GET/DELETE after delete | Returns 403 for Admin instead of 404 for a deleted cashbox (the cashbox access check runs before the lookup). | Harmless but inconsistent with the other resources, which return 404. |
 | Cashboxes and ItemsCategories PUT with an old rowVersion | Returned 200 on the SQLite test database. | Not a verdict: SQLite emulates row versions in tests. 409 on a stale version can only be proven on SQL Server. |
 
+| Invoices POST | A second invoice with an existing invoice number is accepted (201). | No uniqueness on the invoice number per company at the API. Product decision: should it be refused? Needs Ahmed. |
+| Invoices POST | A sale larger than the stock is accepted (201) and the extra quantity is stored as pending cost (costStatus PartiallyCosted, 980 pending in the test). | Looks deliberate (pending-cost design). Listed so it is a known behaviour, not a surprise. |
+| Invoices POST | An empty invoice number is accepted and a number such as INV-2026-0001 is generated. | By design (numbering settings). |
+| Invoices DELETE | Needs the rowVersion query value; without it the API answers 400 and the invoice stays. | By design (optimistic concurrency). |
+
 ## Defects found and fixed earlier (commits on main)
 
 - Cash voucher bulk delete opened a second transaction inside the batch transaction and returned a failure with no error on success (d94147a).

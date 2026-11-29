@@ -18,6 +18,9 @@ public sealed record StorageDestinationRequest(
 
 public sealed record StorageCheckResult(StorageConnectionStatus Status, string Message, long? AvailableBytes, long? TotalBytes);
 
+public sealed record BackupCopyResponse(Guid StorageDestinationId, string DestinationName, StorageProviderType ProviderType, BackupDestinationStatus UploadStatus,
+    long SizeBytes, DateTime? UploadedAtUtc, BackupVerificationStatus VerificationStatus, string? LastError, int RetryCount);
+
 public interface IStorageDestinationService : IScopedService
 {
     Task<Result<IReadOnlyList<StorageDestinationResponse>>> ListAsync(CancellationToken ct = default);
@@ -26,5 +29,6 @@ public interface IStorageDestinationService : IScopedService
     Task<Result<StorageDestinationResponse>> SetEnabledAsync(Guid id, bool enabled, CancellationToken ct = default);
     Task<Result<StorageDestinationResponse>> TestAsync(Guid id, CancellationToken ct = default);
     /// <summary>Removes the configuration only. Existing backup files and copy rows stay.</summary>
+    Task<Result<IReadOnlyList<BackupCopyResponse>>> ListCopiesAsync(Guid backupId, CancellationToken ct = default);
     Task<Result> RemoveAsync(Guid id, CancellationToken ct = default);
 }

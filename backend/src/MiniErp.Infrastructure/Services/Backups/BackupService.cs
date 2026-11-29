@@ -534,7 +534,23 @@ public sealed class BackupService(
             await db.SaveChangesAsync(ct);
             return Result<RestoreResultResponse>.Failure(BackupErrors.ConfirmationMismatch());
         }
-        if (!CanRestoreRecord(rec)) return Result<RestoreResultResponse>.Failure(BackupErrors.NotRestorable());
+        string? copyPath = null;
+        if (request.CopyDestinationId is { } copyDest)
+        {
+            var copy = await db.BackupCopies.AsNoTracking().FirstOrDefaultAsync(c => c.BackupId == id && c.StorageDestinationId == copyDest, ct);
+            var dst = await db.BackupStorageDestinations.AsNoTracking().FirstOrDefaultAsync(d => d.Id == copyDest, ct);
+            var full = copy?.Location is null || dst is null ? null : Path.GetFullPath(Path.Combine(dst.Path, copy.Location));
+            if (copy is null || copy.UploadStatus != BackupDestinationStatus.Succeeded || full is null
+                || !full.StartsWith(Path.GetFullPath(dst!.Path), StringComparison.Ordinal) || !File.Exists(full))
+            {
+                Audit("RestoreRejected", id, "Chosen copy is not available for this backup id.");
+                await db.SaveChangesAsync(ct);
+                return Result<RestoreResultResponse>.Failure(Error.Conflict("Backups.CopyUnavailable", "هذه النسخة غير متوفرة في المكان المختار. اختار مكان تاني لنفس النسخة."));
+            }
+            copyPath = full;
+        }
+        if (copyPath is null && !CanRestoreRecord(rec)) return Result<RestoreResultResponse>.Failure(BackupErrors.NotRestorable());
+        if (copyPath is not null && rec.OverallStatus is BackupOverallStatus.Failed or BackupOverallStatus.Running) return Result<RestoreResultResponse>.Failure(BackupErrors.NotRestorable());
         var settings = await LoadSettingsAsync(ct);
         if (!string.Equals(rec.DatabaseName, target, StringComparison.OrdinalIgnoreCase) || rec.InstanceId != settings.InstanceId)
         {
@@ -542,8 +558,9 @@ public sealed class BackupService(
             await db.SaveChangesAsync(ct);
             return Result<RestoreResultResponse>.Failure(BackupErrors.WrongDatabase($"{rec.DatabaseName} / {rec.InstanceId}"));
         }
-        var fromLocal = request.Source == BackupRestoreSource.Local;
-        if (fromLocal ? !LocalFileExists(rec) : !(rec.GoogleDriveStatus == BackupDestinationStatus.Succeeded && rec.GoogleDriveFileId is not null))
+        var fromLocal = copyPath is not null || request.Source == BackupRestoreSource.Local;
+        if (copyPath is not null) { }
+        else if (fromLocal ? !LocalFileExists(rec) : !(rec.GoogleDriveStatus == BackupDestinationStatus.Succeeded && rec.GoogleDriveFileId is not null))
             return Result<RestoreResultResponse>.Failure(BackupErrors.SourceUnavailable(request.Source));
 
         using var op = maintenance.TryBeginOperation();
@@ -556,7 +573,7 @@ public sealed class BackupService(
 
         var work = Path.Combine(ApiStaging, $"restore-{oper.Id:N}");
         Directory.CreateDirectory(ApiStaging);
-        var encPath = fromLocal ? SafeLocalPath(rec.LocalRelativePath!) : work + ".enc";
+        var encPath = copyPath ?? (fromLocal ? SafeLocalPath(rec.LocalRelativePath!) : work + ".enc");
         var plainApi = work + ".bak";
         var plainSql = Path.Combine(_o.SqlStagingDirectory, Path.GetFileName(plainApi));
         string? plainSafetyApi = null;

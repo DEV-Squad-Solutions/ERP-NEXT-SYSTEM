@@ -124,3 +124,32 @@ public sealed class StorageFanOutTests
         Assert.StartsWith("MEBK", System.Text.Encoding.ASCII.GetString(File.ReadAllBytes(f), 0, 4));
     }
 }
+
+public sealed class RestoreFromCopyTests
+{
+    [Fact]
+    public async Task Restore_FromChosenNasCopy_WorksWhenLocalFileIsGone_AndRefusesAMissingCopy()
+    {
+        using var h = new BackupHarness();
+        var nas = Path.Combine(h.Dir, "nas");
+        Guid destId;
+        await using (var db0 = h.NewContext())
+            destId = (await new StorageDestinationService(db0, new TestUser("Admin"), h.Clock).AddAsync(new("NAS", StorageProviderType.Network, nas, null))).Value.Id;
+        h.SetContent("v1");
+        Guid id;
+        await using (var db = h.NewContext()) id = (await h.NewService(db).CreateManualBackupAsync(new CreateBackupRequest(null, true))).Value.Id;
+        h.SetContent("v2-changed");
+        foreach (var f in Directory.EnumerateFiles(h.Options.LocalRoot, "*.bak.enc", SearchOption.AllDirectories)) File.Delete(f); // local copy lost
+        await using (var db = h.NewContext())
+        {
+            var copies = (await new StorageDestinationService(db, new TestUser("Admin"), h.Clock).ListCopiesAsync(id)).Value;
+            Assert.Single(copies); Assert.DoesNotContain("nas", System.Text.Json.JsonSerializer.Serialize(copies));
+            var bad = await h.NewService(db).RestoreAsync(id, new RestoreBackupRequest(BackupRestoreSource.Local, BackupService.PhraseFor("MiniErp_Test", id), Guid.NewGuid()));
+            Assert.True(bad.IsFailure);
+            Assert.Equal("v2-changed", h.ReadContent());
+            var ok = await h.NewService(db).RestoreAsync(id, new RestoreBackupRequest(BackupRestoreSource.Local, BackupService.PhraseFor("MiniErp_Test", id), destId));
+            Assert.True(ok.IsSuccess, ok.IsFailure ? ok.Error.Description : "");
+        }
+        Assert.Equal("v1", h.ReadContent());
+    }
+}

@@ -127,4 +127,14 @@ public sealed class StorageDestinationService(ApplicationDbContext db, ICurrentU
         await db.SaveChangesAsync(ct);
         return Result.Success();
     }
+
+    public async Task<Result<IReadOnlyList<BackupCopyResponse>>> ListCopiesAsync(Guid backupId, CancellationToken ct = default)
+    {
+        var rows = await (from c in db.BackupCopies.AsNoTracking()
+                          join d in db.BackupStorageDestinations.AsNoTracking() on c.StorageDestinationId equals d.Id
+                          where c.BackupId == backupId
+                          orderby d.Priority
+                          select new BackupCopyResponse(d.Id, d.DisplayName, d.ProviderType, c.UploadStatus, c.SizeBytes, c.UploadedAtUtc, c.VerificationStatus, c.LastError, c.RetryCount)).ToListAsync(ct);
+        return Result<IReadOnlyList<BackupCopyResponse>>.Success(rows);
+    }
 }

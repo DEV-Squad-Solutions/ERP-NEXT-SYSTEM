@@ -16,5 +16,6 @@ public sealed class BackupDestinationsController(IStorageDestinationService serv
     [HttpPost("{id:guid}/enable")] public async Task<IActionResult> Enable(Guid id, CancellationToken ct) => this.ToActionResult(await service.SetEnabledAsync(id, true, ct));
     [HttpPost("{id:guid}/disable")] public async Task<IActionResult> Disable(Guid id, CancellationToken ct) => this.ToActionResult(await service.SetEnabledAsync(id, false, ct));
     [HttpPost("{id:guid}/test")] public async Task<IActionResult> Test(Guid id, CancellationToken ct) => this.ToActionResult(await service.TestAsync(id, ct));
+    [HttpGet("copies/{backupId:guid}")] public async Task<IActionResult> Copies(Guid backupId, CancellationToken ct) => this.ToActionResult(await service.ListCopiesAsync(backupId, ct));
     [HttpDelete("{id:guid}")] public async Task<IActionResult> Remove(Guid id, CancellationToken ct) => this.ToActionResult(await service.RemoveAsync(id, ct));
 }

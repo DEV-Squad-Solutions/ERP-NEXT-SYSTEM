@@ -1,0 +1,360 @@
+using Microsoft.EntityFrameworkCore;
+using MiniErp.Application.Common.Models;
+using MiniErp.Application.Features.Backups;
+using MiniErp.Domain.Entities.Backups;
+using MiniErp.Infrastructure.Services.Backups;
+
+namespace MiniErp.Tests.Backups;
+
+public sealed class BackupServiceTests
+{
+    private static async Task<BackupHistoryItem> Create(BackupHarness h, string content, string? note = null)
+    {
+        h.SetContent(content);
+        h.Clock.Now = h.Clock.Now.AddHours(1);
+        await using var db = h.NewContext();
+        var r = await h.NewService(db).CreateManualBackupAsync(new CreateBackupRequest(note));
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        return r.Value;
+    }
+
+    private static RestoreBackupRequest Confirm(Guid id, BackupRestoreSource src = BackupRestoreSource.Local) =>
+        new(src, BackupService.PhraseFor("MiniErp_Test", id));
+
+    [Fact]
+    public async Task ManualBackup_WritesEncryptedLocalAndDrive_WithChecksumAndStatuses()
+    {
+        using var h = new BackupHarness();
+        var b = await Create(h, "v1");
+        Assert.Equal(BackupOverallStatus.Succeeded, b.OverallStatus);
+        Assert.Equal(BackupDestinationStatus.Succeeded, b.LocalStatus);
+        Assert.Equal(BackupDestinationStatus.Succeeded, b.GoogleDriveStatus);
+        Assert.Equal(BackupVerificationStatus.Verified, b.VerificationStatus);
+        Assert.NotNull(b.GoogleDriveFileId);
+        Assert.Equal(64, b.Sha256!.Length);
+        Assert.True(b.SizeBytes > 0);
+        var file = Directory.EnumerateFiles(h.Options.LocalRoot, "*.bak.enc", SearchOption.AllDirectories).Single();
+        Assert.Contains(Path.Combine("MiniErp_Test", "2026"), file);          // organised by database and year
+        Assert.StartsWith("MEBK", System.Text.Encoding.ASCII.GetString(File.ReadAllBytes(file), 0, 4)); // encrypted, not a raw .bak
+        Assert.Empty(Directory.EnumerateFiles(h.Options.SqlStagingDirectory, "*.bak").Concat(Directory.EnumerateFiles(h.Options.SqlStagingDirectory, "*.enc"))); // staging cleaned up
+    }
+
+    [Fact]
+    public async Task DriveFailure_DoesNotInvalidateLocalBackup()
+    {
+        using var h = new BackupHarness { };
+        h.Cloud.FailUpload = true;
+        var b = await Create(h, "v1");
+        Assert.Equal(BackupOverallStatus.PartiallySucceeded, b.OverallStatus);
+        Assert.Equal(BackupDestinationStatus.Succeeded, b.LocalStatus);
+        Assert.Equal(BackupDestinationStatus.Failed, b.GoogleDriveStatus);
+        Assert.True(b.CanRestore);
+        Assert.Contains("Drive", b.ErrorDetails);
+    }
+
+    [Fact]
+    public async Task OnlyOneDestinationEnabled_IsHonoured_AndNoDestinationIsRejected()
+    {
+        using var h = new BackupHarness();
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+        var s = (await svc.GetSettingsAsync()).Value;
+        var req = new BackupSettingsRequest(s.Frequency, s.TimeOfDay, s.TimeZoneId, s.WeeklyDay, s.MonthlyDay, s.ThreeDayAnchor, true, false, 55, 120, null, true);
+        Assert.True((await svc.UpdateSettingsAsync(req)).IsSuccess);
+        var b = (await svc.CreateManualBackupAsync(new CreateBackupRequest(null))).Value;
+        Assert.Equal(BackupDestinationStatus.NotRequested, b.GoogleDriveStatus);
+        Assert.Equal(BackupOverallStatus.Succeeded, b.OverallStatus);
+        Assert.True((await svc.UpdateSettingsAsync(req with { LocalEnabled = false, GoogleDriveEnabled = false })).IsFailure);
+    }
+
+    [Fact]
+    public async Task Defaults_AreDailyAt0100Cairo_LocalAndDrive_Keep55()
+    {
+        using var h = new BackupHarness();
+        await using var db = h.NewContext();
+        var s = (await h.NewService(db).GetSettingsAsync()).Value;
+        Assert.Equal(BackupFrequency.Daily, s.Frequency);
+        Assert.Equal("01:00", s.TimeOfDay);
+        Assert.Equal("Africa/Cairo", s.TimeZoneId);
+        Assert.True(s.LocalEnabled && s.GoogleDriveEnabled);
+        Assert.Equal(55, s.RetentionCount);
+        Assert.NotNull(s.NextScheduledBackupUtc);
+    }
+
+    [Fact]
+    public async Task ScheduledOccurrence_RunsOnce_AndSurvivesRestartWithoutDuplicates()
+    {
+        using var h = new BackupHarness();
+        await using (var db = h.NewContext())
+        {
+            var svc = h.NewService(db);
+            await svc.GetSettingsAsync();
+            (await db.BackupSettings.SingleAsync()).EffectiveFromUtc = new DateTime(2026, 1, 1);
+            await db.SaveChangesAsync();
+            h.SetContent("v1");
+            Assert.True(await svc.RunDueScheduledBackupAsync());
+            Assert.False(await svc.RunDueScheduledBackupAsync()); // same occurrence, same process
+        }
+        // "restart": brand new context and service over the same persistent database
+        await using (var db2 = h.NewContext())
+        {
+            Assert.False(await h.NewService(db2).RunDueScheduledBackupAsync());
+            Assert.Equal(1, await db2.BackupRecords.CountAsync(x => x.Type == BackupType.Scheduled));
+        }
+        // next day's occurrence runs again exactly once
+        h.Clock.Now = h.Clock.Now.AddDays(1);
+        await using (var db3 = h.NewContext())
+        {
+            var svc = h.NewService(db3);
+            Assert.True(await svc.RunDueScheduledBackupAsync());
+            Assert.False(await svc.RunDueScheduledBackupAsync());
+            Assert.Equal(2, await db3.BackupRecords.CountAsync(x => x.Type == BackupType.Scheduled));
+        }
+    }
+
+    [Fact]
+    public async Task SixHourlySchedule_RunsFourTimesInADay()
+    {
+        using var h = new BackupHarness();
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+        var s = (await svc.GetSettingsAsync()).Value;
+        await svc.UpdateSettingsAsync(new BackupSettingsRequest(BackupFrequency.EverySixHours, "01:00", "Africa/Cairo", DayOfWeek.Friday, 1, null, true, true, 55, 120, null, true));
+        h.Clock.Now = new DateTime(2026, 6, 1, 0, 30, 0, DateTimeKind.Utc); // before first slot of the day after the settings change
+        (await db.BackupSettings.SingleAsync()).EffectiveFromUtc = new DateTime(2026, 5, 31, 21, 0, 0, DateTimeKind.Utc);
+        await db.SaveChangesAsync();
+        var ran = 0;
+        // Cairo (UTC+3 in June): slots at 01:00, 07:00, 13:00, 19:00 local = 22:00, 04:00, 10:00, 16:00 UTC
+        foreach (var t in new[] { new DateTime(2026, 5, 31, 22, 1, 0), new DateTime(2026, 6, 1, 4, 1, 0), new DateTime(2026, 6, 1, 10, 1, 0), new DateTime(2026, 6, 1, 16, 1, 0), new DateTime(2026, 6, 1, 16, 30, 0) })
+        {
+            h.Clock.Now = DateTime.SpecifyKind(t, DateTimeKind.Utc);
+            if (await svc.RunDueScheduledBackupAsync()) ran++;
+        }
+        Assert.Equal(4, ran);
+    }
+
+    [Fact]
+    public async Task Restore_OldestOfThreeBackups_ById_RestoresExactlyThatContent()
+    {
+        using var h = new BackupHarness();
+        var oldest = await Create(h, "CONTENT-ONE");
+        var middle = await Create(h, "CONTENT-TWO");
+        var newest = await Create(h, "CONTENT-THREE");
+        Assert.True(oldest.CreatedAtUtc < middle.CreatedAtUtc && middle.CreatedAtUtc < newest.CreatedAtUtc);
+        h.SetContent("LIVE-AFTER-ALL-BACKUPS");
+
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+        var result = await svc.RestoreAsync(oldest.Id, Confirm(oldest.Id));
+
+        Assert.True(result.IsSuccess, result.IsFailure ? result.Error.Description : "");
+        Assert.Equal(BackupRestoreStatus.Succeeded, result.Value.Status);
+        Assert.Equal("CONTENT-ONE", h.ReadContent());
+        Assert.NotNull(result.Value.SafetyBackupId);
+        Assert.False(h.Maintenance.IsRestoring);
+
+        // history survived (the restored file contains older history, the live one replaced it)
+        await using var db2 = h.NewContext();
+        var all = await db2.BackupRecords.ToListAsync();
+        Assert.Contains(all, x => x.Id == oldest.Id);
+        Assert.Contains(all, x => x.Id == middle.Id);
+        Assert.Contains(all, x => x.Id == newest.Id);
+        Assert.Contains(all, x => x.Type == BackupType.PreRestore && x.Id == result.Value.SafetyBackupId);
+        Assert.Contains(await db2.BackupAuditEntries.ToListAsync(), a => a.Action == "RestoreSucceeded" && a.BackupId == oldest.Id);
+        Assert.Contains(await db2.BackupRestoreOperations.ToListAsync(), o => o.BackupId == oldest.Id && o.Status == BackupRestoreStatus.Succeeded);
+
+        // safety backup really holds the pre-restore state: restoring it brings the live content back
+        await using var db3 = h.NewContext();
+        var back = await h.NewService(db3).RestoreAsync(result.Value.SafetyBackupId!.Value, Confirm(result.Value.SafetyBackupId.Value));
+        Assert.True(back.IsSuccess, back.IsFailure ? back.Error.Description : "");
+        Assert.Equal("LIVE-AFTER-ALL-BACKUPS", h.ReadContent());
+    }
+
+    [Fact]
+    public async Task Restore_FromDrive_WhenLocalCopyIsGone()
+    {
+        using var h = new BackupHarness();
+        var a = await Create(h, "DRIVE-ONE");
+        await Create(h, "DRIVE-TWO");
+        foreach (var f in Directory.EnumerateFiles(h.Options.LocalRoot, "*", SearchOption.AllDirectories)) File.Delete(f);
+        h.SetContent("LIVE");
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+        Assert.True((await svc.RestoreAsync(a.Id, Confirm(a.Id, BackupRestoreSource.Local))).IsFailure); // local copy missing
+        Assert.Equal("LIVE", h.ReadContent());
+        var r = await svc.RestoreAsync(a.Id, Confirm(a.Id, BackupRestoreSource.GoogleDrive));
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        Assert.Equal("DRIVE-ONE", h.ReadContent());
+    }
+
+    [Fact]
+    public async Task Restore_Refused_ForNonAdmin_WhenDisabled_AndWithWrongConfirmation()
+    {
+        using var h = new BackupHarness();
+        var b = await Create(h, "A");
+        h.SetContent("LIVE");
+        await using (var db = h.NewContext())
+        {
+            var r = await h.NewService(db, "Accountant").RestoreAsync(b.Id, Confirm(b.Id));
+            Assert.True(r.IsFailure); Assert.Equal(ErrorTypeOf(r), "Forbidden");
+        }
+        await using (var db = h.NewContext())
+        {
+            var r = await h.NewService(db).RestoreAsync(b.Id, new RestoreBackupRequest(BackupRestoreSource.Local, "yes"));
+            Assert.True(r.IsFailure); Assert.Equal("Backups.ConfirmationMismatch", r.Error.Code);
+            var r2 = await h.NewService(db).RestoreAsync(b.Id, Confirm(Guid.NewGuid()));
+            Assert.True(r2.IsFailure);
+        }
+        h.Options.RestoreEnabled = false;
+        await using (var db = h.NewContext())
+        {
+            var r = await h.NewService(db).RestoreAsync(b.Id, Confirm(b.Id));
+            Assert.Equal("Backups.RestoreDisabled", r.Error.Code);
+        }
+        Assert.Equal("LIVE", h.ReadContent());
+        Assert.Equal(0, h.Engine.RestoreCalls);
+    }
+
+    private static string ErrorTypeOf(MiniErp.Application.Common.Results.Result r) => r.Error.Type.ToString();
+
+    [Fact]
+    public async Task Restore_Refused_ForWrongDatabase_AndTamperedFile()
+    {
+        using var h = new BackupHarness();
+        var b = await Create(h, "A");
+        var c = await Create(h, "B");
+        h.SetContent("LIVE");
+
+        await using (var db = h.NewContext())
+        {
+            (await db.BackupRecords.FirstAsync(x => x.Id == b.Id)).DatabaseName = "SomeOtherDatabase";
+            await db.SaveChangesAsync();
+            var r = await h.NewService(db).RestoreAsync(b.Id, Confirm(b.Id));
+            Assert.Equal("Backups.WrongDatabase", r.Error.Code);
+        }
+        var path = Directory.EnumerateFiles(h.Options.LocalRoot, $"*{c.Id.ToString("N")[..8]}*.bak.enc", SearchOption.AllDirectories).Single();
+        var bytes = File.ReadAllBytes(path);
+        bytes[^40] ^= 0xFF;
+        File.WriteAllBytes(path, bytes);
+        await using (var db = h.NewContext())
+        {
+            var r = await h.NewService(db).RestoreAsync(c.Id, Confirm(c.Id));
+            Assert.Equal("Backups.IntegrityFailed", r.Error.Code);
+        }
+        Assert.Equal("LIVE", h.ReadContent());
+        Assert.Equal(0, h.Engine.RestoreCalls);
+    }
+
+    [Fact]
+    public async Task FailedRestore_RollsBackToTheSafetyBackup_AndKeepsHistory()
+    {
+        using var h = new BackupHarness();
+        var b = await Create(h, "OLD");
+        h.SetContent("LIVE-BEFORE-RESTORE");
+        h.Engine.FailRestoreTimes = 1; // the restore itself fails and damages the live database; the rollback works
+        await using var db = h.NewContext();
+        var r = await h.NewService(db).RestoreAsync(b.Id, Confirm(b.Id));
+        Assert.True(r.IsSuccess);
+        Assert.Equal(BackupRestoreStatus.FailedRolledBack, r.Value.Status);
+        Assert.Equal("LIVE-BEFORE-RESTORE", h.ReadContent());
+        await using var db2 = h.NewContext();
+        Assert.Contains(await db2.BackupRecords.ToListAsync(), x => x.Id == b.Id);
+        Assert.Contains(await db2.BackupAuditEntries.ToListAsync(), a => a.Action == "RestoreFailedRolledBack");
+        Assert.False(h.Maintenance.IsRestoring);
+    }
+
+    [Fact]
+    public async Task Restore_IsBlocked_WhileAnotherOperationRuns()
+    {
+        using var h = new BackupHarness();
+        var b = await Create(h, "A");
+        using var held = h.Maintenance.TryBeginOperation();
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+        Assert.Equal("Backups.Busy", (await svc.RestoreAsync(b.Id, Confirm(b.Id))).Error.Code);
+        Assert.Equal("Backups.Busy", (await svc.CreateManualBackupAsync(new CreateBackupRequest(null))).Error.Code);
+    }
+
+    [Fact]
+    public async Task Retention_DeletesOldCopiesEverywhere_KeepsHistoryRow_AndNewestGood()
+    {
+        using var h = new BackupHarness();
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+        await svc.GetSettingsAsync();
+        var s = await db.BackupSettings.SingleAsync();
+        s.RetentionCount = 2; s.EffectiveFromUtc = new DateTime(2026, 1, 1);
+        await db.SaveChangesAsync();
+        for (var i = 0; i < 4; i++)
+        {
+            h.Clock.Now = new DateTime(2026, 6, 1, 10, 0, 0, DateTimeKind.Utc).AddDays(i);
+            Assert.True(await svc.RunDueScheduledBackupAsync());
+        }
+        var rows = await db.BackupRecords.AsNoTracking().OrderBy(x => x.CreatedAtUtc).ToListAsync();
+        Assert.Equal(4, rows.Count); // history never deleted
+        Assert.All(rows.Take(2), r => { Assert.Equal(BackupDestinationStatus.Deleted, r.LocalStatus); Assert.Equal(BackupDestinationStatus.Deleted, r.GoogleDriveStatus); });
+        Assert.All(rows.Skip(2), r => { Assert.Equal(BackupDestinationStatus.Succeeded, r.LocalStatus); Assert.Equal(BackupDestinationStatus.Succeeded, r.GoogleDriveStatus); });
+        Assert.Equal(2, h.Cloud.Files.Count);
+        Assert.Equal(2, Directory.EnumerateFiles(h.Options.LocalRoot, "*.bak.enc", SearchOption.AllDirectories).Count());
+        Assert.Equal(2, await db.BackupAuditEntries.CountAsync(a => a.Action == "RetentionDeleted"));
+    }
+
+    [Fact]
+    public async Task History_FiltersSortsPagesAndSearches()
+    {
+        using var h = new BackupHarness();
+        for (var i = 0; i < 5; i++) await Create(h, "c" + i, "n");
+        h.Cloud.FailUpload = true;
+        await Create(h, "fail-drive");
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+        var p1 = (await svc.GetHistoryAsync(new PaginationRequest { PageNumber = 1, PageSize = 4 }, new BackupHistoryFilter())).Value;
+        Assert.Equal(6, p1.TotalCount); Assert.Equal(2, p1.TotalPages); Assert.Equal(4, p1.Items.Count);
+        Assert.True(p1.Items[0].CreatedAtUtc > p1.Items[1].CreatedAtUtc);
+        var partial = (await svc.GetHistoryAsync(new PaginationRequest(), new BackupHistoryFilter { Status = BackupOverallStatus.PartiallySucceeded })).Value;
+        Assert.Single(partial.Items);
+        var asc = (await svc.GetHistoryAsync(new PaginationRequest(), new BackupHistoryFilter { SortBy = "createdAt", Descending = false })).Value;
+        Assert.True(asc.Items[0].CreatedAtUtc < asc.Items[1].CreatedAtUtc);
+        var id = asc.Items[2].Id;
+        Assert.Single((await svc.GetHistoryAsync(new PaginationRequest(), new BackupHistoryFilter { Search = id.ToString() })).Value.Items);
+    }
+
+    [Fact]
+    public async Task Reindex_RecoversRecordsFromManifests_AfterHistoryIsLost()
+    {
+        using var h = new BackupHarness();
+        var b = await Create(h, "A");
+        await using var db = h.NewContext();
+        await db.BackupRecords.ExecuteDeleteAsync();
+        var svc = h.NewService(db);
+        Assert.Equal(1, await svc.ReindexFromManifestsAsync());
+        var r = (await svc.GetByIdAsync(b.Id)).Value;
+        Assert.Equal(b.Sha256, r.Sha256);
+        Assert.True(r.CanRestore);
+    }
+
+    [Fact]
+    public async Task PeriodicTestRestore_RunsOnce_AndMarksBackup()
+    {
+        using var h = new BackupHarness();
+        var b = await Create(h, "A");
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+        Assert.True(await svc.RunPeriodicTestRestoreAsync());
+        Assert.False(await svc.RunPeriodicTestRestoreAsync());
+        Assert.Equal(BackupVerificationStatus.TestRestored, (await svc.GetByIdAsync(b.Id)).Value.VerificationStatus);
+    }
+
+    [Fact]
+    public async Task InterruptedBackup_IsMarkedFailed_OnNextTick()
+    {
+        using var h = new BackupHarness();
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+        await svc.GetSettingsAsync();
+        db.BackupRecords.Add(new BackupRecord { DatabaseName = "MiniErp_Test", FileName = "x", OverallStatus = BackupOverallStatus.Running, LocalStatus = BackupDestinationStatus.Pending, CreatedAtUtc = h.Clock.Now });
+        await db.SaveChangesAsync();
+        await svc.RunDueScheduledBackupAsync();
+        Assert.Equal(BackupOverallStatus.Failed, (await db.BackupRecords.SingleAsync(x => x.FileName == "x")).OverallStatus);
+    }
+}

@@ -1,0 +1,68 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using MiniErp.Domain.Entities.Backups;
+
+namespace MiniErp.Infrastructure.Persistence.Configurations;
+
+public sealed class BackupSettingsConfiguration : IEntityTypeConfiguration<BackupSettings>
+{
+    public void Configure(EntityTypeBuilder<BackupSettings> b)
+    {
+        b.ToTable("BackupSettings");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.TimeZoneId).HasMaxLength(100).IsRequired();
+        b.Property(x => x.UpdatedBy).HasMaxLength(300);
+    }
+}
+
+public sealed class BackupRecordConfiguration : IEntityTypeConfiguration<BackupRecord>
+{
+    public void Configure(EntityTypeBuilder<BackupRecord> b)
+    {
+        b.ToTable("BackupRecords");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.DatabaseName).HasMaxLength(128).IsRequired();
+        b.Property(x => x.FiscalYear).HasMaxLength(200);
+        b.Property(x => x.FileName).HasMaxLength(260).IsRequired();
+        b.Property(x => x.LocalRelativePath).HasMaxLength(500);
+        b.Property(x => x.Sha256).HasMaxLength(64);
+        b.Property(x => x.Md5).HasMaxLength(32);
+        b.Property(x => x.EncryptionKeyId).HasMaxLength(32);
+        b.Property(x => x.GoogleDriveFileId).HasMaxLength(200);
+        b.Property(x => x.ErrorDetails).HasMaxLength(2000);
+        b.Property(x => x.CreatedBy).HasMaxLength(300).IsRequired();
+        b.HasIndex(x => x.CreatedAtUtc);
+        // One scheduled occurrence can only ever create one backup, even with several app instances.
+        b.HasIndex(x => x.ScheduledForUtc).IsUnique().HasFilter("[ScheduledForUtc] IS NOT NULL");
+    }
+}
+
+public sealed class BackupRestoreOperationConfiguration : IEntityTypeConfiguration<BackupRestoreOperation>
+{
+    public void Configure(EntityTypeBuilder<BackupRestoreOperation> b)
+    {
+        b.ToTable("BackupRestoreOperations");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.TargetDatabase).HasMaxLength(128).IsRequired();
+        b.Property(x => x.RequestedBy).HasMaxLength(300).IsRequired();
+        b.Property(x => x.Details).HasMaxLength(2000);
+        b.HasIndex(x => x.BackupId);
+    }
+}
+
+public sealed class BackupAuditEntryConfiguration : IEntityTypeConfiguration<BackupAuditEntry>
+{
+    public void Configure(EntityTypeBuilder<BackupAuditEntry> b)
+    {
+        b.ToTable("BackupAuditEntries");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.UserName).HasMaxLength(300).IsRequired();
+        b.Property(x => x.Action).HasMaxLength(50).IsRequired();
+        b.Property(x => x.Details).HasMaxLength(2000);
+        b.HasIndex(x => x.OccurredOnUtc);
+        b.HasIndex(x => x.BackupId);
+    }
+}

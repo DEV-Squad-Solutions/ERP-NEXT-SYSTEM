@@ -28,6 +28,10 @@ public sealed partial class ApplicationDbContext
     }
 
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
+    public DbSet<MiniErp.Domain.Entities.Backups.BackupSettings> BackupSettings => Set<MiniErp.Domain.Entities.Backups.BackupSettings>();
+    public DbSet<MiniErp.Domain.Entities.Backups.BackupRecord> BackupRecords => Set<MiniErp.Domain.Entities.Backups.BackupRecord>();
+    public DbSet<MiniErp.Domain.Entities.Backups.BackupRestoreOperation> BackupRestoreOperations => Set<MiniErp.Domain.Entities.Backups.BackupRestoreOperation>();
+    public DbSet<MiniErp.Domain.Entities.Backups.BackupAuditEntry> BackupAuditEntries => Set<MiniErp.Domain.Entities.Backups.BackupAuditEntry>();
     public DbSet<MiniErp.Domain.Entities.Ai.AiQuestionLog> AiQuestionLogs => Set<MiniErp.Domain.Entities.Ai.AiQuestionLog>();
 
     public DbSet<Company> Companies => Set<Company>();

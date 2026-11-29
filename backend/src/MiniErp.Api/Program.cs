@@ -235,6 +235,7 @@ app.UseCors(AllowAnyFrontendPolicy);
 app.UseRateLimiter();
 app.UseMiddleware<RequestMonitoringMiddleware>();
 app.UseMiddleware<DatabaseReadinessMiddleware>();
+app.UseMiddleware<MiniErp.Api.Startup.BackupMaintenanceMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

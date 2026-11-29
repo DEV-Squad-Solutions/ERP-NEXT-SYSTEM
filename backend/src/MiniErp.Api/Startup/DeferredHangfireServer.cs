@@ -28,6 +28,10 @@ public sealed class DeferredHangfireServer(
                     "audit-log-retention",
                     service => service.PurgeExpiredAsync(CancellationToken.None),
                     Cron.Daily(2));
+                new RecurringJobManager(storage).AddOrUpdate<MiniErp.Application.Features.Backups.IBackupTickJob>(
+                    "backup-tick",
+                    job => job.TickAsync(CancellationToken.None),
+                    Cron.Minutely());
                 await Task.Delay(Timeout.InfiniteTimeSpan, stoppingToken);
                 return;
             }

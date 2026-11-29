@@ -90,4 +90,21 @@ internal sealed class ApiHost : WebApplicationFactory<Program>
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         return client;
     }
+
+    /// <summary>Same as ClientForAsync but selects a specific company; null when the user does not belong to it.</summary>
+    public async Task<HttpClient?> ClientForCompanyAsync(string userName, int companyId)
+    {
+        var client = CreateClient();
+        var login = await client.PostAsJsonAsync("/api/v1/auth/login", new { userName, password = Password });
+        login.EnsureSuccessStatusCode();
+        var body = await login.Content.ReadFromJsonAsync<JsonElement>();
+        if (body.GetProperty("accessToken").ValueKind == JsonValueKind.String) return null;
+        if (!body.GetProperty("companies").EnumerateArray().Any(c => c.GetProperty("id").GetInt32() == companyId)) return null;
+        var sel = await client.PostAsJsonAsync("/api/v1/auth/select-company",
+            new { selectionToken = body.GetProperty("selectionToken").GetString(), companyId });
+        if (!sel.IsSuccessStatusCode) return null;
+        var token = (await sel.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("accessToken").GetString();
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        return client;
+    }
 }

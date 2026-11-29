@@ -94,12 +94,13 @@ R += ["", "## Observed (reviewed by hand, not counted as crashes)", ""]
 for p in probes:
     if p["Verdict"] == "observed": R.append(f"- `{p['Method']} {p['Route']}` [{p['Probe']}] -> {p['Status']}. {p['Note']}")
 R += ["", "## What is NOT proven by these runs", "",
-      "- Business correctness of write endpoints over HTTP. POST/PUT/DELETE with valid data are covered by the service-level tests (about 1,500 xUnit tests), by PartnerLifecycleHttpTests, AiEntityHttpTests, StockReportVerificationTests, and by the SQL-checked report tests (KPIs, cash flow, trial balance, income statement, financial position, profitability). The generic probes only prove rejection of bad input and no crash.",
+      "- Business correctness of write endpoints over HTTP, beyond the 5 master-data resources in EntityLifecycleHttpTests (ItemsCategories, Stores, Drivers, Containers, Cashboxes) and BusinessPartners. All other POST/PUT/DELETE with valid data are covered by the service-level tests (about 1,500 xUnit tests), by PartnerLifecycleHttpTests, AiEntityHttpTests, StockReportVerificationTests, and by the SQL-checked report tests (KPIs, cash flow, trial balance, income statement, financial position, profitability). The generic probes only prove rejection of bad input and no crash.",
       "- SQL Server behaviour (SQLite is used here), real data volumes beyond the opt-in 3,000-invoice volume test, concurrency, and the live Windows/Docker install.",
       "- File upload and download endpoints are exercised only with bad input here; a successful upload or download is not part of this run.",
-      "- Company isolation over HTTP is covered by service tests, not by a dedicated cross-company HTTP test in this run.",
+      "- Company isolation over HTTP is proven for ItemsCategories only (get, list, update, delete from company 2 on a company 1 record). Other resources rely on service tests.",
       "- Database-failure and unexpected-exception paths: not injected. We only know the endpoints never returned 5xx for the inputs above.",
       "- Security tests beyond auth, role and malformed input (no penetration testing, no fuzzing campaign). See docs/SECURITY-REVIEW.md for the code review.", ""]
+R.append("\n## Entity lifecycle over HTTP"+' (EntityLifecycleHttpTests, 6 tests, all pass)\n\nResources: ItemsCategories, Stores, Drivers, Containers, Cashboxes (create 201, read, list search, update persists, validation 400 and failed update leaves the record unchanged, role denial 403, anonymous 401, delete, then 404). Cross-company: a company 1 category is 404 for get, update and delete from company 2 and absent from its list. Duplicate-name behaviour differs per resource, see API_BUG_REPORT.md.\n')
 (qa / "API_TEST_RESULTS.md").write_text("\n".join(R))
 
 # ---- performance

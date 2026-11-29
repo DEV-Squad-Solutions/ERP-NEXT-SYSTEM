@@ -14,6 +14,10 @@ None that crash. 1,667 negative and boundary requests across 301 endpoints produ
 | PUT `/api/v1/Theme/me` | A body with unknown or wrong-typed fields returns 200 because every field is optional. | Valid by the current contract. |
 | DELETE `/api/v1/Ai/history/{id}` | A non-existent or negative id returns 200 with nothing deleted. | Idempotent delete scoped to the caller's own rows. |
 
+| ItemsCategories, Containers, Stores POST | A second record with the same name is accepted (201). Cashboxes and Drivers refuse it (409). | Inconsistent duplicate rule across master data. Product decision: which of these must be unique per company? |
+| Cashboxes GET/DELETE after delete | Returns 403 for Admin instead of 404 for a deleted cashbox (the cashbox access check runs before the lookup). | Harmless but inconsistent with the other resources, which return 404. |
+| Cashboxes and ItemsCategories PUT with an old rowVersion | Returned 200 on the SQLite test database. | Not a verdict: SQLite emulates row versions in tests. 409 on a stale version can only be proven on SQL Server. |
+
 ## Defects found and fixed earlier (commits on main)
 
 - Cash voucher bulk delete opened a second transaction inside the batch transaction and returned a failure with no error on success (d94147a).

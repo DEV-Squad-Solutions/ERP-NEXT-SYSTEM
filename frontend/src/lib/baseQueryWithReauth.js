@@ -181,8 +181,24 @@ const withFiscalYearId = (args, getState) => {
   };
 };
 
+// طلبات الدخول العامة: الـ 401 فيها معناه بيانات غلط، مش جلسة منتهية.
+const isPublicAuthRequest = (args) => {
+  const url = String(typeof args === "object" && args !== null ? args.url : args)
+    .toLowerCase();
+  return /\/?auth\/(login|forgot-password|reset-password)/.test(url);
+};
+
+// تجديد واحد في نفس الوقت: لو أكتر من طلب فشل 401 مرة واحدة، كلهم يستنوا نفس التجديد
+// (الـ refresh token بيتغيّر مع كل استخدام).
+let refreshInFlight = null;
+
 const requestWithReauth = async (argsWithFiscalYear, api, extraOptions) => {
   let result = await baseQuery(argsWithFiscalYear, api, extraOptions);
+
+  if (result.error?.status === 401 && isPublicAuthRequest(argsWithFiscalYear)) {
+    showErrors(result.error);
+    return result;
+  }
 
   if (result.error?.status === 401) {
     const refreshToken = api.getState().auth?.refreshToken;
@@ -195,17 +211,18 @@ const requestWithReauth = async (argsWithFiscalYear, api, extraOptions) => {
       return result;
     }
 
-    const refreshResult = await baseQuery(
-      {
-        url: "/Auth/refresh",
-        method: "POST",
-        body: {
-          refreshToken,
-        },
-      },
-      api,
-      extraOptions,
-    );
+    if (!refreshInFlight) {
+      refreshInFlight = Promise.resolve(
+        baseQuery(
+          { url: "/Auth/refresh", method: "POST", body: { refreshToken } },
+          api,
+          extraOptions,
+        ),
+      ).finally(() => {
+        refreshInFlight = null;
+      });
+    }
+    const refreshResult = await refreshInFlight;
 
     if (refreshResult.data?.accessToken) {
       api.dispatch(
@@ -222,8 +239,7 @@ const requestWithReauth = async (argsWithFiscalYear, api, extraOptions) => {
         showErrors(result.error);
       }
     } else {
-      showErrors(refreshResult.error);
-
+      // جلسة منتهية: رجوع هادي لصفحة الدخول من غير رسالة خطأ.
       api.dispatch(logout());
     }
 

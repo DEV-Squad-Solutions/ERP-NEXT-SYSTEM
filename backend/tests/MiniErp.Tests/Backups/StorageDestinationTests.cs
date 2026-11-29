@@ -95,3 +95,32 @@ public sealed class StorageDestinationTests
         Assert.True(all.Single(x => x.Id == b.Id).IsDefault);
     }
 }
+
+public sealed class StorageFanOutTests
+{
+    [Fact]
+    public async Task Backup_IsCopiedToEveryEnabledFolderDestination_AndOneFailureIsPartial()
+    {
+        using var h = new BackupHarness();
+        var good = Path.Combine(h.Dir, "nas");
+        var blocker = Path.Combine(h.Dir, "file-not-dir"); File.WriteAllText(blocker, "x");   // a path under a file cannot be created
+        await using (var db0 = h.NewContext())
+        {
+            var s = new StorageDestinationService(db0, new TestUser("Admin"), h.Clock);
+            Assert.True((await s.AddAsync(new("NAS", StorageProviderType.Network, good, null))).IsSuccess);
+            Assert.True((await s.AddAsync(new("Broken", StorageProviderType.External, Path.Combine(blocker, "sub"), null))).IsSuccess);
+        }
+        h.SetContent("v1");
+        await using var db = h.NewContext();
+        var r = await h.NewService(db).CreateManualBackupAsync(new CreateBackupRequest(null, true));
+        Assert.True(r.IsSuccess);
+        Assert.Equal(BackupOverallStatus.PartiallySucceeded, r.Value.OverallStatus);
+        var copies = await db.BackupCopies.AsNoTracking().Where(c => c.BackupId == r.Value.Id).ToListAsync();
+        Assert.Equal(2, copies.Count);
+        Assert.Single(copies, c => c.UploadStatus == BackupDestinationStatus.Succeeded);
+        Assert.Single(copies, c => c.UploadStatus == BackupDestinationStatus.Failed);
+        var f = Directory.EnumerateFiles(good, "*.bak.enc", SearchOption.AllDirectories).Single();
+        Assert.Empty(Directory.EnumerateFiles(good, "*.part", SearchOption.AllDirectories));
+        Assert.StartsWith("MEBK", System.Text.Encoding.ASCII.GetString(File.ReadAllBytes(f), 0, 4));
+    }
+}

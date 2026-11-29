@@ -338,6 +338,41 @@ public sealed class BackupService(
                 logger.LogError(ex, "Backup {BackupId}: Drive upload failed.", id);
             }
         }
+        var extraOk = 0; var extraBad = 0;
+        if (error is null)
+        {
+            var dests = await db.BackupStorageDestinations.Where(x => x.Enabled && x.AutomaticBackupEnabled && x.ProviderType != StorageProviderType.GoogleDrive).OrderBy(x => x.Priority).ToListAsync(ct);
+            foreach (var d in dests)
+            {
+                var copy = new BackupCopy { BackupId = id, StorageDestinationId = d.Id, UploadStatus = BackupDestinationStatus.Pending, SizeBytes = rec.SizeBytes };
+                db.BackupCopies.Add(copy);
+                try
+                {
+                    var chk = FileStorageChecker.Check(d.Path, createIfMissing: true);
+                    if (chk.Status is StorageConnectionStatus.Unavailable or StorageConnectionStatus.ReadOnly) throw new IOException(chk.Message);
+                    if (chk.AvailableBytes is { } free && free < rec.SizeBytes * 2) throw new IOException("Not enough free space.");
+                    var rel = Path.Combine(SafeName(dbName), created.Year.ToString(CultureInfo.InvariantCulture), rec.FileName);
+                    var target = Path.Combine(d.Path, rel);
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                    var part = target + ".part";
+                    File.Copy(encTmp, part, overwrite: true);
+                    if (await Sha256Async(part, ct) != rec.Sha256) { TryDelete(part); throw new InvalidDataException("Copy checksum mismatch."); }
+                    File.Move(part, target, overwrite: false);   // only a complete, verified file gets its final name
+                    copy.Location = rel; copy.UploadStatus = BackupDestinationStatus.Succeeded; copy.UploadedAtUtc = Now; copy.VerificationStatus = BackupVerificationStatus.Verified;
+                    d.LastSuccessfulBackupUtc = Now; d.ConnectionStatus = chk.Status; d.LastError = null; d.AvailableSpaceBytes = chk.AvailableBytes; d.TotalSpaceBytes = chk.TotalBytes; d.LastConnectionCheckUtc = Now;
+                    extraOk++;
+                    Audit("StoredCopy", id, d.DisplayName, createdBy);
+                }
+                catch (Exception ex)
+                {
+                    copy.UploadStatus = BackupDestinationStatus.Failed; copy.LastError = Trunc($"{ex.GetType().Name}: {ex.Message}", 900); copy.RetryCount++;
+                    d.ConnectionStatus = StorageConnectionStatus.Unavailable; d.LastError = copy.LastError; d.LastConnectionCheckUtc = Now;
+                    rec.ErrorDetails = Trunc((rec.ErrorDetails is null ? "" : rec.ErrorDetails + " | ") + $"{d.DisplayName}: {ex.GetType().Name}", 1900);
+                    extraBad++;
+                    logger.LogError(ex, "Backup {BackupId}: copy to {Dest} failed.", id, d.DisplayName);
+                }
+            }
+        }
         TryDelete(encTmp);
 
         if (error is not null)
@@ -349,8 +384,8 @@ public sealed class BackupService(
         }
         else
         {
-            var ok = new[] { rec.LocalStatus, rec.GoogleDriveStatus }.Count(x => x == BackupDestinationStatus.Succeeded);
-            var bad = new[] { rec.LocalStatus, rec.GoogleDriveStatus }.Count(x => x == BackupDestinationStatus.Failed);
+            var ok = extraOk + new[] { rec.LocalStatus, rec.GoogleDriveStatus }.Count(x => x == BackupDestinationStatus.Succeeded);
+            var bad = extraBad + new[] { rec.LocalStatus, rec.GoogleDriveStatus }.Count(x => x == BackupDestinationStatus.Failed);
             rec.OverallStatus = ok == 0 ? BackupOverallStatus.Failed : bad > 0 ? BackupOverallStatus.PartiallySucceeded : BackupOverallStatus.Succeeded;
         }
         rec.CompletedAtUtc = Now;

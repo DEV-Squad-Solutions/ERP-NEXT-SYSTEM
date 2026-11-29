@@ -66,3 +66,31 @@ public sealed class BackupAuditEntryConfiguration : IEntityTypeConfiguration<Bac
         b.HasIndex(x => x.BackupId);
     }
 }
+
+public sealed class StorageDestinationConfiguration : IEntityTypeConfiguration<StorageDestination>
+{
+    public void Configure(EntityTypeBuilder<StorageDestination> b)
+    {
+        b.ToTable("BackupStorageDestinations");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.DisplayName).HasMaxLength(200).IsRequired();
+        b.Property(x => x.Path).HasMaxLength(500).IsRequired();
+        b.Property(x => x.CredentialRef).HasMaxLength(200);
+        b.Property(x => x.LastError).HasMaxLength(1000);
+        b.HasIndex(x => x.DisplayName).IsUnique();
+    }
+}
+
+public sealed class BackupCopyConfiguration : IEntityTypeConfiguration<BackupCopy>
+{
+    public void Configure(EntityTypeBuilder<BackupCopy> b)
+    {
+        b.ToTable("BackupCopies");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.Location).HasMaxLength(500);
+        b.Property(x => x.LastError).HasMaxLength(1000);
+        b.HasIndex(x => new { x.BackupId, x.StorageDestinationId }).IsUnique();
+    }
+}

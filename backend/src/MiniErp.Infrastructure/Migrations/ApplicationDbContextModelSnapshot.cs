@@ -1126,6 +1126,48 @@ namespace MiniErp.Infrastructure.Migrations
                     b.ToTable("BackupAuditEntries", (string)null);
                 });
 
+            modelBuilder.Entity("MiniErp.Domain.Entities.Backups.BackupCopy", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("BackupId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("RetryCount")
+                        .HasColumnType("int");
+
+                    b.Property<long>("SizeBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("StorageDestinationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("UploadStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UploadedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BackupId", "StorageDestinationId")
+                        .IsUnique();
+
+                    b.ToTable("BackupCopies", (string)null);
+                });
+
             modelBuilder.Entity("MiniErp.Domain.Entities.Backups.BackupRecord", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1324,6 +1366,79 @@ namespace MiniErp.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("BackupSettings", (string)null);
+                });
+
+            modelBuilder.Entity("MiniErp.Domain.Entities.Backups.StorageDestination", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("AutomaticBackupEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<long?>("AvailableSpaceBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("ConnectionStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CredentialRef")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastConnectionCheckUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime?>("LastSuccessfulBackupUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProviderType")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RetentionCount")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RetentionDays")
+                        .HasColumnType("int");
+
+                    b.Property<long?>("TotalSpaceBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DisplayName")
+                        .IsUnique();
+
+                    b.ToTable("BackupStorageDestinations", (string)null);
                 });
 
             modelBuilder.Entity("MiniErp.Domain.Entities.BusinessPartners.BusinessPartner", b =>

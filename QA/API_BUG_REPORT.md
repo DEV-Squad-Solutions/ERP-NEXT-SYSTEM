@@ -23,6 +23,9 @@ None that crash. 1,667 negative and boundary requests across 301 endpoints produ
 | Invoices POST | An empty invoice number is accepted and a number such as INV-2026-0001 is generated. | By design (numbering settings). |
 | Invoices DELETE | Needs the rowVersion query value; without it the API answers 400 and the invoice stays. | By design (optimistic concurrency). |
 
+| CashVouchers POST | A new voucher is saved as a draft with no effect on balances; it only posts on the full PUT. A voucher created with a partner id but no movement type is stored with party type None (the partner is dropped) until the PUT. | Works as built, but an API client that expects POST to post will see no balance change. Worth a line in the user guide. |
+| CashVouchers POST with a non-existent cashbox | Returns 403, not 404 (cashbox access check runs first). | Same pattern as the deleted-cashbox case. |
+
 ## Defects found and fixed earlier (commits on main)
 
 - Cash voucher bulk delete opened a second transaction inside the batch transaction and returned a failure with no error on success (d94147a).

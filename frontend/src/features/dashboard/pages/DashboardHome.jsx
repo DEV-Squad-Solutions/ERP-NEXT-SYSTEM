@@ -23,6 +23,10 @@ import {
   Landmark,
   Sparkles,
   Printer,
+  Receipt,
+  Scale,
+  Calculator,
+  PackageCheck,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -39,6 +43,7 @@ import {
   Legend,
 } from "recharts";
 import { useGetDashboardSummaryQuery } from "../dashboardApi";
+import DashboardInsights from "./DashboardInsights";
 import useDashboardPrint from "../../../shared/hooks/useDashboardPrint";
 import { selectSelectedFiscalYearId } from "../../fiscalYears/fiscalYearSlice";
 import DashboardPrintTemplate from "../../../shared/components/print/DashboardPrintTemplate";
@@ -557,7 +562,69 @@ export default function DashboardPage() {
           }
           tone={data?.accounting?.isReady ? "success" : "danger"}
         />
+        <StatCard
+          icon={Receipt}
+          label={t("إجمالي المبيعات")}
+          value={data?.sales?.total ?? 0}
+          format={(v) => fmtMoney(v, data?.baseCurrency)}
+          sub={t("مرتجعات: {0}", { 0: fmtMoney(data?.sales?.returns, data?.baseCurrency) })}
+          tone="primary"
+        />
+        <StatCard
+          icon={Receipt}
+          label={t("إجمالي المشتريات")}
+          value={data?.purchases?.total ?? 0}
+          format={(v) => fmtMoney(v, data?.baseCurrency)}
+          sub={t("مرتجعات: {0}", { 0: fmtMoney(data?.purchases?.returns, data?.baseCurrency) })}
+          tone="gold"
+        />
+        <StatCard
+          icon={Scale}
+          label={t("صافي المستحقات (لنا − علينا)")}
+          value={(data?.sales?.outstanding ?? 0) - (data?.purchases?.outstanding ?? 0)}
+          format={(v) => fmtMoney(v, data?.baseCurrency)}
+          sub={t("لنا: {0} • علينا: {1}", {
+            0: fmtMoney(data?.sales?.outstanding, data?.baseCurrency),
+            1: fmtMoney(data?.purchases?.outstanding, data?.baseCurrency),
+          })}
+          tone="info"
+        />
+        <StatCard
+          icon={Calculator}
+          label={t("تكلفة البضاعة المباعة")}
+          value={data?.profitability?.recognizedCost ?? 0}
+          format={(v) => fmtMoney(v, data?.baseCurrency)}
+          sub={
+            (data?.profitability?.pendingInvoiceCount ?? 0) > 0
+              ? t("{0} فاتورة بتكلفة معلّقة", { 0: data.profitability.pendingInvoiceCount })
+              : t("كل التكاليف محسوبة")
+          }
+          tone={(data?.profitability?.pendingInvoiceCount ?? 0) > 0 ? "danger" : "success"}
+        />
+        <StatCard
+          icon={PackageCheck}
+          label={t("أصناف بها رصيد")}
+          value={data?.inventory?.itemsWithStockCount ?? 0}
+          format={(v) => Math.round(v).toLocaleString(getLocale(), { maximumFractionDigits: 2 })}
+          sub={t("من {0} صنف نشط", { 0: data?.inventory?.activeItemCount ?? 0 })}
+          tone="primary"
+        />
+        <StatCard
+          icon={FileWarning}
+          label={t("مبلغ الفواتير المتأخرة")}
+          value={data?.invoiceStatus?.overdueAmount ?? 0}
+          format={(v) => fmtMoney(v, data?.baseCurrency)}
+          sub={t("{0} حركة مخزون بتكلفة معلّقة", { 0: data?.inventory?.pendingCostMovementCount ?? 0 })}
+          tone="danger"
+        />
       </div>
+
+      <DashboardInsights
+        fromDate={data?.fromDate}
+        toDate={data?.toDate}
+        currency={data?.baseCurrency}
+        fmtMoney={fmtMoney}
+      />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* رسم النشاط الشهري — Area chart بتدرّج لوني */}

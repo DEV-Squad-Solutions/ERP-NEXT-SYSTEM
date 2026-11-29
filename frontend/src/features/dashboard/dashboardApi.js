@@ -23,8 +23,22 @@ export const dashboardApi = baseApi.injectEndpoints({
       providesTags: ["Dashboard"],
       keepUnusedDataFor: 30,
     }),
+    // تحليلات من نفس بيانات الشركة (أفضل العملاء/الموردين/الأصناف + أعمار الديون).
+    // نفس صلاحيات الداشبورد (مدير / محاسب) ونفس نطاق التواريخ.
+    getDashboardAnalytics: builder.query({
+      query: ({ fromDate, toDate, top = 5 } = {}) => ({
+        url: "/Analytics/overview",
+        params: {
+          top,
+          ...(fromDate ? { fromDate } : {}),
+          ...(toDate ? { toDate } : {}),
+        },
+      }),
+      providesTags: ["Dashboard"],
+      keepUnusedDataFor: 30,
+    }),
   }),
 });
 
-export const { useGetDashboardSummaryQuery, useLazyGetDashboardSummaryQuery } =
+export const { useGetDashboardAnalyticsQuery, useGetDashboardSummaryQuery, useLazyGetDashboardSummaryQuery } =
   dashboardApi;

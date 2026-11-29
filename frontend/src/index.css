@@ -415,8 +415,19 @@ html.dark .error-text { color: #fda29b; }
 html body [data-sonner-toaster] [data-sonner-toast].app-toast [data-description] { white-space: pre-line; margin-top: .15rem; font-weight: 500; color: inherit; opacity: .85; font-size: .78rem; }
 
 /* Dark mode: solid primary buttons use a lighter brand tone so they stay vivid (also in the Charcoal theme) */
-html.dark :where(button, a).bg-primary-500.text-white { background-color: rgb(var(--c-primary-400)); }
-html.dark :where(button, a).bg-primary-500.text-white:hover { background-color: rgb(var(--c-primary-300)); }
+html.dark :where(button, a).bg-primary-500.text-white { background-color: rgb(var(--c-btn-dk)); }
+html.dark :where(button, a).bg-primary-500.text-white:hover { background-color: rgb(var(--c-btn-dk)); filter: brightness(1.14); }
+
+/* Dark mode: brand-coloured text (text-primary-*) used to keep its light-mode
+   shade, which is too dark on dark surfaces (about 2:1 for primary-600). Map it to
+   the light brand tones in every theme (about 6:1 or better). Low specificity, so a
+   component's own dark: variant still wins; the two dark:text-primary-400 uses are
+   lifted explicitly. */
+html.dark :where(.text-primary, .text-primary-500, .text-primary-600, .text-primary-700, .text-primary-800, .text-primary-900) {
+  color: rgb(var(--c-primary-300));
+}
+html.dark :where(.text-primary-400) { color: rgb(var(--c-primary-300)); }
+html.dark .dark\:text-primary-400 { color: rgb(var(--c-primary-300)); }
 
 /* Calm validation summary ("review N notes") */
 .review-card { border: 1px solid rgb(61 78 99 / .2); border-inline-start: 3px solid #d92d20; border-radius: 1rem; background: #fff; padding: .75rem .9rem; box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
@@ -752,3 +763,12 @@ body:has(.app-shell-h) {
     height: auto !important;
   }
 }
+
+/* Dark mode: a few screens (dashboard cards, bars) use the fixed green-grey slate
+   scale, which clashed with every colour theme. Use the active theme's own dark
+   surfaces instead. */
+html.dark .dark\:bg-slate-900,
+html.dark .dark\:bg-slate-900\/95 { background-color: rgb(var(--c-dk-surface)); }
+html.dark .dark\:bg-slate-800 { background-color: rgb(var(--c-dk-elevated)); }
+html.dark .dark\:border-slate-800,
+html.dark .dark\:border-slate-700 { border-color: rgb(255 255 255 / 0.1); }

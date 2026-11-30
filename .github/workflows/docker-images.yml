@@ -1,0 +1,41 @@
+# Manual only. Builds the ERP api and web images, pushes them to GitHub Container Registry
+# and also saves them as one downloadable tar artifact. No deploy. No secrets beyond GITHUB_TOKEN.
+name: docker-images
+on: workflow_dispatch
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Names and tag
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr 'A-Z' 'a-z')
+          echo "API_IMG=ghcr.io/$OWNER/erp-api" >> $GITHUB_ENV
+          echo "WEB_IMG=ghcr.io/$OWNER/erp-web" >> $GITHUB_ENV
+          echo "TAG=$(git rev-parse --short=8 HEAD)" >> $GITHUB_ENV
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build api
+        run: docker build -t $API_IMG:$TAG -t $API_IMG:latest ./backend
+      - name: Build web (same-origin /api/v1 via nginx proxy)
+        run: docker build -t $WEB_IMG:$TAG -t $WEB_IMG:latest --build-arg VITE_API_URL=/api/v1 --build-arg VITE_UPDATES_HUB_URL=/hubs/updates ./frontend
+      - name: Push
+        run: |
+          docker push $API_IMG:$TAG && docker push $API_IMG:latest
+          docker push $WEB_IMG:$TAG && docker push $WEB_IMG:latest
+      - name: Save tar
+        run: |
+          docker save $API_IMG:$TAG $WEB_IMG:$TAG | gzip > erp-images-$TAG.tar.gz
+          ls -lh erp-images-$TAG.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erp-images-${{ env.TAG }}
+          path: erp-images-*.tar.gz
+          retention-days: 14

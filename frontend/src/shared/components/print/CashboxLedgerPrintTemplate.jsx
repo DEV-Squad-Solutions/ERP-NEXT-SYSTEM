@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux";
+import { seededName } from "../../../i18n";
 import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
@@ -142,7 +143,7 @@ export default function CashboxLedgerPrintTemplate({
               <td style={tdCenter}>{fmt(item.balance)}</td>
 
               <td style={tdRight}>
-                <strong>{item.cashMovementTypeName}</strong>
+                <strong>{seededName(item.cashMovementTypeName)}</strong>
 
                 {item.businessPartnerName && (
                   <div>{item.businessPartnerName}</div>

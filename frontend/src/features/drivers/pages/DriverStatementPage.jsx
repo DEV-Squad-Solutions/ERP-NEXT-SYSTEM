@@ -1,4 +1,5 @@
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
+import { seededName } from "../../../i18n";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 // features/drivers/pages/DriverStatementPage.jsx
 
@@ -444,7 +445,7 @@ export default function DriverStatementPage() {
                         options={
                           movementTypeOptions?.map((t) => ({
                             value: t.id,
-                            label: t.name,
+                            label: seededName(t.name),
                           })) || []
                         }
                         value={draft.cashMovementTypeId}

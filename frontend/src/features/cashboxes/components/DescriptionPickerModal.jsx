@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { seededName } from "../../../i18n";
 
 import { useGetCashMovementTypeOptionsQuery } from "../cashMovementTypesApi";
 
@@ -181,8 +182,8 @@ export default function DescriptionPickerModal({
       value: String(type.id),
       label:
         category.accountKind === "movementType"
-          ? type.name
-          : `${type.name} — ${type.direction === "Receipt" ? t("وارد") : t("صادر")}`,
+          ? seededName(type.name)
+          : `${seededName(type.name)} — ${type.direction === "Receipt" ? t("وارد") : t("صادر")}`,
     }));
   }, [movementTypeOptions, category.accountKind]);
 

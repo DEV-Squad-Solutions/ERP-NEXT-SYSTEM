@@ -69,7 +69,7 @@ function buildSourceRows({ cashboxes, cashMovementTypes }) {
     key: `${AccountingMappingType.CashMovementType}:${mt.id}`,
     mappingType: AccountingMappingType.CashMovementType,
     sourceId: mt.id,
-    sourceName: mt.name,
+    sourceName: seededName(mt.name),
     sourceSubLabel: MOVEMENT_TYPE_CLASSIFICATION_LABEL[mt.classification] ?? "",
   }));
 

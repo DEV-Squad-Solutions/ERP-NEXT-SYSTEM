@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { seededName } from "../../../i18n";
 import {
   Plus,
   Search,
@@ -368,7 +369,7 @@ export default function CashMovementTypesListPage() {
                     className="transition-colors hover:bg-ink/[0.02]"
                   >
                     <td data-label={t("الاسم")} className="px-4 py-3 font-medium text-ink">
-                      {type.name}
+                      {seededName(type.name)}
                       {!type.forPartner && (
                         <span className="ms-2 rounded bg-ink/5 px-1.5 py-0.5 text-[10px] text-ink/50">
                           {t("عام")}

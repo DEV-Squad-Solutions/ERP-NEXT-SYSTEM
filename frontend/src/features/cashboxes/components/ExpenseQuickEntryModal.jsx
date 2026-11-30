@@ -1,4 +1,5 @@
 import { toast } from "sonner";
+import { seededName } from "../../../i18n";
 import { useSelector } from "react-redux";
 import { selectSelectedFiscalYear } from "../../fiscalYears/fiscalYearSlice";
 import { getFiscalYearDateWarning } from "../../../lib/fiscalYearDateRange";
@@ -122,7 +123,7 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
 
   const movementOptions = useMemo(
     () =>
-      movementTypeOptions.map((t) => ({ value: String(t.id), label: t.name })),
+      movementTypeOptions.map((t) => ({ value: String(t.id), label: seededName(t.name) })),
     [movementTypeOptions],
   );
 

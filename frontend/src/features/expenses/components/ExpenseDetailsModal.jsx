@@ -1,4 +1,5 @@
 import Modal from "../../../shared/components/ui/Modal";
+import { seededName } from "../../../i18n";
 import InvoiceNumberLink from "../../../shared/components/InvoiceNumberLink";
 import { formatDate } from "../../../lib/date.js";
 
@@ -63,7 +64,7 @@ export default function ExpenseDetailsModal({ voucher, onClose, onEdit }) {
           <div className="space-y-0.5">
             <Row label={t("التاريخ")} value={fmtDate(v.voucherDate)} />
             <Row label={t("الخزينة")} value={v.cashboxName} />
-            <Row label={t("نوع الحركة")} value={v.cashMovementTypeName} />
+            <Row label={t("نوع الحركة")} value={seededName(v.cashMovementTypeName)} />
             <Row label={t("التصنيف")} value={v.classification} />
             <Row label={t("الجهة")} value={partyLabel(v)} />
             <Row

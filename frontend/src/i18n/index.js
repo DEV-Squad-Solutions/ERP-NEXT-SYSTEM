@@ -58,3 +58,21 @@ export const t = (text, params) => {
   }
   return out;
 };
+
+// Display-only Arabic names for the built-in cash movement types. The stored
+// (English) names are never changed: the backend setup matches them by name.
+const SEEDED_NAMES_AR = {
+  "Customer Collection": "تحصيل من عميل",
+  "Supplier Refund": "مرتجع من مورد",
+  "Other Receipt": "قبض آخر",
+  "Other Revenue": "إيرادات أخرى",
+  "Supplier Payment": "سداد لمورد",
+  "Customer Refund": "رد لعميل",
+  "Driver Advance": "سلفة سائق",
+  "Other Payment": "صرف آخر",
+  "Administrative Expense": "مصروفات إدارية",
+};
+export const seededName = (name) =>
+  current === "ar" && typeof name === "string"
+    ? (SEEDED_NAMES_AR[name.trim()] ?? name)
+    : name;

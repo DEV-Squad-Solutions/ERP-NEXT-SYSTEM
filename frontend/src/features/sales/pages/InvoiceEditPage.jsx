@@ -38,7 +38,7 @@ import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFisc
 import InvoiceLineRow from "../components/createComponents/NewInvoiceLineRow";
 import ContainerLineRow from "../components/editComponents/ContainerLineRow";
 
-import { t } from "../../../i18n";
+import { t, seededName } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
 const paymentTermOptions = [
   { value: "Cash", label: t("نقدي") },
@@ -492,7 +492,7 @@ export default function InvoiceEditPage() {
 
     setField("cashMovementTypeId", typeId);
 
-    setField("cashMovementTypeName", type?.name || "");
+    setField("cashMovementTypeName", seededName(type?.name) || "");
   };
 
   // =========================================================

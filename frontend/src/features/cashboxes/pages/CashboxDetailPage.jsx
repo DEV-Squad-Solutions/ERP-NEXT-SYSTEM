@@ -1,4 +1,5 @@
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
+import { seededName } from "../../../i18n";
 import { isPhone } from "../../../utils/viewport";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -260,7 +261,7 @@ export default function CashboxDetailPage() {
     () =>
       (movementTypesForFilter || []).map((type) => ({
         value: String(type.id),
-        label: type.name,
+        label: seededName(type.name),
       })),
     [movementTypesForFilter],
   );

@@ -1,5 +1,6 @@
 // features/sales/components/Detailscomponents/InvoicePaymentCard.jsx
 import { Wallet } from "lucide-react";
+import { seededName } from "../../../../i18n";
 
 import { t } from "../../../../i18n";
 import { getLocale } from "../../../../i18n";
@@ -11,7 +12,7 @@ export default function InvoicePaymentCard({ invoice }) {
 
   const rows = [
     { label: t("الخزنة"), value: invoice.cashboxName },
-    { label: t("نوع الحركة"), value: invoice.cashMovementTypeName },
+    { label: t("نوع الحركة"), value: seededName(invoice.cashMovementTypeName) },
     {
       label: t("المبلغ بعملة الخزنة"),
       value: `${Number(invoice.cashboxAmount || 0).toLocaleString(getLocale(), { maximumFractionDigits: 2 })} ${invoice.cashboxCurrency || ""}`,

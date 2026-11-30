@@ -1,4 +1,5 @@
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
+import { seededName } from "../../../i18n";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 import { useState } from "react";
 import { Receipt, FileWarning, ExternalLink, Eye } from "lucide-react";
@@ -314,10 +315,10 @@ export default function ExpensesPage() {
 
                       <td
                         className="px-3 py-2.5"
-                        title={v.cashMovementTypeName || ""}
+                        title={seededName(v.cashMovementTypeName) || ""}
                       >
                         <span className="block truncate text-ink-700">
-                          {v.cashMovementTypeName || "—"}
+                          {seededName(v.cashMovementTypeName) || "—"}
                         </span>
                       </td>
 

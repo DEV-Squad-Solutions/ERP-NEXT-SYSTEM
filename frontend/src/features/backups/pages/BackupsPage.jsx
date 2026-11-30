@@ -20,6 +20,10 @@ import {
   useTestBackupFolderMutation,
   useToggleBackupFolderMutation,
   useRemoveBackupFolderMutation,
+  useGetBackupKeyQuery,
+  useEnsureBackupKeyMutation,
+  useRotateBackupKeyMutation,
+  useRevealBackupKeyMutation,
   useLazyGetRestorePreviewQuery,
   useRestoreBackupMutation,
   useUpdateBackupSettingsMutation,
@@ -323,6 +327,68 @@ function GoogleDriveCard() {
   );
 }
 
+function KeyCard() {
+  const { data: k, error, isLoading } = useGetBackupKeyQuery();
+  const [ensure, { isLoading: creating }] = useEnsureBackupKeyMutation();
+  const [rotate, { isLoading: rotating }] = useRotateBackupKeyMutation();
+  const [reveal, { isLoading: revealing }] = useRevealBackupKeyMutation();
+  const [password, setPassword] = useState("");
+  const [shown, setShown] = useState(null);
+  if (isLoading || unavailable(error) || !k) return null;
+  const run = (fn, okMsg) => async () => {
+    try { const r = await fn().unwrap(); if (okMsg) toast.success(t(okMsg)); return r; } catch (e) { toast.error(errMsg(e)); return null; }
+  };
+  const needPw = () => { if (!password) { toast.error(t("اكتب كلمة السر الحالية أولا")); return false; } return true; };
+  const onReveal = async () => {
+    if (!needPw()) return;
+    const r = await run(() => reveal({ password }))();
+    setPassword("");
+    if (r) setShown(r);
+  };
+  const onRotate = async () => {
+    if (!needPw()) return;
+    if (!window.confirm(t("إنشاء مفتاح جديد؟ النسخ الجديدة تستخدمه، والمفتاح القديم يفضل محفوظ عشان النسخ القديمة تتفتح. احتفظ بنسخة من المفتاح الجديد."))) return;
+    await run(() => rotate({ password }), "تم إنشاء مفتاح جديد")();
+    setPassword(""); setShown(null);
+  };
+  const download = () => {
+    const blob = new Blob([`${shown.keyBase64}\n`], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = shown.fileName; a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  const SOURCE = { config: "المفتاح محدد من إعدادات الخادم", app: "المفتاح اتولد تلقائيا ومحفوظ مشفر", none: "لسه مفيش مفتاح. هيتولد تلقائيا مع أول نسخة" };
+  return (
+    <div className={`${cardCls} space-y-3`}>
+      <h2 className="text-[16px] font-bold text-ink-900 dark:text-white">{t("مفتاح تشفير النسخ")}</h2>
+      <p className="text-[13px] text-ink-700 dark:text-white/80">{t(SOURCE[k.source] || "")}</p>
+      {k.activeKeyId && <p className="text-[13px]">{t("المفتاح الحالي")}: <Ltr className="font-semibold">{k.activeKeyId}</Ltr> ({k.keys.length} {t("مفتاح محفوظ")})</p>}
+      <p className="rounded-lg bg-amber-50 p-3 text-[12px] text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+        {t("نزّل ملف المفتاح واحتفظ به في مكان آمن خارج الخادم. لو ضاع المفتاح مفيش طريقة تفتح بيها النسخ المشفرة.")}
+      </p>
+      {k.source === "none" && <Button onClick={run(() => ensure(), "تم إنشاء المفتاح")} loading={creating}>{t("إنشاء المفتاح الآن")}</Button>}
+      {k.source === "app" && (
+        <div className="space-y-2">
+          <Input type="password" autoComplete="current-password" label={t("كلمة سرك الحالية (للإظهار أو التغيير)")} value={password} onChange={(e) => setPassword(e.target.value)} />
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={onReveal} loading={revealing}>{t("إظهار المفتاح")}</Button>
+            <Button variant="outline" onClick={onRotate} loading={rotating}>{t("إنشاء مفتاح جديد")}</Button>
+          </div>
+          {shown && (
+            <div className="space-y-2 rounded-lg border border-ink-400/30 p-3">
+              <Ltr className="block break-all text-[12px] font-mono">{shown.keyBase64}</Ltr>
+              <div className="flex gap-2">
+                <Button onClick={download}>{t("تنزيل ملف المفتاح")}</Button>
+                <Button variant="ghost" onClick={() => setShown(null)}>{t("إخفاء")}</Button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function FoldersCard() {
   const { data, error, isLoading } = useGetBackupFoldersQuery();
   const [add, { isLoading: adding }] = useAddBackupFolderMutation();
@@ -495,6 +561,7 @@ function BackupsContent() {
 
       <GoogleDriveCard />
       <FoldersCard />
+      <KeyCard />
 
       {settings && <SettingsForm key={JSON.stringify(settings)} settings={settings} driveReady={!/not configured/i.test(dash?.googleDriveHealth?.message || "") || !!googleConnected} />}
 

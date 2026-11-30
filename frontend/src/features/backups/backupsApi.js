@@ -52,6 +52,21 @@ export const backupsApi = baseApi.injectEndpoints({
       query: (id) => ({ url: `/backup-destinations/${id}`, method: "DELETE" }),
       invalidatesTags: ["BackupFolders", "Backups"],
     }),
+    getBackupKey: builder.query({
+      query: () => "/backups/key",
+      providesTags: ["BackupKey"],
+    }),
+    ensureBackupKey: builder.mutation({
+      query: () => ({ url: "/backups/key/ensure", method: "POST" }),
+      invalidatesTags: ["BackupKey"],
+    }),
+    rotateBackupKey: builder.mutation({
+      query: (body) => ({ url: "/backups/key/rotate", method: "POST", body }),
+      invalidatesTags: ["BackupKey"],
+    }),
+    revealBackupKey: builder.mutation({
+      query: (body) => ({ url: "/backups/key/reveal", method: "POST", body }),
+    }),
     restoreBackup: builder.mutation({
       query: ({ id, ...body }) => ({ url: `/Backups/${id}/restore`, method: "POST", body }),
       invalidatesTags: ["Backups"],
@@ -76,4 +91,8 @@ export const {
   useTestBackupFolderMutation,
   useToggleBackupFolderMutation,
   useRemoveBackupFolderMutation,
+  useGetBackupKeyQuery,
+  useEnsureBackupKeyMutation,
+  useRotateBackupKeyMutation,
+  useRevealBackupKeyMutation,
 } = backupsApi;

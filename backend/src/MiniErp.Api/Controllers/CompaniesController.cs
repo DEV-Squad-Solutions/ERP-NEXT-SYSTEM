@@ -8,7 +8,9 @@ using MiniErp.Application.Features.Companies;
 namespace MiniErp.Api.Controllers;
 
 [Authorize(Roles = "Admin")]
-public sealed class CompaniesController(ICompanyService companyService)
+public sealed class CompaniesController(
+    ICompanyService companyService,
+    ICompanyDeletionService companyDeletionService)
     : ApiControllerBase
 {
     [HttpGet]
@@ -127,6 +129,39 @@ public sealed class CompaniesController(ICompanyService companyService)
         {
             TryEnqueueRealtime<CompaniesRealtimeJob>(
                 "Updated",
+                id,
+                realtime => job => job.ExecuteAsync(realtime),
+                companyId: id);
+        }
+
+        return this.ToActionResult(result);
+    }
+
+    /// <summary>Read-only: what a permanent delete of this company would remove.</summary>
+    [HttpGet("{id:int}/deletion-preview")]
+    [ProducesResponseType<CompanyDeletionPreviewResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeletionPreview(
+        int id,
+        CancellationToken cancellationToken) =>
+        this.ToActionResult(await companyDeletionService.PreviewAsync(id, cancellationToken));
+
+    /// <summary>Permanent, irreversible delete with typed-name confirmation. Off unless CompanyDeletion:Enabled.</summary>
+    [HttpPost("{id:int}/permanent-delete")]
+    [ProducesResponseType<CompanyDeletionPreviewResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> PermanentDelete(
+        int id,
+        DeleteCompanyRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await companyDeletionService.DeleteAsync(id, request, cancellationToken);
+        if (result.IsSuccess)
+        {
+            TryEnqueueRealtime<CompaniesRealtimeJob>(
+                "Deleted",
                 id,
                 realtime => job => job.ExecuteAsync(realtime),
                 companyId: id);

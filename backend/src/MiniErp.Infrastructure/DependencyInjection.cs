@@ -30,6 +30,8 @@ public static class DependencyInjection
         services.AddHttpContextAccessor();
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<MiniErp.Infrastructure.Services.Dashboard.DashboardReadinessCache>();
+        services.AddOptions<MiniErp.Infrastructure.Services.Companies.CompanyDeletionOptions>()
+            .Bind(configuration.GetSection(MiniErp.Infrastructure.Services.Companies.CompanyDeletionOptions.SectionName));
         services.AddOptions<MiniErp.Infrastructure.Services.Backups.BackupOptions>()
             .Bind(configuration.GetSection(MiniErp.Infrastructure.Services.Backups.BackupOptions.SectionName));
         services.TryAddSingleton<MiniErp.Application.Features.Backups.IBackupMaintenanceState, MiniErp.Infrastructure.Services.Backups.BackupMaintenanceState>();

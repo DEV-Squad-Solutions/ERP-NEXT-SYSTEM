@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, Save, ShieldCheck } from "lucide-react";
+import { useSelector } from "react-redux";
 import { toast } from "sonner";
 
 import Modal from "../../../shared/components/ui/Modal";
@@ -33,6 +34,11 @@ const emptyGrant = { canView: false, canExecute: false };
  */
 export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
   const userId = user?.id;
+  // الصلاحيات بتتحدد لكل شركة، والخزائن بتاعة الشركة المختارة بس.
+  const selectedCompany = useSelector((state) => state.auth.selectedCompany);
+  const userCompanies = user?.companies || [];
+  const inCurrentCompany =
+    !user || userCompanies.some((c) => c.id === selectedCompany?.id);
 
   const {
     data: permissionData,
@@ -41,14 +47,14 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
     isError,
     refetch,
   } = useGetUserCashboxPermissionsQuery(userId, {
-    skip: !isOpen || !userId,
+    skip: !isOpen || !userId || !inCurrentCompany,
   });
 
   // /Cashboxes/select بيرجّع كل الخزائن المتاحة للمستخدم بدون ترقيم
   // (المستخدم Admin هنا فبيرجّع كل خزائن الشركة). تجنّبًا لحد pageSize
   // الأقصى (100) في GET /Cashboxes.
   const { data: cashboxesData, isLoading: isLoadingCashboxes } =
-    useGetCashboxOptionsQuery(undefined, { skip: !isOpen });
+    useGetCashboxOptionsQuery(undefined, { skip: !isOpen || !inCurrentCompany });
 
   const [replacePermissions, { isLoading: isSaving }] =
     useReplaceUserCashboxPermissionsMutation();
@@ -142,6 +148,13 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
               className="h-10 animate-pulse rounded-xl bg-ink-400/5"
             />
           ))}
+        </div>
+      ) : !inCurrentCompany ? (
+        <div className="rounded-xl border border-amber-300/50 bg-amber-50 px-4 py-6 text-center text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+          {t("المستخدم ده مش مسند للشركة المختارة حاليا")} ({selectedCompany?.name || "—"}).{" "}
+          {t("صلاحيات الخزائن بتتحدد لكل شركة. بدّل الشركة من القائمة لشركة المستخدم")}
+          {userCompanies.length > 0 && <> ({userCompanies.map((c) => c.name).join("، ")})</>}
+          {t("، أو أسنده للشركة الحالية الأول من تعديل المستخدم.")}
         </div>
       ) : isError ? (
         <div className="rounded-xl border border-negative/25 bg-negative/[0.02] px-4 py-6 text-center text-sm text-negative">

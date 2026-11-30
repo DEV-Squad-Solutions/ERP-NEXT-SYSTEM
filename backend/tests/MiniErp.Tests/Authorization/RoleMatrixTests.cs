@@ -128,6 +128,13 @@ public sealed class RoleMatrixTests
                 continue;
             }
 
+            // Per-user grants (RequireAppPermission) are enforced at request time, not by role.
+            if (c.GetCustomAttribute<MiniErp.Api.Extensions.RequireAppPermissionAttribute>() is not null ||
+                a.GetCustomAttribute<MiniErp.Api.Extensions.RequireAppPermissionAttribute>() is not null)
+            {
+                continue;
+            }
+
             var others = AllRoles.Where(r => r != "Admin").Where(r => Allowed(c, a, r)).ToList();
             Assert.True(others.Count == 0 || c.Name == "AccountingReadinessController" ||
                 c.Name == "AuthController" || c.Name == "ScreenAccessController",

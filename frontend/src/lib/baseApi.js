@@ -9,6 +9,8 @@ export const baseApi = createApi({
   tagTypes: [
     // ==================== Auth / Administration ====================
     "Company",
+    "BackupsGoogle",
+    "BackupFolders",
     "Theme",
     "ScreenAccess",
     "User",

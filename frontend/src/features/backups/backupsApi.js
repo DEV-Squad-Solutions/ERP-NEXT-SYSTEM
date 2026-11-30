@@ -25,6 +25,33 @@ export const backupsApi = baseApi.injectEndpoints({
     getRestorePreview: builder.query({
       query: ({ id, source }) => ({ url: `/Backups/${id}/restore-preview`, params: source ? { source } : undefined }),
     }),
+    getGoogleStatus: builder.query({ query: () => "/Backups/google", providesTags: ["BackupsGoogle"] }),
+    saveGoogleClient: builder.mutation({
+      query: (body) => ({ url: "/Backups/google/client", method: "PUT", body }),
+      invalidatesTags: ["BackupsGoogle"],
+    }),
+    connectGoogle: builder.mutation({ query: (body) => ({ url: "/Backups/google/connect", method: "POST", body }) }),
+    disconnectGoogle: builder.mutation({
+      query: () => ({ url: "/Backups/google", method: "DELETE" }),
+      invalidatesTags: ["BackupsGoogle", "Backups"],
+    }),
+    getBackupFolders: builder.query({ query: () => "/backup-destinations", providesTags: ["BackupFolders"] }),
+    addBackupFolder: builder.mutation({
+      query: (body) => ({ url: "/backup-destinations", method: "POST", body }),
+      invalidatesTags: ["BackupFolders", "Backups"],
+    }),
+    testBackupFolder: builder.mutation({
+      query: (id) => ({ url: `/backup-destinations/${id}/test`, method: "POST" }),
+      invalidatesTags: ["BackupFolders"],
+    }),
+    toggleBackupFolder: builder.mutation({
+      query: ({ id, enable }) => ({ url: `/backup-destinations/${id}/${enable ? "enable" : "disable"}`, method: "POST" }),
+      invalidatesTags: ["BackupFolders", "Backups"],
+    }),
+    removeBackupFolder: builder.mutation({
+      query: (id) => ({ url: `/backup-destinations/${id}`, method: "DELETE" }),
+      invalidatesTags: ["BackupFolders", "Backups"],
+    }),
     restoreBackup: builder.mutation({
       query: ({ id, ...body }) => ({ url: `/Backups/${id}/restore`, method: "POST", body }),
       invalidatesTags: ["Backups"],
@@ -40,4 +67,13 @@ export const {
   useCreateBackupMutation,
   useLazyGetRestorePreviewQuery,
   useRestoreBackupMutation,
+  useGetGoogleStatusQuery,
+  useSaveGoogleClientMutation,
+  useConnectGoogleMutation,
+  useDisconnectGoogleMutation,
+  useGetBackupFoldersQuery,
+  useAddBackupFolderMutation,
+  useTestBackupFolderMutation,
+  useToggleBackupFolderMutation,
+  useRemoveBackupFolderMutation,
 } = backupsApi;

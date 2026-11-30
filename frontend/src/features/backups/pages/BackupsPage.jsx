@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import Button from "../../../shared/components/ui/Button";
@@ -11,6 +11,15 @@ import {
   useGetBackupDashboardQuery,
   useGetBackupHistoryQuery,
   useGetBackupSettingsQuery,
+  useGetGoogleStatusQuery,
+  useSaveGoogleClientMutation,
+  useConnectGoogleMutation,
+  useDisconnectGoogleMutation,
+  useGetBackupFoldersQuery,
+  useAddBackupFolderMutation,
+  useTestBackupFolderMutation,
+  useToggleBackupFolderMutation,
+  useRemoveBackupFolderMutation,
   useLazyGetRestorePreviewQuery,
   useRestoreBackupMutation,
   useUpdateBackupSettingsMutation,
@@ -60,10 +69,11 @@ const fmt = (iso) => {
 function Ltr({ children, className = "" }) {
   return <span dir="ltr" className={`inline-block ${className}`}>{children}</span>;
 }
-const retentionText = (s) =>
-  `${t("اليومي وكل 3 أيام والأسبوعي والشهري: نحتفظ بأحدث")} ${s.retentionCount} ${t("نسخة.")} ${t("نسخ الـ 6 ساعات: نحتفظ بأحدث")} ${s.sixHourlyRetentionCount}` +
-  (s.sixHourlyRetentionDays > 0 ? ` ${t("وبحد أقصى")} ${s.sixHourlyRetentionDays} ${t("يوم")}` : "") +
-  `. ${t("النسخ اليدوية والاحترازية لا تُحذف تلقائياً، وأحدث نسخة سليمة لا تُحذف أبداً.")}`;
+const DAYS_PER_COPY = { 1: 0.25, 2: 1, 3: 3, 4: 7, 5: 30 };
+const keepDaysText = (n, freq) => {
+  const d = Math.round(n * (DAYS_PER_COPY[freq] ?? 1));
+  return n > 0 ? `${t("يعني تقريباً آخر")} ${d} ${t("يوم من النسخ.")}` : "";
+};
 const size = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 const errMsg = (e) => e?.data?.detail || e?.data?.errors?.[0]?.description || e?.data?.title || t("حدث خطأ");
 
@@ -109,14 +119,19 @@ function SettingsForm({ settings, driveReady }) {
     weeklyDay: typeof settings.weeklyDay === "number" ? settings.weeklyDay : EN_DAYS.indexOf(settings.weeklyDay),
   }));
   const [save, { isLoading }] = useUpdateBackupSettingsMutation();
+  const [adv, setAdv] = useState(false);
   const set = (k, num) => (e) => {
     const v = e.target.type === "checkbox" ? e.target.checked : e.target.value;
     setForm((f) => ({ ...f, [k]: num ? (v === "" ? null : Number(v)) : v }));
   };
   const onSave = async () => {
     try {
+      // Simple mode: one number drives both counts and clears the day limit.
+      const keep = Math.max(1, Number(form.retentionCount) || 1);
+      const simple = adv ? {} : { retentionCount: keep, sixHourlyRetentionCount: keep, sixHourlyRetentionDays: null };
       await save({
         ...form,
+        ...simple,
         frequency: Number(form.frequency),
         weeklyDay: Number(form.weeklyDay),
         monthlyDay: Number(form.monthlyDay),
@@ -173,13 +188,24 @@ function SettingsForm({ settings, driveReady }) {
       </div>
 
       <div className="rounded-xl bg-ink-400/5 p-3">
-        <div className="mb-2 text-[13px] font-bold text-ink-900 dark:text-white">{t("الاحتفاظ بالنسخ")}</div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <Input type="number" inputMode="numeric" label={t("عدد النسخ المحتفظ بها (يومي/3 أيام/أسبوعي/شهري)")} value={form.retentionCount} onChange={set("retentionCount", true)} />
-          <Input type="number" inputMode="numeric" label={t("عدد نسخ الـ 6 ساعات المحتفظ بها")} value={form.sixHourlyRetentionCount} onChange={set("sixHourlyRetentionCount", true)} />
-          <Input type="number" inputMode="numeric" label={t("حد أقصى بالأيام لنسخ الـ 6 ساعات (اختياري)")} value={form.sixHourlyRetentionDays ?? ""} onChange={set("sixHourlyRetentionDays", true)} />
-        </div>
-        <p className="mt-2 text-[12px] leading-5 text-ink-500 dark:text-white/60">{retentionText(form)}</p>
+        <div className="mb-2 text-[13px] font-bold text-ink-900 dark:text-white">{t("كم نسخة نحتفظ بها؟")}</div>
+        <Input type="number" min={1} inputMode="numeric" label={t("عدد النسخ المحفوظة")} value={form.retentionCount} onChange={set("retentionCount", true)} />
+        <p className="mt-2 text-[12px] leading-5 text-ink-500 dark:text-white/60">
+          {keepDaysText(Number(form.retentionCount) || 0, freq)}
+          {" "}{t("لما يزيد العدد عن ده، أقدم نسخة تلقائية بتتمسح. النسخ اليدوية والاحترازية مبتتمسحش، وآخر نسخة سليمة مبتتمسحش أبداً.")}
+        </p>
+        <button type="button" className="mt-2 text-[12px] font-semibold text-primary-600 underline dark:text-primary-300" onClick={() => setAdv((v) => !v)}>
+          {adv ? t("إخفاء الإعدادات المتقدمة") : t("إعدادات متقدمة للاحتفاظ")}
+        </button>
+        {adv && (
+          <div className="mt-3 space-y-3 border-t border-ink-400/15 pt-3">
+            <p className="text-[12px] text-ink-500 dark:text-white/60">{t("للمستخدم المتقدم فقط: نسخ \"كل 6 ساعات\" ليها عدد مستقل عن باقي النسخ الدورية.")}</p>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Input type="number" inputMode="numeric" label={t("عدد النسخ المحفوظة لنظام \"كل 6 ساعات\"")} value={form.sixHourlyRetentionCount} onChange={set("sixHourlyRetentionCount", true)} />
+              <Input type="number" inputMode="numeric" label={t("أقصى مدة بالأيام لنسخ الـ 6 ساعات (اختياري)")} value={form.sixHourlyRetentionDays ?? ""} onChange={set("sixHourlyRetentionDays", true)} />
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -199,6 +225,153 @@ function SettingsForm({ settings, driveReady }) {
         </div>
       )}
       <Button className="w-full sm:w-auto" onClick={onSave} loading={isLoading}>{t("حفظ الإعدادات")}</Button>
+    </div>
+  );
+}
+
+const unavailable = (e) => !!e && (e.status === 404 || e.status === "FETCH_ERROR" || e.status === "PARSING_ERROR" || (typeof e.status === "number" && e.status >= 502));
+const STATUS_FOLDER = { 1: "متصل", 2: "غير متاح", 3: "للقراءة فقط", 4: "المساحة قليلة", 0: "لم يُفحص", Connected: "متصل", Unavailable: "غير متاح", ReadOnly: "للقراءة فقط", LowSpace: "المساحة قليلة", Unknown: "لم يُفحص" };
+const GOOGLE_REASON = {
+  denied: "تم إلغاء الربط من جوجل.", state: "انتهت صلاحية طلب الربط. ابدأ من جديد.", token: "جوجل رفض بيانات الربط. راجع Client ID و Client secret و Redirect URI.",
+  norefresh: "جوجل لم يرسل إذن الدخول الدائم. افصل الربط ثم اربط من جديد.", folder: "تم الربط لكن تعذر إنشاء مجلد النسخ على Drive.", error: "حدث خطأ أثناء الربط.",
+};
+
+function GoogleDriveCard() {
+  const { data: g, error, isLoading } = useGetGoogleStatusQuery();
+  const [saveClient, { isLoading: saving }] = useSaveGoogleClientMutation();
+  const [connect, { isLoading: connecting }] = useConnectGoogleMutation();
+  const [disconnect, { isLoading: disconnecting }] = useDisconnectGoogleMutation();
+  const [cid, setCid] = useState("");
+  const [secret, setSecret] = useState("");
+  const [editing, setEditing] = useState(false);
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const r = q.get("google");
+    if (!r) return;
+    if (r === "connected") toast.success(t("تم ربط Google Drive بنجاح"));
+    else toast.error(t(GOOGLE_REASON[q.get("reason")] ?? GOOGLE_REASON.error));
+    q.delete("google"); q.delete("reason");
+    const rest = q.toString();
+    window.history.replaceState(null, "", window.location.pathname + (rest ? `?${rest}` : ""));
+  }, []);
+
+  if (isLoading || unavailable(error) || !g) return null;
+  const copy = () => navigator.clipboard?.writeText(g.redirectUri).then(() => toast.success(t("تم النسخ")));
+  const onSave = async () => {
+    try { await saveClient({ clientId: cid.trim(), clientSecret: secret.trim() }).unwrap(); setCid(""); setSecret(""); setEditing(false); toast.success(t("تم حفظ بيانات الربط")); }
+    catch (e) { toast.error(errMsg(e)); }
+  };
+  const onConnect = async () => {
+    try {
+      const r = await connect({ returnUrl: `${window.location.origin}/dashboard/backups` }).unwrap();
+      window.location.assign(r.authUrl);
+    } catch (e) { toast.error(errMsg(e)); }
+  };
+  const onDisconnect = async () => {
+    if (!window.confirm(t("فصل حساب Google؟ الملفات الموجودة على Drive تفضل كما هي، لكن النسخ الجديدة لن تُرفع."))) return;
+    try { await disconnect().unwrap(); toast.success(t("تم فصل الحساب")); } catch (e) { toast.error(errMsg(e)); }
+  };
+
+  return (
+    <div className={`${cardCls} space-y-3`}>
+      <h2 className="text-[16px] font-bold text-ink-900 dark:text-white">{t("ربط Google Drive")}</h2>
+      {g.connected ? (
+        <>
+          <p className="text-[13px] text-ink-700 dark:text-white/80">
+            {t("متصل بحساب")} <Ltr className="font-semibold">{g.accountEmail || "Google"}</Ltr>. {t("النسخ بتتحفظ في مجلد MiniERP Backups على Drive الخاص بك.")}
+          </p>
+          <Button variant="outline" onClick={onDisconnect} loading={disconnecting}>{t("فصل الحساب")}</Button>
+        </>
+      ) : (
+        <>
+          {g.clientConfigured && !editing ? (
+            <div className="space-y-2">
+              <p className="text-[13px] text-ink-700 dark:text-white/80">{t("بيانات الربط محفوظة. اضغط الزر وسجّل الدخول بحساب Google وسيتم الربط.")}</p>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <Button className="w-full sm:w-auto" onClick={onConnect} loading={connecting}>{t("ربط حساب Google")}</Button>
+                <Button variant="outline" className="w-full sm:w-auto" onClick={() => setEditing(true)}>{t("تغيير بيانات الربط")}</Button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <ol className="list-decimal space-y-1 ps-5 text-[12px] leading-5 text-ink-600 dark:text-white/70">
+                <li>{t("افتح console.cloud.google.com وأنشئ مشروعاً جديداً (مجاني).")}</li>
+                <li>{t("من APIs & Services فعّل Google Drive API.")}</li>
+                <li>{t("من OAuth consent screen اختر External وأضف بريدك في Test users.")}</li>
+                <li>{t("من Credentials أنشئ OAuth client ID من نوع Web application.")}</li>
+                <li>{t("في Authorized redirect URIs الصق العنوان التالي بالضبط:")}</li>
+              </ol>
+              <div className="flex items-center gap-2">
+                <code dir="ltr" className="min-w-0 flex-1 select-all break-all rounded-lg bg-ink-400/10 p-2 text-[12px]">{g.redirectUri}</code>
+                <Button variant="outline" onClick={copy}>{t("نسخ")}</Button>
+              </div>
+              <p className="text-[12px] text-ink-600 dark:text-white/70">{t("ثم الصق Client ID و Client secret هنا (يتم حفظ السر مشفراً على الخادم، ولا تُرسله لأي شخص).")}</p>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <Input dir="ltr" label="Client ID" value={cid} onChange={(e) => setCid(e.target.value)} autoComplete="off" />
+                <Input dir="ltr" type="password" label="Client secret" value={secret} onChange={(e) => setSecret(e.target.value)} autoComplete="off" />
+              </div>
+              <div className="flex gap-2">
+                <Button className="w-full sm:w-auto" onClick={onSave} loading={saving} disabled={!cid.trim() || !secret.trim()}>{t("حفظ بيانات الربط")}</Button>
+                {editing && <Button variant="outline" onClick={() => setEditing(false)}>{t("إلغاء")}</Button>}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function FoldersCard() {
+  const { data, error, isLoading } = useGetBackupFoldersQuery();
+  const [add, { isLoading: adding }] = useAddBackupFolderMutation();
+  const [test] = useTestBackupFolderMutation();
+  const [toggle] = useToggleBackupFolderMutation();
+  const [remove] = useRemoveBackupFolderMutation();
+  const [name, setName] = useState("");
+  const [path, setPath] = useState("");
+  if (isLoading || unavailable(error)) return null;
+  const list = Array.isArray(data) ? data : data?.items ?? [];
+  const run = (fn, okMsg) => async (...a) => {
+    try { await fn(...a).unwrap(); if (okMsg) toast.success(t(okMsg)); } catch (e) { toast.error(errMsg(e)); }
+  };
+  const onAdd = async () => {
+    try {
+      await add({ displayName: name.trim(), providerType: path.startsWith("\\\\") ? 2 : 1, path: path.trim(), enabled: true, automaticBackupEnabled: true }).unwrap();
+      setName(""); setPath(""); toast.success(t("تمت إضافة المجلد"));
+    } catch (e) { toast.error(errMsg(e)); }
+  };
+  return (
+    <div className={`${cardCls} space-y-3`}>
+      <h2 className="text-[16px] font-bold text-ink-900 dark:text-white">{t("مجلدات إضافية لحفظ النسخ")}</h2>
+      <p className="text-[12px] leading-5 text-ink-500 dark:text-white/60">
+        {t("اكتب المسار الكامل للمجلد كما يراه الخادم، مثل D:\\Backups أو \\\\NAS\\Share. على استضافة مشتركة مجانية (مثل MonsterASP) لا يستطيع الخادم الكتابة خارج مساحة موقعه، فاستخدم Google Drive. المجلدات الخارجية تعمل عندما يكون النظام على جهاز أو خادم تتحكم فيه.")}
+      </p>
+      {list.map((d) => (
+        <div key={d.id} className="rounded-xl border border-ink-400/15 p-3">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-[14px] font-semibold text-ink-900 dark:text-white">{d.displayName}</div>
+              <Ltr className="break-all text-[12px] text-ink-500">{d.path}</Ltr>
+              <div className="text-[12px] text-ink-500 dark:text-white/60">
+                {t(STATUS_FOLDER[d.connectionStatus] ?? "لم يُفحص")}{d.enabled ? "" : ` - ${t("متوقف")}`}
+              </div>
+              {d.lastError && <div className="text-[12px] text-red-600 dark:text-red-400">{d.lastError}</div>}
+            </div>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className={btnGhost} onClick={() => run(test, "تم فحص المجلد")(d.id)}>{t("فحص")}</button>
+            <button type="button" className={btnGhost} onClick={() => run(toggle)({ id: d.id, enable: !d.enabled })}>{d.enabled ? t("إيقاف") : t("تشغيل")}</button>
+            <button type="button" className={btnGhost} onClick={() => window.confirm(t("حذف إعداد المجلد؟ الملفات الموجودة فيه لا تُحذف.")) && run(remove, "تم حذف إعداد المجلد")(d.id)}>{t("حذف")}</button>
+          </div>
+        </div>
+      ))}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Input label={t("اسم المجلد")} value={name} onChange={(e) => setName(e.target.value)} />
+        <Input dir="ltr" label={t("المسار الكامل")} value={path} onChange={(e) => setPath(e.target.value)} placeholder={"D:\\Backups"} />
+      </div>
+      <Button className="w-full sm:w-auto" onClick={onAdd} loading={adding} disabled={!name.trim() || !path.trim()}>{t("إضافة مجلد")}</Button>
     </div>
   );
 }
@@ -278,6 +451,8 @@ function BackupsContent() {
   Object.keys(params).forEach((k) => (params[k] === "" || params[k] == null) && delete params[k]);
 
   const { data: settings } = useGetBackupSettingsQuery();
+  const { data: googleStatus } = useGetGoogleStatusQuery();
+  const googleConnected = googleStatus?.connected;
   const { data: dash } = useGetBackupDashboardQuery(undefined, { pollingInterval: 30000 });
   const { data, isFetching, isError } = useGetBackupHistoryQuery(params, { pollingInterval: 15000 });
   const [create, { isLoading: creating }] = useCreateBackupMutation();
@@ -318,7 +493,10 @@ function BackupsContent() {
         </div>
       )}
 
-      {settings && <SettingsForm key={JSON.stringify(settings)} settings={settings} driveReady={!/not configured/i.test(dash?.googleDriveHealth?.message || "")} />}
+      <GoogleDriveCard />
+      <FoldersCard />
+
+      {settings && <SettingsForm key={JSON.stringify(settings)} settings={settings} driveReady={!/not configured/i.test(dash?.googleDriveHealth?.message || "") || !!googleConnected} />}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Input label={t("بحث")} value={filters.search ?? ""} onChange={set("search")} />

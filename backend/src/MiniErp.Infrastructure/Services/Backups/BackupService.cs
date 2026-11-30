@@ -67,7 +67,7 @@ public sealed class BackupService(
     }
 
     private BackupSettingsResponse ToResponse(BackupSettings s) => new(
-        s.Frequency, s.TimeOfDay.ToString(@"hh\:mm"), s.TimeZoneId, s.WeeklyDay, s.MonthlyDay,
+        s.Frequency, s.Mode, s.TimeOfDay.ToString(@"hh\:mm"), s.TimeZoneId, s.WeeklyDay, s.MonthlyDay,
         s.ThreeDayAnchor.ToString("yyyy-MM-dd"), s.LocalEnabled, s.GoogleDriveEnabled, s.RetentionCount,
         s.SixHourlyRetentionCount, s.SixHourlyRetentionDays, s.ScheduleEnabled, Summary(s),
         s.ScheduleEnabled && BackupScheduleCalculator.IsValidZone(s.TimeZoneId) ? BackupScheduleCalculator.NextOccurrenceUtc(s, Now) : null);
@@ -81,7 +81,7 @@ public sealed class BackupService(
             return Result<BackupSettingsResponse>.Failure(BackupErrors.InvalidSettings("وقت النسخ يجب أن يكون بصيغة HH:mm.", nameof(r.TimeOfDay)));
         if (!BackupScheduleCalculator.IsValidZone(r.TimeZoneId))
             return Result<BackupSettingsResponse>.Failure(BackupErrors.InvalidSettings("المنطقة الزمنية غير معروفة.", nameof(r.TimeZoneId)));
-        if (!Enum.IsDefined(r.Frequency) || !Enum.IsDefined(r.WeeklyDay))
+        if (!Enum.IsDefined(r.Frequency) || !Enum.IsDefined(r.WeeklyDay) || !Enum.IsDefined(r.Mode))
             return Result<BackupSettingsResponse>.Failure(BackupErrors.InvalidSettings("قيمة غير صحيحة."));
         if (r.MonthlyDay is < 1 or > 31)
             return Result<BackupSettingsResponse>.Failure(BackupErrors.InvalidSettings("يوم الشهر بين 1 و 31.", nameof(r.MonthlyDay)));
@@ -102,6 +102,7 @@ public sealed class BackupService(
         if (!string.IsNullOrWhiteSpace(r.ThreeDayAnchor)) s.ThreeDayAnchor = anchor;
         s.LocalEnabled = r.LocalEnabled; s.GoogleDriveEnabled = r.GoogleDriveEnabled; s.RetentionCount = r.RetentionCount;
         s.SixHourlyRetentionCount = r.SixHourlyRetentionCount; s.SixHourlyRetentionDays = r.SixHourlyRetentionDays; s.ScheduleEnabled = r.ScheduleEnabled;
+        if (s.Mode != r.Mode) { s.Mode = r.Mode; Audit("BackupModeChanged", null, $"mode={r.Mode}"); }
         if (scheduleChanged) s.EffectiveFromUtc = Now;
         s.UpdatedAtUtc = Now; s.UpdatedBy = CurrentUserName();
         Audit("SettingsChanged", null, $"frequency={s.Frequency}, time={r.TimeOfDay}, zone={s.TimeZoneId}, local={s.LocalEnabled}, drive={s.GoogleDriveEnabled}, keep={s.RetentionCount}, keep6h={s.SixHourlyRetentionCount}");
@@ -119,10 +120,11 @@ public sealed class BackupService(
     private bool LocalFileExists(BackupRecord r) => r.LocalStatus == BackupDestinationStatus.Succeeded && r.LocalRelativePath is not null && File.Exists(SafeLocalPath(r.LocalRelativePath));
 
     private static bool CanRestoreRecord(BackupRecord r) =>
-        r.OverallStatus is BackupOverallStatus.Succeeded or BackupOverallStatus.PartiallySucceeded
+        r.Kind == BackupMode.NativeSql
+        && r.OverallStatus is BackupOverallStatus.Succeeded or BackupOverallStatus.PartiallySucceeded
         && (r.LocalStatus == BackupDestinationStatus.Succeeded || (r.GoogleDriveStatus == BackupDestinationStatus.Succeeded && r.GoogleDriveFileId is not null));
 
-    private static BackupHistoryItem ToItem(BackupRecord r) => new(r.Id, r.DatabaseName, r.FiscalYear, r.Type, r.Frequency, r.CreatedAtUtc, r.CompletedAtUtc,
+    private static BackupHistoryItem ToItem(BackupRecord r) => new(r.Id, r.DatabaseName, r.FiscalYear, r.Type, r.Kind, r.Frequency, r.CreatedAtUtc, r.CompletedAtUtc,
         r.FileName, r.SizeBytes, r.LocalStatus, r.GoogleDriveStatus, r.GoogleDriveFileId, r.Sha256, r.VerificationStatus, r.OverallStatus, r.ErrorDetails, r.CreatedBy, CanRestoreRecord(r));
 
     public async Task<Result<PagedResponse<BackupHistoryItem>>> GetHistoryAsync(PaginationRequest p, BackupHistoryFilter f, CancellationToken ct = default)
@@ -253,7 +255,7 @@ public sealed class BackupService(
         var created = Now;
         var rec = new BackupRecord
         {
-            Id = id, DatabaseName = dbName, InstanceId = s.InstanceId, FiscalYear = await CurrentFiscalYearAsync(ct), Type = type, Frequency = freq,
+            Id = id, DatabaseName = dbName, InstanceId = s.InstanceId, FiscalYear = await CurrentFiscalYearAsync(ct), Type = type, Kind = s.Mode, Frequency = freq,
             ScheduledForUtc = scheduledFor, CreatedAtUtc = created, FileName = $"{SafeName(dbName)}_{created:yyyyMMddTHHmmssZ}_{id.ToString("N")[..8]}.bak.enc",
             LocalStatus = useLocal ? BackupDestinationStatus.Pending : BackupDestinationStatus.NotRequested,
             GoogleDriveStatus = useDrive ? BackupDestinationStatus.Pending : BackupDestinationStatus.NotRequested,
@@ -528,6 +530,7 @@ public sealed class BackupService(
     {
         var r = await db.BackupRecords.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, ct);
         if (r is null) return Result<RestorePreviewResponse>.Failure(BackupErrors.NotFound(id));
+        if (r.Kind == BackupMode.Logical) return Result<RestorePreviewResponse>.Failure(BackupErrors.LogicalRestoreNotSupported());
         var target = await engine.GetCurrentDatabaseNameAsync(ct);
         var local = LocalFileExists(r);
         var drive = r.GoogleDriveStatus == BackupDestinationStatus.Succeeded && r.GoogleDriveFileId is not null;
@@ -585,6 +588,7 @@ public sealed class BackupService(
             }
             copyPath = full;
         }
+        if (rec.Kind == BackupMode.Logical) return Result<RestoreResultResponse>.Failure(BackupErrors.LogicalRestoreNotSupported());
         if (copyPath is null && !CanRestoreRecord(rec)) return Result<RestoreResultResponse>.Failure(BackupErrors.NotRestorable());
         if (copyPath is not null && rec.OverallStatus is BackupOverallStatus.Failed or BackupOverallStatus.Running) return Result<RestoreResultResponse>.Failure(BackupErrors.NotRestorable());
         var settings = await LoadSettingsAsync(ct);
@@ -781,7 +785,7 @@ public sealed class BackupService(
         if (_o.TestRestoreEveryDays <= 0) return false;
         var since = Now.AddDays(-_o.TestRestoreEveryDays);
         if (await db.BackupAuditEntries.AnyAsync(x => (x.Action == "TestRestoreSucceeded" || x.Action == "TestRestoreFailed") && x.OccurredOnUtc >= since, ct)) return false;
-        var rec = (await db.BackupRecords.Where(x => x.OverallStatus == BackupOverallStatus.Succeeded && x.LocalStatus == BackupDestinationStatus.Succeeded && x.Type != BackupType.PreRestore).ToListAsync(ct))
+        var rec = (await db.BackupRecords.Where(x => x.OverallStatus == BackupOverallStatus.Succeeded && x.LocalStatus == BackupDestinationStatus.Succeeded && x.Type != BackupType.PreRestore && x.Kind == BackupMode.NativeSql).ToListAsync(ct))
             .OrderByDescending(x => x.CreatedAtUtc).FirstOrDefault();
         if (rec is null) return false;
         using var op = maintenance.TryBeginOperation();

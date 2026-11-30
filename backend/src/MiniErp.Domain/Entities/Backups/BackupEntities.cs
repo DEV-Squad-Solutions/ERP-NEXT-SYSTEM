@@ -65,6 +65,14 @@ public enum BackupRestoreSource
     GoogleDrive = 2,
 }
 
+/// <summary>How the backup content is produced. NativeSql uses the SQL Server BACKUP command (self-hosted or full-access hosting).
+/// Logical makes the app read every table itself and write an encrypted snapshot file, for hosts where SQL BACKUP is not allowed.</summary>
+public enum BackupMode
+{
+    NativeSql = 1,
+    Logical = 2,
+}
+
 /// <summary>Single row (Id = 1) with the backup schedule and destination switches.</summary>
 public sealed class BackupSettings
 {
@@ -103,6 +111,9 @@ public sealed class BackupSettings
 
     public bool ScheduleEnabled { get; set; } = true;
 
+    /// <summary>How new backups are produced. Existing backup rows keep the mode they were created with.</summary>
+    public BackupMode Mode { get; set; } = BackupMode.NativeSql;
+
     /// <summary>Scheduled occurrences before this instant are ignored (set when the schedule changes).</summary>
     public DateTime EffectiveFromUtc { get; set; } = DateTime.UtcNow;
 
@@ -123,6 +134,9 @@ public sealed class BackupRecord
     public string? FiscalYear { get; set; }
 
     public BackupType Type { get; set; }
+
+    /// <summary>The mode this backup was created with (native SQL file or app-level logical dump).</summary>
+    public BackupMode Kind { get; set; } = BackupMode.NativeSql;
 
     public BackupFrequency Frequency { get; set; }
 

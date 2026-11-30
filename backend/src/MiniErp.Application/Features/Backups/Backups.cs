@@ -7,6 +7,7 @@ namespace MiniErp.Application.Features.Backups;
 
 public sealed record BackupSettingsResponse(
     BackupFrequency Frequency,
+    BackupMode Mode,
     string TimeOfDay,
     string TimeZoneId,
     DayOfWeek WeeklyDay,
@@ -23,6 +24,7 @@ public sealed record BackupSettingsResponse(
 
 public sealed record BackupSettingsRequest(
     BackupFrequency Frequency,
+    BackupMode Mode,
     string TimeOfDay,
     string TimeZoneId,
     DayOfWeek WeeklyDay,
@@ -40,6 +42,7 @@ public sealed record BackupHistoryItem(
     string DatabaseName,
     string? FiscalYear,
     BackupType Type,
+    BackupMode Kind,
     BackupFrequency Frequency,
     DateTime CreatedAtUtc,
     DateTime? CompletedAtUtc,
@@ -129,6 +132,7 @@ public static class BackupErrors
     public static Error NotRestorable() => Error.Conflict("Backups.NotRestorable", "هذه النسخة غير مكتملة أو فاشلة ولا يمكن استعادتها.");
     public static Error WrongDatabase(string detail) => Error.Conflict("Backups.WrongDatabase", $"النسخة لا تخص قاعدة البيانات الحالية: {detail}");
     public static Error IntegrityFailed(string detail) => Error.Conflict("Backups.IntegrityFailed", $"فشل التحقق من سلامة النسخة: {detail}");
+    public static Error LogicalRestoreNotSupported() => Error.Conflict("Backups.LogicalRestoreNotSupported", "النسخ المنطقية (من داخل التطبيق) لا تدعم الاستعادة الذاتية بعد. استخدم النسخة للأرشفة أو الاستعادة اليدوية.");
 }
 
 public interface IBackupService : IScopedService

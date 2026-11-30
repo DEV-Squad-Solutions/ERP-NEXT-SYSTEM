@@ -1302,6 +1302,9 @@ namespace MiniErp.Infrastructure.Migrations
                     b.Property<Guid>("InstanceId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
                     b.Property<string>("LocalRelativePath")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
@@ -1409,6 +1412,9 @@ namespace MiniErp.Infrastructure.Migrations
 
                     b.Property<bool>("LocalEnabled")
                         .HasColumnType("bit");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("int");
 
                     b.Property<int>("MonthlyDay")
                         .HasColumnType("int");

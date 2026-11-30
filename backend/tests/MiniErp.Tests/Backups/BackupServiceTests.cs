@@ -59,7 +59,7 @@ public sealed class BackupServiceTests
         await using var db = h.NewContext();
         var svc = h.NewService(db);
         var s = (await svc.GetSettingsAsync()).Value;
-        var req = new BackupSettingsRequest(s.Frequency, s.TimeOfDay, s.TimeZoneId, s.WeeklyDay, s.MonthlyDay, s.ThreeDayAnchor, true, false, 55, 120, null, true);
+        var req = new BackupSettingsRequest(s.Frequency, s.Mode, s.TimeOfDay, s.TimeZoneId, s.WeeklyDay, s.MonthlyDay, s.ThreeDayAnchor, true, false, 55, 120, null, true);
         Assert.True((await svc.UpdateSettingsAsync(req)).IsSuccess);
         var b = (await svc.CreateManualBackupAsync(new CreateBackupRequest(null, true))).Value;
         Assert.Equal(BackupDestinationStatus.NotRequested, b.GoogleDriveStatus);
@@ -119,7 +119,7 @@ public sealed class BackupServiceTests
         await using var db = h.NewContext();
         var svc = h.NewService(db);
         var s = (await svc.GetSettingsAsync()).Value;
-        await svc.UpdateSettingsAsync(new BackupSettingsRequest(BackupFrequency.EverySixHours, "01:00", "Africa/Cairo", DayOfWeek.Friday, 1, null, true, true, 55, 120, null, true));
+        await svc.UpdateSettingsAsync(new BackupSettingsRequest(BackupFrequency.EverySixHours, BackupMode.NativeSql, "01:00", "Africa/Cairo", DayOfWeek.Friday, 1, null, true, true, 55, 120, null, true));
         h.Clock.Now = new DateTime(2026, 6, 1, 0, 30, 0, DateTimeKind.Utc); // before first slot of the day after the settings change
         (await db.BackupSettings.SingleAsync()).EffectiveFromUtc = new DateTime(2026, 5, 31, 21, 0, 0, DateTimeKind.Utc);
         await db.SaveChangesAsync();

@@ -34,7 +34,9 @@ public static class DependencyInjection
             .Bind(configuration.GetSection(MiniErp.Infrastructure.Services.Backups.BackupOptions.SectionName));
         services.TryAddSingleton<MiniErp.Application.Features.Backups.IBackupMaintenanceState, MiniErp.Infrastructure.Services.Backups.BackupMaintenanceState>();
         services.TryAddSingleton<MiniErp.Application.Features.Backups.IBackupEncryptor, MiniErp.Infrastructure.Services.Backups.AesGcmBackupEncryptor>();
-        services.TryAddScoped<MiniErp.Application.Features.Backups.IDatabaseBackupEngine, MiniErp.Infrastructure.Services.Backups.SqlServerBackupEngine>();
+        services.TryAddScoped<MiniErp.Infrastructure.Services.Backups.SqlServerBackupEngine>();
+        services.TryAddScoped<MiniErp.Infrastructure.Services.Backups.LogicalBackupEngine>();
+        services.TryAddScoped<MiniErp.Application.Features.Backups.IDatabaseBackupEngine, MiniErp.Infrastructure.Services.Backups.BackupEngineRouter>();
         services.AddHttpClient<MiniErp.Application.Features.Backups.IBackupCloudStorage, MiniErp.Infrastructure.Services.Backups.GoogleDriveBackupStorage>(c => c.Timeout = TimeSpan.FromMinutes(30));
         services.TryAddSingleton<MiniErp.Application.Features.Backups.IGoogleDriveCredentialProvider, MiniErp.Infrastructure.Services.Backups.GoogleDriveCredentialProvider>();
         services.TryAddSingleton<MiniErp.Application.Features.Backups.IBackupKeyStore, MiniErp.Infrastructure.Services.Backups.DbBackupKeyStore>();

@@ -181,7 +181,7 @@ export default function UnitsPage() {
             isFetching ? "opacity-60" : ""
           }`}
         >
-          <table className="w-full text-start">
+          <div className="overflow-x-auto"><table className="w-full text-start">
             <thead>
               <tr className="border-b border-ink-400/10 text-xs text-ink-400 bg-ink-400/5">
                 <th className="py-3 px-4 font-medium">{t("الاسم")}</th>
@@ -228,7 +228,7 @@ export default function UnitsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
 

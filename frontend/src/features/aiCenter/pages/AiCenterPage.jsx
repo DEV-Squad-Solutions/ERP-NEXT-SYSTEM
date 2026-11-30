@@ -150,7 +150,7 @@ export default function AiCenterPage() {
               {[["receivables", "أعمار الديون (العملاء)"], ["payables", "أعمار الديون (الموردين)"]].map(([k, title]) => (
                 <div key={k} className="rounded-xl border border-ink-400/15 p-3">
                   <div className="mb-2 text-[13px] font-bold">{t(title)}</div>
-                  <table className="w-full text-[12px]">
+                  <div className="overflow-x-auto"><table className="w-full text-[12px]">
                     <tbody>
                       {AGING_LABELS.map(([f, label]) => (
                         <tr key={f} className="border-t border-ink-400/10">
@@ -159,7 +159,7 @@ export default function AiCenterPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 </div>
               ))}
             </div>

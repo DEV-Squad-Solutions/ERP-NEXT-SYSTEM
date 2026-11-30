@@ -45,7 +45,7 @@ function accountingEffect(type) {
 function ClassificationBadge({ classification }) {
   return (
     <span
-      className={`inline-flex w-fit items-center rounded-full px-2 py-1 text-xs font-medium ${
+      className={`inline-flex w-fit items-center whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium ${
         CLASSIFICATION_TONES[classification] || "bg-ink/5 text-ink/60"
       }`}
     >
@@ -307,7 +307,7 @@ export default function CashMovementTypesListPage() {
           isFetching ? "opacity-60" : "opacity-100"
         }`}
       >
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="cards-on-phone w-full min-w-[720px] text-sm">
           <thead className="bg-ink/[0.03] text-ink/60">
             <tr>
               <th className="px-4 py-3 text-start text-xs font-medium">
@@ -367,7 +367,7 @@ export default function CashMovementTypesListPage() {
                     key={type.id}
                     className="transition-colors hover:bg-ink/[0.02]"
                   >
-                    <td className="px-4 py-3 font-medium text-ink">
+                    <td data-label={t("الاسم")} className="px-4 py-3 font-medium text-ink">
                       {type.name}
                       {!type.forPartner && (
                         <span className="ms-2 rounded bg-ink/5 px-1.5 py-0.5 text-[10px] text-ink/50">
@@ -375,33 +375,33 @@ export default function CashMovementTypesListPage() {
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-label={t("التصنيف")} className="px-4 py-3">
                       <ClassificationBadge
                         classification={type.classification}
                       />
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-label={t("الاتجاه")} className="px-4 py-3">
                       {type.direction === "Receipt" ? (
-                        <span className="flex w-fit items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-800">
+                        <span className="flex w-fit items-center gap-1 whitespace-nowrap rounded-full bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-800">
                           <ArrowDownCircle className="h-3.5 w-3.5" />
                           {t("قبض")}
                         </span>
                       ) : (
-                        <span className="flex w-fit items-center gap-1 rounded-full bg-red-50 px-2 py-1 text-xs font-medium text-red-700">
+                        <span className="flex w-fit items-center gap-1 whitespace-nowrap rounded-full bg-red-50 px-2 py-1 text-xs font-medium text-red-700">
                           <ArrowUpCircle className="h-3.5 w-3.5" />
                           {t("صرف")}
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-xs text-ink/60">
+                    <td data-label={t("الأثر المحاسبي")} className="px-4 py-3 text-xs text-ink/60">
                       {effect.text}
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-label={t("افتراضي لـ")} className="px-4 py-3">
                       <DefaultBadges type={type} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-label={t("الحالة")} className="px-4 py-3">
                       <span
-                        className={`rounded-full px-2 py-1 text-xs font-medium ${
+                        className={`whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium ${
                           type.isActive
                             ? "bg-emerald-50 text-emerald-800"
                             : "bg-ink/5 text-ink/40"
@@ -410,7 +410,7 @@ export default function CashMovementTypesListPage() {
                         {type.isActive ? t("نشط") : t("غير نشط")}
                       </span>
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-label={t("إجراءات")} className="px-4 py-3">
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => openEdit(type)}
@@ -433,7 +433,7 @@ export default function CashMovementTypesListPage() {
               })
             )}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {data?.totalCount > 0 && (

@@ -233,7 +233,7 @@ export default function ImportExchangeRatesModal({ isOpen, onClose, onDone }) {
           </div>
 
           <div className="overflow-hidden rounded-xl border border-ink-400/10">
-            <table className="w-full text-sm" dir={getDir()}>
+            <div className="overflow-x-auto"><table className="w-full text-sm" dir={getDir()}>
               <thead>
                 <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="px-3 py-2 text-start font-medium">{t("العملة")}</th>
@@ -268,7 +268,7 @@ export default function ImportExchangeRatesModal({ isOpen, onClose, onDone }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="flex justify-end gap-2 pt-2 border-t border-ink-400/10">
@@ -329,7 +329,7 @@ export default function ImportExchangeRatesModal({ isOpen, onClose, onDone }) {
           </div>
 
           <div className="overflow-hidden rounded-xl border border-ink-400/10">
-            <table className="w-full text-sm" dir={getDir()}>
+            <div className="overflow-x-auto"><table className="w-full text-sm" dir={getDir()}>
               <thead>
                 <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="px-3 py-2 text-start font-medium">{t("العملة")}</th>
@@ -365,7 +365,7 @@ export default function ImportExchangeRatesModal({ isOpen, onClose, onDone }) {
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="flex justify-end pt-2 border-t border-ink-400/10">

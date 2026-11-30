@@ -310,7 +310,7 @@ export default function CashHandoverReportModal({
                 isFetching ? "opacity-60" : "opacity-100"
               }`}
             >
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-sm">
                 <thead className="bg-slate-50 text-xs text-ink-400">
                   <tr>
                     <th className="px-3 py-2 text-start">{t("رقم السند")}</th>
@@ -359,7 +359,7 @@ export default function CashHandoverReportModal({
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
 
             {totalPages > 0 && (

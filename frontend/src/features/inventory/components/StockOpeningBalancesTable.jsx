@@ -87,7 +87,7 @@ function StockOpeningBalanceRow({ item, onEdit, onDelete, deletingId }) {
       {expanded && (
         <tr className="border-b border-ink-400/5 bg-ink-900/[0.015]">
           <td colSpan={8} className="px-4 py-3">
-            <table className="w-full border-collapse text-xs">
+            <div className="overflow-x-auto"><table className="w-full border-collapse text-xs">
               <thead>
                 <tr className="text-ink-400">
                   <th className="p-2 text-start font-medium">{t("الصنف")}</th>
@@ -129,7 +129,7 @@ function StockOpeningBalanceRow({ item, onEdit, onDelete, deletingId }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </td>
         </tr>
       )}

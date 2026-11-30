@@ -200,7 +200,7 @@ export default function PackagingUnitsPage() {
             isFetching ? "opacity-60" : ""
           }`}
         >
-          <table className="w-full text-start">
+          <div className="overflow-x-auto"><table className="w-full text-start">
             <thead>
               <tr className="border-b border-ink-400/10 text-xs text-ink-400 bg-ink-400/5">
                 <th className="py-3 px-4 font-medium">{t("اسم العبوة")}</th>
@@ -255,7 +255,7 @@ export default function PackagingUnitsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
 

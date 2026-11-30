@@ -186,7 +186,7 @@ export default function StockAdjustmentsListPage() {
                 <p className="text-xs text-ink-400">{t("جرّب تعديل الفلاتر")}</p>
               </div>
             ) : (
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-sm">
                 <thead>
                   <tr className="text-ink-500 text-xs bg-ink-50/60">
                     <th className="py-2.5 px-3 text-start font-medium">
@@ -314,7 +314,7 @@ export default function StockAdjustmentsListPage() {
                     );
                   })}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </div>
 

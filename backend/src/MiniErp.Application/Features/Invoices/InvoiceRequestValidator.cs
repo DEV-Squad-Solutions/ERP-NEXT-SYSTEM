@@ -71,10 +71,19 @@ public sealed class InvoiceLineRequestValidator
                 ignoreTrailingZeros: true);
 
         RuleFor(line => line)
+            .Must(line => line.Count.HasValue == line.Weight.HasValue)
+            .WithMessage("العدد والوزن يُرسلان معاً، أو أدخل الكمية وحدها.");
+
+        RuleFor(line => line)
+            .Must(line => line.Quantity.HasValue || (line.Count.HasValue && line.Weight.HasValue))
+            .WithMessage("أدخل الكمية، أو العدد والوزن معاً.");
+
+        RuleFor(line => line)
             .Must(line => InvoiceLineRequestValidator.TryCalculateLine(
                 line,
                 out _,
                 out _))
+            .When(line => line.Quantity.HasValue || (line.Count.HasValue && line.Weight.HasValue))
             .WithMessage(
                 "نتيجة الكمية أو الإجمالي تتجاوز الدقة الرقمية المسموح بها.");
 

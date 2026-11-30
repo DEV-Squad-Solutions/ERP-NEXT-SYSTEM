@@ -609,7 +609,7 @@ function BackupsContent() {
                 <td data-label={t("التحقق")} className={`px-3 py-2 ${tone(r.verificationStatus)}`}>{st(r.verificationStatus)}</td>
                 <td data-label={t("الحالة")} className={`px-3 py-2 font-semibold ${tone(r.overallStatus)}`}>
                   {st(r.overallStatus)}
-                  {r.errorDetails && <div className="max-w-[220px] truncate text-[11px] font-normal text-ink-500" dir="ltr" title={r.errorDetails}>{r.errorDetails}</div>}
+                  {r.errorDetails && <div className="max-w-[260px] whitespace-normal break-words text-[11px] font-normal text-ink-500" dir="ltr" title={r.errorDetails}>{r.errorDetails}</div>}
                 </td>
                 <td data-label={t("بواسطة")} className="px-3 py-2">{r.createdBy === "system" ? t("النظام") : t("مستخدم")}</td>
                 <td data-wide className="px-3 py-2">

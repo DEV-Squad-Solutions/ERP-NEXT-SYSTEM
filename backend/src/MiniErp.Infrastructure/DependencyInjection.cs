@@ -37,6 +37,7 @@ public static class DependencyInjection
         services.TryAddScoped<MiniErp.Application.Features.Backups.IDatabaseBackupEngine, MiniErp.Infrastructure.Services.Backups.SqlServerBackupEngine>();
         services.AddHttpClient<MiniErp.Application.Features.Backups.IBackupCloudStorage, MiniErp.Infrastructure.Services.Backups.GoogleDriveBackupStorage>(c => c.Timeout = TimeSpan.FromMinutes(30));
         services.TryAddSingleton<MiniErp.Application.Features.Backups.IGoogleDriveCredentialProvider, MiniErp.Infrastructure.Services.Backups.GoogleDriveCredentialProvider>();
+        services.TryAddSingleton<MiniErp.Application.Features.Backups.IBackupKeyStore, MiniErp.Infrastructure.Services.Backups.DbBackupKeyStore>();
         services.AddHttpClient("google-oauth", c => c.Timeout = TimeSpan.FromSeconds(60));
         services.AddScoped<AuditableEntityInterceptor>();
         services.AddScoped<AuditLogInterceptor>();

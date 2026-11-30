@@ -182,6 +182,18 @@ public interface IBackupCloudStorage
 
 public sealed record BackupEncryptionHeader(string DatabaseName, Guid InstanceId, Guid BackupId, string? FiscalYear, DateTime CreatedAtUtc, string KeyId);
 
+/// <summary>Keys the app generated and stored (protected) in the database.</summary>
+public interface IBackupKeyStore
+{
+    /// <summary>The active key, creating and saving one the first time none exists.</summary>
+    (string KeyId, byte[] Key) GetOrCreateActive(string? createdBy = null);
+    /// <summary>Every stored key (active and retired), by key id.</summary>
+    IReadOnlyDictionary<string, byte[]> LoadAll();
+    /// <summary>Retires the active key and creates a new active one. Old keys stay.</summary>
+    (string KeyId, byte[] Key) Rotate(string? createdBy);
+    void Invalidate();
+}
+
 public interface IBackupEncryptor
 {
     string ActiveKeyId { get; }

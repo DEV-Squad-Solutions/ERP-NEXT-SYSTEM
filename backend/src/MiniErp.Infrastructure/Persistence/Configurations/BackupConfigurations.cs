@@ -111,3 +111,16 @@ public sealed class BackupGoogleConnectionConfiguration : IEntityTypeConfigurati
         b.Property(x => x.PendingReturnUrl).HasMaxLength(1000);
     }
 }
+
+public sealed class BackupEncryptionKeyConfiguration : IEntityTypeConfiguration<BackupEncryptionKey>
+{
+    public void Configure(EntityTypeBuilder<BackupEncryptionKey> b)
+    {
+        b.ToTable("BackupEncryptionKeys");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.KeyId).HasMaxLength(40).IsRequired();
+        b.HasIndex(x => x.KeyId).IsUnique();
+        b.Property(x => x.ProtectedKey).HasMaxLength(2000).IsRequired();
+        b.Property(x => x.CreatedBy).HasMaxLength(200);
+    }
+}

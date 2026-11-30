@@ -20,8 +20,11 @@ public sealed class AesGcmBackupEncryptor : IBackupEncryptor
     private readonly Dictionary<string, byte[]> _keys = new();
     private readonly string? _activeKeyId;
 
-    public AesGcmBackupEncryptor(IOptions<BackupOptions> options)
+    private readonly IBackupKeyStore? _store;
+
+    public AesGcmBackupEncryptor(IOptions<BackupOptions> options, IBackupKeyStore? store = null)
     {
+        _store = store;
         var o = options.Value;
         string? raw = o.EncryptionKeyBase64;
         if (string.IsNullOrWhiteSpace(raw) && !string.IsNullOrWhiteSpace(o.EncryptionKeyFile) && File.Exists(o.EncryptionKeyFile))
@@ -39,8 +42,17 @@ public sealed class AesGcmBackupEncryptor : IBackupEncryptor
         }
     }
 
-    public string ActiveKeyId => _activeKeyId ?? throw new InvalidOperationException(
-        "No backup encryption key is configured (Backup:EncryptionKeyBase64 or Backup:EncryptionKeyFile).");
+    /// <summary>A configured key (environment or file) wins. Otherwise the app-generated key is used and created on first need.</summary>
+    public string ActiveKeyId => _activeKeyId
+        ?? _store?.GetOrCreateActive().KeyId
+        ?? throw new InvalidOperationException(
+            "No backup encryption key is configured (Backup:EncryptionKeyBase64 or Backup:EncryptionKeyFile).");
+
+    private byte[]? FindKey(string keyId)
+    {
+        if (_keys.TryGetValue(keyId, out var k)) return k;
+        return _store?.LoadAll().TryGetValue(keyId, out var s) == true ? s : null;
+    }
 
     public static string KeyIdOf(byte[] key) => "k-" + Convert.ToHexString(SHA256.HashData(key))[..8].ToLowerInvariant();
 
@@ -54,7 +66,7 @@ public sealed class AesGcmBackupEncryptor : IBackupEncryptor
     public async Task EncryptAsync(string plainPath, string encryptedPath, BackupEncryptionHeader header, CancellationToken ct)
     {
         var keyId = ActiveKeyId;
-        var key = _keys[keyId];
+        var key = FindKey(keyId) ?? throw new InvalidOperationException("The active backup key is not available.");
         var headerBytes = JsonSerializer.SerializeToUtf8Bytes(header with { KeyId = keyId });
         var nonceBase = RandomNumberGenerator.GetBytes(4);
 
@@ -108,7 +120,8 @@ public sealed class AesGcmBackupEncryptor : IBackupEncryptor
     {
         await using var input = new FileStream(encryptedPath, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, true);
         var (header, nonceBase, aadBase, _) = await ReadPrefixAsync(input, ct);
-        if (!_keys.TryGetValue(header.KeyId, out var key))
+        var key = FindKey(header.KeyId);
+        if (key is null)
             throw new CryptographicException($"The encryption key {header.KeyId} is not available on this server.");
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(plainPath))!);

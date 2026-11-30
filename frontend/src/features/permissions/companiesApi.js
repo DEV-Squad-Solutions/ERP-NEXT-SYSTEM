@@ -80,6 +80,20 @@ export const companiesApi = baseApi.injectEndpoints({
       ],
     }),
 
+    getCompanyDeletionPreview: builder.query({
+      query: (id) => `/Companies/${id}/deletion-preview`,
+      keepUnusedDataFor: 0,
+    }),
+
+    permanentDeleteCompany: builder.mutation({
+      query: ({ id, confirmName }) => ({
+        url: `/Companies/${id}/permanent-delete`,
+        method: "POST",
+        body: { confirmName },
+      }),
+      invalidatesTags: [{ type: "Company", id: "LIST" }],
+    }),
+
     deleteCompany: builder.mutation({
       query: (id) => ({
         url: `/Companies/${id}`,
@@ -98,5 +112,7 @@ export const {
   useCreateCompanyMutation,
   useUpdateCompanyMutation,
   useSetCompanyActiveMutation,
+  useGetCompanyDeletionPreviewQuery,
+  usePermanentDeleteCompanyMutation,
   useDeleteCompanyMutation,
 } = companiesApi;

@@ -16,6 +16,7 @@ import {
   useSetCompanyActiveMutation,
 } from "../companiesApi";
 import QuickAddCompanyModal from "../components/QuickAddCompanyModal";
+import DeleteCompanyPermanentlyModal from "../components/DeleteCompanyPermanentlyModal";
 
 import { t } from "../../../i18n";
 const currencyLabels = {
@@ -41,6 +42,7 @@ export default function CompaniesTab() {
   const [deleteCompany] = useDeleteCompanyMutation();
   const [setCompanyActive] = useSetCompanyActiveMutation();
   const [togglingId, setTogglingId] = useState(null);
+  const [permanentlyDeleting, setPermanentlyDeleting] = useState(null);
 
   const handleToggleActive = async (company) => {
     const next = !company.isActive;
@@ -206,6 +208,16 @@ export default function CompaniesTab() {
                             {c.isActive ? t("إيقاف") : t("تفعيل")}
                           </button>
                         )}
+                        {typeof c.isActive === "boolean" && (
+                          <button
+                            type="button"
+                            onClick={() => setPermanentlyDeleting(c)}
+                            className="flex h-7 items-center justify-center rounded-md px-2 text-xs text-negative/80 transition-colors hover:bg-negative/10 hover:text-negative"
+                            title={t("حذف الشركة نهائيًا بكل بياناتها")}
+                          >
+                            {t("حذف نهائي")}
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleDelete(c)}
@@ -236,6 +248,13 @@ export default function CompaniesTab() {
             </div>
           )}
         </div>
+      )}
+
+      {permanentlyDeleting && (
+        <DeleteCompanyPermanentlyModal
+          company={permanentlyDeleting}
+          onClose={() => setPermanentlyDeleting(null)}
+        />
       )}
 
       <QuickAddCompanyModal

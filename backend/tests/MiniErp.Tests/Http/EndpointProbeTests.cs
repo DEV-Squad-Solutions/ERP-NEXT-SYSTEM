@@ -21,6 +21,7 @@ public sealed class EndpointProbeTests(ITestOutputHelper output)
     // Findings reviewed by hand and judged by-design observations (kept visible in the report as "observed").
     private static readonly Dictionary<(string, string, string), string> Observed = new()
     {
+        [("POST", "/api/v1/backups/key/ensure", "body-malformed-json")] = "The endpoint takes no body, so a malformed body is ignored and it only makes sure an encryption key exists (idempotent).",
         [("POST", "/api/v1/Backups/reindex", "body-malformed-json")] = "The endpoint takes no body, so a malformed body is ignored and the reindex runs (read-only recovery of records from manifest files).",
         [("PUT", "/api/v1/AuditLogs/retention", "body-wrong-types")] = "RetentionDays is nullable and null means retention off, so a body without it is read as 'off' and returns 200. Product decision whether a missing field should be rejected.",
         [("PUT", "/api/v1/Theme/me", "body-wrong-types")] = "All ThemeRequest fields are optional, so a body with unknown fields is accepted and returns 200.",

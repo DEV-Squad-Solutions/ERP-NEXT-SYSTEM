@@ -66,8 +66,11 @@ public sealed class BackupService(
         return $"Daily, every 3 days, weekly, monthly: newest {s.RetentionCount} kept. {six} Manual and pre-restore backups are never deleted automatically. The newest good backup is never deleted.";
     }
 
+    /// <summary>Rows created before the mode existed hold 0; that means the native SQL BACKUP mode.</summary>
+    private static BackupMode NormalizeMode(BackupMode mode) => Enum.IsDefined(mode) ? mode : BackupMode.NativeSql;
+
     private BackupSettingsResponse ToResponse(BackupSettings s) => new(
-        s.Frequency, s.Mode, s.TimeOfDay.ToString(@"hh\:mm"), s.TimeZoneId, s.WeeklyDay, s.MonthlyDay,
+        s.Frequency, NormalizeMode(s.Mode), s.TimeOfDay.ToString(@"hh\:mm"), s.TimeZoneId, s.WeeklyDay, s.MonthlyDay,
         s.ThreeDayAnchor.ToString("yyyy-MM-dd"), s.LocalEnabled, s.GoogleDriveEnabled, s.RetentionCount,
         s.SixHourlyRetentionCount, s.SixHourlyRetentionDays, s.ScheduleEnabled, Summary(s),
         s.ScheduleEnabled && BackupScheduleCalculator.IsValidZone(s.TimeZoneId) ? BackupScheduleCalculator.NextOccurrenceUtc(s, Now) : null);
@@ -77,6 +80,7 @@ public sealed class BackupService(
 
     public async Task<Result<BackupSettingsResponse>> UpdateSettingsAsync(BackupSettingsRequest r, CancellationToken ct = default)
     {
+        r = r with { Mode = NormalizeMode(r.Mode) };
         if (!TimeSpan.TryParseExact(r.TimeOfDay, @"hh\:mm", CultureInfo.InvariantCulture, out var tod))
             return Result<BackupSettingsResponse>.Failure(BackupErrors.InvalidSettings("وقت النسخ يجب أن يكون بصيغة HH:mm.", nameof(r.TimeOfDay)));
         if (!BackupScheduleCalculator.IsValidZone(r.TimeZoneId))
@@ -124,7 +128,7 @@ public sealed class BackupService(
         && r.OverallStatus is BackupOverallStatus.Succeeded or BackupOverallStatus.PartiallySucceeded
         && (r.LocalStatus == BackupDestinationStatus.Succeeded || (r.GoogleDriveStatus == BackupDestinationStatus.Succeeded && r.GoogleDriveFileId is not null));
 
-    private static BackupHistoryItem ToItem(BackupRecord r) => new(r.Id, r.DatabaseName, r.FiscalYear, r.Type, r.Kind, r.Frequency, r.CreatedAtUtc, r.CompletedAtUtc,
+    private static BackupHistoryItem ToItem(BackupRecord r) => new(r.Id, r.DatabaseName, r.FiscalYear, r.Type, NormalizeMode(r.Kind), r.Frequency, r.CreatedAtUtc, r.CompletedAtUtc,
         r.FileName, r.SizeBytes, r.LocalStatus, r.GoogleDriveStatus, r.GoogleDriveFileId, r.Sha256, r.VerificationStatus, r.OverallStatus, r.ErrorDetails, r.CreatedBy, CanRestoreRecord(r));
 
     public async Task<Result<PagedResponse<BackupHistoryItem>>> GetHistoryAsync(PaginationRequest p, BackupHistoryFilter f, CancellationToken ct = default)

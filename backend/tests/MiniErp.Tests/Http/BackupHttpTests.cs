@@ -44,7 +44,7 @@ public sealed class BackupHttpTests(ITestOutputHelper output)
             frequency = 1, timeOfDay = "01:00", timeZoneId = "Africa/Cairo", weeklyDay = 5, monthlyDay = 1, localEnabled = true,
             googleDriveEnabled = false, retentionCount = 55, sixHourlyRetentionCount = 120, scheduleEnabled = true,
         });
-        Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
+        Assert.True(ok.StatusCode == HttpStatusCode.OK, await ok.Content.ReadAsStringAsync());
 
         var history = JsonDocument.Parse(await admin.GetStringAsync("/api/v1/Backups?pageSize=5")).RootElement;
         Assert.Equal(0, history.GetProperty("totalCount").GetInt32());

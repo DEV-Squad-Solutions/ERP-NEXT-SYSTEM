@@ -7,6 +7,7 @@ import NumericInput from "../../../shared/components/ui/NumericInput";
 import SearchableSelect from "../../../shared/components/ui/SearchableSelect";
 import { t, getLocale } from "../../../i18n";
 import { useGetItemsSelectQuery } from "../../inventory/inventoryApi";
+import { useGetPartiesSelectQuery } from "../../partners/partiesApi";
 import {
   useApplyInvoicePriceChangeMutation,
   usePreviewInvoicePriceChangeMutation,
@@ -37,6 +38,8 @@ const newRow = () => ({ key: rowKey++, itemId: null, price: "" });
 
 export default function InvoicePriceChangesPage() {
   const { data: itemsData } = useGetItemsSelectQuery();
+  const { data: parties = [] } = useGetPartiesSelectQuery();
+  const [partnerId, setPartnerId] = useState(null);
   const items = useMemo(
     () => (Array.isArray(itemsData) ? itemsData : itemsData?.items || []),
     [itemsData],
@@ -77,6 +80,7 @@ export default function InvoicePriceChangesPage() {
     currency,
     invoiceType: invoiceType || null,
     includePosted,
+    partnerId: partnerId || null,
   });
 
   // أي تغيير في المدخلات يلغي المعاينة السابقة
@@ -131,6 +135,17 @@ export default function InvoicePriceChangesPage() {
       </div>
 
       <div className="space-y-3 rounded-2xl border border-ink-400/20 p-4">
+        <div>
+          <div className="mb-1 text-[12px] text-ink-500">{t("العميل / المورد (اختياري، الكل لو فاضي)")}</div>
+          <SearchableSelect
+            data={parties}
+            value={partnerId}
+            getOptionLabel={(p) => p.name}
+            getOptionValue={(p) => p.id}
+            placeholder={t("كل العملاء والموردين")}
+            onChange={touch((p) => setPartnerId(p?.id ?? p ?? null))}
+          />
+        </div>
         {rows.map((r, i) => (
           <div key={r.key} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_160px_auto]">
             <SearchableSelect
@@ -231,6 +246,7 @@ export default function InvoicePriceChangesPage() {
         <div className="space-y-4 rounded-2xl border border-ink-400/20 p-4">
           <h2 className="font-bold">{t("نتيجة المعاينة (لم يتغير شيء بعد)")}</h2>
           <div className="grid grid-cols-2 gap-3 text-[13px] sm:grid-cols-4">
+            <div>{t("العميل / المورد")}: <b>{partnerId ? (parties.find((x) => x.id === partnerId)?.name ?? partnerId) : t("الكل")}</b></div>
             <div>{t("فواتير ستتغير")}: <b>{preview.invoicesEligible}</b></div>
             <div>{t("سطور ستتغير")}: <b>{preview.linesEligible}</b></div>
             <div>{t("فرق الإجمالي")}: <b dir="ltr">{fmt(preview.totalDelta)}</b></div>

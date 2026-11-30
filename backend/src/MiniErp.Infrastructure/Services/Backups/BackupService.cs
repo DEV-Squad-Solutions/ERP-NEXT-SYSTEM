@@ -450,6 +450,53 @@ public sealed class BackupService(
         return true;
     }
 
+    // ---------- delete ----------
+
+    /// <summary>Admin-only hard delete of one backup: local encrypted file + manifest, Drive copy, extra destination copies, then the history row.</summary>
+    public async Task<Result<bool>> DeleteBackupAsync(Guid id, CancellationToken ct = default)
+    {
+        var r = await db.BackupRecords.FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (r is null) return Result<bool>.Failure(BackupErrors.NotFound(id));
+        if (r.OverallStatus == BackupOverallStatus.Running) return Result<bool>.Failure(BackupErrors.Busy());
+
+        var removed = new List<string>();
+        if (r.LocalRelativePath is not null && r.LocalStatus is BackupDestinationStatus.Succeeded or BackupDestinationStatus.Failed or BackupDestinationStatus.Pending)
+        {
+            var p = SafeLocalPath(r.LocalRelativePath);
+            TryDelete(p); TryDelete(p + ".manifest.json");
+            removed.Add("local");
+        }
+        if (r.GoogleDriveStatus == BackupDestinationStatus.Succeeded && r.GoogleDriveFileId is not null)
+        {
+            try { await cloud.DeleteAsync(r.GoogleDriveFileId, ct); removed.Add("drive"); }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Delete: Drive copy of backup {BackupId} could not be removed.", id);
+                removed.Add("drive-error");
+            }
+        }
+        var copies = await db.BackupCopies.Where(c => c.BackupId == id).ToListAsync(ct);
+        if (copies.Count > 0)
+        {
+            var dests = await db.BackupStorageDestinations.ToListAsync(ct);
+            foreach (var c in copies)
+            {
+                var d = dests.FirstOrDefault(x => x.Id == c.StorageDestinationId);
+                if (d is not null && c.Location is not null && d.ProviderType != StorageProviderType.GoogleDrive)
+                {
+                    var full = Path.GetFullPath(Path.Combine(d.Path, c.Location));
+                    if (full.StartsWith(Path.GetFullPath(d.Path), StringComparison.Ordinal)) TryDelete(full);
+                }
+            }
+            db.BackupCopies.RemoveRange(copies);
+            removed.Add($"copies:{copies.Count}");
+        }
+        db.BackupRecords.Remove(r);
+        Audit("BackupDeleted", id, $"file={r.FileName}, size={r.SizeBytes}, removed: {string.Join(",", removed)}");
+        await db.SaveChangesAsync(ct);
+        return Result<bool>.Success(true);
+    }
+
     // ---------- retention ----------
 
     private async Task ApplyRetentionAsync(BackupSettings s, CancellationToken ct, IReadOnlySet<Guid>? protectedIds = null)

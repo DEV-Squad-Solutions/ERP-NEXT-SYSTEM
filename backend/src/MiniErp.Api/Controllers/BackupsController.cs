@@ -32,6 +32,10 @@ public sealed class BackupsController(IBackupService service) : ApiControllerBas
     public async Task<IActionResult> Create([FromBody] CreateBackupRequest request, CancellationToken ct) =>
         this.ToActionResult(await service.CreateManualBackupAsync(request, ct));
 
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct) =>
+        this.ToActionResult(await service.DeleteBackupAsync(id, ct));
+
     [HttpGet("{id:guid}/restore-preview")]
     public async Task<IActionResult> RestorePreview(Guid id, [FromQuery] BackupRestoreSource? source, CancellationToken ct) =>
         this.ToActionResult(await service.PreviewRestoreAsync(id, source, ct));

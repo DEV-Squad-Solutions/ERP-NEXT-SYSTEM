@@ -148,6 +148,8 @@ public interface IBackupService : IScopedService
     Task<Result<PagedResponse<BackupAuditEntryResponse>>> GetAuditAsync(PaginationRequest pagination, Guid? backupId, CancellationToken ct = default);
     /// <summary>Called by the scheduler: runs the due occurrence once, applies retention, returns whether a backup ran.</summary>
     Task<bool> RunDueScheduledBackupAsync(CancellationToken ct = default);
+    /// <summary>Admin-only hard delete: removes the local file, the Drive copy, any extra destination copies and the history row itself. Audited.</summary>
+    Task<Result<bool>> DeleteBackupAsync(Guid id, CancellationToken ct = default);
     Task<int> ReindexFromManifestsAsync(CancellationToken ct = default);
     /// <summary>Restores the newest good backup into an isolated test database when none was tested recently.</summary>
     Task<bool> RunPeriodicTestRestoreAsync(CancellationToken ct = default);

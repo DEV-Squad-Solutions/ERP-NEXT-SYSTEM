@@ -364,6 +364,16 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: "sales/price-changes",
+        element: (
+          <LazyPage>
+            <Role roles={[ROLES.ADMIN]}>
+              <InvoicePriceChangesPage />
+            </Role>
+          </LazyPage>
+        ),
+      },
+      {
         path: "sales/new",
         element: (
           <LazyPage>
@@ -1128,16 +1138,8 @@ export const router = createBrowserRouter([
           </LazyPage>
         ),
       },
-      {
-        path: "price-changes",
-        element: (
-          <LazyPage>
-            <Role roles={[ROLES.ADMIN]}>
-              <InvoicePriceChangesPage />
-            </Role>
-          </LazyPage>
-        ),
-      },
+      // المسار القديم يفضل شغال ويحوّل للمكان الجديد تحت المبيعات.
+      { path: "price-changes", element: <Navigate to="/dashboard/sales/price-changes" replace /> },
       {
         path: "backups",
         element: (

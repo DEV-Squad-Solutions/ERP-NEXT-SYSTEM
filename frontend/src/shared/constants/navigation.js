@@ -66,10 +66,24 @@ export const navigationItems = [
 
   {
     label: t("المبيعات والمشتريات"),
-    path: "/dashboard/sales",
     icon: ShoppingCart,
-    end: true,
     roles: INVOICE_ROLES,
+    children: [
+      {
+        label: t("الفواتير"),
+        path: "/dashboard/sales",
+        icon: ShoppingCart,
+        end: true,
+        roles: INVOICE_ROLES,
+      },
+      {
+        label: t("تعديل أسعار الأصناف"),
+        path: "/dashboard/sales/price-changes",
+        icon: ClipboardList,
+        end: true,
+        roles: ["Admin"],
+      },
+    ],
   },
 
   {
@@ -552,14 +566,6 @@ export const navigationItems = [
     label: t("مركز الذكاء الاصطناعي"),
     path: "/dashboard/ai-center",
     icon: Sparkles,
-    end: true,
-    roles: ["Admin"],
-  },
-
-  {
-    label: t("تعديل أسعار الأصناف"),
-    path: "/dashboard/price-changes",
-    icon: ClipboardList,
     end: true,
     roles: ["Admin"],
   },

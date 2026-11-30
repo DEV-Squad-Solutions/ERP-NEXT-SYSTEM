@@ -10,6 +10,8 @@ import { t, getDir } from "../../../i18n";
 const compactStyles = {
   control: (base, state) => ({
     ...base,
+    flexWrap: "nowrap",
+    minWidth: 0,
     minHeight: "38px",
     height: "38px",
     borderRadius: "8px",
@@ -24,6 +26,21 @@ const compactStyles = {
   valueContainer: (base) => ({
     ...base,
     padding: "0 8px",
+    minWidth: 0,
+    flexWrap: "nowrap",
+    overflow: "hidden",
+  }),
+
+  indicatorsContainer: (base) => ({
+    ...base,
+    flexShrink: 0,
+    flexWrap: "nowrap",
+    alignSelf: "center",
+  }),
+
+  clearIndicator: (base) => ({
+    ...base,
+    padding: "6px 4px",
   }),
 
   indicatorSeparator: () => ({
@@ -44,6 +61,10 @@ const compactStyles = {
   singleValue: (base) => ({
     ...base,
     fontSize: "13px",
+    maxWidth: "100%",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
   }),
 
   menu: (base) => ({

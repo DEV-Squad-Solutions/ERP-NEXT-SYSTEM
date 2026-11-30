@@ -206,12 +206,12 @@ export default function AccountMappingsPage() {
   };
 
   return (
-    <div dir={getDir()} className="min-h-screen bg-gray-50 px-8 py-6">
+    <div dir={getDir()} className="min-h-screen bg-gray-50 px-3 py-4 sm:px-8 sm:py-6 overflow-x-hidden">
       {/* breadcrumb */}
       <div className="text-xs text-gray-400 mb-2">{t("المحاسبة")} {">"} {t("إعدادات")}</div>
 
-      <div className="flex items-start justify-between mb-1">
-        <h1 className="text-2xl font-bold text-gray-900">
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
+        <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
           {t("إعدادات الربط المحاسبي")}
         </h1>
         <button
@@ -230,7 +230,7 @@ export default function AccountMappingsPage() {
       </p>
 
       <div className="bg-white border border-gray-200 rounded-xl mb-4">
-        <div className="flex items-center gap-4 p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-3 sm:p-4">
           <div className="flex items-center gap-3 border border-emerald-100 bg-emerald-50/40 rounded-lg px-4 py-2.5">
             <span
               className={`inline-block w-2 h-2 rounded-full ${
@@ -247,7 +247,7 @@ export default function AccountMappingsPage() {
             </div>
           </div>
 
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <label className="block text-xs text-gray-500 mb-1">
               {t("بحث في عناصر الربط")}
             </label>
@@ -261,7 +261,7 @@ export default function AccountMappingsPage() {
             />
           </div>
 
-          <div className="w-56">
+          <div className="w-full sm:w-56 min-w-0">
             <label className="block text-xs text-gray-500 mb-1">
               {t("السنة المالية")}
             </label>
@@ -283,7 +283,7 @@ export default function AccountMappingsPage() {
       </div>
 
       <div className="bg-white border border-gray-200 rounded-xl overflow-visible">
-        <div className="grid grid-cols-[1fr_140px_1fr] gap-4 px-6 py-3 text-xs text-gray-400 border-b border-gray-100">
+        <div className="hidden sm:grid grid-cols-[1fr_140px_1fr] gap-4 px-6 py-3 text-xs text-gray-400 border-b border-gray-100">
           <span>{t("المصدر")}</span>
           <span className="text-center">{t("نوع الربط")}</span>
           <span>{t("الحساب الافتراضي")}</span>
@@ -299,11 +299,11 @@ export default function AccountMappingsPage() {
           rows.map((row) => (
             <div
               key={row.key}
-              className="grid grid-cols-[1fr_140px_1fr] gap-4 items-center px-6 py-3
+              className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[1fr_140px_1fr] gap-x-3 gap-y-2 sm:gap-4 items-center px-3 sm:px-6 py-3
                          border-b border-gray-50 last:border-b-0 hover:bg-gray-50/60"
             >
-              <div className="text-start">
-                <div className="text-sm font-semibold text-gray-900">
+              <div className="text-start min-w-0">
+                <div className="text-sm font-semibold break-words text-gray-900">
                   {row.sourceName}
                 </div>
                 {row.sourceSubLabel && (
@@ -313,19 +313,21 @@ export default function AccountMappingsPage() {
                 )}
               </div>
 
-              <div className="flex justify-center">
-                <span className="bg-emerald-50 text-emerald-800 text-xs font-medium px-3 py-1 rounded-full">
+              <div className="flex justify-end sm:justify-center">
+                <span className="bg-emerald-50 text-emerald-800 text-xs font-medium px-3 py-1 rounded-full whitespace-nowrap">
                   {row.badge}
                 </span>
               </div>
 
-              <CompactSelect
-                value={row.accountId}
-                onChange={(accountId) => handleAccountChange(row, accountId)}
-                options={accountOptions}
-                placeholder={t("اختر الحساب...")}
-                isDisabled={!canEdit}
-              />
+              <div className="col-span-2 sm:col-span-1 min-w-0 w-full">
+                <CompactSelect
+                  value={row.accountId}
+                  onChange={(accountId) => handleAccountChange(row, accountId)}
+                  options={accountOptions}
+                  placeholder={t("اختر الحساب...")}
+                  isDisabled={!canEdit}
+                />
+              </div>
             </div>
           ))}
 

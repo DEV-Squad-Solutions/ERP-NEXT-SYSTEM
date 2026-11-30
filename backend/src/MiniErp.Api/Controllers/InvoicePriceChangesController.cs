@@ -6,8 +6,9 @@ using MiniErp.Application.Features.InvoicePriceChanges;
 
 namespace MiniErp.Api.Controllers;
 
-/// <summary>Admin-only bulk change of one item's price on invoices inside a date period.</summary>
-[Authorize(Roles = ApplicationRoles.Admin)]
+/// <summary>Admin, or a user granted invoices.price-edit. Bulk change of one item's price on invoices inside a date period.</summary>
+[Authorize]
+[RequireAppPermission(MiniErp.Application.Features.UserPermissions.AppPermissions.InvoicePriceEdit)]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden)]

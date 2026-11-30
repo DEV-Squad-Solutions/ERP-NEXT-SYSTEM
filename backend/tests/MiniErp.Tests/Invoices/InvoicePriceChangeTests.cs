@@ -296,13 +296,15 @@ public sealed partial class InvoiceServiceTests
     }
 
     [Fact]
-    public void PriceChange_EndpointsAreAdminOnly()
+    public void PriceChange_EndpointsNeedAdminOrTheGrantedPermission()
     {
         var controller = typeof(MiniErp.Api.Controllers.InvoicePriceChangesController);
-        var attribute = Assert.Single(
+        Assert.Single(
             controller.GetCustomAttributes(typeof(AuthorizeAttribute), inherit: false)
                 .Cast<AuthorizeAttribute>());
-        Assert.Equal("Admin", attribute.Roles);
+        var needed = Assert.Single(
+            controller.GetCustomAttributes(typeof(MiniErp.Api.Extensions.RequireAppPermissionAttribute), inherit: false));
+        Assert.NotNull(needed);
         Assert.Empty(controller.GetMethods()
             .SelectMany(m => m.GetCustomAttributes(typeof(AllowAnonymousAttribute), false)));
     }
@@ -339,29 +341,14 @@ public sealed partial class InvoiceServiceTests
         Assert.Equal(movementBefore, movementAfter);
     }
 
-    [Theory]
-    [InlineData("Admin", true)]
-    [InlineData("User", false)]
-    [InlineData("Accountant", false)]
-    [InlineData("Cashier", false)]
-    public async Task PriceChange_AuthorizeAttributesAllowOnlyAdminRole(string role, bool allowed)
+    [Fact]
+    public void PriceChange_ControllerRequiresLoginAndThePriceEditPermission_NotAdminRoleOnly()
     {
-        var services = new ServiceCollection().AddLogging().AddAuthorization().BuildServiceProvider();
-        var attributes = typeof(MiniErp.Api.Controllers.InvoicePriceChangesController)
-            .GetCustomAttributes(typeof(IAuthorizeData), inherit: true)
-            .Cast<IAuthorizeData>().ToArray();
-        Assert.True(attributes.Length >= 2); // base "any role" plus Admin-only
-        var policy = await AuthorizationPolicy.CombineAsync(
-            services.GetRequiredService<IAuthorizationPolicyProvider>(), attributes);
-        var user = new ClaimsPrincipal(new ClaimsIdentity(
-            [new Claim(ClaimTypes.Name, "t"), new Claim(ClaimTypes.Role, role)], "test"));
-
-        var result = await services.GetRequiredService<IAuthorizationService>()
-            .AuthorizeAsync(user, null, policy!.Requirements);
-        var anonymous = await services.GetRequiredService<IAuthorizationService>()
-            .AuthorizeAsync(new ClaimsPrincipal(new ClaimsIdentity()), null, policy.Requirements);
-
-        Assert.Equal(allowed, result.Succeeded);
-        Assert.False(anonymous.Succeeded);
+        var type = typeof(MiniErp.Api.Controllers.InvoicePriceChangesController);
+        var perm = type.GetCustomAttributes(typeof(MiniErp.Api.Extensions.RequireAppPermissionAttribute), inherit: true);
+        Assert.Single(perm);
+        var authorize = type.GetCustomAttributes(typeof(IAuthorizeData), inherit: true).Cast<IAuthorizeData>().ToArray();
+        Assert.NotEmpty(authorize);
+        Assert.All(authorize, a => Assert.True(string.IsNullOrEmpty(a.Roles) || a.Roles!.Contains("Admin") && a.Roles.Contains("User"))); // no Admin-only role gate left
     }
 }

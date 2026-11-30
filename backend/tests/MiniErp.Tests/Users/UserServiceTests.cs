@@ -12,6 +12,7 @@ using MiniErp.Application.Common.Authentication;
 using MiniErp.Application.Common.Mappings;
 using MiniErp.Application.Common.Models;
 using MiniErp.Application.Common.Results;
+using MiniErp.Application.Features.UserPermissions;
 using MiniErp.Application.Features.Users;
 using MiniErp.Infrastructure;
 using MiniErp.Infrastructure.Identity;
@@ -666,6 +667,50 @@ public sealed class UserServiceTests
                             Description = "Role assignment failed."
                         }))
                 : base.AddToRolesAsync(user, roles);
+    }
+
+    private sealed class PermUser(Guid id, string role) : ICurrentUserService
+    {
+        public Result<Guid> GetUserId() => Result<Guid>.Success(id);
+        public IReadOnlyCollection<string> GetRoles() => [role];
+    }
+
+    [Fact]
+    public async Task Permissions_AdminGrantsAndRevokes_UserHasItOnlyWhileGranted()
+    {
+        await using var database = await UserTestDatabase.CreateAsync();
+        var admin = new UserPermissionService(database.UserManager, new PermUser(AdminId, "Admin"));
+        var user = new UserPermissionService(database.UserManager, new PermUser(UserId, "User"));
+
+        Assert.False(await user.CurrentUserHasAsync(AppPermissions.InvoicePriceEdit));
+        Assert.True(await admin.CurrentUserHasAsync(AppPermissions.InvoicePriceEdit)); // admins always
+
+        var granted = await admin.SetForUserAsync(UserId, new([AppPermissions.InvoicePriceEdit]));
+        Assert.True(granted.IsSuccess);
+        Assert.Equal([AppPermissions.InvoicePriceEdit], granted.Value.Permissions);
+        Assert.True(await user.CurrentUserHasAsync(AppPermissions.InvoicePriceEdit));
+        Assert.Equal([AppPermissions.InvoicePriceEdit], (await user.GetMineAsync()).Value.Permissions);
+
+        var revoked = await admin.SetForUserAsync(UserId, new([]));
+        Assert.True(revoked.IsSuccess);
+        Assert.Empty(revoked.Value.Permissions);
+        Assert.False(await user.CurrentUserHasAsync(AppPermissions.InvoicePriceEdit));
+    }
+
+    [Fact]
+    public async Task Permissions_NonAdminCannotGrant_UnknownKeyAndUnknownUserAreRejected()
+    {
+        await using var database = await UserTestDatabase.CreateAsync();
+        var admin = new UserPermissionService(database.UserManager, new PermUser(AdminId, "Admin"));
+        var user = new UserPermissionService(database.UserManager, new PermUser(UserId, "User"));
+
+        var self = await user.SetForUserAsync(UserId, new([AppPermissions.InvoicePriceEdit]));
+        Assert.True(self.IsFailure);
+        Assert.Equal("UserPermissions.Forbidden", self.Error.Code);
+        Assert.False(await user.CurrentUserHasAsync(AppPermissions.InvoicePriceEdit));
+
+        Assert.Equal("UserPermissions.Invalid", (await admin.SetForUserAsync(UserId, new(["nope"]))).Error.Code);
+        Assert.Equal("UserPermissions.UserNotFound", (await admin.SetForUserAsync(Guid.NewGuid(), new([]))).Error.Code);
     }
 
     private sealed class TestCurrentUserService(Guid userId)

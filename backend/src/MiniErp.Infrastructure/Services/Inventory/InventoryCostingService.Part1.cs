@@ -413,6 +413,24 @@ public sealed partial class InventoryCostingService
         bool createIfMissing,
         CancellationToken cancellationToken)
     {
+        // A balance row locked earlier in this transaction is already tracked:
+        // reuse it instead of issuing the same locking SELECT again (the create
+        // path locks the same keys up to three times: pre-lock, re-lock inside
+        // Recalculate, and per-key createIfMissing).
+        var tracked = dbContext.ItemStoreBalances.Local.FirstOrDefault(b =>
+            b.CompanyId == companyId &&
+            b.StoreId == key.StoreId &&
+            b.ItemId == key.ItemId);
+        if (tracked is not null)
+        {
+            if (createIfMissing && tracked.IsDeleted)
+            {
+                tracked.IsDeleted = false;
+            }
+
+            return tracked;
+        }
+
         ItemStoreBalance? balance;
 
         if (dbContext.Database.IsSqlServer() &&

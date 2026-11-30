@@ -104,7 +104,9 @@ public sealed record RestorePreviewResponse(
 public sealed record RestoreBackupRequest(
     BackupRestoreSource Source,
     /// <summary>Must equal the phrase returned by the preview for this exact backup.</summary>
-    string ConfirmationPhrase);
+    string ConfirmationPhrase,
+    /// <summary>Optional: restore from this destination's copy of the SAME backup id (a verified BackupCopy). Never substitutes another backup.</summary>
+    Guid? CopyDestinationId = null);
 
 public sealed record RestoreResultResponse(
     Guid OperationId,

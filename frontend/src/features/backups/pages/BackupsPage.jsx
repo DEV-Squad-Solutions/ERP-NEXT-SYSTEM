@@ -47,8 +47,8 @@ const STATUS_AR = {
 };
 const FREQ_NAME = { EverySixHours: "كل 6 ساعات", Daily: "يومياً", EveryThreeDays: "كل 3 أيام", Weekly: "أسبوعياً", Monthly: "شهرياً" };
 const tone = (s) =>
-  s === "Succeeded" || s === "Verified" || s === "TestRestored" ? "text-emerald-600"
-    : s === "Failed" ? "text-red-600" : s === "PartiallySucceeded" ? "text-amber-600" : "text-ink-500";
+  s === "Succeeded" || s === "Verified" || s === "TestRestored" ? "text-emerald-600 dark:text-primary-300"
+    : s === "Failed" ? "text-red-600 dark:text-red-400" : s === "PartiallySucceeded" ? "text-amber-600 dark:text-amber-400" : "text-ink-500 dark:text-white/60";
 const st = (s) => (STATUS_AR[s] ? t(STATUS_AR[s]) : s);
 
 const fmt = (iso) => {
@@ -82,7 +82,7 @@ function Health({ label, h }) {
   return (
     <Stat
       label={label}
-      tone={!h?.enabled ? "!text-ink-500" : h.healthy ? "!text-emerald-600" : "!text-red-600"}
+      tone={!h?.enabled ? "!text-ink-500" : h.healthy ? "!text-emerald-600 dark:!text-primary-300" : "!text-red-600 dark:!text-red-400"}
       sub={msg ?? (h?.message ? <Ltr className="break-words">{h.message}</Ltr> : null)}
     >
       {!h?.enabled ? t("غير مفعّل") : h.healthy ? t("سليم") : t("غير جاهز")}

@@ -186,7 +186,7 @@ function RestoreModal({ backup, onClose }) {
   );
 }
 
-export default function BackupsPage() {
+function BackupsContent() {
   const [filters, setFilters] = useState({ sortBy: "createdAt", descending: true });
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(15);
@@ -308,4 +308,22 @@ export default function BackupsPage() {
       {restoring && <RestoreModal key={restoring.id} backup={restoring} onClose={() => setRestoring(null)} />}
     </div>
   );
+}
+
+const isUnavailable = (e) =>
+  !!e && (e.status === 404 || e.status === "FETCH_ERROR" || e.status === "PARSING_ERROR" || (typeof e.status === "number" && e.status >= 502));
+
+export default function BackupsPage() {
+  const { error, isLoading } = useGetBackupSettingsQuery();
+  if (!isLoading && isUnavailable(error)) {
+    return (
+      <div className={`${cardCls} mx-auto mt-8 max-w-xl text-center`} role="status">
+        <div className="text-[16px] font-bold text-ink-900 dark:text-white">{t("خدمة النسخ الاحتياطي غير متاحة حالياً")}</div>
+        <p className="mt-2 text-[13px] text-ink-600 dark:text-ink-300">
+          {t("خادم النظام لم يتم تحديثه بعد ليدعم النسخ الاحتياطي والاستعادة. ستعمل الشاشة تلقائياً بمجرد تحديث الخادم، ولا يوجد أي إجراء مطلوب منك الآن.")}
+        </p>
+      </div>
+    );
+  }
+  return <BackupsContent />;
 }

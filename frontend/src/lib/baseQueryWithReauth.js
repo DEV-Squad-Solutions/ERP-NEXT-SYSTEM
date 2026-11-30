@@ -192,6 +192,17 @@ const isPublicAuthRequest = (args) => {
 // (الـ refresh token بيتغيّر مع كل استخدام).
 let refreshInFlight = null;
 
+// شاشة النسخ الاحتياطي بتعرض حالة "الخدمة غير متاحة" بنفسها لما الباك إند مش منشور،
+// فمنعرضش toast خطأ لنفس الحالة.
+const isBackupBackendMissing = (args, error) => {
+  const url = String(typeof args === "object" && args !== null ? args.url : args).toLowerCase();
+  const status = error?.status;
+  return (
+    /(^|\/)backups?(\/|\?|$)/.test(url) &&
+    (status === 404 || status === "FETCH_ERROR" || status === "PARSING_ERROR" || (typeof status === "number" && status >= 502))
+  );
+};
+
 const requestWithReauth = async (argsWithFiscalYear, api, extraOptions) => {
   let result = await baseQuery(argsWithFiscalYear, api, extraOptions);
 
@@ -247,7 +258,7 @@ const requestWithReauth = async (argsWithFiscalYear, api, extraOptions) => {
   }
 
   if (result.error) {
-    showErrors(result.error);
+    if (!isBackupBackendMissing(argsWithFiscalYear, result.error)) showErrors(result.error);
     syncFromErrorCode(result.error, api);
   }
 

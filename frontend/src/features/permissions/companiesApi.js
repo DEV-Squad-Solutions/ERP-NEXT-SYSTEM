@@ -68,6 +68,18 @@ export const companiesApi = baseApi.injectEndpoints({
       ],
     }),
 
+    setCompanyActive: builder.mutation({
+      query: ({ id, isActive }) => ({
+        url: `/Companies/${id}/active`,
+        method: "PUT",
+        body: { isActive },
+      }),
+      invalidatesTags: (_result, _error, { id }) => [
+        { type: "Company", id },
+        { type: "Company", id: "LIST" },
+      ],
+    }),
+
     deleteCompany: builder.mutation({
       query: (id) => ({
         url: `/Companies/${id}`,
@@ -85,5 +97,6 @@ export const {
   useGetCompanyByIdQuery,
   useCreateCompanyMutation,
   useUpdateCompanyMutation,
+  useSetCompanyActiveMutation,
   useDeleteCompanyMutation,
 } = companiesApi;

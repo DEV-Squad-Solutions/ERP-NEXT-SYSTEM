@@ -13,6 +13,7 @@ import Button from "../../../shared/components/ui/Button";
 import {
   useGetCompaniesQuery,
   useDeleteCompanyMutation,
+  useSetCompanyActiveMutation,
 } from "../companiesApi";
 import QuickAddCompanyModal from "../components/QuickAddCompanyModal";
 
@@ -38,6 +39,25 @@ export default function CompaniesTab() {
     useGetCompaniesQuery({ pageNumber: page, pageSize });
 
   const [deleteCompany] = useDeleteCompanyMutation();
+  const [setCompanyActive] = useSetCompanyActiveMutation();
+  const [togglingId, setTogglingId] = useState(null);
+
+  const handleToggleActive = async (company) => {
+    const next = !company.isActive;
+    const question = next
+      ? t("تفعيل شركة \"{0}\"؟ ستظهر في اختيار الشركة عند الدخول.", { 0: company.name })
+      : t("إيقاف شركة \"{0}\"؟ لن تظهر في اختيار الشركة عند الدخول، وبياناتها تبقى كما هي.", { 0: company.name });
+    if (!confirm(question)) return;
+    setTogglingId(company.id);
+    try {
+      await setCompanyActive({ id: company.id, isActive: next }).unwrap();
+      toast.success(next ? t("تم تفعيل الشركة") : t("تم إيقاف الشركة"));
+    } catch (err) {
+      toast.error(err?.data?.detail || t("تعذر تغيير حالة الشركة"));
+    } finally {
+      setTogglingId(null);
+    }
+  };
 
   const items = data?.items || [];
 
@@ -147,6 +167,11 @@ export default function CompaniesTab() {
                   >
                     <td className="px-4 py-3 text-sm font-medium text-ink-900">
                       {c.name}
+                      {c.isActive === false && (
+                        <span className="ms-2 rounded-full bg-ink-400/10 px-2 py-0.5 text-[11px] font-medium text-ink-500">
+                          {t("موقوفة")}
+                        </span>
+                      )}
                     </td>
                     <td className="num px-4 py-3 text-sm text-ink-600">
                       {c.commercialRegister}
@@ -170,6 +195,17 @@ export default function CompaniesTab() {
                         >
                           <Pencil size={14} />
                         </button>
+                        {typeof c.isActive === "boolean" && (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleActive(c)}
+                            disabled={togglingId === c.id}
+                            className="flex h-7 items-center justify-center rounded-md px-2 text-xs text-ink-500 transition-colors hover:bg-primary-50 hover:text-primary-600 disabled:opacity-50"
+                            title={c.isActive ? t("إيقاف الشركة") : t("تفعيل الشركة")}
+                          >
+                            {c.isActive ? t("إيقاف") : t("تفعيل")}
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleDelete(c)}

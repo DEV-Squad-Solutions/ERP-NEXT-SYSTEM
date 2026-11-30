@@ -13,6 +13,7 @@ export const baseApi = createApi({
     "BackupFolders",
     "Theme",
     "ScreenAccess",
+    "UserPermissions",
     "User",
 
     // ==================== Partners ====================

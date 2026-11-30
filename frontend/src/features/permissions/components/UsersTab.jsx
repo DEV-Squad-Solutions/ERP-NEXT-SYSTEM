@@ -10,6 +10,7 @@ import {
   Trash2,
   ShieldCheck,
   LayoutList,
+  KeyRound,
 } from "lucide-react";
 import Pagination from "../../../shared/components/ui/Pagination";
 import Button from "../../../shared/components/ui/Button";
@@ -18,6 +19,7 @@ import { selectIsAdmin } from "../../auth/authSlice";
 import QuickAddUserModal from "../components/QuickAddUserModal";
 import UserCashboxPermissionsModal from "../components/UserCashboxPermissionsModal";
 import UserScreensModal from "../components/UserScreensModal";
+import UserPermissionsModal from "../components/UserPermissionsModal";
 
 import { t } from "../../../i18n";
 export default function UsersTab() {
@@ -28,6 +30,7 @@ export default function UsersTab() {
   const [deletingId, setDeletingId] = useState(null);
   const [cashboxUser, setCashboxUser] = useState(null);
   const [screensUser, setScreensUser] = useState(null);
+  const [permsUser, setPermsUser] = useState(null);
 
   const isAdmin = useSelector(selectIsAdmin);
 
@@ -187,6 +190,16 @@ export default function UsersTab() {
                         {isAdmin && (
                           <button
                             type="button"
+                            onClick={() => setPermsUser(u)}
+                            className="flex h-7 w-7 items-center justify-center rounded-md text-ink-400 transition-colors hover:bg-primary-50 hover:text-primary-600"
+                            title={t("صلاحيات إضافية")}
+                          >
+                            <KeyRound size={14} />
+                          </button>
+                        )}
+                        {isAdmin && (
+                          <button
+                            type="button"
                             onClick={() => setCashboxUser(u)}
                             className="flex h-7 w-7 items-center justify-center rounded-md text-ink-400 transition-colors hover:bg-primary-50 hover:text-primary-600"
                             title={t("صلاحيات الخزائن")}
@@ -240,6 +253,11 @@ export default function UsersTab() {
         user={editingUser}
       />
 
+      <UserPermissionsModal
+        isOpen={Boolean(permsUser)}
+        onClose={() => setPermsUser(null)}
+        user={permsUser}
+      />
       <UserScreensModal
         isOpen={Boolean(screensUser)}
         onClose={() => setScreensUser(null)}

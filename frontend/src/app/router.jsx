@@ -93,6 +93,8 @@ const StockAdjustmentDetailPage = lazy(
 const AiCenterPage = lazy(
   () => import("../features/aiCenter/pages/AiCenterPage"),
 );
+import PriceEditGate from "../features/invoicePriceChanges/components/PriceEditGate";
+import UnauthorizedPage from "../shared/components/UnauthorizedPage";
 const InvoicePriceChangesPage = lazy(
   () => import("../features/invoicePriceChanges/pages/InvoicePriceChangesPage"),
 );
@@ -367,8 +369,10 @@ export const router = createBrowserRouter([
         path: "sales/price-changes",
         element: (
           <LazyPage>
-            <Role roles={[ROLES.ADMIN]}>
-              <InvoicePriceChangesPage />
+            <Role roles={INVOICE_ROLES}>
+              <PriceEditGate fallback={<UnauthorizedPage />}>
+                <InvoicePriceChangesPage />
+              </PriceEditGate>
             </Role>
           </LazyPage>
         ),

@@ -52,7 +52,7 @@ public sealed class InvoicePriceChangeService(
     {
         var classified = await ClassifyAsync(
             request.Items, request.FromDate, request.ToDate, request.Currency,
-            request.InvoiceType, request.IncludePosted, cancellationToken);
+            request.InvoiceType, request.IncludePosted, request.PartnerId, cancellationToken);
         if (classified.IsFailure)
         {
             return Result<InvoicePriceChangePreviewResponse>.Failure(classified.Errors);
@@ -86,7 +86,7 @@ public sealed class InvoicePriceChangeService(
 
         var classified = await ClassifyAsync(
             request.Items, request.FromDate, request.ToDate, request.Currency,
-            request.InvoiceType, request.IncludePosted, cancellationToken);
+            request.InvoiceType, request.IncludePosted, request.PartnerId, cancellationToken);
         if (classified.IsFailure)
         {
             return Result<InvoicePriceChangeApplyResponse>.Failure(classified.Errors);
@@ -244,7 +244,8 @@ public sealed class InvoicePriceChangeService(
                 oldTotal = row.OldTotal,
                 newTotal = row.NewTotal,
                 from = request.FromDate,
-                to = request.ToDate
+                to = request.ToDate,
+                partnerId = request.PartnerId
             }),
             ClientIp = ip,
             IsPermanent = true
@@ -259,6 +260,7 @@ public sealed class InvoicePriceChangeService(
         CurrencyCode currency,
         InvoiceType? invoiceType,
         bool includePosted,
+        int? partnerId,
         CancellationToken cancellationToken)
     {
         if (items is null || items.Count == 0)
@@ -299,6 +301,10 @@ public sealed class InvoicePriceChangeService(
                 return Result<Classified>.Failure(ItemNotFound(id));
         }
 
+        if (partnerId is { } pid &&
+            !await dbContext.BusinessPartners.AsNoTracking().AnyAsync(p => p.Id == pid && p.CompanyId == companyId, cancellationToken))
+            return Result<Classified>.Failure(PartnerNotFound(pid));
+
         var query = dbContext.Invoices
             .AsNoTracking()
             .Include(i => i.Lines)
@@ -308,6 +314,8 @@ public sealed class InvoicePriceChangeService(
                         i.Lines.Any(l => l.ItemId != null && ids.Contains(l.ItemId.Value)));
         if (invoiceType is { } type)
             query = query.Where(i => i.InvoiceType == type);
+        if (partnerId is { } onlyPartner)
+            query = query.Where(i => i.BusinessPartnerId == onlyPartner);
         var invoices = await query
             .OrderBy(i => i.InvoiceDate).ThenBy(i => i.Id)
             .ToListAsync(cancellationToken);

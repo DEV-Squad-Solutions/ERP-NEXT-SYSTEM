@@ -8,6 +8,7 @@ public sealed record InvoicePriceChangeItem(int ItemId, decimal NewPrice);
 /// <summary>
 /// Bulk change of unit prices of one or more items on existing invoice lines inside a date
 /// period. Prices are in <see cref="Currency"/>; only invoices in that currency are touched.
+/// PartnerId (optional) limits the change to the invoices of one customer or supplier.
 /// </summary>
 public sealed record InvoicePriceChangePreviewRequest(
     IReadOnlyList<InvoicePriceChangeItem>? Items,
@@ -15,7 +16,8 @@ public sealed record InvoicePriceChangePreviewRequest(
     DateOnly ToDate,
     CurrencyCode Currency,
     InvoiceType? InvoiceType = null,
-    bool IncludePosted = false);
+    bool IncludePosted = false,
+    int? PartnerId = null);
 
 /// <summary>
 /// Same filters as the preview. ExpectedInvoiceCount must equal the number of invoices the
@@ -30,7 +32,8 @@ public sealed record InvoicePriceChangeApplyRequest(
     int ExpectedInvoiceCount,
     InvoiceType? InvoiceType = null,
     bool IncludePosted = false,
-    bool ConfirmIncludePosted = false);
+    bool ConfirmIncludePosted = false,
+    int? PartnerId = null);
 
 public enum InvoicePriceChangeSkipReason
 {
@@ -106,6 +109,12 @@ public static class InvoicePriceChangeErrors
 {
     public static Error Invalid(string description, string field) =>
         Error.Validation("InvoicePriceChange.Invalid", description, field);
+
+    public static Error PartnerNotFound(int partnerId) =>
+        Error.NotFound(
+            "InvoicePriceChange.PartnerNotFound",
+            $"العميل/المورد رقم {partnerId} غير موجود.",
+            "PartnerId");
 
     public static Error DuplicateItem(int itemId) =>
         Error.Validation(

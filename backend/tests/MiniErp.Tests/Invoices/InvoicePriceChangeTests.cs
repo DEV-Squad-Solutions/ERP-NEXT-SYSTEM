@@ -81,7 +81,7 @@ public sealed partial class InvoiceServiceTests
 
     private static InvoicePriceChangeApplyRequest PcApply(
         InvoicePriceChangePreviewRequest p, int expected, bool confirm = false) =>
-        new(p.Items, p.FromDate, p.ToDate, p.Currency, expected, p.InvoiceType, p.IncludePosted, confirm);
+        new(p.Items, p.FromDate, p.ToDate, p.Currency, expected, p.InvoiceType, p.IncludePosted, confirm, p.PartnerId);
 
     [Fact]
     public async Task PriceChange_PreviewChangesNothingAndDateBoundsAreInclusive()
@@ -107,6 +107,36 @@ public sealed partial class InvoiceServiceTests
         Assert.Equal(0, await db.Context.AuditLogs.CountAsync());
         Assert.DoesNotContain(before.Id, preview.Value.Invoices.Select(i => i.InvoiceId));
         Assert.DoesNotContain(after.Id, preview.Value.Invoices.Select(i => i.InvoiceId));
+    }
+
+    [Fact]
+    public async Task PriceChange_PartnerFilterTouchesOnlyThatPartnersInvoices_AndUnknownPartnerIsRejected()
+    {
+        await using var db = await InvoiceTestDatabase.CreateAsync();
+        var mine = await AddPurchaseAsync(db, PcFrom.AddDays(1), PaymentTerm.Credit, new InvoiceLineRequest(1, 1, 2m, 10m, null));
+        var other = await db.CreateService().AddAsync(CreateRequest(InvoiceType.Purchase, PaymentTerm.Credit,
+            [new InvoiceLineRequest(1, 1, 2m, 10m, null)], invoiceDate: PcFrom.AddDays(2)) with { BusinessPartnerId = 2 });
+        Assert.True(other.IsSuccess, other.IsFailure ? other.Error.Description : "");
+        var service = await CreatePriceChangeServiceAsync(db);
+
+        var all = await service.PreviewAsync(PcPreview());
+        Assert.Equal(2, all.Value.InvoicesEligible);
+
+        var request = PcPreview() with { PartnerId = 2 };
+        var preview = await service.PreviewAsync(request);
+        Assert.True(preview.IsSuccess);
+        Assert.Equal([other.Value.Id], preview.Value.Invoices.Select(i => i.InvoiceId).ToArray());
+
+        var applied = await service.ApplyAsync(PcApply(request, 1));
+        Assert.True(applied.IsSuccess, applied.IsFailure ? applied.Error.Description : "");
+        db.Context.ChangeTracker.Clear();
+        Assert.Equal(25m, (await db.Context.InvoiceLines.SingleAsync(l => l.InvoiceId == other.Value.Id)).Price);
+        Assert.Equal(10m, (await db.Context.InvoiceLines.SingleAsync(l => l.InvoiceId == mine.Id)).Price);
+        var audit = await db.Context.AuditLogs.SingleAsync(a => a.Action == "PriceChange");
+        Assert.Contains("\"partnerId\":2", audit.Details);
+
+        var missing = await service.PreviewAsync(PcPreview() with { PartnerId = 9999 });
+        Assert.True(missing.IsFailure);
     }
 
     [Fact]

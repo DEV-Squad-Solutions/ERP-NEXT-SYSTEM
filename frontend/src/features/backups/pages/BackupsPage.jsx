@@ -26,6 +26,7 @@ import {
   useRevealBackupKeyMutation,
   useLazyGetRestorePreviewQuery,
   useRestoreBackupMutation,
+  useDeleteBackupMutation,
   useUpdateBackupSettingsMutation,
 } from "../backupsApi";
 
@@ -160,6 +161,18 @@ function SettingsForm({ settings, driveReady }) {
           <select className={selectCls} value={form.frequency} onChange={set("frequency")}>
             {FREQ.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}
           </select>
+        </label>
+        <label className="block">
+          <span className={labelCls}>{t("طريقة النسخ")}</span>
+          <select className={selectCls} value={form.mode ?? "NativeSql"} onChange={set("mode")}>
+            <option value="NativeSql">{t("نسخة SQL أصلية")}</option>
+            <option value="Logical">{t("نسخة من داخل التطبيق")}</option>
+          </select>
+          <span className="mt-1 block text-[11px] leading-4 text-ink-500 dark:text-white/60">
+            {(form.mode ?? "NativeSql") === "Logical"
+              ? t("للاستضافات المحدودة: التطبيق يقرأ البيانات بنفسه ويحفظ ملفاً مشفراً على الخادم. الاستعادة الذاتية غير متاحة لهذا النوع بعد.")
+              : t("يستخدم أمر BACKUP الخاص بـ SQL Server (يحتاج استضافة تسمح به).")}
+          </span>
         </label>
         <div>
           <span className={labelCls}>{freq === 1 ? t("وقت أول نسخة في اليوم") : t("الوقت")} <span className="opacity-70">({t("24 ساعة")})</span></span>
@@ -442,6 +455,38 @@ function FoldersCard() {
   );
 }
 
+function DeleteModal({ backup, onClose }) {
+  const [del, { isLoading }] = useDeleteBackupMutation();
+  const [fail, setFail] = useState(null);
+  const run = async () => {
+    setFail(null);
+    try {
+      await del(backup.id).unwrap();
+      toast.success(t("تم حذف النسخة الاحتياطية"));
+      onClose();
+    } catch (e) {
+      setFail(errMsg(e));
+    }
+  };
+  return (
+    <Modal isOpen onClose={isLoading ? () => {} : onClose} title={t("حذف هذه النسخة")}>
+      <div className="space-y-3 text-[13px] text-ink-800 dark:text-white">
+        <div className="rounded-lg bg-red-500/10 p-3 text-red-700 dark:text-red-300">
+          {t("سيتم حذف ملف النسخة من الخادم ومن Google Drive وسجلها نهائياً. لا يمكن التراجع عن هذا الإجراء.")}
+        </div>
+        <div dir="ltr" className="rounded-lg bg-ink-400/5 p-2 text-[12px]">
+          {backup.fileName}<br />ID: {backup.id}<br />{fmt(backup.createdAtUtc)} - {size(backup.sizeBytes)} - {backup.databaseName}
+        </div>
+        {fail && <div className="rounded-lg bg-red-500/10 p-2 text-red-700 dark:text-red-300">{fail}</div>}
+        <div className="flex justify-end gap-2">
+          <button type="button" className={btnGhost} onClick={onClose} disabled={isLoading}>{t("إلغاء")}</button>
+          <Button variant="danger" onClick={run} loading={isLoading}>{t("تأكيد الحذف")}</Button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
 function RestoreModal({ backup, onClose }) {
   const [source, setSource] = useState(backup.localStatus === "Succeeded" ? 1 : 2);
   const [phrase, setPhrase] = useState("");
@@ -512,6 +557,7 @@ function BackupsContent() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(15);
   const [restoring, setRestoring] = useState(null);
+  const [deleting, setDeleting] = useState(null);
 
   const params = { ...filters, pageNumber: page, pageSize };
   Object.keys(params).forEach((k) => (params[k] === "" || params[k] == null) && delete params[k]);
@@ -601,7 +647,9 @@ function BackupsContent() {
             {items.map((r) => (
               <tr key={r.id} className="border-t border-ink-400/10 align-top" >
                 <td data-label={t("التاريخ")} className="whitespace-nowrap px-3 py-2"><Ltr>{fmt(r.createdAtUtc)}</Ltr></td>
-                <td data-label={t("النوع")} className="px-3 py-2">{t(TYPE_AR[r.type] ?? r.type)}</td>
+                <td data-label={t("النوع")} className="px-3 py-2">{t(TYPE_AR[r.type] ?? r.type)}
+                  <div className="text-[11px] font-normal text-ink-500 dark:text-white/50">{r.kind === "Logical" ? t("من التطبيق") : t("SQL")}</div>
+                </td>
                 <td data-label={t("التكرار")} className="px-3 py-2">{t(FREQ_NAME[r.frequency] ?? r.frequency)}</td>
                 <td data-label={t("الحجم")} className="whitespace-nowrap px-3 py-2"><Ltr>{size(r.sizeBytes)}</Ltr></td>
                 <td data-label={t("محلي")} className={`px-3 py-2 ${tone(r.localStatus)}`}>{st(r.localStatus)}</td>
@@ -613,10 +661,16 @@ function BackupsContent() {
                 </td>
                 <td data-label={t("بواسطة")} className="px-3 py-2">{r.createdBy === "system" ? t("النظام") : t("مستخدم")}</td>
                 <td data-wide className="px-3 py-2">
-                  <button type="button" className={`${btnGhost} w-full sm:w-auto`} disabled={!r.canRestore || !dash?.restoreEnabled || dash?.isRestoring} onClick={() => setRestoring(r)}
-                    title={!dash?.restoreEnabled ? t("الاستعادة غير مفعّلة على الخادم") : undefined}>
-                    {t("استعادة هذه النسخة")}
-                  </button>
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <button type="button" className={`${btnGhost} w-full sm:w-auto`} disabled={!r.canRestore || !dash?.restoreEnabled || dash?.isRestoring} onClick={() => setRestoring(r)}
+                      title={!dash?.restoreEnabled ? t("الاستعادة غير مفعّلة على الخادم") : undefined}>
+                      {t("استعادة هذه النسخة")}
+                    </button>
+                    <button type="button" className={`${btnGhost} w-full border-red-400/40 text-red-600 hover:bg-red-500/10 sm:w-auto dark:text-red-300`}
+                      disabled={r.overallStatus === "Running"} onClick={() => setDeleting(r)}>
+                      {t("حذف")}
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -629,6 +683,7 @@ function BackupsContent() {
       <Pagination page={page} pageSize={pageSize} totalCount={data?.totalCount ?? 0} onPageChange={setPage} onPageSizeChange={(s) => { setPageSize(s); setPage(1); }} />
 
       {restoring && <RestoreModal key={restoring.id} backup={restoring} onClose={() => setRestoring(null)} />}
+      {deleting && <DeleteModal key={deleting.id} backup={deleting} onClose={() => setDeleting(null)} />}
     </div>
   );
 }

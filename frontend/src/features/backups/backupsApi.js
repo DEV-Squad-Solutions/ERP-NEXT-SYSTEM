@@ -71,6 +71,10 @@ export const backupsApi = baseApi.injectEndpoints({
       query: ({ id, ...body }) => ({ url: `/Backups/${id}/restore`, method: "POST", body }),
       invalidatesTags: ["Backups"],
     }),
+    deleteBackup: builder.mutation({
+      query: (id) => ({ url: `/Backups/${id}`, method: "DELETE" }),
+      invalidatesTags: ["Backups"],
+    }),
   }),
 });
 
@@ -82,6 +86,7 @@ export const {
   useCreateBackupMutation,
   useLazyGetRestorePreviewQuery,
   useRestoreBackupMutation,
+  useDeleteBackupMutation,
   useGetGoogleStatusQuery,
   useSaveGoogleClientMutation,
   useConnectGoogleMutation,

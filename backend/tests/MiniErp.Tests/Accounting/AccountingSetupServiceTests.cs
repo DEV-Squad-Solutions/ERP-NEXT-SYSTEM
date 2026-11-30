@@ -1753,6 +1753,7 @@ public sealed class AccountingSetupServiceTests
                 PRAGMA foreign_keys = ON;
 
                 CREATE TABLE Companies (
+                    IsActive INTEGER NOT NULL DEFAULT 1,
                     Id INTEGER PRIMARY KEY,
                     Name TEXT NULL,
                     IsDeleted INTEGER NOT NULL DEFAULT 0

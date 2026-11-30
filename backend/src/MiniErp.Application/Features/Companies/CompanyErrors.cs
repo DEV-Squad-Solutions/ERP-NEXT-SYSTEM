@@ -42,6 +42,11 @@ public static class CompanyErrors
             "Companies.InvalidId",
             "يجب أن يكون رقم الشركة أكبر من صفر.");
 
+    public static Error LastActiveCompany() =>
+        Error.Validation(
+            "Companies.LastActiveCompany",
+            "لا يمكن إيقاف آخر شركة نشطة، لأن أحدًا لن يتمكن من تسجيل الدخول.");
+
     public static Error NotFound(int id) =>
         Error.NotFound(
             "Companies.NotFound",

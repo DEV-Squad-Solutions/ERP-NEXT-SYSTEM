@@ -147,6 +147,45 @@ public sealed class CompanyService(
         return Result<CompanyResponse>.Success(company.Adapt<CompanyResponse>());
     }
 
+    public async Task<Result<CompanyResponse>> SetActiveAsync(
+        int id,
+        bool isActive,
+        CancellationToken cancellationToken = default)
+    {
+        if (id <= 0)
+        {
+            return Result<CompanyResponse>.Failure(InvalidId());
+        }
+
+        var company = await dbContext.Companies.FirstOrDefaultAsync(
+            entity => entity.Id == id,
+            cancellationToken);
+        if (company is null)
+        {
+            return Result<CompanyResponse>.Failure(NotFound(id));
+        }
+
+        if (company.IsActive == isActive)
+        {
+            return await GetByIdAsync(id, cancellationToken);
+        }
+
+        if (!isActive)
+        {
+            var otherActive = await dbContext.Companies.AnyAsync(
+                entity => entity.Id != id && entity.IsActive,
+                cancellationToken);
+            if (!otherActive)
+            {
+                return Result<CompanyResponse>.Failure(LastActiveCompany());
+            }
+        }
+
+        company.IsActive = isActive;
+        await dbContext.SaveChangesAsync(cancellationToken);
+        return await GetByIdAsync(id, cancellationToken);
+    }
+
     public async Task<Result<CompanyResponse>> UpdateAsync(
         int id,
         CompanyUpdateRequest request,

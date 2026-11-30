@@ -123,7 +123,8 @@ public sealed class AuthenticationService(
             .AnyAsync(
                 userCompany =>
                     userCompany.UserId == user.Id &&
-                    userCompany.CompanyId == request.CompanyId,
+                    userCompany.CompanyId == request.CompanyId &&
+                    userCompany.Company.IsActive,
                 cancellationToken);
         if (!hasCompanyAccess)
         {
@@ -197,7 +198,8 @@ public sealed class AuthenticationService(
             .AnyAsync(
                 userCompany =>
                     userCompany.UserId == userId &&
-                    userCompany.CompanyId == request.CompanyId,
+                    userCompany.CompanyId == request.CompanyId &&
+                    userCompany.Company.IsActive,
                 cancellationToken);
         if (!hasCompanyAccess)
         {
@@ -651,7 +653,8 @@ public sealed class AuthenticationService(
         CancellationToken cancellationToken) =>
         dbContext.UserCompanies
             .AsNoTracking()
-            .Where(userCompany => userCompany.UserId == userId)
+            .Where(userCompany => userCompany.UserId == userId &&
+                userCompany.Company.IsActive)
             .OrderBy(userCompany => userCompany.Company.Name)
             .ThenBy(userCompany => userCompany.CompanyId)
             .Select(userCompany => new CompanyAccessResponse(

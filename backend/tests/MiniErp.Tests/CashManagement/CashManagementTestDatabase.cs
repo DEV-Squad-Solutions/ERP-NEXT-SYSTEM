@@ -390,6 +390,7 @@ internal sealed class CashManagementTestDatabase : IAsyncDisposable
         await context.Database.ExecuteSqlRawAsync(
             """
             CREATE TABLE Companies (
+                IsActive INTEGER NOT NULL DEFAULT 1,
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
                 Name TEXT NOT NULL,
                 Address TEXT NOT NULL,

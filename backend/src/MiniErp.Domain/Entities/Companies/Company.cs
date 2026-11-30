@@ -17,6 +17,9 @@ public sealed class Company : AuditableEntity
 
     public string ManagerName { get; set; } = string.Empty;
 
+    /// <summary>Inactive companies are hidden from login and cannot be selected.</summary>
+    public bool IsActive { get; set; } = true;
+
     public byte[] RowVersion { get; private set; } = [];
 
     public CompanySettings? Settings { get; set; }

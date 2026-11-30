@@ -13,4 +13,5 @@ public sealed record CompanyResponse(
     StockBalanceCheckMode StockBalanceCheckMode,
     CurrencyCode BaseCurrency,
     InvoiceNumberMode InvoiceNumberMode,
-    byte[] RowVersion);
+    byte[] RowVersion,
+    bool IsActive = true);

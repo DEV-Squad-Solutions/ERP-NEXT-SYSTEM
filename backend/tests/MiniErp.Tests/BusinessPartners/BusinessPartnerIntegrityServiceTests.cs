@@ -275,6 +275,7 @@ public sealed class BusinessPartnerIntegrityServiceTests
                 );
 
                 CREATE TABLE Companies (
+                    IsActive INTEGER NOT NULL DEFAULT 1,
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     Name TEXT NOT NULL,
                     Address TEXT NOT NULL,

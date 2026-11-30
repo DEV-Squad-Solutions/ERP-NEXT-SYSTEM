@@ -244,6 +244,7 @@ public sealed class InvoiceItemPricingServiceTests
             await context.Database.ExecuteSqlRawAsync(
                 """
                 CREATE TABLE Companies (
+                    IsActive INTEGER NOT NULL DEFAULT 1,
                     Id INTEGER PRIMARY KEY,
                     IsDeleted INTEGER NOT NULL
                 );

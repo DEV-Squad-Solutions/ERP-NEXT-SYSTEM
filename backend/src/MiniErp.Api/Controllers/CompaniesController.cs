@@ -110,6 +110,31 @@ public sealed class CompaniesController(ICompanyService companyService)
         return this.ToActionResult(result);
     }
 
+    [HttpPut("{id:int}/active")]
+    [ProducesResponseType<CompanyResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> SetActive(
+        int id,
+        SetCompanyActiveRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await companyService.SetActiveAsync(
+            id,
+            request.IsActive,
+            cancellationToken);
+        if (result.IsSuccess)
+        {
+            TryEnqueueRealtime<CompaniesRealtimeJob>(
+                "Updated",
+                id,
+                realtime => job => job.ExecuteAsync(realtime),
+                companyId: id);
+        }
+
+        return this.ToActionResult(result);
+    }
+
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]

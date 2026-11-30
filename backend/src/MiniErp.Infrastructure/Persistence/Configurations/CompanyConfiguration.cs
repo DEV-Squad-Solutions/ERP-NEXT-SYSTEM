@@ -22,6 +22,9 @@ public sealed class CompanyConfiguration : AuditableEntityConfiguration<Company>
 
         builder.HasIndex(company => company.Name);
 
+        builder.Property(company => company.IsActive)
+            .HasDefaultValue(true);
+
         builder.Property(company => company.Address)
             .HasMaxLength(500)
             .IsRequired();

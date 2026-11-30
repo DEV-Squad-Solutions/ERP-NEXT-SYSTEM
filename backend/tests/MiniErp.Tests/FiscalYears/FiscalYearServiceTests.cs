@@ -1391,6 +1391,7 @@ public sealed class FiscalYearServiceTests
                 PRAGMA foreign_keys = ON;
 
                 CREATE TABLE Companies (
+                    IsActive INTEGER NOT NULL DEFAULT 1,
                     Id INTEGER PRIMARY KEY,
                     Name TEXT NULL
                 );

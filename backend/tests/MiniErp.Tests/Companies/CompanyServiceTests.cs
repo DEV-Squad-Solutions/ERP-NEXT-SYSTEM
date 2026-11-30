@@ -58,6 +58,38 @@ public sealed class CompanyServiceTests
     }
 
     [Fact]
+    public async Task SetActive_DeactivatesAndReactivates_ButNeverTheLastActiveCompany()
+    {
+        await using var database = await CompanyTestDatabase.CreateAsync();
+        var service = database.CreateService(CurrentUserId);
+        var first = await service.AddAsync(new CompanyRequest("A", "addr", "CR-A", "TAX-A", "M"));
+        var second = await service.AddAsync(new CompanyRequest("B", "addr", "CR-B", "TAX-B", "M"));
+        Assert.True(first.Value.IsActive);
+
+        var off = await service.SetActiveAsync(first.Value.Id, false);
+        Assert.True(off.IsSuccess);
+        Assert.False(off.Value.IsActive);
+
+        foreach (var otherId in await database.Context.Companies
+                     .Where(c => c.Id != second.Value.Id)
+                     .Select(c => c.Id)
+                     .ToListAsync())
+        {
+            Assert.True((await service.SetActiveAsync(otherId, false)).IsSuccess);
+        }
+
+        var last = await service.SetActiveAsync(second.Value.Id, false);
+        Assert.True(last.IsFailure);
+        Assert.Equal("Companies.LastActiveCompany", last.Errors[0].Code);
+
+        var on = await service.SetActiveAsync(first.Value.Id, true);
+        Assert.True(on.Value.IsActive);
+
+        var missing = await service.SetActiveAsync(9999, false);
+        Assert.True(missing.IsFailure);
+    }
+
+    [Fact]
     public async Task Add_InitializesAccountingSetupForTheCreatedCompany()
     {
         await using var database = await CompanyTestDatabase.CreateAsync();
@@ -683,6 +715,7 @@ public sealed class CompanyServiceTests
             await context.Database.ExecuteSqlRawAsync(
                 """
                 CREATE TABLE Companies (
+                    IsActive INTEGER NOT NULL DEFAULT 1,
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     Name TEXT NOT NULL,
                     Address TEXT NOT NULL,

@@ -26,6 +26,11 @@ public interface ICompanyService
         CompanyUpdateRequest request,
         CancellationToken cancellationToken = default);
 
+    Task<Result<CompanyResponse>> SetActiveAsync(
+        int id,
+        bool isActive,
+        CancellationToken cancellationToken = default);
+
     Task<Result> DeleteAsync(
         int id,
         CancellationToken cancellationToken = default);

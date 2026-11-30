@@ -53,6 +53,9 @@ public sealed class GoogleDriveOptions
     /// <summary>Drive folder that receives the backups.</summary>
     public string? FolderId { get; set; }
     public string TokenEndpoint { get; set; } = "https://oauth2.googleapis.com/token";
+    public string AuthEndpoint { get; set; } = "https://accounts.google.com/o/oauth2/v2/auth";
+    /// <summary>Public https address of this API, e.g. https://example.runasp.net. Used for the Google redirect URI when the request host is not the public one.</summary>
+    public string? PublicBaseUrl { get; set; }
     public string ApiBase { get; set; } = "https://www.googleapis.com";
     public int RetryBaseDelayMs { get; set; } = 1000;
 }

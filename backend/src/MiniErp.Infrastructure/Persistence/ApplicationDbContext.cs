@@ -33,6 +33,7 @@ public sealed partial class ApplicationDbContext
     public DbSet<MiniErp.Domain.Entities.Backups.BackupRestoreOperation> BackupRestoreOperations => Set<MiniErp.Domain.Entities.Backups.BackupRestoreOperation>();
     public DbSet<MiniErp.Domain.Entities.Backups.BackupAuditEntry> BackupAuditEntries => Set<MiniErp.Domain.Entities.Backups.BackupAuditEntry>();
     public DbSet<MiniErp.Domain.Entities.Backups.StorageDestination> BackupStorageDestinations => Set<MiniErp.Domain.Entities.Backups.StorageDestination>();
+    public DbSet<MiniErp.Domain.Entities.Backups.BackupGoogleConnection> BackupGoogleConnections => Set<MiniErp.Domain.Entities.Backups.BackupGoogleConnection>();
     public DbSet<MiniErp.Domain.Entities.Backups.BackupCopy> BackupCopies => Set<MiniErp.Domain.Entities.Backups.BackupCopy>();
     public DbSet<MiniErp.Domain.Entities.Ai.AiQuestionLog> AiQuestionLogs => Set<MiniErp.Domain.Entities.Ai.AiQuestionLog>();
 

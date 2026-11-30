@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.DataProtection;
 using MiniErp.Api.Extensions;
 using System.Text.Json.Serialization;
 using FluentValidation;
@@ -194,6 +195,10 @@ builder.Services.Scan(scan => scan
     .WithScopedLifetime());
 builder.Services.AddSwaggerDocumentation(builder.Configuration);
 
+// Keys that protect saved secrets (Google Drive tokens). Kept in a folder inside the app so they survive restarts and redeploys.
+builder.Services.AddDataProtection()
+    .SetApplicationName("MiniErp")
+    .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys")));
 builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddAuthorization();

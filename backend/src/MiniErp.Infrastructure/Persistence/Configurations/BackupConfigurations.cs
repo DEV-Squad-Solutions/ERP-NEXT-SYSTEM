@@ -94,3 +94,20 @@ public sealed class BackupCopyConfiguration : IEntityTypeConfiguration<BackupCop
         b.HasIndex(x => new { x.BackupId, x.StorageDestinationId }).IsUnique();
     }
 }
+
+public sealed class BackupGoogleConnectionConfiguration : IEntityTypeConfiguration<BackupGoogleConnection>
+{
+    public void Configure(EntityTypeBuilder<BackupGoogleConnection> b)
+    {
+        b.ToTable("BackupGoogleConnections");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.ClientId).HasMaxLength(300);
+        b.Property(x => x.ProtectedClientSecret).HasMaxLength(2000);
+        b.Property(x => x.ProtectedRefreshToken).HasMaxLength(4000);
+        b.Property(x => x.FolderId).HasMaxLength(200);
+        b.Property(x => x.AccountEmail).HasMaxLength(320);
+        b.Property(x => x.PendingState).HasMaxLength(100);
+        b.Property(x => x.PendingReturnUrl).HasMaxLength(1000);
+    }
+}

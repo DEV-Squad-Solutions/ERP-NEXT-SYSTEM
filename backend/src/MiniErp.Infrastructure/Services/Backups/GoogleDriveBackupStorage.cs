@@ -15,14 +15,28 @@ namespace MiniErp.Infrastructure.Services.Backups;
 /// server configuration and are never logged. Scope needed: https://www.googleapis.com/auth/drive.file.
 /// Not exercised against the real Google service in the development sandbox (tested with a fake HTTP server).
 /// </summary>
-public sealed class GoogleDriveBackupStorage(HttpClient http, IOptions<BackupOptions> options, ILogger<GoogleDriveBackupStorage> logger) : IBackupCloudStorage
+public sealed class GoogleDriveBackupStorage(HttpClient http, IOptions<BackupOptions> options, ILogger<GoogleDriveBackupStorage> logger, IGoogleDriveCredentialProvider? saved = null) : IBackupCloudStorage
 {
     private readonly BackupOptions _o = options.Value;
     private string? _token;
     private DateTime _tokenExpiresUtc = DateTime.MinValue;
     private readonly SemaphoreSlim _tokenLock = new(1, 1);
 
-    private GoogleDriveOptions D => _o.GoogleDrive;
+    /// <summary>Server configuration, overridden by the connection made from the app when there is one.</summary>
+    private GoogleDriveOptions D
+    {
+        get
+        {
+            var c = saved?.Get();
+            if (c is null) return _o.GoogleDrive;
+            var g = _o.GoogleDrive;
+            return new GoogleDriveOptions
+            {
+                ClientId = c.ClientId, ClientSecret = c.ClientSecret, RefreshToken = c.RefreshToken, FolderId = c.FolderId,
+                TokenEndpoint = g.TokenEndpoint, ApiBase = g.ApiBase, RetryBaseDelayMs = g.RetryBaseDelayMs,
+            };
+        }
+    }
 
     public bool IsConfigured =>
         !string.IsNullOrWhiteSpace(D.ClientId) && !string.IsNullOrWhiteSpace(D.ClientSecret) &&

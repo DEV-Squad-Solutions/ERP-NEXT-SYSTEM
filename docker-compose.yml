@@ -1,8 +1,8 @@
 # للتجربة والتطوير فقط (بيبني من الكود). التشغيل الفعلي على السيرفر: فولدر deploy/ (install-or-update.bat).
-# ERP: SQL Server + API + web (nginx). Not yet run by the author in Docker.
-# Usage: copy .env.example to .env, fill the two values, then:
-#   docker compose up --build
+# ERP local: SQL Server + API + web (nginx). Written but not run by the author (no Docker in the sandbox).
+# Usage: copy .env.example to .env, fill the values, then:  docker compose up --build -d
 # Web: http://localhost:8080   API (direct): http://localhost:8081
+# Guide: docs/LOCAL-DOCKER-AR.md. Never run: docker compose down -v (deletes the database).
 services:
   db:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -12,11 +12,19 @@ services:
       MSSQL_SA_PASSWORD: ${SQL_SA_PASSWORD:?set SQL_SA_PASSWORD in .env}
     volumes:
       - erp-db:/var/opt/mssql
+      - erp-backups:/backups
     healthcheck:
       test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 20
+
+  # one-shot: lets the SQL Server user (non-root) write into the shared backups volume
+  backups-init:
+    image: busybox:1.36
+    command: ["sh", "-c", "mkdir -p /backups/staging /backups/local && chmod -R 777 /backups"]
+    volumes:
+      - erp-backups:/backups
 
   api:
     build:
@@ -27,19 +35,42 @@ services:
       Jwt__SigningKey: ${JWT_SIGNING_KEY:?set JWT_SIGNING_KEY in .env (32+ random chars)}
       Database__ApplyMigrationsOnStartup: "true"
       Seed__Enabled: "false"
+      # Native SQL BACKUP: SQL Server and the API see the same folder (shared volume)
+      Backup__SqlStagingDirectory: /backups/staging
+      Backup__ApiStagingDirectory: /backups/staging
+      Backup__LocalRoot: /backups/local
+      Backup__EncryptionKeyBase64: ${BACKUP_ENCRYPTION_KEY_BASE64:-}
+      Backup__RestoreEnabled: ${BACKUP_RESTORE_ENABLED:-false}
     depends_on:
       db:
         condition: service_healthy
+      backups-init:
+        condition: service_completed_successfully
+    volumes:
+      - erp-backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
     ports:
-      - "8081:8080"
+      - "${ERP_API_PORT:-8081}:8080"
 
   web:
     build:
       context: ./frontend
     depends_on:
-      - api
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
     ports:
-      - "8080:80"
+      - "${ERP_WEB_PORT:-8080}:80"
 
 volumes:
   erp-db:
+  erp-backups:

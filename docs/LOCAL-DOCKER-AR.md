@@ -36,7 +36,7 @@
 6. افتح المتصفح: **http://localhost:8080**
 7. أول مرة (مفيش مستخدم Admin): النظام بيطلب كود إعداد أولي. هاته من اللوج:
    ```
-   docker compose logs api | findstr /i "SetupToken"
+   docker compose logs api | findstr /i "Setup"
    ```
    واستخدمه في شاشة الإعداد الأولي لعمل الشركة والـ Admin.
 
@@ -54,7 +54,7 @@
 - الواجهة: 8080. الـ API مباشرة: 8081 (`http://localhost:8081/health/live`). تقدر تغيرهم من `.env` (`ERP_WEB_PORT` و `ERP_API_PORT`).
 
 ## الداتا والنسخ الاحتياطي
-- قاعدة البيانات في volume اسمه `erp_erp-db`، والنسخ الاحتياطية في volume اسمه `erp_erp-backups` (فولدر `/backups` جوه الحاويات). الاتنين بيفضلوا بعد إيقاف الحاويات.
+- قاعدة البيانات في volume اسمه `<اسم-الفولدر>_erp-db` (شوفه بـ `docker volume ls`)، والنسخ الاحتياطية في volume اسمه `<اسم-الفولدر>_erp-backups` (فولدر `/backups` جوه الحاويات). الاتنين بيفضلوا بعد إيقاف الحاويات.
 - مع SQL Server حقيقي في Docker، **النسخ الاحتياطي الأصلي (Native BACKUP) المفروض يشتغل** عكس الاستضافة المجانية. SQL Server والـ API بيشوفوا نفس الفولدر `/backups/staging` عن طريق volume مشترك.
 - الاستعادة (Restore) **مقفولة** افتراضيًا. للتجربة على جهازك بس: حط `BACKUP_RESTORE_ENABLED=true` في `.env` وشغّل `docker compose up -d`. مترجعهاش `true` على أي سيرفر فيه داتا حقيقية.
 - لنسخ ملف احتياطي لجهازك: `docker compose cp api:/backups/local ./backups-copy`
@@ -63,7 +63,7 @@
 | المشكلة | الحل |
 |---|---|
 | `SQL_SA_PASSWORD missing` | ملف `.env` ناقص، املا القيم |
-| `db` مش بيبقى healthy | الباسورد ضعيف (SQL Server بيرفضه). غيّره وامسح الـ volume الجديد الفاضي فقط: `docker compose down` ثم `docker volume rm erp_erp-db` (ينفع **بس لو لسه مفيش داتا**) |
+| `db` مش بيبقى healthy | الباسورد ضعيف (SQL Server بيرفضه). غيّره وامسح الـ volume الجديد الفاضي فقط: `docker compose down` ثم `docker volume ls` وامسح اللي اسمه ينتهي بـ `_erp-db` بـ `docker volume rm <الاسم>` (ينفع **بس لو لسه مفيش داتا**) |
 | الصفحة بيضا | استنى لحد ما `api` يبقى healthy، واعمل ريفريش قوي Ctrl+F5 |
 | بورت مشغول | غيّر `ERP_WEB_PORT` في `.env` |
 

@@ -18,3 +18,4 @@ desktop/node_modules/
 desktop/dist/
 # build artifacts
 backend/src/MiniErp.Api/tmp/
+backend/src/MiniErp.Api/App_Data/keys/

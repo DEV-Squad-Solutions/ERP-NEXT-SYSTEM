@@ -35,6 +35,8 @@ services:
       Jwt__SigningKey: ${JWT_SIGNING_KEY:?set JWT_SIGNING_KEY in .env (32+ random chars)}
       Database__ApplyMigrationsOnStartup: "true"
       Seed__Enabled: "false"
+      # Fixed first-run setup token (empty = a random one is generated per API start and logged)
+      Setup__Token: ${SETUP_TOKEN:-}
       # Native SQL BACKUP: SQL Server and the API see the same folder (shared volume)
       Backup__SqlStagingDirectory: /backups/staging
       Backup__ApiStagingDirectory: /backups/staging

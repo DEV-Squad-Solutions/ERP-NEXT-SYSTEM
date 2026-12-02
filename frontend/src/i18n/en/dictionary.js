@@ -1087,6 +1087,8 @@ export default {
  "متسعّرة": "Priced",
  "غير مسعّرة": "Not priced",
  "مسعّرة جزئيا": "Partly priced",
+ "هذه نسخة من داخل التطبيق: للأرشيف والاسترجاع اليدوي ولا تُستعاد من التطبيق.": "App-level backup: for archive and manual recovery, it cannot be restored from the app.",
+ "لا يمكن استعادة هذه النسخة (فاشلة أو لم يتم التحقق منها).": "This backup cannot be restored (failed or not verified).",
  "تم حذف الفاتورة": "Invoice deleted",
  "الدفع": "Payment",
  "حالة الدفع": "Payment status",

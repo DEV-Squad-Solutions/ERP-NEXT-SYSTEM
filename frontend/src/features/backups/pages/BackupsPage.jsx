@@ -665,7 +665,7 @@ function BackupsContent() {
                 <td data-wide className="px-3 py-2">
                   <div className="flex flex-col gap-2 sm:flex-row">
                     <button type="button" className={`${btnGhost} w-full sm:w-auto`} disabled={!r.canRestore || !dash?.restoreEnabled || dash?.isRestoring} onClick={() => setRestoring(r)}
-                      title={!dash?.restoreEnabled ? t("الاستعادة غير مفعّلة على الخادم") : undefined}>
+                      title={restoreBlockedReason(r, dash)}>
                       {t("استعادة هذه النسخة")}
                     </button>
                     <button type="button" className={`${btnGhost} w-full border-red-400/40 text-red-600 hover:bg-red-500/10 sm:w-auto dark:text-red-300`}
@@ -702,6 +702,13 @@ function LastFailure({ item }) {
       {item.errorDetails && <div className="mt-1 break-words text-[0.6875rem] text-ink-500 dark:text-white/60" dir="ltr">{item.errorDetails}</div>}
     </div>
   );
+}
+
+function restoreBlockedReason(r, dash) {
+  if (r.kind === "Logical") return t("هذه نسخة من داخل التطبيق: للأرشيف والاسترجاع اليدوي ولا تُستعاد من التطبيق.");
+  if (!r.canRestore) return t("لا يمكن استعادة هذه النسخة (فاشلة أو لم يتم التحقق منها).");
+  if (!dash?.restoreEnabled) return t("الاستعادة غير مفعّلة على الخادم");
+  return undefined;
 }
 
 export default function BackupsPage() {

@@ -124,7 +124,7 @@ def to_tsql(path, out):
             pending.append(f"ALTER TABLE {cur} NOCHECK CONSTRAINT ALL;")
             w.write(f"-- {cur}\nIF OBJECTPROPERTY(OBJECT_ID('{cur}'),'TableHasIdentity')=1 SET IDENTITY_INSERT {cur} ON;\n")
         elif r["kind"] == "row":
-            w.write(f"INSERT INTO {cur} ({cols}) VALUES (" + ", ".join(tsql_lit(x) for x in r["v"]) + ");\n")
+            w.write(f"INSERT INTO {cur} ({cols}) VALUES (" + ", ".join(tsql_lit(r["v"][i]) for i in keep) + ");\n")
     close()
     for t in tables:
         w.write(f"ALTER TABLE {t} WITH CHECK CHECK CONSTRAINT ALL;\n")

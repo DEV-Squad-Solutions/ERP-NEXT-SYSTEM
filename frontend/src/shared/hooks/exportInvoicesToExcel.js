@@ -1,6 +1,7 @@
 import * as XLSX from "xlsx";
 
 import { t } from "../../i18n";
+import { isNativeApp, saveBlob } from "../../lib/native";
 const typeLabels = {
   Sales: t("بيع"),
   Purchase: t("شراء"),
@@ -66,5 +67,12 @@ export function exportInvoicesToExcel(invoices, fileName = t("فواتير")) {
   workbook.Workbook = { Views: [{ RTL: true }] };
 
   const today = new Date().toISOString().split("T")[0];
-  XLSX.writeFile(workbook, `${fileName}-${today}.xlsx`);
+  const name = `${fileName}-${today}.xlsx`;
+  if (isNativeApp()) {
+    // The Android WebView cannot do the browser download that writeFile triggers.
+    const bytes = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
+    void saveBlob(name, new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+    return;
+  }
+  XLSX.writeFile(workbook, name);
 }

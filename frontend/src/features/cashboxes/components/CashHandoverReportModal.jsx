@@ -1,5 +1,6 @@
 // CashHandoverReportModal.jsx
 
+import { printPage } from "../../../lib/native";
 import { useState } from "react";
 import { Printer, AlertTriangle, Wallet, X } from "lucide-react";
 import { useGetCashHandoverReportQuery } from "../cashVouchersApi";
@@ -104,7 +105,7 @@ export default function CashHandoverReportModal({
     title: t("تقرير تسليم العهدة - {0}", { 0: cashboxName || "الخزنة" }),
   });
   const handlePrint = () => {
-    window.print();
+    printPage();
   };
 
   return (

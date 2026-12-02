@@ -2,6 +2,7 @@ import { Printer } from "lucide-react";
 
 import Button from "./Button";
 import { t } from "../../../i18n";
+import { printPage } from "../../../lib/native";
 
 /**
  * Toolbar button that prints the current screen only (sidebar, top bar and other chrome are hidden by
@@ -11,7 +12,7 @@ export default function PrintButton({ className = "" }) {
   return (
     <Button
       variant="outline"
-      onClick={() => window.print()}
+      onClick={() => printPage()}
       title={t("طباعة الصفحة")}
       aria-label={t("طباعة الصفحة")}
       className={`print:hidden ${className}`}

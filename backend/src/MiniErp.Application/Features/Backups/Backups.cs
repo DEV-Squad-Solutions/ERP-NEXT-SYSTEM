@@ -56,7 +56,8 @@ public sealed record BackupHistoryItem(
     BackupOverallStatus OverallStatus,
     string? ErrorDetails,
     string CreatedBy,
-    bool CanRestore);
+    bool CanRestore,
+    string? FailureHint = null);
 
 public sealed class BackupHistoryFilter
 {
@@ -172,6 +173,10 @@ public interface IDatabaseBackupEngine
     Task TestRestoreAsync(string sourceDatabaseName, string plainFilePath, CancellationToken ct);
     /// <summary>Basic health check after a restore (database online, key tables readable).</summary>
     Task<(bool Ok, string Detail)> HealthCheckAsync(string databaseName, CancellationToken ct);
+    /// <summary>Engine that actually produced the last backup when it differs from the configured one (automatic fallback). Null otherwise.</summary>
+    BackupMode? FallbackMode => null;
+    /// <summary>Why the configured engine was abandoned (the raw error), set together with <see cref="FallbackMode"/>.</summary>
+    string? FallbackReason => null;
 }
 
 public sealed record CloudUploadResult(string FileId, long SizeBytes, string? Md5);

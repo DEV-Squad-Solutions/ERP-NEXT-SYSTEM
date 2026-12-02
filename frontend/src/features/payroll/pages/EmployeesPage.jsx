@@ -238,7 +238,7 @@ export default function EmployeesPage() {
         )}
 
         {activeFiltersCount > 0 && (
-          <p className="text-[11px] text-ink-400 mt-2">
+          <p className="text-[0.6875rem] text-ink-400 mt-2">
             {activeFiltersCount} {t("فلتر مفعّل")}
           </p>
         )}
@@ -301,7 +301,7 @@ export default function EmployeesPage() {
           >
             <table className="cards-on-phone w-full text-start border-collapse min-w-[1100px]">
               <thead>
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+                <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
                   <th className="p-2.5 font-medium border-e border-ink-400/5">
                     {t("رقم الموظف")}
                   </th>
@@ -336,7 +336,7 @@ export default function EmployeesPage() {
                     className="border-b border-ink-400/5 last:border-0 hover:bg-primary-50/30 transition-colors animate-fadeUp"
                     style={{ animationDelay: `${Math.min(idx, 12) * 25}ms` }}
                   >
-                    <td className="p-2.5 num text-ink-600 text-[13px] border-e border-ink-400/5">
+                    <td className="p-2.5 num text-ink-600 text-[0.8125rem] border-e border-ink-400/5">
                       {emp.code}
                     </td>
                     <td className="p-2.5 border-e border-ink-400/5">
@@ -353,7 +353,7 @@ export default function EmployeesPage() {
                       {emp.jobTitle}
                     </td>
                     <td className="p-2.5 border-e border-ink-400/5">
-                      <div className="flex flex-col gap-0.5 text-[11px] text-ink-400">
+                      <div className="flex flex-col gap-0.5 text-[0.6875rem] text-ink-400">
                         {emp.phoneNumber && (
                           <span className="flex items-center gap-1 num">
                             <Phone size={11} />
@@ -372,7 +372,7 @@ export default function EmployeesPage() {
                             : t("داخل الشركة")}
                         </span>
                         {emp.placeName && (
-                          <span className="flex items-center gap-1 text-[11px] text-ink-400">
+                          <span className="flex items-center gap-1 text-[0.6875rem] text-ink-400">
                             <MapPin size={11} />
                             {emp.placeName}
                           </span>
@@ -386,13 +386,13 @@ export default function EmployeesPage() {
                         </span>
                         {emp.employeeType === "Monthly" &&
                           emp.requiredWorkingDaysPerMonth > 0 && (
-                            <span className="text-[11px] text-ink-400 num">
+                            <span className="text-[0.6875rem] text-ink-400 num">
                               {emp.requiredWorkingDaysPerMonth} {t("يوم/شهر")}
                             </span>
                           )}
                       </div>
                     </td>
-                    <td className="p-2.5 num text-ink-900 text-[13px] border-e border-ink-400/5">
+                    <td className="p-2.5 num text-ink-900 text-[0.8125rem] border-e border-ink-400/5">
                       {fmtMoney(emp.salary)}
                     </td>
                     <td className="p-2.5 border-e border-ink-400/5">

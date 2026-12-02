@@ -244,7 +244,7 @@ export default function ItemsCategoriesPage() {
                     </td>
                     <td className="p-2.5">
                       <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.6875rem] font-medium ${
                           cat.isActive
                             ? "text-positive bg-positive/10"
                             : "text-ink-400 bg-ink-400/10"

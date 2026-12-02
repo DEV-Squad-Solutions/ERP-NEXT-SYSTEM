@@ -407,12 +407,12 @@ export default function FinancialPositionPage({ companyName = "" }) {
                                       {row.accountName || "—"}
                                     </span>
                                     {row.accountCode && (
-                                      <span className="me-2 text-[11px] text-ink-400">
+                                      <span className="me-2 text-[0.6875rem] text-ink-400">
                                         {row.accountCode}
                                       </span>
                                     )}
                                     {row.financialStatementLineName && (
-                                      <span className="block text-[11px] text-ink-400">
+                                      <span className="block text-[0.6875rem] text-ink-400">
                                         {row.financialStatementLineName}
                                       </span>
                                     )}
@@ -423,7 +423,7 @@ export default function FinancialPositionPage({ companyName = "" }) {
                                       {row.financialStatementLineName || "—"}
                                     </span>
                                     {row.financialStatementLineCode && (
-                                      <span className="me-2 text-[11px] text-ink-400">
+                                      <span className="me-2 text-[0.6875rem] text-ink-400">
                                         {row.financialStatementLineCode}
                                       </span>
                                     )}
@@ -543,7 +543,7 @@ export default function FinancialPositionPage({ companyName = "" }) {
                               {row.accountName || "—"}
                             </span>
                             {row.accountCode && (
-                              <span className="text-[11px] text-ink-400">
+                              <span className="text-[0.6875rem] text-ink-400">
                                 {row.accountCode}
                               </span>
                             )}

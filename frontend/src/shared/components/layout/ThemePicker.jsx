@@ -10,7 +10,10 @@ import {
 
 import {
   COLOR_THEMES,
+  FONT_SCALES,
   applyColorTheme,
+  applyFontScale,
+  getFontScale,
   applyMode,
   getColorTheme,
   getMode,
@@ -21,6 +24,7 @@ export default function ThemePicker() {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState(getMode);
   const [color, setColor] = useState(getColorTheme);
+  const [fontScale, setFontScale] = useState(getFontScale);
   const ref = useRef(null);
   const isAdmin = useSelector(selectIsAdmin);
   const { data: server } = useGetThemeQuery();
@@ -40,6 +44,9 @@ export default function ThemePicker() {
     setMode(nextMode);
     setColor(nextColor);
   }, [server]);
+
+  // Re-apply this user's saved size (the user may have changed since the page loaded).
+  useEffect(() => { applyFontScale(getFontScale(), false); setFontScale(getFontScale()); }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -99,6 +106,30 @@ export default function ThemePicker() {
             >
               <Moon size={14} /> {t("داكن")}
             </button>
+          </div>
+
+          <div className="mb-3">
+            <p className="mb-1.5 text-xs font-semibold text-ink-500 dark:text-slate-300">{t("حجم الخط")}</p>
+            <div className="grid grid-cols-5 gap-1" role="radiogroup" aria-label={t("حجم الخط")}>
+              {FONT_SCALES.map((f, i) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={fontScale === f.id}
+                  title={f.label}
+                  onClick={() => { applyFontScale(f.id); setFontScale(f.id); }}
+                  className={`flex h-8 items-center justify-center rounded-lg border font-bold transition ${
+                    fontScale === f.id
+                      ? "border-primary-500 bg-primary-50 text-primary-500 dark:bg-white/10 dark:text-white"
+                      : "border-ink-100 text-ink-400 dark:border-white/10 dark:text-slate-300"
+                  }`}
+                  style={{ fontSize: `${0.7 + i * 0.12}rem` }}
+                >
+                  {t("أ")}
+                </button>
+              ))}
+            </div>
           </div>
 
           <ul className="space-y-1">

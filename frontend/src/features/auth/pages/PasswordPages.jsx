@@ -43,12 +43,12 @@ function Shell({ title, subtitle, children }) {
           </div>
           <h1 className="font-display text-lg font-bold text-ink-800">{title}</h1>
           {subtitle && (
-            <p className="mt-1.5 text-[11px] leading-5 text-ink-400">{subtitle}</p>
+            <p className="mt-1.5 text-[0.6875rem] leading-5 text-ink-400">{subtitle}</p>
           )}
         </div>
         {children}
         <div className="mt-4 text-center">
-          <Link to="/" className="text-[11px] font-medium text-primary-500 hover:text-primary-600">
+          <Link to="/" className="text-[0.6875rem] font-medium text-primary-500 hover:text-primary-600">
             {t("الرجوع لتسجيل الدخول")}
           </Link>
         </div>
@@ -61,7 +61,7 @@ function Shell({ title, subtitle, children }) {
 function ErrorBox({ error }) {
   if (!error) return null;
   return (
-    <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-red-100 bg-red-50 px-3 py-2.5 text-[11px] leading-5 text-red-600">
+    <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-red-100 bg-red-50 px-3 py-2.5 text-[0.6875rem] leading-5 text-red-600">
       <AlertCircle size={15} className="mt-0.5 shrink-0" />
       <span>{errText(error)}</span>
     </div>
@@ -86,7 +86,7 @@ export function ForgotPasswordPage() {
       subtitle={t("أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين")}
     >
       {sent ? (
-        <div className="flex items-start gap-2.5 rounded-xl bg-primary-500/10 p-3 text-[12px] leading-5 text-ink-700">
+        <div className="flex items-start gap-2.5 rounded-xl bg-primary-500/10 p-3 text-[0.75rem] leading-5 text-ink-700">
           <MailCheck size={18} className="mt-0.5 shrink-0 text-primary-500" />
           <span>
             {t("لو البريد مسجل عندنا هتوصلك رسالة فيها رابط إعادة التعيين خلال دقائق. راجع الـ Spam كمان.")}
@@ -95,7 +95,7 @@ export function ForgotPasswordPage() {
       ) : (
         <form onSubmit={submit} className="space-y-3.5">
           <div>
-            <label htmlFor="fp-email" className="mb-1.5 block text-[11px] font-semibold text-ink-600">
+            <label htmlFor="fp-email" className="mb-1.5 block text-[0.6875rem] font-semibold text-ink-600">
               {t("البريد الإلكتروني")}
             </label>
             <input
@@ -151,11 +151,11 @@ export function ResetPasswordPage() {
   if (!email || !token) {
     return (
       <Shell title={t("كلمة مرور جديدة")}>
-        <p className="text-center text-[12px] text-red-600">
+        <p className="text-center text-[0.75rem] text-red-600">
           {t("الرابط غير صالح أو منتهي. اطلب رابطاً جديداً.")}
         </p>
         <div className="mt-3 text-center">
-          <Link to="/forgot-password" className="text-[11px] font-medium text-primary-500">
+          <Link to="/forgot-password" className="text-[0.6875rem] font-medium text-primary-500">
             {t("نسيت كلمة المرور؟")}
           </Link>
         </div>
@@ -172,7 +172,7 @@ export function ResetPasswordPage() {
         <input type="password" dir="ltr" autoComplete="new-password" value={pw2}
           onChange={(e) => setPw2(e.target.value)} placeholder={t("تأكيد كلمة المرور")}
           aria-label={t("تأكيد كلمة المرور")} disabled={isLoading} className={inputCls} />
-        {local && <p role="alert" className="text-[11px] text-red-600">{local}</p>}
+        {local && <p role="alert" className="text-[0.6875rem] text-red-600">{local}</p>}
         <ErrorBox error={error} />
         <button type="submit" disabled={isLoading || !pw || !pw2} className={btnCls}>
           {isLoading ? <Loader2 size={17} className="animate-spin" /> : t("حفظ كلمة المرور")}
@@ -202,7 +202,7 @@ export function RegisterRequestPage() {
   return (
     <Shell title={t("طلب حساب جديد")} subtitle={t("سيراجع المسؤول طلبك ويحدد الشركة والصلاحية قبل تفعيل الحساب")}>
       {done ? (
-        <div className="flex items-start gap-2.5 rounded-xl bg-primary-500/10 p-3 text-[12px] leading-5 text-ink-700">
+        <div className="flex items-start gap-2.5 rounded-xl bg-primary-500/10 p-3 text-[0.75rem] leading-5 text-ink-700">
           <MailCheck size={18} className="mt-0.5 shrink-0 text-primary-500" />
           <span>{t("تم إرسال الطلب. هيتواصل معاك المسؤول بعد المراجعة.")}</span>
         </div>
@@ -218,7 +218,7 @@ export function RegisterRequestPage() {
           <input className={inputCls} dir="ltr" type="password" autoComplete="new-password" placeholder={t("كلمة مرور جديدة")} aria-label={t("كلمة مرور جديدة")} value={f.password} onChange={set("password")} disabled={isLoading} />
           <input className={inputCls} dir="ltr" type="password" autoComplete="new-password" placeholder={t("تأكيد كلمة المرور")} aria-label={t("تأكيد كلمة المرور")} value={pw2} onChange={(e) => setPw2(e.target.value)} disabled={isLoading} />
           <input className={inputCls} placeholder={t("ملاحظة للمسؤول (اختياري)")} aria-label={t("ملاحظة للمسؤول (اختياري)")} value={f.note} onChange={set("note")} maxLength={500} disabled={isLoading} />
-          {local && <p role="alert" className="text-[11px] text-red-600">{local}</p>}
+          {local && <p role="alert" className="text-[0.6875rem] text-red-600">{local}</p>}
           <ErrorBox error={error} />
           <button type="submit" disabled={isLoading || !f.firstName || !f.lastName || !f.userName || !f.email || !f.password} className={btnCls}>
             {isLoading ? <Loader2 size={17} className="animate-spin" /> : t("إرسال الطلب")}

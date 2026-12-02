@@ -192,7 +192,7 @@ export default function StoreTransfersTab({ storeId }) {
                               </p>
 
                               {transfer.sourceStoreId && (
-                                <p className="text-[11px] text-ink-400">
+                                <p className="text-[0.6875rem] text-ink-400">
                                   {t("مخزن #")}{transfer.sourceStoreId}
                                 </p>
                               )}
@@ -212,7 +212,7 @@ export default function StoreTransfersTab({ storeId }) {
                               </p>
 
                               {transfer.destinationStoreId && (
-                                <p className="text-[11px] text-ink-400">
+                                <p className="text-[0.6875rem] text-ink-400">
                                   {t("مخزن #")}{transfer.destinationStoreId}
                                 </p>
                               )}

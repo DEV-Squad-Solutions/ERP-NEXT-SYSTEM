@@ -475,7 +475,7 @@ export default function CashboxDetailPage() {
           <div className="flex flex-wrap items-center gap-3">
             {cashbox && (
               <div className="rounded-xl border border-ink-400/10 bg-ink-900/[0.02] px-3.5 py-2">
-                <p className="flex items-center gap-1 text-[11px] text-ink-400">
+                <p className="flex items-center gap-1 text-[0.6875rem] text-ink-400">
                   <Wallet size={12} className="shrink-0" />
                   {t("الرصيد الحالي")}
                 </p>
@@ -488,7 +488,7 @@ export default function CashboxDetailPage() {
                 </p>
 
                 {isForeignCashbox && (
-                  <p className="num mt-0.5 flex items-center gap-1 text-[11px] text-ink-400">
+                  <p className="num mt-0.5 flex items-center gap-1 text-[0.6875rem] text-ink-400">
                     <ArrowLeftRight size={11} className="shrink-0" />≈
                     {fmt(
                       cashbox.currentBalance *

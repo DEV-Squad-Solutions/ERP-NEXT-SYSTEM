@@ -195,7 +195,7 @@ export default function CurrenciesPage() {
                       <td className="whitespace-nowrap px-3 py-2.5 text-ink-600">
                         {fmtDate(r.rateDate)}
                       </td>
-                      <td className="whitespace-nowrap px-3 py-2.5 text-[11px] text-ink-400">
+                      <td className="whitespace-nowrap px-3 py-2.5 text-[0.6875rem] text-ink-400">
                         {r.updatedOn ? fmtDate(r.updatedOn) : "—"}
                       </td>
                       <td className="px-3 py-2.5">

@@ -133,7 +133,7 @@ function SummaryCard({
           </p>
 
           {description && (
-            <p className="mt-1 text-[11px] text-slate-400">{description}</p>
+            <p className="mt-1 text-[0.6875rem] text-slate-400">{description}</p>
           )}
         </div>
 
@@ -160,7 +160,7 @@ function CostStatusBadge({ status }) {
 
   if (normalized === "final") {
     return (
-      <span className="inline-flex whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">
+      <span className="inline-flex whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-1 text-[0.6875rem] font-medium text-emerald-700">
         {t("مكتملة التكلفة")}
       </span>
     );
@@ -168,7 +168,7 @@ function CostStatusBadge({ status }) {
 
   if (normalized === "pending") {
     return (
-      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">
+      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-[0.6875rem] font-medium text-amber-700">
         <AlertCircle size={12} />
         {t("معلقة")}
       </span>
@@ -177,7 +177,7 @@ function CostStatusBadge({ status }) {
 
   if (normalized === "partiallycosted") {
     return (
-      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-medium text-orange-700">
+      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-orange-50 px-2.5 py-1 text-[0.6875rem] font-medium text-orange-700">
         <AlertCircle size={12} />
         {t("جزئية")}
       </span>
@@ -185,7 +185,7 @@ function CostStatusBadge({ status }) {
   }
 
   return (
-    <span className="inline-flex whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-[11px] text-slate-600">
+    <span className="inline-flex whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-[0.6875rem] text-slate-600">
       {status || "—"}
     </span>
   );
@@ -291,7 +291,7 @@ function ItemProfitabilityPrint({ data, filters }) {
 
       {/* Table */}
 
-      <table className="w-full border-collapse text-[10px]">
+      <table className="w-full border-collapse text-[0.625rem]">
         <thead>
           <tr className="bg-gray-100">
             <th className="border p-2">{t("الصنف")}</th>
@@ -634,13 +634,13 @@ export default function ItemProfitabilityPage() {
                   </h2>
 
                   {hasActiveFilters && (
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[0.625rem] font-medium text-primary">
                       {t("فلاتر مفعلة")}
                     </span>
                   )}
                 </div>
 
-                <p className="mt-0.5 text-[11px] text-slate-400">
+                <p className="mt-0.5 text-[0.6875rem] text-slate-400">
                   {t("حدد الفترة والعميل والمخزن والصنف والتصنيف")}
                 </p>
               </div>
@@ -881,7 +881,7 @@ export default function ItemProfitabilityPage() {
                   <strong>{summary.pendingLineCount}</strong>
                 </p>
 
-                <p className="mt-1 text-[11px] text-amber-700">
+                <p className="mt-1 text-[0.6875rem] text-amber-700">
                   {t("يتم إخفاء الربح النهائي للصنف عندما تكون تكلفته غير مكتملة.")}
                 </p>
               </div>
@@ -916,7 +916,7 @@ export default function ItemProfitabilityPage() {
                 {t("ربحية الأصناف")}
               </h2>
 
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-1 text-[0.6875rem] text-slate-400">
                 {t("إجمالي النتائج:")} {data?.totalCount ?? 0}
               </p>
             </div>
@@ -926,7 +926,7 @@ export default function ItemProfitabilityPage() {
                 <RefreshCw size={16} className="animate-spin text-slate-400" />
               )}
 
-              <div className="rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] text-slate-500">
+              <div className="rounded-lg bg-slate-50 px-2.5 py-1 text-[0.6875rem] text-slate-500">
                 {data?.baseCurrency || "EGP"}
               </div>
             </div>

@@ -464,7 +464,7 @@ export default function EmployeeOpeningBalancesPage() {
           >
             <table className="w-full text-start border-collapse min-w-[950px]">
               <thead>
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+                <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
                   <th className="p-2.5 font-medium border-e border-ink-400/5">
                     {t("الموظف")}
                   </th>
@@ -513,7 +513,7 @@ export default function EmployeeOpeningBalancesPage() {
                         {row.employeeName}
                       </p>
 
-                      <p className="text-[10px] text-ink-400 num mt-0.5">
+                      <p className="text-[0.625rem] text-ink-400 num mt-0.5">
                         #{row.employeeId}
                         {row.employeeCode ? ` • ${row.employeeCode}` : ""}
                       </p>
@@ -521,13 +521,13 @@ export default function EmployeeOpeningBalancesPage() {
 
                     {/* Document Number */}
 
-                    <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+                    <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                       {row.documentNumber || "—"}
                     </td>
 
                     {/* Date */}
 
-                    <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+                    <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                       {formatDate(row.documentDate)}
                     </td>
 
@@ -553,7 +553,7 @@ export default function EmployeeOpeningBalancesPage() {
                       </span>
 
                       {row.isCarriedForward && (
-                        <span className="ms-1.5 inline-block rounded-full bg-ink-400/10 px-2 py-0.5 text-[10px] font-semibold text-ink-500">
+                        <span className="ms-1.5 inline-block rounded-full bg-ink-400/10 px-2 py-0.5 text-[0.625rem] font-semibold text-ink-500">
                           {t("مرحل من")} {row.sourceFiscalYearName || t("السنة السابقة")}
                         </span>
                       )}
@@ -561,10 +561,10 @@ export default function EmployeeOpeningBalancesPage() {
 
                     {/* Amount */}
 
-                    <td className="p-2.5 num text-[13px] font-semibold border-e border-ink-400/5">
+                    <td className="p-2.5 num text-[0.8125rem] font-semibold border-e border-ink-400/5">
                       {fmt(row.amount)}
                       {row.currency !== row.baseCurrency && (
-                        <span className="block text-[10px] text-ink-400 font-normal">
+                        <span className="block text-[0.625rem] text-ink-400 font-normal">
                           ({fmt(row.baseAmount)} {row.baseCurrency})
                         </span>
                       )}
@@ -572,7 +572,7 @@ export default function EmployeeOpeningBalancesPage() {
 
                     {/* Currency */}
 
-                    <td className="p-2.5 text-[13px] border-e border-ink-400/5">
+                    <td className="p-2.5 text-[0.8125rem] border-e border-ink-400/5">
                       {row.currency}
                     </td>
 
@@ -594,7 +594,7 @@ export default function EmployeeOpeningBalancesPage() {
                                 `/dashboard/journal-entries/${row.journalEntryId}`,
                               )
                             }
-                            className="rounded-lg px-2 py-1 text-[11px] font-medium text-primary-600 hover:bg-primary-50 transition-colors"
+                            className="rounded-lg px-2 py-1 text-[0.6875rem] font-medium text-primary-600 hover:bg-primary-50 transition-colors"
                             title={t("عرض القيد المصدر")}
                           >
                             {t("عرض القيد")}

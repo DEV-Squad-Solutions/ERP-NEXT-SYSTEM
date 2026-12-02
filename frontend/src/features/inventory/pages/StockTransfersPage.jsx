@@ -355,7 +355,7 @@ export default function StockTransfersPage() {
           >
             <table className="cards-on-phone w-full min-w-[1000px] text-start border-collapse">
               <thead>
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+                <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
                   <th className="p-2.5 font-medium border-e border-ink-400/5">
                     {t("المستند")}
                   </th>
@@ -407,7 +407,7 @@ export default function StockTransfersPage() {
                       </button>
                     </td>
 
-                    <td className="p-2.5 text-[13px] num border-e border-ink-400/5">
+                    <td className="p-2.5 text-[0.8125rem] num border-e border-ink-400/5">
                       {formatDate(row.transferDate)}
                     </td>
 

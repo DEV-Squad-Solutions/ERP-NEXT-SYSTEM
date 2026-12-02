@@ -331,7 +331,7 @@ export default function FiscalYearsListPage() {
 
                       <td className="px-4 py-3 text-center">
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                          className={`inline-flex rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold transition-colors ${
                             fiscalYearStatusBadge[fy.status] ||
                             "bg-ink-400/10 text-ink-400"
                           }`}
@@ -342,7 +342,7 @@ export default function FiscalYearsListPage() {
 
                       <td className="px-4 py-3 text-center">
                         {fy.isCurrent && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-[11px] font-semibold text-primary-600">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-[0.6875rem] font-semibold text-primary-600">
                             <Star
                               size={11}
                               className="fill-primary-500 text-primary-500"

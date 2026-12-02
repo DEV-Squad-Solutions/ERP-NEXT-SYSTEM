@@ -49,7 +49,7 @@ export default function ChangePasswordPage() {
           onChange={(e) => setPw2(e.target.value)} placeholder={t("تأكيد كلمة المرور")}
           aria-label={t("تأكيد كلمة المرور")} disabled={isLoading} className={inputCls} />
         {(local || error) && (
-          <p role="alert" className="text-[11px] text-red-600">{local || errText(error)}</p>
+          <p role="alert" className="text-[0.6875rem] text-red-600">{local || errText(error)}</p>
         )}
         <button type="submit" disabled={isLoading || !cur || !pw || !pw2}
           className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary-500 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-primary-600 active:scale-[0.985] disabled:opacity-50">

@@ -91,7 +91,7 @@ export default function CashVoucherNumberLink({
         {number}
       </Link>
 
-      <span className="text-[11px] text-ink-400">
+      <span className="text-[0.6875rem] text-ink-400">
         {label} {cashboxName}
       </span>
     </span>

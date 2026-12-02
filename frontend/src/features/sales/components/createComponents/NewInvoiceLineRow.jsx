@@ -871,7 +871,7 @@ function InvoiceLineRow({
             <span className="truncate">{line.itemName}</span>
 
             {line.sourceInvoiceNumber && (
-              <span className="me-auto shrink-0 text-[11px] text-ink-400">
+              <span className="me-auto shrink-0 text-[0.6875rem] text-ink-400">
                 {t("من")} {line.sourceInvoiceNumber}
               </span>
             )}
@@ -928,7 +928,7 @@ function InvoiceLineRow({
         )}
 
         {hasLineError && (
-          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 px-1 text-[11px] font-medium text-negative">
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 px-1 text-[0.6875rem] font-medium text-negative">
             {Object.values(errors)
               .filter(Boolean)
               .map((msg, i) => (
@@ -964,7 +964,7 @@ function InvoiceLineRow({
                 {fmtNumber(balanceData?.balance)}
               </span>
 
-              <span className="num block text-[10px] text-ink-400">
+              <span className="num block text-[0.625rem] text-ink-400">
                 {t("إجمالي التكلفة:")}
                 {fmtNumber(balanceData?.totalCostWithPricingExpenses)}
               </span>
@@ -1076,7 +1076,7 @@ function InvoiceLineRow({
                   set("returnPriceDifferenceReason", e.target.value)
                 }
                 placeholder={t("سبب اختلاف السعر")}
-                className="min-w-0 flex-1 rounded-lg border border-gold-300 bg-gold-50/50 px-2 py-1 text-[11px] outline-none transition-colors focus:border-gold-500 focus:ring-2 focus:ring-gold-100"
+                className="min-w-0 flex-1 rounded-lg border border-gold-300 bg-gold-50/50 px-2 py-1 text-[0.6875rem] outline-none transition-colors focus:border-gold-500 focus:ring-2 focus:ring-gold-100"
               />
 
               <button
@@ -1089,7 +1089,7 @@ function InvoiceLineRow({
               </button>
             </div>
 
-            <p className="text-[10px] text-ink-400">
+            <p className="text-[0.625rem] text-ink-400">
               {t("السعر الأصلي:")} {fmtNumber(line.originalPrice)}
             </p>
           </div>

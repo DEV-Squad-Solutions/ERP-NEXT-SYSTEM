@@ -14,15 +14,15 @@ export default function ContactNumbers({ tone = "dark", callLabel = "اتصال"
     <ul className={`grid gap-3 sm:grid-cols-2 ${className}`}>
       {DEVSQUAD.phones.map((p) => (
         <li key={p.digits} className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-3 ${box}`}>
-          <span dir="ltr" className="font-display text-[15px] font-bold tracking-wide" style={{ unicodeBidi: "isolate" }}>
+          <span dir="ltr" className="font-display text-[0.9375rem] font-bold tracking-wide" style={{ unicodeBidi: "isolate" }}>
             {p.display}
           </span>
           <span className="flex gap-2">
-            <a href={`tel:+${p.digits}`} aria-label={`${callLabel} ${p.display}`} className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-[12px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-gold-400/60 ${btn}`}>
+            <a href={`tel:+${p.digits}`} aria-label={`${callLabel} ${p.display}`} className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-[0.75rem] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-gold-400/60 ${btn}`}>
               <Phone size={14} aria-hidden="true" />
               {callLabel}
             </a>
-            <a href={`https://wa.me/${p.digits}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${p.display}`} className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-[12px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-gold-400/60 ${btn}`}>
+            <a href={`https://wa.me/${p.digits}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${p.display}`} className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-[0.75rem] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-gold-400/60 ${btn}`}>
               <MessageCircle size={14} aria-hidden="true" />
               WhatsApp
             </a>

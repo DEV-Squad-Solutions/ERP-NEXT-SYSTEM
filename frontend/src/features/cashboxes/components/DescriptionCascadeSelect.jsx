@@ -121,7 +121,7 @@ export default function DescriptionCascadeSelect({
         type="button"
         onClick={toggleOpen}
         disabled={isDisabled || isLoading}
-        className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-right text-[11px] transition ${
+        className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-right text-[0.6875rem] transition ${
           isDisabled
             ? "cursor-not-allowed border-ink-400/10 bg-ink-900/[0.02] text-ink-300"
             : "border-ink-400/15 bg-white text-ink-900 hover:border-primary-300"
@@ -168,14 +168,14 @@ export default function DescriptionCascadeSelect({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={t("بحث...")}
-                className="w-full bg-transparent text-[11px] outline-none placeholder:text-ink-300"
+                className="w-full bg-transparent text-[0.6875rem] outline-none placeholder:text-ink-300"
               />
             </div>
           </div>
 
           <div className="max-h-64 overflow-y-auto py-1">
             {visibleGroups.length === 0 && (
-              <p className="px-3 py-4 text-center text-[11px] text-ink-300">
+              <p className="px-3 py-4 text-center text-[0.6875rem] text-ink-300">
                 {t("لا توجد نتائج")}
               </p>
             )}
@@ -192,11 +192,11 @@ export default function DescriptionCascadeSelect({
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.key)}
-                    className="flex w-full items-center justify-between gap-2 px-2.5 py-2 text-start text-[11px] font-semibold text-ink-700 transition hover:bg-ink-900/[0.03]"
+                    className="flex w-full items-center justify-between gap-2 px-2.5 py-2 text-start text-[0.6875rem] font-semibold text-ink-700 transition hover:bg-ink-900/[0.03]"
                   >
                     <span className="flex items-center gap-1.5">
                       {group.label}
-                      <span className="text-[9px] font-normal text-ink-300">
+                      <span className="text-[0.5625rem] font-normal text-ink-300">
                         ({group.options.length})
                       </span>
                     </span>
@@ -219,7 +219,7 @@ export default function DescriptionCascadeSelect({
                             key={option.value}
                             type="button"
                             onClick={() => handleSelect(option)}
-                            className={`flex w-full items-center justify-between gap-2 py-1.5 pl-2.5 pr-6 text-right text-[11px] transition hover:bg-primary-50 ${
+                            className={`flex w-full items-center justify-between gap-2 py-1.5 pl-2.5 pr-6 text-right text-[0.6875rem] transition hover:bg-primary-50 ${
                               isSelected
                                 ? "bg-primary-50 text-primary-600"
                                 : "text-ink-900"

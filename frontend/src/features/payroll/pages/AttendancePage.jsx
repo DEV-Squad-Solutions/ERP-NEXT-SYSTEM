@@ -537,7 +537,7 @@ export default function AttendancePage() {
                       >
                         {row.employeeName || t("موظف #{0}", { 0: row.employeeId })}
                       </button>
-                      <p className="num text-[11px] text-ink-400">#{row.employeeId} · {row.workDate ? formatDate(row.workDate) : "—"}</p>
+                      <p className="num text-[0.6875rem] text-ink-400">#{row.employeeId} · {row.workDate ? formatDate(row.workDate) : "—"}</p>
                     </div>
                     <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${getStatusBadge(st)}`}>
                       {getStatusLabel(st)}
@@ -545,16 +545,16 @@ export default function AttendancePage() {
                   </div>
                   <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                     <div className="rounded-lg bg-ink-50 px-1 py-2">
-                      <p className="text-[10px] text-ink-400">{t("وقت الحضور")}</p>
-                      <p className="num text-[13px] font-medium text-ink-800">{row.checkIn || "—"}</p>
+                      <p className="text-[0.625rem] text-ink-400">{t("وقت الحضور")}</p>
+                      <p className="num text-[0.8125rem] font-medium text-ink-800">{row.checkIn || "—"}</p>
                     </div>
                     <div className="rounded-lg bg-ink-50 px-1 py-2">
-                      <p className="text-[10px] text-ink-400">{t("وقت الانصراف")}</p>
-                      <p className="num text-[13px] font-medium text-ink-800">{row.checkOut || "—"}</p>
+                      <p className="text-[0.625rem] text-ink-400">{t("وقت الانصراف")}</p>
+                      <p className="num text-[0.8125rem] font-medium text-ink-800">{row.checkOut || "—"}</p>
                     </div>
                     <div className="rounded-lg bg-ink-50 px-1 py-2">
-                      <p className="text-[10px] text-ink-400">{t("عدد الساعات")}</p>
-                      <p className="num text-[13px] font-medium text-ink-800">{row.workHours || "—"}</p>
+                      <p className="text-[0.625rem] text-ink-400">{t("عدد الساعات")}</p>
+                      <p className="num text-[0.8125rem] font-medium text-ink-800">{row.workHours || "—"}</p>
                     </div>
                   </div>
                   <div className="mt-2 flex items-center justify-between gap-2 text-xs text-ink-600">
@@ -581,7 +581,7 @@ export default function AttendancePage() {
           >
             <table className="w-full min-w-[1120px] border-collapse text-start">
               <thead>
-                <tr className="border-b border-ink-400/10 bg-ink-900/[0.03] text-[11px] text-ink-400">
+                <tr className="border-b border-ink-400/10 bg-ink-900/[0.03] text-[0.6875rem] text-ink-400">
                   <th className="w-10 border-e border-ink-400/5 p-2.5">
                     <input
                       type="checkbox"
@@ -662,12 +662,12 @@ export default function AttendancePage() {
                           {row.employeeName || t("موظف #{0}", { 0: row.employeeId })}
                         </button>
 
-                        <p className="num mt-0.5 text-[10px] text-ink-400">
+                        <p className="num mt-0.5 text-[0.625rem] text-ink-400">
                           #{row.employeeId}
                         </p>
                       </td>
 
-                      <td className="num border-e border-ink-400/5 p-2.5 text-[13px]">
+                      <td className="num border-e border-ink-400/5 p-2.5 text-[0.8125rem]">
                         {row.workDate ? formatDate(row.workDate) : "—"}
                       </td>
 
@@ -688,15 +688,15 @@ export default function AttendancePage() {
                         )}
                       </td>
 
-                      <td className="num border-e border-ink-400/5 p-2.5 text-[13px]">
+                      <td className="num border-e border-ink-400/5 p-2.5 text-[0.8125rem]">
                         {row.checkIn || "—"}
                       </td>
 
-                      <td className="num border-e border-ink-400/5 p-2.5 text-[13px]">
+                      <td className="num border-e border-ink-400/5 p-2.5 text-[0.8125rem]">
                         {row.checkOut || "—"}
                       </td>
 
-                      <td className="num border-e border-ink-400/5 p-2.5 text-[13px]">
+                      <td className="num border-e border-ink-400/5 p-2.5 text-[0.8125rem]">
                         {row.workHours || "—"}
                       </td>
 

@@ -6,7 +6,7 @@ import { t } from "../../../i18n";
 import { DEVSQUAD } from "./devSquad";
 
 const linkCls =
-  "inline-flex h-9 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-3 text-[12px] font-semibold text-white/85 outline-none transition-colors hover:border-gold-400/60 hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold-400/60";
+  "inline-flex h-9 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-3 text-[0.75rem] font-semibold text-white/85 outline-none transition-colors hover:border-gold-400/60 hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold-400/60";
 
 /**
  * Compact brand card for the login, register and home pages.
@@ -20,7 +20,7 @@ export function DevSquadInline({ className = "", tone = "dark" }) {
   return (
     <nav
       aria-label="Dev Squad Solutions"
-      className={`flex items-center justify-center gap-3 text-[10px] print:hidden ${className}`}
+      className={`flex items-center justify-center gap-3 text-[0.625rem] print:hidden ${className}`}
     >
       <a href={DEVSQUAD.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={`transition-colors ${c}`}>
         <Facebook size={14} />
@@ -58,11 +58,11 @@ export default function DevSquadCard({ className = "" }) {
           className="h-14 w-14 shrink-0 rounded-xl object-cover"
         />
         <div className="min-w-0">
-          <p className="text-[13px] font-bold leading-5">{DEVSQUAD.name}</p>
-          <p className="text-[11px] leading-5 text-white/60" dir="ltr">
+          <p className="text-[0.8125rem] font-bold leading-5">{DEVSQUAD.name}</p>
+          <p className="text-[0.6875rem] leading-5 text-white/60" dir="ltr">
             {DEVSQUAD.tagline}
           </p>
-          <p className="mt-0.5 text-[11px] leading-5 text-white/60">
+          <p className="mt-0.5 text-[0.6875rem] leading-5 text-white/60">
             {t("فريق البرمجة الذي طوّر هذا النظام")}
           </p>
         </div>

@@ -170,7 +170,7 @@ export default function CompaniesTab() {
                     <td className="px-4 py-3 text-sm font-medium text-ink-900">
                       {c.name}
                       {c.isActive === false && (
-                        <span className="ms-2 rounded-full bg-ink-400/10 px-2 py-0.5 text-[11px] font-medium text-ink-500">
+                        <span className="ms-2 rounded-full bg-ink-400/10 px-2 py-0.5 text-[0.6875rem] font-medium text-ink-500">
                           {t("موقوفة")}
                         </span>
                       )}

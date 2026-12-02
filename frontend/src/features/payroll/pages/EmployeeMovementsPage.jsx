@@ -342,14 +342,14 @@ export default function EmployeeMovementsPage() {
                       <div className="font-medium text-ink-900">
                         {item.employeeName}
                       </div>
-                      <div className="text-[11px] text-ink-400">
+                      <div className="text-[0.6875rem] text-ink-400">
                         #{item.employeeCode}
                       </div>
                     </td>
 
                     <td className="px-4 py-3 text-center">
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold ${
                           movementTypeBadge[item.type] ||
                           "bg-ink-400/10 text-ink-400"
                         }`}

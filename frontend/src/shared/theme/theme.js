@@ -31,7 +31,46 @@ export function applyColorTheme(id) {
   localStorage.setItem(COLOR_KEY, id);
 }
 
+// ---- Font size: html font-size in %, so everything sized in rem (Tailwind spacing, text, widths) scales together ----
+export const FONT_SCALES = [
+  { id: "sm", percent: 90, label: t("أصغر") },
+  { id: "md", percent: 100, label: t("عادي") },
+  { id: "lg", percent: 112.5, label: t("كبير") },
+  { id: "xl", percent: 125, label: t("أكبر") },
+  { id: "xxl", percent: 150, label: t("ضخم") },
+];
+const FONT_KEY = "fontScale";
+
+function currentUserId() {
+  try {
+    return JSON.parse(localStorage.getItem("auth") || "null")?.userId ?? null;
+  } catch {
+    return null;
+  }
+}
+// Saved per user on this browser (a shared PC keeps each user's own size); falls back to the last choice.
+const fontKey = () => {
+  const id = currentUserId();
+  return id ? `${FONT_KEY}:${id}` : FONT_KEY;
+};
+
+export function getFontScale() {
+  const saved = localStorage.getItem(fontKey()) || localStorage.getItem(FONT_KEY);
+  return FONT_SCALES.some((f) => f.id === saved) ? saved : "md";
+}
+
+export function applyFontScale(id, persist = true) {
+  const f = FONT_SCALES.find((x) => x.id === id) || FONT_SCALES[1];
+  document.documentElement.style.fontSize = f.percent === 100 ? "" : `${f.percent}%`;
+  document.documentElement.setAttribute("data-font-scale", f.id);
+  if (persist) {
+    localStorage.setItem(fontKey(), f.id);
+    localStorage.setItem(FONT_KEY, f.id);
+  }
+}
+
 export function initTheme() {
+  applyFontScale(getFontScale(), false);
   applyMode(getMode());
   applyColorTheme(getColorTheme());
 }

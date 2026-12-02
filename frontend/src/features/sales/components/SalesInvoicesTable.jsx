@@ -83,12 +83,12 @@ function PricingStatusBadge({ invoice }) {
   const isPriced = allItemsPriced && !hasMissingPrice;
 
   return isPriced ? (
-    <span className="inline-flex items-center gap-1 rounded-full bg-positive/10 px-2 py-0.5 text-[11px] font-medium text-positive">
+    <span className="inline-flex items-center gap-1 rounded-full bg-positive/10 px-2 py-0.5 text-[0.6875rem] font-medium text-positive">
       <CircleCheck size={11} />
       {t("متسعّرة")}
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 rounded-full bg-negative/10 px-2 py-0.5 text-[11px] font-medium text-negative">
+    <span className="inline-flex items-center gap-1 rounded-full bg-negative/10 px-2 py-0.5 text-[0.6875rem] font-medium text-negative">
       <CircleDashed size={11} />
       {t("غير مسعّرة")}
     </span>
@@ -103,7 +103,7 @@ function PaymentStatusBadge({ status }) {
   switch (status) {
     case "Paid":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-positive/10 px-2 py-0.5 text-[11px] font-medium text-positive whitespace-nowrap">
+        <span className="inline-flex items-center gap-1 rounded-full bg-positive/10 px-2 py-0.5 text-[0.6875rem] font-medium text-positive whitespace-nowrap">
           <CircleCheck size={11} />
           {t("مدفوعة")}
         </span>
@@ -111,7 +111,7 @@ function PaymentStatusBadge({ status }) {
 
     case "PartiallyPaid":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-[11px] font-medium text-warning whitespace-nowrap">
+        <span className="inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-[0.6875rem] font-medium text-warning whitespace-nowrap">
           <Clock3 size={11} />
           {t("مدفوعة جزئيًا")}
         </span>
@@ -120,7 +120,7 @@ function PaymentStatusBadge({ status }) {
     case "Unpaid":
     default:
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-negative/10 px-2 py-0.5 text-[11px] font-medium text-negative whitespace-nowrap">
+        <span className="inline-flex items-center gap-1 rounded-full bg-negative/10 px-2 py-0.5 text-[0.6875rem] font-medium text-negative whitespace-nowrap">
           <CircleDollarSign size={11} />
           {t("غير مدفوعة")}
         </span>
@@ -235,7 +235,7 @@ export default function SalesInvoicesTable({
             invoiceId={info.row.original.id}
             invoiceType={info.row.original.invoiceType}
             number={info.getValue()}
-            className="num text-[13px] font-medium"
+            className="num text-[0.8125rem] font-medium"
           />
         ),
       }),
@@ -248,7 +248,7 @@ export default function SalesInvoicesTable({
         header: t("التاريخ"),
 
         cell: (info) => (
-          <span className="num whitespace-nowrap text-[13px] text-ink-600">
+          <span className="num whitespace-nowrap text-[0.8125rem] text-ink-600">
             {info.getValue()}
           </span>
         ),
@@ -280,7 +280,7 @@ export default function SalesInvoicesTable({
         cell: (info) => (
           <TruncatedText
             text={info.getValue()}
-            className="text-[13px] text-ink-900"
+            className="text-[0.8125rem] text-ink-900"
             maxWidthClass="max-w-[150px]"
           />
         ),
@@ -322,7 +322,7 @@ export default function SalesInvoicesTable({
         header: t("الإجمالي"),
 
         cell: (info) => (
-          <span className="num whitespace-nowrap text-[13px] font-medium text-ink-900">
+          <span className="num whitespace-nowrap text-[0.8125rem] font-medium text-ink-900">
             {fmt(info.getValue())} {info.row.original.currency}
           </span>
         ),
@@ -336,7 +336,7 @@ export default function SalesInvoicesTable({
         header: t("المدفوع"),
 
         cell: (info) => (
-          <span className="num whitespace-nowrap text-[13px] text-positive">
+          <span className="num whitespace-nowrap text-[0.8125rem] text-positive">
             {fmt(info.getValue())}
           </span>
         ),
@@ -351,7 +351,7 @@ export default function SalesInvoicesTable({
 
         cell: (info) => (
           <span
-            className={`num whitespace-nowrap text-[13px] font-medium ${
+            className={`num whitespace-nowrap text-[0.8125rem] font-medium ${
               (info.getValue() || 0) > 0 ? "text-negative" : "text-positive"
             }`}
           >
@@ -581,7 +581,7 @@ export default function SalesInvoicesTable({
             {table.getHeaderGroups().map((headerGroup) => (
               <tr
                 key={headerGroup.id}
-                className="bg-ink-900/[0.03] text-[11px] text-ink-400"
+                className="bg-ink-900/[0.03] text-[0.6875rem] text-ink-400"
               >
                 {headerGroup.headers.map((header) => {
                   const canSort = header.column.getCanSort();

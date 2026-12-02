@@ -184,7 +184,7 @@ export default function DriverOpeningBalanceModal({
           />
 
           {isEditing && (
-            <p className="mt-1 text-[11px] text-ink-400">
+            <p className="mt-1 text-[0.6875rem] text-ink-400">
               {t("لا يمكن تغيير السائق أو السنة المالية بعد الإنشاء.")}
             </p>
           )}

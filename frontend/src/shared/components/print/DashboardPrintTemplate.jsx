@@ -331,7 +331,7 @@ function PrintStat({ label, value, sub }) {
 
       <p className="mt-1 text-base font-bold text-slate-900">{value ?? "—"}</p>
 
-      {sub && <p className="mt-1 text-[10px] text-slate-500">{sub}</p>}
+      {sub && <p className="mt-1 text-[0.625rem] text-slate-500">{sub}</p>}
     </div>
   );
 }

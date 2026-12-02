@@ -100,7 +100,7 @@ export default function StockTransferDetailsModal({
             <div className="overflow-x-auto custom-scroll rounded-2xl border border-ink-400/10">
               <table className="w-full min-w-[1100px] text-start border-collapse">
                 <thead>
-                  <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+                  <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
                     <th className="p-2.5 font-medium border-e border-ink-400/5">
                       {t("الصنف")}
                     </th>
@@ -150,7 +150,7 @@ export default function StockTransferDetailsModal({
                           </p>
 
                           {line.itemCode && (
-                            <p className="text-[11px] text-ink-400 mt-0.5">
+                            <p className="text-[0.6875rem] text-ink-400 mt-0.5">
                               {line.itemCode}
                             </p>
                           )}
@@ -241,7 +241,7 @@ function StoreBox({ label, name }) {
       <div className="flex items-center gap-2 mb-1">
         <Warehouse size={14} className="text-primary-500" />
 
-        <span className="text-[11px] text-ink-400">{label}</span>
+        <span className="text-[0.6875rem] text-ink-400">{label}</span>
       </div>
 
       <p className="text-sm font-semibold text-ink-900">{name || "—"}</p>
@@ -252,7 +252,7 @@ function StoreBox({ label, name }) {
 function SummaryCard({ label, value, money, quantity, positive }) {
   return (
     <div className="rounded-xl border border-ink-400/10 bg-white p-3">
-      <p className="text-[11px] text-ink-400 mb-1">{label}</p>
+      <p className="text-[0.6875rem] text-ink-400 mb-1">{label}</p>
 
       <p
         className={`text-sm font-bold ${

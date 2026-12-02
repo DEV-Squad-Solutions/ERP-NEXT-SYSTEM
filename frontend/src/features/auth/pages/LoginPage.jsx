@@ -87,13 +87,13 @@ export default function LoginPage() {
               <span className="font-display text-lg font-bold text-white">
                 {t("نظام الدفتر")}
               </span>
-              <p className="mt-1 text-[10px] font-medium text-white/40">
+              <p className="mt-1 text-[0.625rem] font-medium text-white/40">
                 {t("الإدارة المالية الذكية")}
               </p>
             </div>
 
             <div className="my-auto min-h-0 max-w-xl py-5 xl:py-7">
-              <div className="mb-3.5 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[10px] font-medium text-white/70 backdrop-blur-sm motion-safe:animate-[fadeUp_0.55s_ease-out_100ms_both]">
+              <div className="mb-3.5 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-[0.625rem] font-medium text-white/70 backdrop-blur-sm motion-safe:animate-[fadeUp_0.55s_ease-out_100ms_both]">
                 <Sparkles size={12} className="text-gold-400" strokeWidth={2} />
                 <span>{t("منصة محاسبية متكاملة")}</span>
               </div>
@@ -133,7 +133,7 @@ export default function LoginPage() {
             </div>
 
             <div className="flex shrink-0 items-center justify-between gap-4 border-t border-white/10 pt-3.5">
-              <div className="flex min-w-0 items-center gap-2 text-[10px] text-white/40">
+              <div className="flex min-w-0 items-center gap-2 text-[0.625rem] text-white/40">
                 <CheckCircle2 size={13} className="shrink-0 text-gold-400" />
                 <span className="truncate">
                   {t("متوافق مع المعايير المحاسبية المصرية")}
@@ -165,15 +165,15 @@ export default function LoginPage() {
                   </span>
 
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[10px] font-semibold text-white/55 transition-colors group-hover:text-white/75">
+                    <span className="block truncate text-[0.625rem] font-semibold text-white/55 transition-colors group-hover:text-white/75">
                       Dev Squad Solutions
                     </span>
-                    <span className="mt-0.5 block text-[8px] text-white/35">
+                    <span className="mt-0.5 block text-[0.5rem] text-white/35">
                       © {new Date().getFullYear()} {t("جميع الحقوق محفوظة")}
                     </span>
                   </span>
 
-                  <span className="text-[11px] text-white/30 transition-colors group-hover:text-gold-400">
+                  <span className="text-[0.6875rem] text-white/30 transition-colors group-hover:text-gold-400">
                     ↗
                   </span>
                 </a>
@@ -198,7 +198,7 @@ export default function LoginPage() {
               <h1 className="font-display text-2xl font-bold text-primary-500">
                 {t("نظام الدفتر")}
               </h1>
-              <p className="mt-1 text-[10px] text-ink-400">
+              <p className="mt-1 text-[0.625rem] text-ink-400">
                 {t("الإدارة المالية الذكية")}
               </p>
             </div>
@@ -207,7 +207,7 @@ export default function LoginPage() {
               <div className="mb-4">
                 <div className="mb-1.5 flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary-500" />
-                  <span className="text-[10px] font-medium text-ink-400">
+                  <span className="text-[0.625rem] font-medium text-ink-400">
                     {requiresCompanySelection
                       ? t("اختيار الشركة")
                       : t("تسجيل الدخول")}
@@ -220,7 +220,7 @@ export default function LoginPage() {
                     : t("مرحبًا بك مجددًا")}
                 </h2>
 
-                <p className="mt-1 text-[10px] leading-5 text-ink-400">
+                <p className="mt-1 text-[0.625rem] leading-5 text-ink-400">
                   {requiresCompanySelection
                     ? t("اختر الشركة التي تريد العمل عليها")
                     : t("سجّل دخولك للوصول إلى لوحة التحكم")}
@@ -231,7 +231,7 @@ export default function LoginPage() {
                 {requiresCompanySelection ? <CompanySelect /> : <LoginForm />}
               </div>
 
-              <div className="mt-4 flex items-center justify-center gap-1.5 text-[9px] text-ink-300">
+              <div className="mt-4 flex items-center justify-center gap-1.5 text-[0.5625rem] text-ink-300">
                 <Shield size={11} className="shrink-0" />
                 <span>{t("بياناتك محمية وآمنة")}</span>
               </div>
@@ -239,7 +239,7 @@ export default function LoginPage() {
 
             <DevSquadInline className="mt-3 shrink-0" />
 
-            <div className="mt-3 flex shrink-0 items-center justify-center gap-1 text-[9px] text-ink-300 motion-safe:animate-[fadeUp_0.5s_ease-out_300ms_both]">
+            <div className="mt-3 flex shrink-0 items-center justify-center gap-1 text-[0.5625rem] text-ink-300 motion-safe:animate-[fadeUp_0.5s_ease-out_300ms_both]">
               <span>© {new Date().getFullYear()}</span>
               <span>{t("نظام الدفتر")}</span>
               <span>•</span>

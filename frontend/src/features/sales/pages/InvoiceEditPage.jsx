@@ -764,7 +764,7 @@ export default function InvoiceEditPage() {
             </h2>
 
             {invoice.paymentStatus && (
-              <span className="inline-flex items-center text-[11px] font-medium text-ink-400 bg-ink-400/10 rounded-full px-2 py-0.5 mt-1">
+              <span className="inline-flex items-center text-[0.6875rem] font-medium text-ink-400 bg-ink-400/10 rounded-full px-2 py-0.5 mt-1">
                 {paymentStatusLabels[invoice.paymentStatus] ||
                   invoice.paymentStatus}
                 {" · "}
@@ -893,7 +893,7 @@ export default function InvoiceEditPage() {
               )}
             </div>
 
-            <p className="text-[11px] text-ink-400 mt-1">
+            <p className="text-[0.6875rem] text-ink-400 mt-1">
               {t("بيتحدد تلقائيًا حسب العميل المختار")}
             </p>
           </div>
@@ -1072,7 +1072,7 @@ export default function InvoiceEditPage() {
               {displayWbTotal.toLocaleString(getLocale(), { maximumFractionDigits: 2 })}
             </div>
 
-            <p className="text-[11px] text-ink-400 mt-1">{t("بيتحسب تلقائيًا")}</p>
+            <p className="text-[0.6875rem] text-ink-400 mt-1">{t("بيتحسب تلقائيًا")}</p>
           </div>
         </div>
       </div>
@@ -1087,7 +1087,7 @@ export default function InvoiceEditPage() {
           <div>
             <h3 className="font-display font-bold text-ink-900">{t("الأصناف")}</h3>
 
-            <p className="text-[11px] text-ink-400 mt-1">
+            <p className="text-[0.6875rem] text-ink-400 mt-1">
               {t("يمكن أن يكون السطر مرتبطًا بصنف من المخزون أو صنفًا يدويًا غير موجود بالمخزون.")}
             </p>
           </div>
@@ -1294,7 +1294,7 @@ export default function InvoiceEditPage() {
           </div>
         </div>
 
-        <p className="text-[11px] text-ink-400 mt-2">
+        <p className="text-[0.6875rem] text-ink-400 mt-2">
           {t("القيم دي تقديرية للعرض بس — القيم الفعلية زي المخزون والتكاليف بيحسبها السيرفر بعد الحفظ.")}
         </p>
       </div>

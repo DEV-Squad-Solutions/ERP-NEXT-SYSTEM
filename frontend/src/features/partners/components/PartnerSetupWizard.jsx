@@ -813,7 +813,7 @@ export default function PartnerSetupWizard({
 
 function InfoDot() {
   return (
-    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-primary-100 text-primary-600 text-[10px]">
+    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-primary-100 text-primary-600 text-[0.625rem]">
       i
     </span>
   );

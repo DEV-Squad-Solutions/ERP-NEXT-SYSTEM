@@ -560,7 +560,7 @@ export default function PartnerOpeningBalanceModal({
 
               {/* RATE STATUS */}
 
-              <div className="mt-1.5 min-h-4 text-[10px] font-medium">
+              <div className="mt-1.5 min-h-4 text-[0.625rem] font-medium">
                 {isExchangeRateLoading ? (
                   <span className="text-primary-600 dark:text-primary-400">
                     {t("جاري تحميل سعر الصرف...")}

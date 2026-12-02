@@ -104,7 +104,7 @@ function PartnerSelectHeader({
                 {t("العميل / المورد")}
               </p>
 
-              <p className="mt-0.5 text-[11px] text-ink-400">
+              <p className="mt-0.5 text-[0.6875rem] text-ink-400">
                 {t("اختر الطرف لعرض حسابه")}
               </p>
             </div>
@@ -222,11 +222,11 @@ function PartnerSelectHeader({
 
         {!isError && options.length > 0 && (
           <div className="flex items-center justify-between border-t border-ink-400/[0.07] bg-ink-400/[0.015] px-4 py-2">
-            <span className="text-[11px] text-ink-400">
+            <span className="text-[0.6875rem] text-ink-400">
               {options.length} {t("طرف متاح")}
             </span>
 
-            <span className="text-[11px] text-ink-400">{t("اكتب للبحث السريع")}</span>
+            <span className="text-[0.6875rem] text-ink-400">{t("اكتب للبحث السريع")}</span>
           </div>
         )}
       </div>

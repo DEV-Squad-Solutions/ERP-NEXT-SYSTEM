@@ -20,7 +20,7 @@ const compactStyles = {
     "&:hover": {
       borderColor: "rgb(var(--c-primary-500))",
     },
-    fontSize: "13px",
+    fontSize: "0.8125rem",
   }),
 
   valueContainer: (base) => ({
@@ -55,12 +55,12 @@ const compactStyles = {
   placeholder: (base) => ({
     ...base,
     color: "#66736C",
-    fontSize: "13px",
+    fontSize: "0.8125rem",
   }),
 
   singleValue: (base) => ({
     ...base,
-    fontSize: "13px",
+    fontSize: "0.8125rem",
     maxWidth: "100%",
     whiteSpace: "nowrap",
     overflow: "hidden",
@@ -72,7 +72,7 @@ const compactStyles = {
     zIndex: 9999,
     borderRadius: "12px",
     overflow: "hidden",
-    fontSize: "13px",
+    fontSize: "0.8125rem",
     border: "1px solid rgba(148,163,184,0.15)",
     boxShadow:
       "0 10px 25px -5px rgba(15,23,42,0.1), 0 8px 10px -6px rgba(15,23,42,0.06)",
@@ -122,7 +122,7 @@ const compactStyles = {
     margin: "0 0 2px",
     padding: "4px 10px",
     color: "rgb(var(--c-primary-500))",
-    fontSize: "10.5px",
+    fontSize: "0.65625rem",
     fontWeight: 800,
     textTransform: "none",
   }),

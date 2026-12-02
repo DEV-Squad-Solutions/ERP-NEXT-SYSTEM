@@ -382,7 +382,7 @@ export default function AccountingReadinessPage() {
                         >
                           <td className="px-4 py-2.5 text-start">
                             <span
-                              className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                              className={`inline-flex rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold ${
                                 ISSUE_BADGE[issue.issueType] ||
                                 "bg-ink-400/10 text-ink-400"
                               }`}

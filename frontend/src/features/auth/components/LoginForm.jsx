@@ -68,7 +68,7 @@ export default function LoginForm() {
           {t("تسجيل الدخول")}
         </h2>
 
-        <p className="mt-1.5 text-[11px] leading-5 text-ink-400">
+        <p className="mt-1.5 text-[0.6875rem] leading-5 text-ink-400">
           {t("أدخل بياناتك للوصول إلى حسابك")}
         </p>
       </div>
@@ -81,7 +81,7 @@ export default function LoginForm() {
             className="
               mb-1.5
               block
-              text-[11px]
+              text-[0.6875rem]
               font-semibold
               text-ink-600
             "
@@ -150,7 +150,7 @@ export default function LoginForm() {
             className="
               mb-1.5
               block
-              text-[11px]
+              text-[0.6875rem]
               font-semibold
               text-ink-600
             "
@@ -248,7 +248,7 @@ export default function LoginForm() {
         <div className="-mt-1 text-end">
           <Link
             to="/forgot-password"
-            className="text-[11px] font-medium text-primary-500 transition-colors hover:text-primary-600"
+            className="text-[0.6875rem] font-medium text-primary-500 transition-colors hover:text-primary-600"
           >
             {t("نسيت كلمة المرور؟")}
           </Link>
@@ -267,7 +267,7 @@ export default function LoginForm() {
               bg-red-50
               px-3
               py-2.5
-              text-[10px]
+              text-[0.625rem]
               leading-5
               text-red-600
               motion-safe:animate-[errorIn_0.25s_ease-out_both]
@@ -360,7 +360,7 @@ export default function LoginForm() {
         </button>
       </form>
 
-      <p className="mt-4 text-center text-[11px] text-ink-400">
+      <p className="mt-4 text-center text-[0.6875rem] text-ink-400">
         <Link to="/register" className="font-medium text-primary-500 hover:text-primary-600">
           {t("ليس لديك حساب؟ اطلب حساباً")}
         </Link>

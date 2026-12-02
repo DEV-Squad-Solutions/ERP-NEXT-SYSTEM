@@ -59,7 +59,7 @@ export default function CompanySwitcher() {
           "border border-ink-200",
           "bg-white",
           "px-2.5 py-1.5",
-          "text-[11px] font-bold",
+          "text-[0.6875rem] font-bold",
           "text-ink-700",
           "transition-all duration-200",
           "hover:border-primary-300",
@@ -103,7 +103,7 @@ export default function CompanySwitcher() {
                   "disabled:opacity-50",
                 ].join(" ")}
               >
-                <span className="text-[13px] font-bold text-ink-800 dark:text-white">
+                <span className="text-[0.8125rem] font-bold text-ink-800 dark:text-white">
                   {company.name}
                 </span>
 

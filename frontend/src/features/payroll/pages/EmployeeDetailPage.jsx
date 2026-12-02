@@ -213,7 +213,7 @@ function AttendanceTab({ employeeId }) {
     <div className="overflow-x-auto custom-scroll rounded-xl border border-ink-400/10">
       <table className="cards-on-phone w-full text-start border-collapse min-w-[600px]">
         <thead>
-          <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+          <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
             <th className="p-2.5 font-medium border-e border-ink-400/5">
               {t("التاريخ")}
             </th>
@@ -229,13 +229,13 @@ function AttendanceTab({ employeeId }) {
         <tbody>
           {rows.map((r) => (
             <tr key={r.id} className="border-b border-ink-400/5 last:border-0">
-              <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                 {formatDate(r.workDate)}
               </td>
-              <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                 {r.checkIn || "—"}
               </td>
-              <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                 {r.checkOut || "—"}
               </td>
               <td className="p-2.5 text-xs">{r.status}</td>
@@ -265,7 +265,7 @@ function MovementsTab({ employeeId }) {
     <div className="overflow-x-auto custom-scroll rounded-xl border border-ink-400/10">
       <table className="cards-on-phone w-full text-start border-collapse min-w-[720px]">
         <thead>
-          <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+          <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
             <th className="p-2.5 font-medium border-e border-ink-400/5">
               {t("التاريخ")}
             </th>
@@ -290,22 +290,22 @@ function MovementsTab({ employeeId }) {
         <tbody>
           {rows.map((r) => (
             <tr key={r.id} className="border-b border-ink-400/5 last:border-0">
-              <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                 {formatDate(r.movementDate)}
               </td>
               <td className="p-2.5 border-e border-ink-400/5">
                 <span
-                  className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                  className={`inline-flex rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold ${
                     movementTypeBadge[r.type] || "bg-ink-400/10 text-ink-400"
                   }`}
                 >
                   {MOVEMENT_TYPE_LABELS[r.type] || r.type}
                 </span>
               </td>
-              <td className="p-2.5 num text-positive text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-positive text-[0.8125rem] border-e border-ink-400/5">
                 {r.debit > 0 ? fmtMoney(r.debit) : "—"}
               </td>
-              <td className="p-2.5 num text-negative text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-negative text-[0.8125rem] border-e border-ink-400/5">
                 {r.credit > 0 ? fmtMoney(r.credit) : "—"}
               </td>
               <td className="p-2.5 text-xs text-ink-600 border-e border-ink-400/5">
@@ -343,7 +343,7 @@ function PayrollHistoryTab({ employeeId }) {
     <div className="overflow-x-auto custom-scroll rounded-xl border border-ink-400/10">
       <table className="cards-on-phone w-full text-start border-collapse min-w-[700px]">
         <thead>
-          <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+          <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
             <th className="p-2.5 font-medium border-e border-ink-400/5">
               {t("الفترة")}
             </th>
@@ -362,19 +362,19 @@ function PayrollHistoryTab({ employeeId }) {
         <tbody>
           {rows.map((r) => (
             <tr key={r.id} className="border-b border-ink-400/5 last:border-0">
-              <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                 {formatDate(r.startDate)} - {formatDate(r.endDate)}
               </td>
-              <td className="p-2.5 num text-positive text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-positive text-[0.8125rem] border-e border-ink-400/5">
                 {fmtMoney(r.bonus)}
               </td>
-              <td className="p-2.5 num text-negative text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-negative text-[0.8125rem] border-e border-ink-400/5">
                 {fmtMoney(r.deduction)}
               </td>
-              <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+              <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                 {fmtMoney(r.grossSalary)}
               </td>
-              <td className="p-2.5 num font-semibold text-[13px]">
+              <td className="p-2.5 num font-semibold text-[0.8125rem]">
                 {fmtMoney(r.netSalary)}
               </td>
             </tr>

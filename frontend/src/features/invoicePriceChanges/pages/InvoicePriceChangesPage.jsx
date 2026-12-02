@@ -30,8 +30,8 @@ const fmt = (v) =>
     maximumFractionDigits: 2,
   });
 
-const cell = "px-3 py-2 text-start text-[13px] align-top";
-const head = "px-3 py-2 text-start text-[12px] font-bold text-ink-500";
+const cell = "px-3 py-2 text-start text-[0.8125rem] align-top";
+const head = "px-3 py-2 text-start text-[0.75rem] font-bold text-ink-500";
 
 let rowKey = 1;
 const newRow = () => ({ key: rowKey++, itemId: null, price: "" });
@@ -129,14 +129,14 @@ export default function InvoicePriceChangesPage() {
     <div className="space-y-5" dir="rtl">
       <div>
         <h1 className="text-lg font-bold">{t("تعديل أسعار أصناف في الفواتير")}</h1>
-        <p className="mt-1 text-[13px] text-ink-500">
+        <p className="mt-1 text-[0.8125rem] text-ink-500">
           {t("يغيّر سعر الوحدة للأصناف المختارة في فواتير الفترة. اعرض المعاينة أولا ثم طبّق.")}
         </p>
       </div>
 
       <div className="space-y-3 rounded-2xl border border-ink-400/20 p-4">
         <div>
-          <div className="mb-1 text-[12px] text-ink-500">{t("العميل / المورد (اختياري، الكل لو فاضي)")}</div>
+          <div className="mb-1 text-[0.75rem] text-ink-500">{t("العميل / المورد (اختياري، الكل لو فاضي)")}</div>
           <SearchableSelect
             data={parties}
             value={partnerId}
@@ -181,22 +181,22 @@ export default function InvoicePriceChangesPage() {
           </div>
         ))}
         {duplicate && (
-          <p className="text-[13px] text-negative">{t("صنف مكرر في القائمة")}</p>
+          <p className="text-[0.8125rem] text-negative">{t("صنف مكرر في القائمة")}</p>
         )}
         <Button variant="outline" onClick={touch(() => setRows((rs) => [...rs, newRow()]))}>
           {t("إضافة صنف")}
         </Button>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
-          <label className="text-[13px]">
+          <label className="text-[0.8125rem]">
             {t("من تاريخ")}
             <DateInput value={fromDate} onChange={touch((e) => setFromDate(e?.target ? e.target.value : e))} />
           </label>
-          <label className="text-[13px]">
+          <label className="text-[0.8125rem]">
             {t("إلى تاريخ")}
             <DateInput value={toDate} onChange={touch((e) => setToDate(e?.target ? e.target.value : e))} />
           </label>
-          <label className="text-[13px]">
+          <label className="text-[0.8125rem]">
             {t("العملة")}
             <select
               className="mt-1 h-10 w-full rounded-xl border border-ink-400/25 bg-white px-3 dark:bg-ink-900 dark:text-white"
@@ -208,7 +208,7 @@ export default function InvoicePriceChangesPage() {
               ))}
             </select>
           </label>
-          <label className="text-[13px]">
+          <label className="text-[0.8125rem]">
             {t("نوع الفاتورة")}
             <select
               className="mt-1 h-10 w-full rounded-xl border border-ink-400/25 bg-white px-3 dark:bg-ink-900 dark:text-white"
@@ -222,7 +222,7 @@ export default function InvoicePriceChangesPage() {
           </label>
         </div>
 
-        <label className="flex items-start gap-2 text-[13px]">
+        <label className="flex items-start gap-2 text-[0.8125rem]">
           <input
             type="checkbox"
             className="mt-1"
@@ -245,7 +245,7 @@ export default function InvoicePriceChangesPage() {
       {preview && (
         <div className="space-y-4 rounded-2xl border border-ink-400/20 p-4">
           <h2 className="font-bold">{t("نتيجة المعاينة (لم يتغير شيء بعد)")}</h2>
-          <div className="grid grid-cols-2 gap-3 text-[13px] sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 text-[0.8125rem] sm:grid-cols-4">
             <div>{t("العميل / المورد")}: <b>{partnerId ? (parties.find((x) => x.id === partnerId)?.name ?? partnerId) : t("الكل")}</b></div>
             <div>{t("فواتير ستتغير")}: <b>{preview.invoicesEligible}</b></div>
             <div>{t("سطور ستتغير")}: <b>{preview.linesEligible}</b></div>
@@ -253,13 +253,13 @@ export default function InvoicePriceChangesPage() {
             <div>{t("فواتير مسددة ضمنها")}: <b>{preview.paidInvoicesAffected}</b></div>
           </div>
           {!includePosted && preview.paidInvoicesNotIncluded > 0 && (
-            <p className="text-[13px] text-warning-700">
+            <p className="text-[0.8125rem] text-warning-700">
               {t("فواتير عليها دفعات لم تُضمَّن")}: <b>{preview.paidInvoicesNotIncluded}</b>.{" "}
               {t("فعّل خيار التضمين لو تريد تعديلها.")}
             </p>
           )}
           {includePosted && (
-            <p className="text-[13px]">
+            <p className="text-[0.8125rem]">
               {t("تغيير مبالغ الخزنة (الفواتير النقدية)")}:{" "}
               <b dir="ltr">{fmt(preview.cashboxAmountChange)}</b>
             </p>
@@ -289,7 +289,7 @@ export default function InvoicePriceChangesPage() {
           </div>
 
           <details>
-            <summary className="cursor-pointer text-[13px] font-bold">
+            <summary className="cursor-pointer text-[0.8125rem] font-bold">
               {t("الفواتير")} ({preview.invoices.length})
             </summary>
             <div className="mt-2 overflow-x-auto">
@@ -318,10 +318,10 @@ export default function InvoicePriceChangesPage() {
 
           {preview.skipped.length > 0 && (
             <details>
-              <summary className="cursor-pointer text-[13px] font-bold">
+              <summary className="cursor-pointer text-[0.8125rem] font-bold">
                 {t("فواتير تم تخطيها")} ({preview.skipped.length})
               </summary>
-              <ul className="mt-2 space-y-1 text-[13px]">
+              <ul className="mt-2 space-y-1 text-[0.8125rem]">
                 {preview.skipped.map((s) => (
                   <li key={s.invoiceId} className="break-all">
                     {s.invoiceNumber} ({s.invoiceDate}): {t(REASON_AR[s.reason] || s.reason)}
@@ -332,7 +332,7 @@ export default function InvoicePriceChangesPage() {
           )}
 
           {includePosted && (
-            <label className="flex items-start gap-2 text-[13px]">
+            <label className="flex items-start gap-2 text-[0.8125rem]">
               <input
                 type="checkbox"
                 className="mt-1"
@@ -352,7 +352,7 @@ export default function InvoicePriceChangesPage() {
       )}
 
       {result && (
-        <div className="rounded-2xl border border-positive/30 p-4 text-[13px]">
+        <div className="rounded-2xl border border-positive/30 p-4 text-[0.8125rem]">
           <b>{t("تم التطبيق")}</b>: {result.invoicesChanged} {t("فاتورة")}،{" "}
           {result.linesChanged} {t("سطر")}، {t("فرق الإجمالي")}{" "}
           <span dir="ltr">{fmt(result.totalDelta)}</span>

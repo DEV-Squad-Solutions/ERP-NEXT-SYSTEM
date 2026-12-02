@@ -82,7 +82,7 @@ function StatCard({
           </p>
 
           {description && (
-            <p className="mt-1 text-[11px] text-slate-400">{description}</p>
+            <p className="mt-1 text-[0.6875rem] text-slate-400">{description}</p>
           )}
         </div>
 
@@ -114,7 +114,7 @@ function SectionHeader({ icon: Icon, title, description, count }) {
       </div>
 
       {count !== undefined && (
-        <span className="w-fit rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+        <span className="w-fit rounded-full bg-slate-100 px-2.5 py-1 text-[0.6875rem] font-semibold text-slate-600">
           {count} {t("موظف")}
         </span>
       )}
@@ -477,7 +477,7 @@ export default function PayrollReportsPage() {
               {summary.paidCount ?? 0}
             </p>
 
-            <p className="mt-0.5 text-[11px] text-emerald-600">
+            <p className="mt-0.5 text-[0.6875rem] text-emerald-600">
               {fmtMoney(summary.paidAmount ?? 0)}
             </p>
           </div>
@@ -493,7 +493,7 @@ export default function PayrollReportsPage() {
               {summary.pendingCount ?? 0}
             </p>
 
-            <p className="mt-0.5 text-[11px] text-amber-600">
+            <p className="mt-0.5 text-[0.6875rem] text-amber-600">
               {fmtMoney(summary.pendingAmount ?? 0)}
             </p>
           </div>
@@ -597,7 +597,7 @@ export default function PayrollReportsPage() {
                     </td>
 
                     <td className="px-4 py-3">
-                      <span className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-600">
+                      <span className="rounded-lg bg-slate-100 px-2 py-1 text-[0.6875rem] font-semibold text-slate-600">
                         {employee.employeeType === "Daily" ? t("يومي") : t("شهري")}
                       </span>
                     </td>
@@ -648,12 +648,12 @@ export default function PayrollReportsPage() {
 
                     <td className="px-4 py-3">
                       {employee.isPaid ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[0.6875rem] font-bold text-emerald-700">
                           <CheckCircle2 size={12} />
                           {t("مدفوع")}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[0.6875rem] font-bold text-amber-700">
                           <Clock3 size={12} />
                           {t("معلق")}
                         </span>

@@ -361,7 +361,7 @@ export default function Pagination({
             border-t
             border-ink-400/10
             pt-3
-            text-[11px]
+            text-[0.6875rem]
             text-ink-400
             sm:hidden
           "

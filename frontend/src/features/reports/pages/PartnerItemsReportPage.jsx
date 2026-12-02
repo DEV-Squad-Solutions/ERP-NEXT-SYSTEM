@@ -51,7 +51,7 @@ export default function PartnerItemsReportPage() {
           [Scale, t("وزن المشتريات"), nf.format(s.totalPurchaseWeight ?? 0)],
         ].map(([Icon, label, value]) => (
           <div key={label} className="rounded-2xl border border-ink-400/10 bg-white p-3">
-            <div className="flex items-center gap-1.5 text-[11px] text-ink-500"><Icon size={13} />{label}</div>
+            <div className="flex items-center gap-1.5 text-[0.6875rem] text-ink-500"><Icon size={13} />{label}</div>
             <div className="num mt-1 text-base font-bold text-ink-900 sm:text-lg">{value}</div>
           </div>
         ))}

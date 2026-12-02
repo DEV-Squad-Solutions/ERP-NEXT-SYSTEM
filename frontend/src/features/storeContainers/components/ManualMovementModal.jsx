@@ -253,7 +253,7 @@ export default function ManualMovementModal({
 
                   <span className="flex flex-col">
                     <span className="text-sm font-bold">{option.label}</span>
-                    <span className="text-[11px] font-normal opacity-70">
+                    <span className="text-[0.6875rem] font-normal opacity-70">
                       {option.hint}
                     </span>
                   </span>

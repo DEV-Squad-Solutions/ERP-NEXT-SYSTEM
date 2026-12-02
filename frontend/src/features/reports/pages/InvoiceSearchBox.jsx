@@ -74,7 +74,7 @@ export default function InvoiceSearchBox({ value, fromDate, toDate, onChange, on
             <li key={s.text}>
               <button type="button" onClick={() => pick(s.text)} className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-start text-sm hover:bg-ink-400/5">
                 <span className="truncate text-ink-900">{s.text}</span>
-                <span className="shrink-0 text-[11px] text-ink-500">{s.kind}</span>
+                <span className="shrink-0 text-[0.6875rem] text-ink-500">{s.kind}</span>
               </button>
             </li>
           ))}

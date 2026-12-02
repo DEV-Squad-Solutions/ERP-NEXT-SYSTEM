@@ -156,7 +156,7 @@ export default function EditProfilePage() {
               {t("بيانات الحساب")}
             </h3>
 
-            <p className="text-[10px] text-ink-400 dark:text-ink-500">
+            <p className="text-[0.625rem] text-ink-400 dark:text-ink-500">
               {t("تحديث المعلومات الأساسية للمستخدم")}
             </p>
           </div>
@@ -196,7 +196,7 @@ export default function EditProfilePage() {
         </div>
 
         <div className="mt-4 rounded-xl bg-ink-50 p-3 dark:bg-white/[0.03]">
-          <p className="text-[10px] font-semibold text-ink-500 dark:text-ink-400">
+          <p className="text-[0.625rem] font-semibold text-ink-500 dark:text-ink-400">
             {t("الأدوار")}
           </p>
 
@@ -204,7 +204,7 @@ export default function EditProfilePage() {
             {roles.map((role) => (
               <span
                 key={role}
-                className="rounded-lg bg-primary-50 px-2 py-1 text-[10px] font-semibold text-primary-600 dark:bg-primary-500/10 dark:text-primary-400"
+                className="rounded-lg bg-primary-50 px-2 py-1 text-[0.625rem] font-semibold text-primary-600 dark:bg-primary-500/10 dark:text-primary-400"
               >
                 {role}
               </span>
@@ -213,7 +213,7 @@ export default function EditProfilePage() {
         </div>
 
         <div className="mt-4 rounded-xl bg-ink-50 p-3 dark:bg-white/[0.03]">
-          <p className="text-[10px] font-semibold text-ink-500 dark:text-ink-400">
+          <p className="text-[0.625rem] font-semibold text-ink-500 dark:text-ink-400">
             {t("الشركات")}
           </p>
 
@@ -221,7 +221,7 @@ export default function EditProfilePage() {
             {user.companies?.map((company) => (
               <span
                 key={company.id}
-                className="rounded-lg bg-white px-2 py-1 text-[10px] font-medium text-ink-600 shadow-sm dark:bg-white/[0.05] dark:text-ink-300"
+                className="rounded-lg bg-white px-2 py-1 text-[0.625rem] font-medium text-ink-600 shadow-sm dark:bg-white/[0.05] dark:text-ink-300"
               >
                 {company.name}
               </span>
@@ -326,7 +326,7 @@ function FieldSkeleton() {
 const Field = ({ label, type = "text", ...props }) => {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[10px] font-semibold text-ink-500 dark:text-ink-400">
+      <span className="mb-1.5 block text-[0.625rem] font-semibold text-ink-500 dark:text-ink-400">
         {label}
       </span>
 

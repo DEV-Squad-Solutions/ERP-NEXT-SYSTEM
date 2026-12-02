@@ -204,7 +204,7 @@ export default function CashVoucherFormModal({
               />
 
               {isResolvingRate && (
-                <p className="mt-1 flex items-center gap-1 text-[11px] text-ink-400">
+                <p className="mt-1 flex items-center gap-1 text-[0.6875rem] text-ink-400">
                   <Loader2 size={11} className="animate-spin" />
                   {t("جاري جلب سعر")} {currency} {t("بتاريخ السند...")}
                 </p>

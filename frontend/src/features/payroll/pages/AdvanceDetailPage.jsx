@@ -113,7 +113,7 @@ export default function AdvanceDetailPage() {
         <div className="overflow-x-auto custom-scroll rounded-xl border border-ink-400/10">
           <table className="w-full text-start border-collapse">
             <thead>
-              <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+              <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
                 <th className="p-2.5 font-medium border-e border-ink-400/5">
                   {t("الشهر")}
                 </th>
@@ -135,10 +135,10 @@ export default function AdvanceDetailPage() {
                   <td className="p-2.5 text-sm text-ink-900 border-e border-ink-400/5">
                     {i.month}
                   </td>
-                  <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+                  <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                     {fmtMoney(i.amount)}
                   </td>
-                  <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+                  <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                     {formatDate(i.dueDate)}
                   </td>
                   <td className="p-2.5">

@@ -1139,7 +1139,7 @@ export default function CashboxLedgerTable({
                       </button>
                     </div>
 
-                    <div className="mt-1 text-[10px] text-ink-300">
+                    <div className="mt-1 text-[0.625rem] text-ink-300">
                       {t("Enter حفظ")}
                     </div>
                   </td>
@@ -1217,7 +1217,7 @@ export default function CashboxLedgerTable({
                       className="w-full truncate rounded-md border border-ink-400/15 bg-white px-2 py-1.5 text-sm outline-none transition-all placeholder:text-ink-300 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-ink-50"
                     />
 
-                    <div className="mt-1 text-[10px] text-ink-300">
+                    <div className="mt-1 text-[0.625rem] text-ink-300">
                       {t("Enter للحفظ")}
                     </div>
                   </td>
@@ -1234,7 +1234,7 @@ export default function CashboxLedgerTable({
                   </td>
 
                   <td data-label={t("السند")} data-col="voucher" className="p-1.5 text-center">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-gold-50 px-2 py-1 text-[11px] font-medium text-gold-700">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-gold-50 px-2 py-1 text-[0.6875rem] font-medium text-gold-700">
                       {saving && <Loader2 size={9} className="animate-spin" />}
                       {t("مسودة جديدة")}
                     </span>
@@ -1330,7 +1330,7 @@ export default function CashboxLedgerTable({
                           <div className="font-medium">{fmt(row.credit)}</div>
 
                           {isForeign && (
-                            <div className="mt-0.5 truncate text-[11px] text-ink-400">
+                            <div className="mt-0.5 truncate text-[0.6875rem] text-ink-400">
                               {fmt(row.baseCredit)} {baseCurrency}
                             </div>
                           )}
@@ -1346,7 +1346,7 @@ export default function CashboxLedgerTable({
                           <div className="font-medium">{fmt(row.debit)}</div>
 
                           {isForeign && (
-                            <div className="mt-0.5 truncate text-[11px] text-ink-400">
+                            <div className="mt-0.5 truncate text-[0.6875rem] text-ink-400">
                               {fmt(row.baseDebit)} {baseCurrency}
                             </div>
                           )}
@@ -1410,7 +1410,7 @@ export default function CashboxLedgerTable({
                         )}
 
                         {!isAdminOrAccountant && (
-                          <div className="mt-1 text-start text-[11px] text-ink-300">
+                          <div className="mt-1 text-start text-[0.6875rem] text-ink-300">
                             {isDescribeLocked
                               ? t("الحركة موصّفة — التعديل للأدمن أو المحاسب فقط")
                               : t("توصّف الحركة مرة واحدة، وبعدها يتقفل التعديل")}
@@ -1420,7 +1420,7 @@ export default function CashboxLedgerTable({
                         <div className="mt-1.5 flex flex-wrap items-center gap-1">
                           {row.externalPartyName && (
                             <span
-                              className="inline-flex max-w-full items-center gap-1 rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-700"
+                              className="inline-flex max-w-full items-center gap-1 rounded-md bg-amber-50 px-1.5 py-0.5 text-[0.6875rem] font-medium text-amber-700"
                               title={row.externalPartyName}
                             >
                               <UserRound size={11} className="shrink-0" />
@@ -1432,7 +1432,7 @@ export default function CashboxLedgerTable({
 
                           {row.accountName && (
                             <span
-                              className="inline-flex max-w-full items-center gap-1 rounded-md bg-primary-50 px-1.5 py-0.5 text-[11px] font-medium text-primary-600"
+                              className="inline-flex max-w-full items-center gap-1 rounded-md bg-primary-50 px-1.5 py-0.5 text-[0.6875rem] font-medium text-primary-600"
                               title={`${row.accountCode ? `${row.accountCode} - ` : ""}${row.accountName}`}
                             >
                               <Landmark size={11} className="shrink-0" />
@@ -1479,13 +1479,13 @@ export default function CashboxLedgerTable({
                                 `${url.pathname}?${url.searchParams.toString()}`,
                               );
                             }}
-                            className="num block max-w-full cursor-pointer truncate text-[11px] font-medium text-primary-600 underline-offset-2 transition-colors hover:text-primary-700 hover:underline"
+                            className="num block max-w-full cursor-pointer truncate text-[0.6875rem] font-medium text-primary-600 underline-offset-2 transition-colors hover:text-primary-700 hover:underline"
                           >
                             {row.voucherNumber}
                           </button>
 
                           <span
-                            className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[11px] font-medium ${
+                            className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[0.6875rem] font-medium ${
                               row.isDraft
                                 ? "bg-gold-50 text-gold-700"
                                 : "bg-positive/10 text-positive"

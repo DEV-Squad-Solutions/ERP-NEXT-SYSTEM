@@ -12,7 +12,7 @@ import {
 } from "../auditLogsApi";
 
 const selectCls =
-  "h-[38px] w-full rounded-lg border border-ink-400/25 bg-white px-3 text-[13px] text-ink-800 dark:bg-ink-900 dark:text-white";
+  "h-[38px] w-full rounded-lg border border-ink-400/25 bg-white px-3 text-[0.8125rem] text-ink-800 dark:bg-ink-900 dark:text-white";
 
 const ACTION_AR = { Created: "إضافة", Updated: "تعديل", Deleted: "حذف", PriceChange: "تعديل أسعار" };
 const ENTITY_AR = {
@@ -66,9 +66,9 @@ export default function AuditLogsPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink-900 dark:text-white">{t("سجل العمليات")}</h1>
-          <p className="text-[13px] text-ink-500 dark:text-white/60">{t("من عمل إيه ومتى، لشركتك فقط")}</p>
+          <p className="text-[0.8125rem] text-ink-500 dark:text-white/60">{t("من عمل إيه ومتى، لشركتك فقط")}</p>
         </div>
-        <label className="w-56 text-[12px] text-ink-500 dark:text-white/60">
+        <label className="w-56 text-[0.75rem] text-ink-500 dark:text-white/60">
           {t("مدة الاحتفاظ بالسجل")}
           <select className={`${selectCls} mt-1`} value={ret?.retentionDays ?? ""} onChange={onRetention} disabled={saving || !ret}>
             <option value="">{t("بدون حذف (الاحتفاظ دائماً)")}</option>
@@ -106,7 +106,7 @@ export default function AuditLogsPage() {
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-ink-400/15 bg-white dark:border-white/10 dark:bg-ink-900">
-        <table className="cards-on-phone w-full min-w-[720px] text-[13px]">
+        <table className="cards-on-phone w-full min-w-[720px] text-[0.8125rem]">
           <thead className="bg-ink-400/5 text-ink-600 dark:text-white/70">
             <tr>
               <th className="px-3 py-2 text-start">{t("الوقت")}</th>
@@ -126,7 +126,7 @@ export default function AuditLogsPage() {
                 <td className="px-3 py-2">
                   {r.summary}
                   {open === r.id && r.details && (
-                    <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-ink-400/5 p-2 text-[12px]" dir="ltr">{r.details}</pre>
+                    <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-ink-400/5 p-2 text-[0.75rem]" dir="ltr">{r.details}</pre>
                   )}
                 </td>
               </tr>

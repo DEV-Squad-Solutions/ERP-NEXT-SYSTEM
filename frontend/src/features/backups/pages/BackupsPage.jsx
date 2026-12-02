@@ -32,10 +32,10 @@ import {
 } from "../backupsApi";
 
 const selectCls =
-  "h-11 w-full rounded-xl border border-ink-400/25 bg-white px-3 text-[14px] text-ink-800 outline-none focus:ring-4 focus:ring-primary-500/15 dark:bg-ink-900 dark:text-white";
+  "h-11 w-full rounded-xl border border-ink-400/25 bg-white px-3 text-[0.875rem] text-ink-800 outline-none focus:ring-4 focus:ring-primary-500/15 dark:bg-ink-900 dark:text-white";
 const cardCls = "rounded-2xl border border-ink-400/15 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-ink-900";
-const btnGhost = "min-h-10 rounded-xl border border-ink-400/25 px-3 text-[13px] font-semibold text-ink-800 disabled:opacity-50 dark:text-white";
-const labelCls = "mb-1 block text-[12px] font-medium text-ink-500 dark:text-white/60";
+const btnGhost = "min-h-10 rounded-xl border border-ink-400/25 px-3 text-[0.8125rem] font-semibold text-ink-800 disabled:opacity-50 dark:text-white";
+const labelCls = "mb-1 block text-[0.75rem] font-medium text-ink-500 dark:text-white/60";
 const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
 const MINUTES = ["00", "15", "30", "45"];
 const ZONES = ["Africa/Cairo", "Asia/Riyadh", "Asia/Dubai", "Europe/London", "UTC"];
@@ -86,9 +86,9 @@ const errMsg = (e) => e?.data?.detail || e?.data?.errors?.[0]?.description || e?
 function Stat({ label, children, tone: tn = "", sub }) {
   return (
     <div className={cardCls}>
-      <div className="text-[12px] text-ink-500 dark:text-white/60">{label}</div>
-      <div className={`mt-1 text-[15px] font-bold text-ink-900 dark:text-white ${tn}`}>{children}</div>
-      {sub ? <div className="mt-0.5 text-[12px] text-ink-500 dark:text-white/60">{sub}</div> : null}
+      <div className="text-[0.75rem] text-ink-500 dark:text-white/60">{label}</div>
+      <div className={`mt-1 text-[0.9375rem] font-bold text-ink-900 dark:text-white ${tn}`}>{children}</div>
+      {sub ? <div className="mt-0.5 text-[0.75rem] text-ink-500 dark:text-white/60">{sub}</div> : null}
     </div>
   );
 }
@@ -111,8 +111,8 @@ function Switch({ checked, onChange, disabled, title, hint }) {
     <label className={`flex items-start gap-3 rounded-xl border border-ink-400/15 p-3 ${disabled ? "opacity-60" : "cursor-pointer"}`}>
       <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-primary-500" checked={checked} onChange={onChange} disabled={disabled} />
       <span>
-        <span className="block text-[14px] font-semibold text-ink-900 dark:text-white">{title}</span>
-        {hint ? <span className="block text-[12px] text-ink-500 dark:text-white/60">{hint}</span> : null}
+        <span className="block text-[0.875rem] font-semibold text-ink-900 dark:text-white">{title}</span>
+        {hint ? <span className="block text-[0.75rem] text-ink-500 dark:text-white/60">{hint}</span> : null}
       </span>
     </label>
   );
@@ -155,7 +155,7 @@ function SettingsForm({ settings, driveReady }) {
   const driveStuck = !!form.googleDriveEnabled && !driveReady;
   return (
     <div className={`${cardCls} space-y-4`}>
-      <h2 className="text-[16px] font-bold text-ink-900 dark:text-white">{t("إعدادات الجدولة")}</h2>
+      <h2 className="text-[1rem] font-bold text-ink-900 dark:text-white">{t("إعدادات الجدولة")}</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <label className="block">
           <span className={labelCls}>{t("التكرار")}</span>
@@ -169,7 +169,7 @@ function SettingsForm({ settings, driveReady }) {
             <option value="NativeSql">{t("نسخة SQL أصلية")}</option>
             <option value="Logical">{t("نسخة من داخل التطبيق")}</option>
           </select>
-          <span className="mt-1 block text-[11px] leading-4 text-ink-500 dark:text-white/60">
+          <span className="mt-1 block text-[0.6875rem] leading-4 text-ink-500 dark:text-white/60">
             {(form.mode ?? "NativeSql") === "Logical"
               ? t("للاستضافات المحدودة: التطبيق يقرأ البيانات بنفسه ويحفظ ملفاً مشفراً على الخادم. الاستعادة الذاتية غير متاحة لهذا النوع بعد.")
               : t("يستخدم أمر BACKUP الخاص بـ SQL Server (يحتاج استضافة تسمح به).")}
@@ -206,18 +206,18 @@ function SettingsForm({ settings, driveReady }) {
       </div>
 
       <div className="rounded-xl bg-ink-400/5 p-3">
-        <div className="mb-2 text-[13px] font-bold text-ink-900 dark:text-white">{t("كم نسخة نحتفظ بها؟")}</div>
+        <div className="mb-2 text-[0.8125rem] font-bold text-ink-900 dark:text-white">{t("كم نسخة نحتفظ بها؟")}</div>
         <Input type="number" min={1} inputMode="numeric" label={t("عدد النسخ المحفوظة")} value={form.retentionCount} onChange={set("retentionCount", true)} />
-        <p className="mt-2 text-[12px] leading-5 text-ink-500 dark:text-white/60">
+        <p className="mt-2 text-[0.75rem] leading-5 text-ink-500 dark:text-white/60">
           {keepDaysText(Number(form.retentionCount) || 0, freq)}
           {" "}{t("لما يزيد العدد عن ده، أقدم نسخة تلقائية بتتمسح. النسخ اليدوية والاحترازية مبتتمسحش، وآخر نسخة سليمة مبتتمسحش أبداً.")}
         </p>
-        <button type="button" className="mt-2 text-[12px] font-semibold text-primary-600 underline dark:text-primary-300" onClick={() => setAdv((v) => !v)}>
+        <button type="button" className="mt-2 text-[0.75rem] font-semibold text-primary-600 underline dark:text-primary-300" onClick={() => setAdv((v) => !v)}>
           {adv ? t("إخفاء الإعدادات المتقدمة") : t("إعدادات متقدمة للاحتفاظ")}
         </button>
         {adv && (
           <div className="mt-3 space-y-3 border-t border-ink-400/15 pt-3">
-            <p className="text-[12px] text-ink-500 dark:text-white/60">{t("للمستخدم المتقدم فقط: نسخ \"كل 6 ساعات\" ليها عدد مستقل عن باقي النسخ الدورية.")}</p>
+            <p className="text-[0.75rem] text-ink-500 dark:text-white/60">{t("للمستخدم المتقدم فقط: نسخ \"كل 6 ساعات\" ليها عدد مستقل عن باقي النسخ الدورية.")}</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Input type="number" inputMode="numeric" label={t("عدد النسخ المحفوظة لنظام \"كل 6 ساعات\"")} value={form.sixHourlyRetentionCount} onChange={set("sixHourlyRetentionCount", true)} />
               <Input type="number" inputMode="numeric" label={t("أقصى مدة بالأيام لنسخ الـ 6 ساعات (اختياري)")} value={form.sixHourlyRetentionDays ?? ""} onChange={set("sixHourlyRetentionDays", true)} />
@@ -238,7 +238,7 @@ function SettingsForm({ settings, driveReady }) {
         <Switch title={t("الجدولة مفعّلة")} hint={t("تشغيل النسخ تلقائياً في المواعيد")} checked={!!form.scheduleEnabled} onChange={set("scheduleEnabled")} />
       </div>
       {driveStuck && (
-        <div className="rounded-xl bg-amber-500/10 p-3 text-[13px] text-amber-700 dark:text-amber-300">
+        <div className="rounded-xl bg-amber-500/10 p-3 text-[0.8125rem] text-amber-700 dark:text-amber-300">
           {t("رفع Google Drive مفعّل لكنه غير مُعدّ على الخادم، فلن يتم الرفع. ألغِ التفعيل ثم احفظ، أو اطلب من المسؤول إعداده.")}
         </div>
       )}
@@ -293,10 +293,10 @@ function GoogleDriveCard() {
 
   return (
     <div className={`${cardCls} space-y-3`}>
-      <h2 className="text-[16px] font-bold text-ink-900 dark:text-white">{t("ربط Google Drive")}</h2>
+      <h2 className="text-[1rem] font-bold text-ink-900 dark:text-white">{t("ربط Google Drive")}</h2>
       {g.connected ? (
         <>
-          <p className="text-[13px] text-ink-700 dark:text-white/80">
+          <p className="text-[0.8125rem] text-ink-700 dark:text-white/80">
             {t("متصل بحساب")} <Ltr className="font-semibold">{g.accountEmail || "Google"}</Ltr>. {t("النسخ بتتحفظ في مجلد MiniERP Backups على Drive الخاص بك.")}
           </p>
           <Button variant="outline" onClick={onDisconnect} loading={disconnecting}>{t("فصل الحساب")}</Button>
@@ -305,7 +305,7 @@ function GoogleDriveCard() {
         <>
           {g.clientConfigured && !editing ? (
             <div className="space-y-2">
-              <p className="text-[13px] text-ink-700 dark:text-white/80">{t("بيانات الربط محفوظة. اضغط الزر وسجّل الدخول بحساب Google وسيتم الربط.")}</p>
+              <p className="text-[0.8125rem] text-ink-700 dark:text-white/80">{t("بيانات الربط محفوظة. اضغط الزر وسجّل الدخول بحساب Google وسيتم الربط.")}</p>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <Button className="w-full sm:w-auto" onClick={onConnect} loading={connecting}>{t("ربط حساب Google")}</Button>
                 <Button variant="outline" className="w-full sm:w-auto" onClick={() => setEditing(true)}>{t("تغيير بيانات الربط")}</Button>
@@ -313,7 +313,7 @@ function GoogleDriveCard() {
             </div>
           ) : (
             <div className="space-y-3">
-              <ol className="list-decimal space-y-1 ps-5 text-[12px] leading-5 text-ink-600 dark:text-white/70">
+              <ol className="list-decimal space-y-1 ps-5 text-[0.75rem] leading-5 text-ink-600 dark:text-white/70">
                 <li>{t("افتح console.cloud.google.com وأنشئ مشروعاً جديداً (مجاني).")}</li>
                 <li>{t("من APIs & Services فعّل Google Drive API.")}</li>
                 <li>{t("من OAuth consent screen اختر External وأضف بريدك في Test users.")}</li>
@@ -321,10 +321,10 @@ function GoogleDriveCard() {
                 <li>{t("في Authorized redirect URIs الصق العنوان التالي بالضبط:")}</li>
               </ol>
               <div className="flex items-center gap-2">
-                <code dir="ltr" className="min-w-0 flex-1 select-all break-all rounded-lg bg-ink-400/10 p-2 text-[12px]">{g.redirectUri}</code>
+                <code dir="ltr" className="min-w-0 flex-1 select-all break-all rounded-lg bg-ink-400/10 p-2 text-[0.75rem]">{g.redirectUri}</code>
                 <Button variant="outline" onClick={copy}>{t("نسخ")}</Button>
               </div>
-              <p className="text-[12px] text-ink-600 dark:text-white/70">{t("ثم الصق Client ID و Client secret هنا (يتم حفظ السر مشفراً على الخادم، ولا تُرسله لأي شخص).")}</p>
+              <p className="text-[0.75rem] text-ink-600 dark:text-white/70">{t("ثم الصق Client ID و Client secret هنا (يتم حفظ السر مشفراً على الخادم، ولا تُرسله لأي شخص).")}</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Input dir="ltr" label="Client ID" value={cid} onChange={(e) => setCid(e.target.value)} autoComplete="off" />
                 <Input dir="ltr" type="password" label="Client secret" value={secret} onChange={(e) => setSecret(e.target.value)} autoComplete="off" />
@@ -374,10 +374,10 @@ function KeyCard() {
   const SOURCE = { config: "المفتاح محدد من إعدادات الخادم", app: "المفتاح اتولد تلقائيا ومحفوظ مشفر", none: "لسه مفيش مفتاح. هيتولد تلقائيا مع أول نسخة" };
   return (
     <div className={`${cardCls} space-y-3`}>
-      <h2 className="text-[16px] font-bold text-ink-900 dark:text-white">{t("مفتاح تشفير النسخ")}</h2>
-      <p className="text-[13px] text-ink-700 dark:text-white/80">{t(SOURCE[k.source] || "")}</p>
-      {k.activeKeyId && <p className="text-[13px]">{t("المفتاح الحالي")}: <Ltr className="font-semibold">{k.activeKeyId}</Ltr> ({k.keys.length} {t("مفتاح محفوظ")})</p>}
-      <p className="rounded-lg bg-amber-50 p-3 text-[12px] text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+      <h2 className="text-[1rem] font-bold text-ink-900 dark:text-white">{t("مفتاح تشفير النسخ")}</h2>
+      <p className="text-[0.8125rem] text-ink-700 dark:text-white/80">{t(SOURCE[k.source] || "")}</p>
+      {k.activeKeyId && <p className="text-[0.8125rem]">{t("المفتاح الحالي")}: <Ltr className="font-semibold">{k.activeKeyId}</Ltr> ({k.keys.length} {t("مفتاح محفوظ")})</p>}
+      <p className="rounded-lg bg-amber-50 p-3 text-[0.75rem] text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
         {t("نزّل ملف المفتاح واحتفظ به في مكان آمن خارج الخادم. لو ضاع المفتاح مفيش طريقة تفتح بيها النسخ المشفرة.")}
       </p>
       {k.source === "none" && <Button onClick={run(() => ensure(), "تم إنشاء المفتاح")} loading={creating}>{t("إنشاء المفتاح الآن")}</Button>}
@@ -390,7 +390,7 @@ function KeyCard() {
           </div>
           {shown && (
             <div className="space-y-2 rounded-lg border border-ink-400/30 p-3">
-              <Ltr className="block break-all text-[12px] font-mono">{shown.keyBase64}</Ltr>
+              <Ltr className="block break-all text-[0.75rem] font-mono">{shown.keyBase64}</Ltr>
               <div className="flex gap-2">
                 <Button onClick={download}>{t("تنزيل ملف المفتاح")}</Button>
                 <Button variant="ghost" onClick={() => setShown(null)}>{t("إخفاء")}</Button>
@@ -424,20 +424,20 @@ function FoldersCard() {
   };
   return (
     <div className={`${cardCls} space-y-3`}>
-      <h2 className="text-[16px] font-bold text-ink-900 dark:text-white">{t("مجلدات إضافية لحفظ النسخ")}</h2>
-      <p className="text-[12px] leading-5 text-ink-500 dark:text-white/60">
+      <h2 className="text-[1rem] font-bold text-ink-900 dark:text-white">{t("مجلدات إضافية لحفظ النسخ")}</h2>
+      <p className="text-[0.75rem] leading-5 text-ink-500 dark:text-white/60">
         {t("اكتب المسار الكامل للمجلد كما يراه الخادم، مثل D:\\Backups أو \\\\NAS\\Share. على استضافة مشتركة مجانية (مثل MonsterASP) لا يستطيع الخادم الكتابة خارج مساحة موقعه، فاستخدم Google Drive. المجلدات الخارجية تعمل عندما يكون النظام على جهاز أو خادم تتحكم فيه.")}
       </p>
       {list.map((d) => (
         <div key={d.id} className="rounded-xl border border-ink-400/15 p-3">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-[14px] font-semibold text-ink-900 dark:text-white">{d.displayName}</div>
-              <Ltr className="break-all text-[12px] text-ink-500">{d.path}</Ltr>
-              <div className="text-[12px] text-ink-500 dark:text-white/60">
+              <div className="text-[0.875rem] font-semibold text-ink-900 dark:text-white">{d.displayName}</div>
+              <Ltr className="break-all text-[0.75rem] text-ink-500">{d.path}</Ltr>
+              <div className="text-[0.75rem] text-ink-500 dark:text-white/60">
                 {t(STATUS_FOLDER[d.connectionStatus] ?? "لم يُفحص")}{d.enabled ? "" : ` - ${t("متوقف")}`}
               </div>
-              {d.lastError && <div className="text-[12px] text-red-600 dark:text-red-400">{d.lastError}</div>}
+              {d.lastError && <div className="text-[0.75rem] text-red-600 dark:text-red-400">{d.lastError}</div>}
             </div>
           </div>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -471,11 +471,11 @@ function DeleteModal({ backup, onClose }) {
   };
   return (
     <Modal isOpen onClose={isLoading ? () => {} : onClose} title={t("حذف هذه النسخة")}>
-      <div className="space-y-3 text-[13px] text-ink-800 dark:text-white">
+      <div className="space-y-3 text-[0.8125rem] text-ink-800 dark:text-white">
         <div className="rounded-lg bg-red-500/10 p-3 text-red-700 dark:text-red-300">
           {t("سيتم حذف ملف النسخة من الخادم ومن Google Drive وسجلها نهائياً. لا يمكن التراجع عن هذا الإجراء.")}
         </div>
-        <div dir="ltr" className="rounded-lg bg-ink-400/5 p-2 text-[12px]">
+        <div dir="ltr" className="rounded-lg bg-ink-400/5 p-2 text-[0.75rem]">
           {backup.fileName}<br />ID: {backup.id}<br />{fmt(backup.createdAtUtc)} - {size(backup.sizeBytes)} - {backup.databaseName}
         </div>
         {fail && <div className="rounded-lg bg-red-500/10 p-2 text-red-700 dark:text-red-300">{fail}</div>}
@@ -506,15 +506,15 @@ function RestoreModal({ backup, onClose }) {
 
   return (
     <Modal isOpen onClose={isLoading ? () => {} : onClose} title={t("استعادة هذه النسخة")} wide>
-      <div className="space-y-3 text-[13px] text-ink-800 dark:text-white">
+      <div className="space-y-3 text-[0.8125rem] text-ink-800 dark:text-white">
         <div className="rounded-lg bg-red-500/10 p-3 text-red-700 dark:text-red-300">
           {t("تحذير: الاستعادة تستبدل كل بيانات النظام الحالية ببيانات هذه النسخة. أي شيء أُدخل بعد وقت النسخة سيضيع (تؤخذ نسخة احترازية أولاً).")}
         </div>
-        <div dir="ltr" className="rounded-lg bg-ink-400/5 p-2 text-[12px]">
+        <div dir="ltr" className="rounded-lg bg-ink-400/5 p-2 text-[0.75rem]">
           {backup.fileName}<br />ID: {backup.id}<br />{fmt(backup.createdAtUtc)} - {size(backup.sizeBytes)} - {backup.databaseName}
         </div>
         <div className="flex items-center gap-3">
-          <label className="text-[12px] text-ink-500">{t("المصدر")}
+          <label className="text-[0.75rem] text-ink-500">{t("المصدر")}
             <select className={`${selectCls} mt-1`} value={source} onChange={(e) => setSource(Number(e.target.value))} disabled={!!preview || isLoading}>
               {backup.localStatus === "Succeeded" && <option value={1}>{t("محلي")}</option>}
               {backup.googleDriveStatus === "Succeeded" && <option value={2}>Google Drive</option>}
@@ -525,14 +525,14 @@ function RestoreModal({ backup, onClose }) {
         {isError && <div className="text-red-600">{errMsg(error)}</div>}
         {preview && !result && (
           <>
-            <ul className="list-disc space-y-1 ps-5 text-[12px]">{preview.warnings.map((w, i) => <li key={i}>{/[\u0600-\u06FF]/.test(w) ? w : <Ltr>{w}</Ltr>}</li>)}</ul>
-            <div className="text-[12px]">{t("اكتب العبارة التالية بالضبط للتأكيد:")}</div>
-            <code dir="ltr" className="block select-all rounded-lg bg-ink-400/10 p-2 text-[12px]">{preview.confirmationPhrase}</code>
+            <ul className="list-disc space-y-1 ps-5 text-[0.75rem]">{preview.warnings.map((w, i) => <li key={i}>{/[\u0600-\u06FF]/.test(w) ? w : <Ltr>{w}</Ltr>}</li>)}</ul>
+            <div className="text-[0.75rem]">{t("اكتب العبارة التالية بالضبط للتأكيد:")}</div>
+            <code dir="ltr" className="block select-all rounded-lg bg-ink-400/10 p-2 text-[0.75rem]">{preview.confirmationPhrase}</code>
             <input dir="ltr" className={selectCls} value={phrase} onChange={(e) => setPhrase(e.target.value)} placeholder="RESTORE ..." disabled={isLoading} />
             {isLoading && (
               <div className="space-y-1">
                 <div className="h-2 w-full overflow-hidden rounded bg-ink-400/15"><div className="h-full w-1/3 animate-pulse rounded bg-primary-500" /></div>
-                <div className="text-[12px] text-ink-500">{t("جاري الاستعادة: التحقق، نسخة احترازية، استعادة، فحص سلامة. لا تغلق الصفحة. النظام في وضع الصيانة.")}</div>
+                <div className="text-[0.75rem] text-ink-500">{t("جاري الاستعادة: التحقق، نسخة احترازية، استعادة، فحص سلامة. لا تغلق الصفحة. النظام في وضع الصيانة.")}</div>
               </div>
             )}
             {fail && <div className="text-red-600">{fail}</div>}
@@ -544,7 +544,7 @@ function RestoreModal({ backup, onClose }) {
         {result && (
           <div className={`rounded-lg p-3 ${result.status === "Succeeded" ? "bg-emerald-500/10 text-emerald-700" : "bg-amber-500/10 text-amber-700"}`}>
             <div className="font-bold">{result.message}</div>
-            <div className="text-[12px]">{t("رقم العملية")}: <Ltr>{result.operationId}</Ltr><br />{t("النسخة الاحترازية")}: <Ltr>{result.safetyBackupId ?? "-"}</Ltr></div>
+            <div className="text-[0.75rem]">{t("رقم العملية")}: <Ltr>{result.operationId}</Ltr><br />{t("النسخة الاحترازية")}: <Ltr>{result.safetyBackupId ?? "-"}</Ltr></div>
             <button type="button" className={`${btnGhost} mt-2`} onClick={onClose}>{t("إغلاق")}</button>
           </div>
         )}
@@ -590,7 +590,7 @@ function BackupsContent() {
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-ink-900 dark:text-white">{t("النسخ الاحتياطي والاستعادة")}</h1>
-          <p className="text-[13px] text-ink-500 dark:text-white/60">{t("جدولة، سجل النسخ، واستعادة نسخة محددة")}</p>
+          <p className="text-[0.8125rem] text-ink-500 dark:text-white/60">{t("جدولة، سجل النسخ، واستعادة نسخة محددة")}</p>
         </div>
         <Button className="w-full sm:w-auto" onClick={onCreate} loading={creating} loadingText={t("جاري النسخ...")} disabled={dash?.isRestoring}>
           {t("نسخة احتياطية الآن")}
@@ -633,7 +633,7 @@ function BackupsContent() {
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-ink-400/15 bg-white dark:border-white/10 dark:bg-ink-900">
-        <table className="cards-on-phone w-full min-w-[980px] text-[13px]">
+        <table className="cards-on-phone w-full min-w-[980px] text-[0.8125rem]">
           <thead className="bg-ink-400/5 text-ink-600 dark:text-white/70">
             <tr>
               <th className="cursor-pointer px-3 py-2 text-start" onClick={sortBy("createdAt")}>{t("التاريخ")}</th>
@@ -653,7 +653,7 @@ function BackupsContent() {
               <tr key={r.id} className="border-t border-ink-400/10 align-top" >
                 <td data-label={t("التاريخ")} className="whitespace-nowrap px-3 py-2"><Ltr>{fmt(r.createdAtUtc)}</Ltr></td>
                 <td data-label={t("النوع")} className="px-3 py-2">{t(TYPE_AR[r.type] ?? r.type)}
-                  <div className="text-[11px] font-normal text-ink-500 dark:text-white/50">{r.kind === "Logical" ? t("من التطبيق") : t("SQL")}</div>
+                  <div className="text-[0.6875rem] font-normal text-ink-500 dark:text-white/50">{r.kind === "Logical" ? t("من التطبيق") : t("SQL")}</div>
                 </td>
                 <td data-label={t("التكرار")} className="px-3 py-2">{t(FREQ_NAME[r.frequency] ?? r.frequency)}</td>
                 <td data-label={t("الحجم")} className="whitespace-nowrap px-3 py-2"><Ltr>{size(r.sizeBytes)}</Ltr></td>
@@ -662,8 +662,8 @@ function BackupsContent() {
                 <td data-label={t("التحقق")} className={`px-3 py-2 ${tone(r.verificationStatus)}`}>{st(r.verificationStatus)}</td>
                 <td data-label={t("الحالة")} className={`px-3 py-2 font-semibold ${tone(r.overallStatus)}`}>
                   {st(r.overallStatus)}
-                  {r.failureHint && <div className="mt-1 max-w-[260px] whitespace-normal break-words text-[12px] font-normal text-amber-700 dark:text-amber-300" data-testid="failure-hint">{r.failureHint}</div>}
-                  {r.errorDetails && <div className="max-w-[260px] whitespace-normal break-words text-[11px] font-normal text-ink-500" dir="ltr" title={r.errorDetails}>{r.errorDetails}</div>}
+                  {r.failureHint && <div className="mt-1 max-w-[260px] whitespace-normal break-words text-[0.75rem] font-normal text-amber-700 dark:text-amber-300" data-testid="failure-hint">{r.failureHint}</div>}
+                  {r.errorDetails && <div className="max-w-[260px] whitespace-normal break-words text-[0.6875rem] font-normal text-ink-500" dir="ltr" title={r.errorDetails}>{r.errorDetails}</div>}
                 </td>
                 <td data-label={t("بواسطة")} className="px-3 py-2">{r.createdBy === "system" ? t("النظام") : t("مستخدم")}</td>
                 <td data-wide className="px-3 py-2">
@@ -700,10 +700,10 @@ const isUnavailable = (e) =>
 function LastFailure({ item }) {
   if (!item) return null;
   return (
-    <div role="alert" data-testid="last-failure" className="rounded-xl border border-red-400/40 bg-red-500/10 p-3 text-[13px]">
+    <div role="alert" data-testid="last-failure" className="rounded-xl border border-red-400/40 bg-red-500/10 p-3 text-[0.8125rem]">
       <div className="font-semibold text-red-700 dark:text-red-300">{t("آخر نسخة فشلت")} <Ltr>{fmt(item.createdAtUtc)}</Ltr></div>
       {item.failureHint && <div className="mt-1 text-ink-900 dark:text-white">{item.failureHint}</div>}
-      {item.errorDetails && <div className="mt-1 break-words text-[11px] text-ink-500 dark:text-white/60" dir="ltr">{item.errorDetails}</div>}
+      {item.errorDetails && <div className="mt-1 break-words text-[0.6875rem] text-ink-500 dark:text-white/60" dir="ltr">{item.errorDetails}</div>}
     </div>
   );
 }
@@ -713,8 +713,8 @@ export default function BackupsPage() {
   if (!isLoading && isUnavailable(error)) {
     return (
       <div className={`${cardCls} mx-auto mt-8 max-w-xl text-center`} role="status">
-        <div className="text-[16px] font-bold text-ink-900 dark:text-white">{t("خدمة النسخ الاحتياطي غير متاحة حالياً")}</div>
-        <p className="mt-2 text-[13px] text-ink-600 dark:text-ink-300">
+        <div className="text-[1rem] font-bold text-ink-900 dark:text-white">{t("خدمة النسخ الاحتياطي غير متاحة حالياً")}</div>
+        <p className="mt-2 text-[0.8125rem] text-ink-600 dark:text-ink-300">
           {t("خادم النظام لم يتم تحديثه بعد ليدعم النسخ الاحتياطي والاستعادة. ستعمل الشاشة تلقائياً بمجرد تحديث الخادم، ولا يوجد أي إجراء مطلوب منك الآن.")}
         </p>
       </div>

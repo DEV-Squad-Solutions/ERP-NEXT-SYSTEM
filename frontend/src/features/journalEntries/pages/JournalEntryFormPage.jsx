@@ -936,14 +936,14 @@ export default function JournalEntryFormPage() {
               </span>
 
               {isEdit && existingEntry?.entryNumber && (
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500">
+                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.6875rem] font-bold text-slate-500">
                   #{existingEntry.entryNumber}
                 </span>
               )}
 
               {isEdit && existingEntry?.status && (
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                  className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-bold ${
                     isReversedEntry
                       ? "bg-red-50 text-red-600"
                       : "bg-emerald-50 text-emerald-700"
@@ -954,7 +954,7 @@ export default function JournalEntryFormPage() {
               )}
 
               {isAutomaticEntry && (
-                <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">
+                <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[0.6875rem] font-bold text-blue-700">
                   {t("تلقائي")}
                 </span>
               )}
@@ -1184,7 +1184,7 @@ export default function JournalEntryFormPage() {
 
           <div className="w-full overflow-x-auto">
             <div className="min-w-[960px]">
-              <div className="grid grid-cols-[minmax(220px,1fr)_minmax(200px,1fr)_130px_130px_84px] items-center gap-2 border-b border-slate-100 bg-slate-50/80 px-4 py-3 text-[11px] font-bold text-slate-400 sm:px-6">
+              <div className="grid grid-cols-[minmax(220px,1fr)_minmax(200px,1fr)_130px_130px_84px] items-center gap-2 border-b border-slate-100 bg-slate-50/80 px-4 py-3 text-[0.6875rem] font-bold text-slate-400 sm:px-6">
                 <span>{t("الحساب / الطرف")}</span>
 
                 <span>{t("البيان")}</span>
@@ -1313,7 +1313,7 @@ export default function JournalEntryFormPage() {
                     {line.useForeignCurrency && (
                       <div className="grid grid-cols-2 gap-2 border-b border-slate-50 bg-slate-50/60 px-4 py-3 sm:grid-cols-4 sm:px-6">
                         <div className="min-w-0">
-                          <label className="mb-1 block text-[10px] font-semibold text-slate-400">
+                          <label className="mb-1 block text-[0.625rem] font-semibold text-slate-400">
                             {t("العملة")}
                           </label>
 
@@ -1338,7 +1338,7 @@ export default function JournalEntryFormPage() {
                         </div>
 
                         <div className="min-w-0">
-                          <label className="mb-1 block text-[10px] font-semibold text-slate-400">
+                          <label className="mb-1 block text-[0.625rem] font-semibold text-slate-400">
                             {t("سعر الصرف")}
                           </label>
 
@@ -1360,7 +1360,7 @@ export default function JournalEntryFormPage() {
                         </div>
 
                         <div className="min-w-0">
-                          <label className="mb-1 block text-[10px] font-semibold text-slate-400">
+                          <label className="mb-1 block text-[0.625rem] font-semibold text-slate-400">
                             {t("مدين بالعملة")}
                           </label>
 
@@ -1387,7 +1387,7 @@ export default function JournalEntryFormPage() {
                         </div>
 
                         <div className="min-w-0">
-                          <label className="mb-1 block text-[10px] font-semibold text-slate-400">
+                          <label className="mb-1 block text-[0.625rem] font-semibold text-slate-400">
                             {t("دائن بالعملة")}
                           </label>
 
@@ -1413,7 +1413,7 @@ export default function JournalEntryFormPage() {
                           />
                         </div>
 
-                        <p className="col-span-2 text-[10px] text-slate-400 sm:col-span-4">
+                        <p className="col-span-2 text-[0.625rem] text-slate-400 sm:col-span-4">
                           {t("المبلغ بعملة الشركة الأساسية بيتحسب تلقائيًا = القيمة بالعملة × سعر الصرف.")}
                         </p>
                       </div>

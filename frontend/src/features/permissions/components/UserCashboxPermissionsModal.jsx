@@ -186,7 +186,7 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
                 <ShieldCheck size={15} className="text-primary-500" />
                 {t("كل الخزائن")}
               </span>
-              <span className="mt-0.5 block text-[11px] text-ink-400">
+              <span className="mt-0.5 block text-[0.6875rem] text-ink-400">
                 {t("يمنح كل خزائن الشركة الحالية والمستقبلية (صلاحية عرض وتنفيذ).")}
               </span>
             </span>
@@ -223,7 +223,7 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
                           <div className="truncate text-sm font-medium text-ink-900">
                             {cashbox.name}
                           </div>
-                          <div className="text-[11px] text-ink-400">
+                          <div className="text-[0.6875rem] text-ink-400">
                             {cashbox.currency}
                           </div>
                         </div>

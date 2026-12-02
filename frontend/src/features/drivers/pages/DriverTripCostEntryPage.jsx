@@ -390,7 +390,7 @@ export default function DriverTripCostEntryPage() {
           >
             <table className="w-full text-start border-collapse min-w-[1150px]">
               <thead>
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+                <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
                   <th className="p-2.5 font-medium border-e border-ink-400/5">
                     {t("رقم الرحلة")}
                   </th>
@@ -468,12 +468,12 @@ export default function DriverTripCostEntryPage() {
                       {/* رقم الرحلة */}
                       <td className="p-2.5 border-e border-ink-400/5 whitespace-nowrap">
                         <div className="flex flex-col gap-1">
-                          <span className="num text-[13px] font-semibold text-ink-900">
+                          <span className="num text-[0.8125rem] font-semibold text-ink-900">
                             {row.tripNumber}
                           </span>
 
                           <span
-                            className={`inline-flex w-fit items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                            className={`inline-flex w-fit items-center rounded-full px-2 py-0.5 text-[0.625rem] font-medium ${
                               isStandalone
                                 ? "bg-primary-50 text-primary-600"
                                 : "bg-ink-400/10 text-ink-500"
@@ -486,7 +486,7 @@ export default function DriverTripCostEntryPage() {
 
                       {/* التاريخ */}
                       <td className="p-2.5 border-e border-ink-400/5 whitespace-nowrap">
-                        <span className="num text-[12px] text-ink-600">
+                        <span className="num text-[0.75rem] text-ink-600">
                           {row.tripDate ? formatDate(row.tripDate) : "—"}
                         </span>
                       </td>
@@ -495,7 +495,7 @@ export default function DriverTripCostEntryPage() {
                       <td className="p-2.5 border-e border-ink-400/5 min-w-[150px]">
                         <div className="flex flex-col min-w-0">
                           <span
-                            className="text-[12px] font-medium text-ink-800 truncate"
+                            className="text-[0.75rem] font-medium text-ink-800 truncate"
                             title={row.driverName}
                           >
                             {row.driverName || "—"}
@@ -503,7 +503,7 @@ export default function DriverTripCostEntryPage() {
 
                           {row.actualDriverName && (
                             <span
-                              className="text-[10px] text-ink-400 mt-0.5 truncate"
+                              className="text-[0.625rem] text-ink-400 mt-0.5 truncate"
                               title={row.actualDriverName}
                             >
                               {t("الفعلي:")} {row.actualDriverName}
@@ -511,7 +511,7 @@ export default function DriverTripCostEntryPage() {
                           )}
 
                           {!row.actualDriverName && (
-                            <span className="text-[10px] text-ink-400 mt-0.5">
+                            <span className="text-[0.625rem] text-ink-400 mt-0.5">
                               ID: {row.driverId ?? "—"}
                             </span>
                           )}
@@ -521,7 +521,7 @@ export default function DriverTripCostEntryPage() {
                       {/* العميل */}
                       <td className="p-2.5 border-e border-ink-400/5 min-w-[190px]">
                         <span
-                          className="block text-[12px] font-medium text-ink-800 truncate"
+                          className="block text-[0.75rem] font-medium text-ink-800 truncate"
                           title={row.businessPartnerName}
                         >
                           {row.businessPartnerName || "—"}
@@ -531,7 +531,7 @@ export default function DriverTripCostEntryPage() {
                       {/* الدولة */}
                       <td className="p-2.5 border-e border-ink-400/5 whitespace-nowrap">
                         {row.countryName ? (
-                          <span className="inline-flex items-center rounded-md bg-primary-50 px-2 py-1 text-[11px] font-medium text-primary-600">
+                          <span className="inline-flex items-center rounded-md bg-primary-50 px-2 py-1 text-[0.6875rem] font-medium text-primary-600">
                             {row.countryName}
                           </span>
                         ) : (
@@ -546,10 +546,10 @@ export default function DriverTripCostEntryPage() {
                             invoiceId={row.invoiceId}
                             invoiceType={row.invoiceType}
                             invoiceNumber={row.invoiceNumber}
-                            className="num text-[12px] font-medium"
+                            className="num text-[0.75rem] font-medium"
                           />
                         ) : (
-                          <span className="inline-flex items-center rounded-md bg-ink-400/10 px-2 py-1 text-[11px] font-medium text-ink-500">
+                          <span className="inline-flex items-center rounded-md bg-ink-400/10 px-2 py-1 text-[0.6875rem] font-medium text-ink-500">
                             {t("بدون فاتورة")}
                           </span>
                         )}
@@ -559,7 +559,7 @@ export default function DriverTripCostEntryPage() {
                       <td className="p-1.5 border-e border-ink-400/5 w-[150px]">
                         {isStandalone || !canEditInline ? (
                           <div className="flex items-center justify-center gap-1 px-2 py-2">
-                            <span className="num text-[12px] font-semibold text-ink-900">
+                            <span className="num text-[0.75rem] font-semibold text-ink-900">
                               {row.costText ??
                                 (row.cost == null
                                   ? "—"
@@ -568,7 +568,7 @@ export default function DriverTripCostEntryPage() {
                                     }))}
                             </span>
                             {row.cost != null && row.baseCurrency && (
-                              <span className="text-[10px] text-ink-400">
+                              <span className="text-[0.625rem] text-ink-400">
                                 {row.baseCurrency}
                               </span>
                             )}
@@ -662,7 +662,7 @@ export default function DriverTripCostEntryPage() {
                               </button>
                             </div>
                           ) : (
-                            <span className="block text-center text-[10px] text-ink-300">
+                            <span className="block text-center text-[0.625rem] text-ink-300">
                               {isRowReadOnly ? t("للقراءة فقط") : "—"}
                             </span>
                           )}

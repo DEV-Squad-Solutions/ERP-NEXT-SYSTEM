@@ -72,7 +72,7 @@ function BalanceBadge({ description }) {
 
   return (
     <span
-      className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium whitespace-nowrap ${
+      className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[0.625rem] font-medium whitespace-nowrap ${
         isOwedByDriver
           ? "text-positive bg-positive/10"
           : isOwedToDriver
@@ -102,7 +102,7 @@ function SummaryCard({
       }`}
     >
       <div className="flex items-center justify-between gap-2 mb-0.5">
-        <p className="text-[11px] text-ink-400 truncate">{label}</p>
+        <p className="text-[0.6875rem] text-ink-400 truncate">{label}</p>
 
         {Icon && (
           <div
@@ -120,7 +120,7 @@ function SummaryCard({
       </div>
 
       <p
-        className={`text-[15px] font-bold num leading-5 ${
+        className={`text-[0.9375rem] font-bold num leading-5 ${
           tone === "negative"
             ? "text-negative"
             : tone === "positive"
@@ -133,7 +133,7 @@ function SummaryCard({
 
       {description && (
         <p
-          className="text-[10px] text-ink-400 mt-0.5 truncate leading-4"
+          className="text-[0.625rem] text-ink-400 mt-0.5 truncate leading-4"
           title={description}
         >
           {description}
@@ -264,7 +264,7 @@ export default function DriverStatementPage() {
               {t("كشف حساب السائقين")}
             </h2>
 
-            <p className="text-[11px] text-ink-400 mt-0.5 truncate">
+            <p className="text-[0.6875rem] text-ink-400 mt-0.5 truncate">
               {t("المدفوع والمستلم وتكاليف الرحلات")}
             </p>
           </div>
@@ -335,7 +335,7 @@ export default function DriverStatementPage() {
         <button
           type="button"
           onClick={refetchDrivers}
-          className="inline-flex items-center gap-1 text-[11px] text-negative hover:underline print:hidden"
+          className="inline-flex items-center gap-1 text-[0.6875rem] text-negative hover:underline print:hidden"
         >
           <AlertCircle size={11} />
           {t("تعذر تحميل قائمة السائقين، أعد المحاولة")}
@@ -380,7 +380,7 @@ export default function DriverStatementPage() {
                 </span>
 
                 {activeFiltersCount > 0 && (
-                  <span className="inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 rounded-full bg-primary-500 text-white text-[9px] font-semibold">
+                  <span className="inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 rounded-full bg-primary-500 text-white text-[0.5625rem] font-semibold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -424,7 +424,7 @@ export default function DriverStatementPage() {
                     />
 
                     <div>
-                      <label className="block text-[11px] font-medium text-ink-400 mb-1">
+                      <label className="block text-[0.6875rem] font-medium text-ink-400 mb-1">
                         {t("اتجاه الحركة")}
                       </label>
 
@@ -437,7 +437,7 @@ export default function DriverStatementPage() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-medium text-ink-400 mb-1">
+                      <label className="block text-[0.6875rem] font-medium text-ink-400 mb-1">
                         {t("نوع الحركة")}
                       </label>
 
@@ -465,7 +465,7 @@ export default function DriverStatementPage() {
                         <button
                           type="button"
                           onClick={refetchMovementTypes}
-                          className="inline-flex items-center gap-1 text-[10px] text-negative hover:underline mt-1"
+                          className="inline-flex items-center gap-1 text-[0.625rem] text-negative hover:underline mt-1"
                         >
                           <AlertCircle size={10} />
                           {t("أعد المحاولة")}
@@ -489,7 +489,7 @@ export default function DriverStatementPage() {
                     />
 
                     <div>
-                      <label className="block text-[11px] font-medium text-ink-400 mb-1">
+                      <label className="block text-[0.6875rem] font-medium text-ink-400 mb-1">
                         {t("تكلفة الرحلة")}
                       </label>
 
@@ -665,7 +665,7 @@ export default function DriverStatementPage() {
               >
                 <table className="w-full text-start border-collapse min-w-[1180px] print:min-w-0">
                   <thead>
-                    <tr className="bg-ink-900/[0.03] text-ink-400 text-[10px] print:bg-transparent print:text-ink-600">
+                    <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.625rem] print:bg-transparent print:text-ink-600">
                       {/* الرصيد */}
                       <th className="px-2 py-2 font-medium border-e border-ink-400/5 whitespace-nowrap">
                         {t("الرصيد")}
@@ -735,7 +735,7 @@ export default function DriverStatementPage() {
                         {/* الرصيد */}
                         <td className="px-2 py-2 border-e border-ink-400/5">
                           <div className="flex flex-col gap-0.5">
-                            <span className="num font-semibold text-[12px] text-ink-900">
+                            <span className="num font-semibold text-[0.75rem] text-ink-900">
                               {fmt(row.balanceAmount)}
                             </span>
 
@@ -747,34 +747,34 @@ export default function DriverStatementPage() {
                           </div>
                         </td>
                         {/* المدفوع للسائق */}
-                        <td className="px-2 py-2 num text-negative text-[12px] border-e border-ink-400/5 whitespace-nowrap">
+                        <td className="px-2 py-2 num text-negative text-[0.75rem] border-e border-ink-400/5 whitespace-nowrap">
                           {row.amountPaidToDriver > 0
                             ? fmt(row.amountPaidToDriver)
                             : "—"}
                         </td>
                         {/* المستلم منه */}
-                        <td className="px-2 py-2 num text-positive text-[12px] border-e border-ink-400/5 whitespace-nowrap">
+                        <td className="px-2 py-2 num text-positive text-[0.75rem] border-e border-ink-400/5 whitespace-nowrap">
                           {row.amountReceivedFromDriver > 0
                             ? fmt(row.amountReceivedFromDriver)
                             : "—"}
                         </td>
                         {/* البلد */}
-                        <td className="px-2 py-2 text-[11px] text-ink-600 border-e border-ink-400/5 whitespace-nowrap">
+                        <td className="px-2 py-2 text-[0.6875rem] text-ink-600 border-e border-ink-400/5 whitespace-nowrap">
                           {row.countryName || "—"}
                         </td>
                         {/* الخزنة */}
-                        <td className="px-2 py-2 text-ink-600 text-[11px] border-e border-ink-400/5 whitespace-nowrap">
+                        <td className="px-2 py-2 text-ink-600 text-[0.6875rem] border-e border-ink-400/5 whitespace-nowrap">
                           {row.cashboxName || "—"}
                         </td>
                         {/* البيان */}
                         <td
-                          className="px-2 py-2 text-ink-700 text-[11px] max-w-[220px] truncate border-e border-ink-400/5"
+                          className="px-2 py-2 text-ink-700 text-[0.6875rem] max-w-[220px] truncate border-e border-ink-400/5"
                           title={row.description}
                         >
                           {row.description || "—"}
                         </td>
                         {/* الرحلة */}
-                        <td className="px-2 py-2 num text-[12px] border-e border-ink-400/5 whitespace-nowrap">
+                        <td className="px-2 py-2 num text-[0.75rem] border-e border-ink-400/5 whitespace-nowrap">
                           {row.driverTripNumber ? (
                             <Link
                               to={`/dashboard/drivers/trip-costs?driverId=${driverId}&tripNumber=${row.driverTripNumber}`}
@@ -792,12 +792,12 @@ export default function DriverStatementPage() {
                           {row.driverTripNumber ? (
                             row.tripCost > 0 ? (
                               <div className="flex items-center gap-1.5">
-                                <span className="inline-flex items-center justify-center px-1.5 py-0.5 w-full text-center rounded-full text-[10px] font-medium text-positive bg-positive/10">
+                                <span className="inline-flex items-center justify-center px-1.5 py-0.5 w-full text-center rounded-full text-[0.625rem] font-medium text-positive bg-positive/10">
                                   {fmt(row.tripCost)}{t("ج.م")}
                                 </span>
                               </div>
                             ) : (
-                              <span className="inline-flex justify-center items-center  w-full px-1.5 py-0.5 rounded-full text-[10px] font-medium text-negative bg-negative/10">
+                              <span className="inline-flex justify-center items-center  w-full px-1.5 py-0.5 rounded-full text-[0.625rem] font-medium text-negative bg-negative/10">
                                 {t("غير متسعّرة")}
                               </span>
                             )
@@ -806,11 +806,11 @@ export default function DriverStatementPage() {
                           )}
                         </td>
                         {/* الفاتورة */}
-                        <td className="px-2 py-2 text-[12px] font-medium num border-e border-ink-400/5 whitespace-nowrap">
+                        <td className="px-2 py-2 text-[0.75rem] font-medium num border-e border-ink-400/5 whitespace-nowrap">
                           {row.invoiceNumber || "—"}
                         </td>
                         {/* العميل */}
-                        <td className="px-2 py-2 text-[11px] border-e border-ink-400/5">
+                        <td className="px-2 py-2 text-[0.6875rem] border-e border-ink-400/5">
                           {row.businessPartnerId && row.businessPartnerName ? (
                             <Link
                               to={`/dashboard/partners/${row.businessPartnerId}`}
@@ -823,7 +823,7 @@ export default function DriverStatementPage() {
                           )}
                         </td>
                         {/* التاريخ */}
-                        <td className="px-2 py-2 num text-ink-600 text-[12px] whitespace-nowrap">
+                        <td className="px-2 py-2 num text-ink-600 text-[0.75rem] whitespace-nowrap">
                           {row.date ? formatDate(row.date) : "—"}
                         </td>
                       </tr>

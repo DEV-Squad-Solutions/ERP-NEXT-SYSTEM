@@ -223,7 +223,7 @@ export default function InvoiceLineExpensesModal({
 function SummaryChip({ label, value }) {
   return (
     <div className="rounded-lg bg-ink-400/5 px-2.5 py-1.5">
-      <p className="text-[10px] text-ink-400">{label}</p>
+      <p className="text-[0.625rem] text-ink-400">{label}</p>
       <p className="text-xs font-semibold text-ink-900 num">{value}</p>
     </div>
   );

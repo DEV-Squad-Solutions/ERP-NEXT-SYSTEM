@@ -182,19 +182,19 @@ const TreeNode = ({
             </span>
 
             {!isAssignable && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-ink-400/10 text-ink-500">
+              <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-ink-400/10 text-ink-500">
                 {t("رئيسي")}
               </span>
             )}
 
             {isAssignable && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary-500/10 text-primary-600">
+              <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-primary-500/10 text-primary-600">
                 {t("قابل للربط")}
               </span>
             )}
 
             {!isActive && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-600">
+              <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-red-500/10 text-red-600">
                 {t("غير نشط")}
               </span>
             )}

@@ -6,6 +6,7 @@ import Modal from "../../../shared/components/ui/Modal";
 import Pagination from "../../../shared/components/ui/Pagination";
 import Input from "../../../shared/components/ui/Input";
 import { t } from "../../../i18n";
+import { saveBlob } from "../../../lib/native";
 import { failureToShow, toastDetail } from "../lib/lastFailure";
 import {
   useCreateBackupMutation,
@@ -365,12 +366,7 @@ function KeyCard() {
     await run(() => rotate({ password }), "تم إنشاء مفتاح جديد")();
     setPassword(""); setShown(null);
   };
-  const download = () => {
-    const blob = new Blob([`${shown.keyBase64}\n`], { type: "text/plain" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = shown.fileName; a.click();
-    URL.revokeObjectURL(a.href);
-  };
+  const download = () => saveBlob(shown.fileName, new Blob([`${shown.keyBase64}\n`], { type: "text/plain" }));
   const SOURCE = { config: "المفتاح محدد من إعدادات الخادم", app: "المفتاح اتولد تلقائيا ومحفوظ مشفر", none: "لسه مفيش مفتاح. هيتولد تلقائيا مع أول نسخة" };
   return (
     <div className={`${cardCls} space-y-3`}>

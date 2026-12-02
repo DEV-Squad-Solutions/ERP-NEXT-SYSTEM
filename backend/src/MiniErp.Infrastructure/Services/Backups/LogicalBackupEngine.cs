@@ -46,26 +46,21 @@ public sealed class LogicalBackupEngine(
     public Task<string> GetCurrentDatabaseNameAsync(CancellationToken ct) =>
         Task.FromResult(new SqlConnectionStringBuilder(ConnectionString).InitialCatalog);
 
-    private sealed record TableDump(string Schema, string Name, IReadOnlyList<string> Columns);
+    public sealed record TableDump(string Schema, string Name, IReadOnlyList<string> Columns);
 
-    private List<TableDump> Tables()
+    /// <summary>
+    /// Tables and columns come from the relational model. Reading names off the raw entity types of the runtime
+    /// model returns null for every table, which made the first dumps hold no tables at all.
+    /// </summary>
+    public static List<TableDump> DiscoverTables(DbContext context) => DiscoverTables(context.Model);
+
+    public static List<TableDump> DiscoverTables(IModel model)
     {
         var result = new List<TableDump>();
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var entityType in db.Model.GetEntityTypes())
+        foreach (var table in model.GetRelationalModel().Tables)
         {
-            var table = entityType.GetTableName();
-            if (table is null) continue;
-            var schema = entityType.GetSchema() ?? "dbo";
-            if (!seen.Add(schema + "." + table)) continue; // TPH siblings share a table
-            var store = StoreObjectIdentifier.Table(table, schema);
-            var columns = entityType.GetProperties()
-                .Select(p => p.GetColumnName(store))
-                .Where(c => c is not null)
-                .Distinct()
-                .Cast<string>()
-                .ToList();
-            if (columns.Count > 0) result.Add(new TableDump(schema, table, columns));
+            var columns = table.Columns.Select(c => c.Name).Distinct().ToList();
+            if (columns.Count > 0) result.Add(new TableDump(table.Schema ?? "dbo", table.Name, columns));
         }
         return result.OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase).ToList();
     }
@@ -77,7 +72,8 @@ public sealed class LogicalBackupEngine(
     {
         var path = ApiPath(plainFilePath);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        var tables = Tables();
+        var tables = DiscoverTables(db);
+        if (tables.Count == 0) throw new InvalidOperationException("Logical backup found no application tables to dump; refusing to write an empty backup.");
         long rows = 0;
 
         await using var connection = new SqlConnection(ConnectionString) { ConnectionString = new SqlConnectionStringBuilder(ConnectionString) { Pooling = false, ConnectTimeout = 30 }.ConnectionString };
@@ -205,6 +201,8 @@ public sealed class LogicalBackupEngine(
                 var kind = doc.RootElement.GetProperty("kind").GetString();
                 if (kind == "header")
                 {
+                    if (doc.RootElement.TryGetProperty("tableCount", out var tc) && tc.GetInt32() == 0)
+                        return new BackupFileInfo("", false, "النسخة لا تحتوي على أي جدول (نسخة فارغة).");
                     format = doc.RootElement.GetProperty("format").GetString();
                     database = doc.RootElement.GetProperty("database").GetString();
                 }

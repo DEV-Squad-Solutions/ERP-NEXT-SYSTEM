@@ -21,7 +21,7 @@ public static class RateLimitingExtensions
     public static IServiceCollection AddApiRateLimiting(this IServiceCollection services, IConfiguration config)
     {
         var window = TimeSpan.FromMinutes(1);
-        var auth = config.GetValue("RateLimiting:AuthPermitPerMinute", 20);
+        var auth = config.GetValue("RateLimiting:AuthPermitPerMinute", 50);
         var perUser = config.GetValue("RateLimiting:GlobalPermitPerMinute", 1200);
         var perIp = config.GetValue("RateLimiting:AnonymousPermitPerMinute", 300);
 

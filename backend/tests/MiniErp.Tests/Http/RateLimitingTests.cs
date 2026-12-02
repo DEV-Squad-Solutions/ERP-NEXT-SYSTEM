@@ -21,7 +21,7 @@ public sealed class RateLimitingTests
             ["RateLimiting:AuthPermitPerMinute"] = auth.ToString(),
             ["RateLimiting:GlobalPermitPerMinute"] = perUser.ToString(),
             ["RateLimiting:AnonymousPermitPerMinute"] = perIp.ToString(),
-        }).Build();
+        }.Where(kv => !(kv.Key.Contains("Auth") && auth <= 0)).ToDictionary()).Build();
         builder.Services.AddApiRateLimiting(cfg);
         var app = builder.Build();
         // Stand-in for authentication: the X-User header becomes the signed-in user.
@@ -87,6 +87,14 @@ public sealed class RateLimitingTests
         Assert.Equal(HttpStatusCode.TooManyRequests, rej.StatusCode);
         Assert.True(rej.Headers.Contains("Retry-After"));
         Assert.Equal(HttpStatusCode.OK, (await c.SendAsync(Get("/api/v1/thing", "u1"))).StatusCode); // normal use is unaffected
+    }
+
+    [Fact]
+    public async Task AuthPolicy_DefaultIs50PerMinute()
+    {
+        var c = await StartAsync(auth: 0, perUser: 1000, perIp: 1000); // no AuthPermitPerMinute configured
+        for (var i = 0; i < 50; i++) Assert.Equal(HttpStatusCode.OK, (await c.PostAsync("/api/v1/auth/login", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await c.PostAsync("/api/v1/auth/login", null)).StatusCode);
     }
 
     [Fact]

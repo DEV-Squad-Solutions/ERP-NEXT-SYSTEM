@@ -34,6 +34,7 @@ internal sealed class ApiHost : WebApplicationFactory<Program>
         Environment.SetEnvironmentVariable("Seed__Enabled", "false");
         Environment.SetEnvironmentVariable("RateLimiting__AuthPermitPerMinute", "100000");
         Environment.SetEnvironmentVariable("RateLimiting__GlobalPermitPerMinute", "1000000");
+        Environment.SetEnvironmentVariable("RateLimiting__AnonymousPermitPerMinute", "1000000");
         Environment.SetEnvironmentVariable("Database__ApplyMigrationsOnStartup", "false");
     }
 

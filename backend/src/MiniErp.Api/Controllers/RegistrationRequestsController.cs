@@ -15,7 +15,7 @@ public sealed class RegistrationRequestsController(
     IRegistrationService registrationService) : ApiControllerBase
 {
     [AllowAnonymous]
-    [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("auth")]
+    [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting(MiniErp.Api.Extensions.RateLimitingExtensions.AuthPolicy)]
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status202Accepted)]
     public async Task<IActionResult> Submit(

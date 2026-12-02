@@ -187,6 +187,11 @@ public static class ApiErrorResponseFactory
                 "تعذر إكمال الطلب بسبب تعارض في البيانات.",
                 "Request.Conflict",
                 ErrorType.Conflict.ToString()),
+            StatusCodes.Status429TooManyRequests => (
+                "عدد الطلبات كبير جدًا.",
+                "تجاوزت الحد المسموح من الطلبات. انتظر قليلًا ثم أعد المحاولة.",
+                "Request.RateLimited",
+                ErrorType.Failure.ToString()),
             StatusCodes.Status415UnsupportedMediaType => (
                 "نوع محتوى الطلب غير مدعوم.",
                 "يجب إرسال محتوى الطلب بصيغة JSON مدعومة.",

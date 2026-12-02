@@ -7,7 +7,7 @@ using static MiniErp.Application.Features.Authentication.AuthenticationErrors;
 
 namespace MiniErp.Api.Controllers;
 
-[Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("auth")]
+[Microsoft.AspNetCore.RateLimiting.EnableRateLimiting(MiniErp.Api.Extensions.RateLimitingExtensions.AuthPolicy)]
 public sealed class AuthController(
     IAuthenticationService authenticationService)
     : ApiControllerBase

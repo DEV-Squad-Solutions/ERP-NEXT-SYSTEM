@@ -28,7 +28,6 @@ using Serilog;
 using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 
 const string AllowAnyFrontendPolicy = "AllowAnyFrontend";
-const string AuthRateLimitPolicy = "auth";
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -100,30 +99,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.KnownProxies.Clear();
     options.ForwardLimit = 1;
 });
-builder.Services.AddRateLimiter(options =>
-{
-    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.AddPolicy(AuthRateLimitPolicy, context =>
-        RateLimitPartition.GetFixedWindowLimiter(
-            context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-            _ => new FixedWindowRateLimiterOptions
-            {
-                PermitLimit = builder.Configuration.GetValue(
-                    "RateLimiting:AuthPermitPerMinute", 20),
-                Window = TimeSpan.FromMinutes(1),
-                QueueLimit = 0
-            }));
-    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(
-        context => RateLimitPartition.GetFixedWindowLimiter(
-            context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-            _ => new FixedWindowRateLimiterOptions
-            {
-                PermitLimit = builder.Configuration.GetValue(
-                    "RateLimiting:GlobalPermitPerMinute", 1200),
-                Window = TimeSpan.FromMinutes(1),
-                QueueLimit = 0
-            }));
-});
+builder.Services.AddApiRateLimiting(builder.Configuration);
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -237,11 +213,11 @@ app.UseSwaggerDocumentation();
 
 app.UseHttpsRedirection();
 app.UseCors(AllowAnyFrontendPolicy);
-app.UseRateLimiter();
 app.UseMiddleware<RequestMonitoringMiddleware>();
 app.UseMiddleware<DatabaseReadinessMiddleware>();
 app.UseMiddleware<MiniErp.Api.Startup.BackupMaintenanceMiddleware>();
 app.UseAuthentication();
+app.UseRateLimiter(); // after authentication: limits are per user; after forwarded headers: per real client IP
 app.UseAuthorization();
 app.MapControllers();
 app.MapHub<UpdatesHub>("/hubs/updates");

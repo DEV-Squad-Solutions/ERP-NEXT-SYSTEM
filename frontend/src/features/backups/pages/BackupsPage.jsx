@@ -6,6 +6,7 @@ import Modal from "../../../shared/components/ui/Modal";
 import Pagination from "../../../shared/components/ui/Pagination";
 import Input from "../../../shared/components/ui/Input";
 import { t } from "../../../i18n";
+import { failureToShow, toastDetail } from "../lib/lastFailure";
 import {
   useCreateBackupMutation,
   useGetBackupDashboardQuery,
@@ -574,7 +575,9 @@ function BackupsContent() {
   const onCreate = async () => {
     try {
       const r = await create({ confirm: true }).unwrap();
-      toast[r.overallStatus === "Succeeded" ? "success" : "warning"](`${t("النسخة")}: ${st(r.overallStatus)}`);
+      const ok = r.overallStatus === "Succeeded";
+      const detail = toastDetail(r);
+      toast[ok ? "success" : "warning"](`${t("النسخة")}: ${st(r.overallStatus)}`, detail ? { description: detail, duration: 15000 } : undefined);
     } catch (e) {
       toast.error(errMsg(e));
     }
@@ -593,6 +596,8 @@ function BackupsContent() {
           {t("نسخة احتياطية الآن")}
         </Button>
       </div>
+
+      <LastFailure item={failureToShow(items, dash?.lastSuccessfulBackupUtc)} />
 
       {dash && (
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -657,6 +662,7 @@ function BackupsContent() {
                 <td data-label={t("التحقق")} className={`px-3 py-2 ${tone(r.verificationStatus)}`}>{st(r.verificationStatus)}</td>
                 <td data-label={t("الحالة")} className={`px-3 py-2 font-semibold ${tone(r.overallStatus)}`}>
                   {st(r.overallStatus)}
+                  {r.failureHint && <div className="mt-1 max-w-[260px] whitespace-normal break-words text-[12px] font-normal text-amber-700 dark:text-amber-300" data-testid="failure-hint">{r.failureHint}</div>}
                   {r.errorDetails && <div className="max-w-[260px] whitespace-normal break-words text-[11px] font-normal text-ink-500" dir="ltr" title={r.errorDetails}>{r.errorDetails}</div>}
                 </td>
                 <td data-label={t("بواسطة")} className="px-3 py-2">{r.createdBy === "system" ? t("النظام") : t("مستخدم")}</td>
@@ -690,6 +696,17 @@ function BackupsContent() {
 
 const isUnavailable = (e) =>
   !!e && (e.status === 404 || e.status === "FETCH_ERROR" || e.status === "PARSING_ERROR" || (typeof e.status === "number" && e.status >= 502));
+
+function LastFailure({ item }) {
+  if (!item) return null;
+  return (
+    <div role="alert" data-testid="last-failure" className="rounded-xl border border-red-400/40 bg-red-500/10 p-3 text-[13px]">
+      <div className="font-semibold text-red-700 dark:text-red-300">{t("آخر نسخة فشلت")} <Ltr>{fmt(item.createdAtUtc)}</Ltr></div>
+      {item.failureHint && <div className="mt-1 text-ink-900 dark:text-white">{item.failureHint}</div>}
+      {item.errorDetails && <div className="mt-1 break-words text-[11px] text-ink-500 dark:text-white/60" dir="ltr">{item.errorDetails}</div>}
+    </div>
+  );
+}
 
 export default function BackupsPage() {
   const { error, isLoading } = useGetBackupSettingsQuery();

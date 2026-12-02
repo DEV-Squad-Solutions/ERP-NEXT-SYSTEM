@@ -39,7 +39,9 @@ createRoot(document.getElementById("root")).render(
       <TableCardsLabeler />
       <Toaster
         closeButton
-        visibleToasts={4}
+        visibleToasts={3}
+        offset={16}
+        mobileOffset={{ top: 72, left: 12, right: 12 }}
         toastOptions={{ classNames: { toast: "app-toast" } }}
         position={getLang() === "ar" ? "top-left" : "top-right"}
         theme={savedTheme === "dark" ? "dark" : "light"}

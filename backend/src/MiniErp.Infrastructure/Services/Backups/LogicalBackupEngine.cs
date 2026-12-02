@@ -261,7 +261,26 @@ public sealed class BackupEngineRouter(
     }
 
     public Task<string> GetCurrentDatabaseNameAsync(CancellationToken ct) => Inner.GetCurrentDatabaseNameAsync(ct);
-    public Task BackupAsync(string databaseName, string plainFilePath, CancellationToken ct) => Inner.BackupAsync(databaseName, plainFilePath, ct);
+    public BackupMode? FallbackMode { get; private set; }
+    public string? FallbackReason { get; private set; }
+
+    /// <summary>
+    /// Native BACKUP is refused on shared hosts (permission denied, or the SQL machine's disk is not reachable).
+    /// When the configured mode is native and it fails, the same backup is taken with the app-level logical engine
+    /// instead of failing. The reason is kept so the history row can show it. Verification then uses the logical engine.
+    /// </summary>
+    public async Task BackupAsync(string databaseName, string plainFilePath, CancellationToken ct)
+    {
+        if (!ReferenceEquals(Inner, sql)) { await Inner.BackupAsync(databaseName, plainFilePath, ct); return; }
+        try { await sql.BackupAsync(databaseName, plainFilePath, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            FallbackMode = BackupMode.Logical;
+            FallbackReason = $"{ex.GetType().Name}: {ex.Message}";
+            _inner = logical;
+            await logical.BackupAsync(databaseName, plainFilePath, ct);
+        }
+    }
     public Task<BackupFileInfo> VerifyAsync(string plainFilePath, CancellationToken ct) => Inner.VerifyAsync(plainFilePath, ct);
     public Task RestoreAsync(string databaseName, string plainFilePath, CancellationToken ct) => Inner.RestoreAsync(databaseName, plainFilePath, ct);
     public Task TestRestoreAsync(string sourceDatabaseName, string plainFilePath, CancellationToken ct) => Inner.TestRestoreAsync(sourceDatabaseName, plainFilePath, ct);

@@ -129,7 +129,8 @@ public sealed class BackupService(
         && (r.LocalStatus == BackupDestinationStatus.Succeeded || (r.GoogleDriveStatus == BackupDestinationStatus.Succeeded && r.GoogleDriveFileId is not null));
 
     private static BackupHistoryItem ToItem(BackupRecord r) => new(r.Id, r.DatabaseName, r.FiscalYear, r.Type, NormalizeMode(r.Kind), r.Frequency, r.CreatedAtUtc, r.CompletedAtUtc,
-        r.FileName, r.SizeBytes, r.LocalStatus, r.GoogleDriveStatus, r.GoogleDriveFileId, r.Sha256, r.VerificationStatus, r.OverallStatus, r.ErrorDetails, r.CreatedBy, CanRestoreRecord(r));
+        r.FileName, r.SizeBytes, r.LocalStatus, r.GoogleDriveStatus, r.GoogleDriveFileId, r.Sha256, r.VerificationStatus, r.OverallStatus, r.ErrorDetails, r.CreatedBy, CanRestoreRecord(r),
+        r.OverallStatus == BackupOverallStatus.Failed || r.ErrorDetails is not null ? BackupFailureAdvisor.Explain(r.ErrorDetails) : null);
 
     public async Task<Result<PagedResponse<BackupHistoryItem>>> GetHistoryAsync(PaginationRequest p, BackupHistoryFilter f, CancellationToken ct = default)
     {
@@ -278,6 +279,13 @@ public sealed class BackupService(
         {
             Directory.CreateDirectory(ApiStaging);
             await engine.BackupAsync(dbName, plainSql, ct);
+            if (engine.FallbackMode is { } usedMode)
+            {
+                // Native BACKUP was refused by the host: the backup was taken by the app-level engine instead. Say so, and stop retrying native.
+                rec.Kind = usedMode;
+                rec.ErrorDetails = Trunc("Note: native BACKUP failed, the app-level backup was used instead. Reason: " + engine.FallbackReason, 1900);
+                if (s.Mode != usedMode) { s.Mode = usedMode; Audit("BackupModeChanged", id, $"mode={usedMode} (automatic: native BACKUP was refused by the database host)", createdBy); }
+            }
             var info = await engine.VerifyAsync(plainApi, ct);
             if (!info.Readable || !string.Equals(info.DatabaseName, dbName, StringComparison.OrdinalIgnoreCase))
             {

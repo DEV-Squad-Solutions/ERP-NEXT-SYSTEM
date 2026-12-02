@@ -77,17 +77,27 @@ function TruncatedText({
 // =========================================================
 
 function PricingStatusBadge({ invoice }) {
-  const hasMissingPrice = invoice.priceStatus === "HasMissingPrice";
-  const allItemsPriced = invoice.priceStatus === "AllItemsPriced";
+  const status = invoice.priceStatus;
 
-  const isPriced = allItemsPriced && !hasMissingPrice;
+  if (status === "AllItemsPriced") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-positive/10 px-2 py-0.5 text-[0.6875rem] font-medium text-positive">
+        <CircleCheck size={11} />
+        {t("متسعّرة")}
+      </span>
+    );
+  }
 
-  return isPriced ? (
-    <span className="inline-flex items-center gap-1 rounded-full bg-positive/10 px-2 py-0.5 text-[0.6875rem] font-medium text-positive">
-      <CircleCheck size={11} />
-      {t("متسعّرة")}
-    </span>
-  ) : (
+  if (status === "PartiallyPriced") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[0.6875rem] font-medium text-amber-600 whitespace-nowrap">
+        <CircleDashed size={11} />
+        {t("مسعّرة جزئيا")}
+      </span>
+    );
+  }
+
+  return (
     <span className="inline-flex items-center gap-1 rounded-full bg-negative/10 px-2 py-0.5 text-[0.6875rem] font-medium text-negative">
       <CircleDashed size={11} />
       {t("غير مسعّرة")}

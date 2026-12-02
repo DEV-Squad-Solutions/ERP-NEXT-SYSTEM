@@ -341,6 +341,18 @@ public sealed partial class InvoiceQueryService(
             query = query.Where(invoice =>
                 invoice.Lines.Any(line => line.Price == 0m));
         }
+        else if (filters.PriceStatus == InvoicePriceStatus.Unpriced)
+        {
+            query = query.Where(invoice =>
+                invoice.Lines.Any() &&
+                invoice.Lines.All(line => line.Price == 0m));
+        }
+        else if (filters.PriceStatus == InvoicePriceStatus.PartiallyPriced)
+        {
+            query = query.Where(invoice =>
+                invoice.Lines.Any(line => line.Price == 0m) &&
+                invoice.Lines.Any(line => line.Price > 0m));
+        }
         else if (filters.PriceStatus == InvoicePriceStatus.AllItemsPriced)
         {
             query = query.Where(invoice =>

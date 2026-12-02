@@ -165,7 +165,8 @@
 }
 
 .page-enter {
-  animation: page-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* backwards, not both: a finished transform would trap page popovers in their own stacking layer, under the sidebar */
+  animation: page-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -153,7 +153,7 @@ export default function DashboardLayout() {
 
           <div
             className={[
-              "relative z-10",
+              "relative",
               "min-h-full",
               "p-3",
               "sm:p-4",

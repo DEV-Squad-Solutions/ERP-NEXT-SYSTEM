@@ -5,7 +5,11 @@ namespace MiniErp.Application.Features.Invoices;
 public enum InvoicePriceStatus
 {
     HasMissingPrice = 1,
-    AllItemsPriced = 2
+    AllItemsPriced = 2,
+    /// <summary>Every line has price 0.</summary>
+    Unpriced = 3,
+    /// <summary>Some lines are priced and some are still 0.</summary>
+    PartiallyPriced = 4
 }
 
 public sealed record InvoiceFilterRequest(

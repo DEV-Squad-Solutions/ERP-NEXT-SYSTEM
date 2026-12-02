@@ -163,9 +163,11 @@ public sealed class InvoiceMappingRegister : IRegister
                 invoice => invoice.ContentType != InvoiceContentType.Items ||
                     !invoice.Lines.Any()
                         ? (InvoicePriceStatus?)null
-                        : invoice.Lines.Any(line => line.Price == 0m)
-                            ? InvoicePriceStatus.HasMissingPrice
-                            : InvoicePriceStatus.AllItemsPriced)
+                        : invoice.Lines.All(line => line.Price == 0m)
+                            ? InvoicePriceStatus.Unpriced
+                            : invoice.Lines.Any(line => line.Price == 0m)
+                                ? InvoicePriceStatus.PartiallyPriced
+                                : InvoicePriceStatus.AllItemsPriced)
             .Map(
                 response => response.DriverName,
                 invoice => invoice.Driver == null ? null : invoice.Driver.Name)

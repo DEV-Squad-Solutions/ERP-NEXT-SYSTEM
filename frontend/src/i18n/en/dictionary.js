@@ -1086,6 +1086,7 @@ export default {
  "تعذر قراءة استجابة الخادم.": "Could not read the server response.",
  "متسعّرة": "Priced",
  "غير مسعّرة": "Not priced",
+ "مسعّرة جزئيا": "Partly priced",
  "تم حذف الفاتورة": "Invoice deleted",
  "الدفع": "Payment",
  "حالة الدفع": "Payment status",

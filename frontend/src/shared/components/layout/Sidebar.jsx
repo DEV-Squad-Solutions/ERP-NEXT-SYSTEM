@@ -640,7 +640,7 @@ function Sidebar({ isOpen, onClose, hideOnDesktop = false, onSwitchLayout, pinne
         aria-hidden={!isOpen}
         onClick={() => { handleClose(); setRail(null); }}
         className={[
-          "fixed inset-0 z-40",
+          "fixed inset-0 z-[41]",
           rail === "touch" ? "" : "lg:hidden",
           "bg-ink-950/70",
           "backdrop-blur-[2px]",
@@ -666,7 +666,8 @@ function Sidebar({ isOpen, onClose, hideOnDesktop = false, onSwitchLayout, pinne
         onClickCapture={pinned ? undefined : railClickCapture}
         aria-label={t("القائمة الرئيسية")}
         className={[
-          "fixed top-0 start-0 z-50",
+          "fixed top-0 start-0",
+          isOpen || rail ? "z-[42]" : "z-30",
           railMode ? "sidebar-h" : "sidebar-h w-[260px]",
           railMode ? "sidebar-rail w-[56px] sm:w-[72px] data-[rail]:w-[260px]" : "",
           "overflow-hidden",

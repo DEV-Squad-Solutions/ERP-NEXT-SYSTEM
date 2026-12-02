@@ -383,7 +383,7 @@ export default function IncomeStatementPage({ companyName = "" }) {
                                 {row.financialStatementLineName || "—"}
                               </span>
                               {row.financialStatementLineCode && (
-                                <span className="me-2 text-[11px] text-ink-400">
+                                <span className="me-2 text-[0.6875rem] text-ink-400">
                                   {row.financialStatementLineCode}
                                 </span>
                               )}
@@ -395,7 +395,7 @@ export default function IncomeStatementPage({ companyName = "" }) {
                                   {row.accountName || "—"}
                                 </span>
                                 {row.accountCode && (
-                                  <span className="text-[11px] text-ink-400">
+                                  <span className="text-[0.6875rem] text-ink-400">
                                     {row.accountCode}
                                   </span>
                                 )}
@@ -519,7 +519,7 @@ export default function IncomeStatementPage({ companyName = "" }) {
                               {row.accountName || "—"}
                             </span>
                             {row.accountCode && (
-                              <span className="text-[11px] text-ink-400">
+                              <span className="text-[0.6875rem] text-ink-400">
                                 {row.accountCode}
                               </span>
                             )}

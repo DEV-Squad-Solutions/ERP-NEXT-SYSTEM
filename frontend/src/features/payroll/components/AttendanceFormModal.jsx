@@ -401,7 +401,7 @@ export default function AttendanceFormModal({ isOpen, onClose, attendance }) {
               {t("احتساب يوم العمل")}
             </p>
 
-            <p className="text-[11px] text-ink-400 mt-0.5">
+            <p className="text-[0.6875rem] text-ink-400 mt-0.5">
               {t("تحديد نسبة اليوم والإضافي والخصم")}
             </p>
           </div>

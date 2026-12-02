@@ -161,7 +161,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
           </div>
 
           <div className="w-[72px] shrink-0">
-            <span className="font-mono text-[11px] font-medium tracking-wide text-slate-400">
+            <span className="font-mono text-[0.6875rem] font-medium tracking-wide text-slate-400">
               {node.code}
             </span>
           </div>
@@ -183,26 +183,26 @@ const AccountTreeNode = memo(function AccountTreeNode({
             </div>
 
             {hasChildren && (
-              <div className="text-[10px] leading-4 text-slate-400">
+              <div className="text-[0.625rem] leading-4 text-slate-400">
                 {node.children.length} {t("حساب فرعي")}
               </div>
             )}
           </button>
 
           <span
-            className={`hidden shrink-0 rounded-full border px-2 py-1 text-[10px] font-medium sm:inline-flex ${typeStyle.badge}`}
+            className={`hidden shrink-0 rounded-full border px-2 py-1 text-[0.625rem] font-medium sm:inline-flex ${typeStyle.badge}`}
           >
             {typeLabel}
           </span>
 
           {node.isPosting && (
-            <span className="hidden shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-500 md:inline-flex">
+            <span className="hidden shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[0.625rem] font-medium text-slate-500 md:inline-flex">
               {t("قابل للتسجيل")}
             </span>
           )}
 
           {!node.isActive && (
-            <span className="hidden shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-500 lg:inline-flex">
+            <span className="hidden shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[0.625rem] font-medium text-slate-500 lg:inline-flex">
               {t("غير فعال")}
             </span>
           )}

@@ -210,7 +210,7 @@ export default function EmployeeMovementFormModal({
                   key={amt}
                   type="button"
                   onClick={() => setValue("amount", amt)}
-                  className="rounded-md border border-ink-400/15 px-2 py-1 text-[11px] text-ink-500 hover:border-primary-500 hover:text-primary-600"
+                  className="rounded-md border border-ink-400/15 px-2 py-1 text-[0.6875rem] text-ink-500 hover:border-primary-500 hover:text-primary-600"
                 >
                   {amt}
                 </button>

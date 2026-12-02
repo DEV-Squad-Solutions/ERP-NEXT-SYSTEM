@@ -289,7 +289,7 @@ export default function ExpensesPage() {
 
                         {v.invoiceNumber && (
                           <div
-                            className="mt-0.5 truncate text-[11px]"
+                            className="mt-0.5 truncate text-[0.6875rem]"
                             title={t("فاتورة: {0}", { 0: v.invoiceNumber })}
                           >
                             <span className="text-ink-400">{t("فاتورة:")} </span>
@@ -297,7 +297,7 @@ export default function ExpensesPage() {
                               invoiceId={v.invoiceId}
                               invoiceType={v.invoiceType}
                               invoiceNumber={v.invoiceNumber}
-                              className="text-[11px] font-medium"
+                              className="text-[0.6875rem] font-medium"
                             />
                           </div>
                         )}
@@ -337,7 +337,7 @@ export default function ExpensesPage() {
                             </span>
 
                             {v.accountCode && (
-                              <span className="block truncate text-[10px] text-ink-400">
+                              <span className="block truncate text-[0.625rem] text-ink-400">
                                 {v.accountCode}
                               </span>
                             )}
@@ -359,7 +359,7 @@ export default function ExpensesPage() {
                         {v.baseCurrency &&
                           v.baseCurrency !== v.currency &&
                           v.baseAmount != null && (
-                            <div className="mt-0.5 text-[10px] font-normal text-ink-400">
+                            <div className="mt-0.5 text-[0.625rem] font-normal text-ink-400">
                               {fmtAmount(v.baseAmount, v.baseCurrency)}
                             </div>
                           )}
@@ -376,12 +376,12 @@ export default function ExpensesPage() {
 
                       <td className="px-3 py-2.5">
                         {v.isDraft ? (
-                          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-amber-500/10 px-2 py-1 text-[11px] text-amber-600">
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-amber-500/10 px-2 py-1 text-[0.6875rem] text-amber-600">
                             <FileWarning size={12} />
                             {t("مسودة")}
                           </span>
                         ) : (
-                          <span className="inline-flex whitespace-nowrap rounded-md bg-primary-500/10 px-2 py-1 text-[11px] text-primary-500">
+                          <span className="inline-flex whitespace-nowrap rounded-md bg-primary-500/10 px-2 py-1 text-[0.6875rem] text-primary-500">
                             {t("معتمد")}
                           </span>
                         )}

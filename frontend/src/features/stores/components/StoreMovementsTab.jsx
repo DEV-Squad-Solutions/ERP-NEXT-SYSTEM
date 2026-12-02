@@ -200,7 +200,7 @@ export default function StoreMovementsTab({ storeId }) {
                         </span>
                         {row.costStatus === "PartiallyCosted" &&
                           row.pendingCostQuantity > 0 && (
-                            <span className="block text-[11px] text-amber-600 mt-0.5">
+                            <span className="block text-[0.6875rem] text-amber-600 mt-0.5">
                               {t("معلق:")} {row.pendingCostQuantity}
                             </span>
                           )}
@@ -240,7 +240,7 @@ export default function StoreMovementsTab({ storeId }) {
 function SummaryChip({ label, value }) {
   return (
     <div className="bg-ink-50 rounded-xl px-3.5 py-2.5">
-      <p className="text-[11px] text-ink-500 mb-0.5">{label}</p>
+      <p className="text-[0.6875rem] text-ink-500 mb-0.5">{label}</p>
       <p className="text-sm font-semibold text-ink-900">{value ?? "—"}</p>
     </div>
   );

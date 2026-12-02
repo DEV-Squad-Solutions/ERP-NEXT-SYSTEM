@@ -38,7 +38,7 @@ function Row({ r, companies }) {
           <p className="font-semibold text-ink-800">{r.firstName} {r.lastName}</p>
           <p dir="ltr" className="text-xs text-ink-500">{r.userName} · {r.email}{r.phoneNumber ? ` · ${r.phoneNumber}` : ""}</p>
         </div>
-        <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[11px] text-ink-600">
+        <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[0.6875rem] text-ink-600">
           {r.status === "Pending" ? t("معلّق") : r.status === "Approved" ? t("مقبول") : t("مرفوض")}
         </span>
       </div>

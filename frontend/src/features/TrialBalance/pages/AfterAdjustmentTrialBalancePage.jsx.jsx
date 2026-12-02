@@ -271,7 +271,7 @@ export default function AfterAdjustmentTrialBalancePage() {
                       className="border-t border-ink-400/10 transition-colors hover:bg-ink-900/[0.015]"
                     >
                       <td className="px-3 py-2.5">
-                        <span className="inline-flex whitespace-nowrap rounded-md bg-primary-500/10 px-2 py-1 text-[11px] text-primary-600">
+                        <span className="inline-flex whitespace-nowrap rounded-md bg-primary-500/10 px-2 py-1 text-[0.6875rem] text-primary-600">
                           {CATEGORY_LABELS[row.category] ||
                             row.categoryName ||
                             row.category}
@@ -284,7 +284,7 @@ export default function AfterAdjustmentTrialBalancePage() {
                         </span>
 
                         {row.accountCode && (
-                          <span className="text-[11px] text-ink-400">
+                          <span className="text-[0.6875rem] text-ink-400">
                             {row.accountCode}
                           </span>
                         )}

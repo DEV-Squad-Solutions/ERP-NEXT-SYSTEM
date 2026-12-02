@@ -282,7 +282,7 @@ function ActionButton({
 function CurrencyBadge({ currency, multi = false }) {
   if (!currency && !multi) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-lg bg-gray-50 px-2.5 py-1.5 text-[10px] font-bold text-gray-400">
+      <span className="inline-flex items-center gap-1.5 rounded-lg bg-gray-50 px-2.5 py-1.5 text-[0.625rem] font-bold text-gray-400">
         <Coins size={12} />-
       </span>
     );
@@ -302,7 +302,7 @@ function CurrencyBadge({ currency, multi = false }) {
           bg-amber-50
           px-2.5
           py-1.5
-          text-[10px]
+          text-[0.625rem]
           font-bold
           text-amber-700
         "
@@ -328,7 +328,7 @@ function CurrencyBadge({ currency, multi = false }) {
         bg-emerald-50
         px-2.5
         py-1.5
-        text-[10px]
+        text-[0.625rem]
         font-extrabold
         tracking-wide
         text-emerald-700
@@ -564,7 +564,7 @@ export default function JournalEntriesListPage() {
                       bg-gray-100
                       px-2.5
                       py-1
-                      text-[11px]
+                      text-[0.6875rem]
                       font-semibold
                       text-gray-500
                       sm:inline-flex
@@ -631,7 +631,7 @@ export default function JournalEntriesListPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-medium text-gray-400">
+                <p className="text-[0.6875rem] font-medium text-gray-400">
                   {t("إجمالي المدين")}
                 </p>
 
@@ -661,7 +661,7 @@ export default function JournalEntriesListPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-medium text-gray-400">
+                <p className="text-[0.6875rem] font-medium text-gray-400">
                   {t("إجمالي الدائن")}
                 </p>
 
@@ -691,7 +691,7 @@ export default function JournalEntriesListPage() {
           >
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-medium text-gray-400">
+                <p className="text-[0.6875rem] font-medium text-gray-400">
                   {t("العملات المستخدمة")}
                 </p>
 
@@ -705,7 +705,7 @@ export default function JournalEntriesListPage() {
                           bg-emerald-50
                           px-2
                           py-0.5
-                          text-[10px]
+                          text-[0.625rem]
                           font-bold
                           text-emerald-700
                         "
@@ -742,7 +742,7 @@ export default function JournalEntriesListPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-medium text-gray-400">{t("الفرق")}</p>
+                <p className="text-[0.6875rem] font-medium text-gray-400">{t("الفرق")}</p>
 
                 <p
                   className={`
@@ -833,7 +833,7 @@ export default function JournalEntriesListPage() {
                   {t("تصفية القيود")}
                 </h2>
 
-                <p className="text-[11px] text-gray-400">
+                <p className="text-[0.6875rem] text-gray-400">
                   {t("البحث والتصفية حسب بيانات القيد")}
                 </p>
               </div>
@@ -1127,7 +1127,7 @@ export default function JournalEntriesListPage() {
                       bg-emerald-50
                       px-2
                       py-0.5
-                      text-[10px]
+                      text-[0.625rem]
                       font-semibold
                       text-emerald-700
                     "
@@ -1140,7 +1140,7 @@ export default function JournalEntriesListPage() {
           </div>
 
           {isFetching && !isLoading && (
-            <div className="flex items-center gap-1.5 text-[11px] text-gray-400">
+            <div className="flex items-center gap-1.5 text-[0.6875rem] text-gray-400">
               <RefreshCw size={12} className="animate-spin" />
               {t("جاري التحديث...")}
             </div>
@@ -1176,7 +1176,7 @@ export default function JournalEntriesListPage() {
                   bg-gray-50
                   px-4
                   py-3
-                  text-[10px]
+                  text-[0.625rem]
                   font-bold
                   uppercase
                   tracking-wide
@@ -1370,7 +1370,7 @@ export default function JournalEntriesListPage() {
                                 bg-gray-50
                                 px-2
                                 py-0.5
-                                text-[9px]
+                                text-[0.5625rem]
                                 font-medium
                                 text-gray-400
                               "
@@ -1397,7 +1397,7 @@ export default function JournalEntriesListPage() {
                             rounded-lg
                             px-2.5
                             py-1
-                            text-[10px]
+                            text-[0.625rem]
                             font-semibold
                             ${
                               automatic
@@ -1435,7 +1435,7 @@ export default function JournalEntriesListPage() {
                           </span>
 
                           {primaryCurrency && !isMultiCurrency && (
-                            <span className="text-[9px] font-semibold text-gray-400">
+                            <span className="text-[0.5625rem] font-semibold text-gray-400">
                               {primaryCurrency}
                             </span>
                           )}
@@ -1458,7 +1458,7 @@ export default function JournalEntriesListPage() {
                           </span>
 
                           {primaryCurrency && !isMultiCurrency && (
-                            <span className="text-[9px] font-semibold text-gray-400">
+                            <span className="text-[0.5625rem] font-semibold text-gray-400">
                               {primaryCurrency}
                             </span>
                           )}
@@ -1473,7 +1473,7 @@ export default function JournalEntriesListPage() {
                             rounded-lg
                             px-2.5
                             py-1
-                            text-[10px]
+                            text-[0.625rem]
                             font-semibold
                             ${
                               reversed

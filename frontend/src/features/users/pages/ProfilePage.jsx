@@ -125,7 +125,7 @@ export default function ProfilePage() {
               {user.roles?.map((role) => (
                 <span
                   key={role}
-                  className="rounded-lg bg-primary-50 px-2 py-1 text-[10px] font-semibold text-primary-600 dark:bg-primary-500/10 dark:text-primary-400"
+                  className="rounded-lg bg-primary-50 px-2 py-1 text-[0.625rem] font-semibold text-primary-600 dark:bg-primary-500/10 dark:text-primary-400"
                 >
                   {role}
                 </span>
@@ -274,7 +274,7 @@ function InfoCard({ icon: Icon, label, value }) {
       </div>
 
       <div className="min-w-0">
-        <p className="text-[10px] text-ink-400 dark:text-ink-500">{label}</p>
+        <p className="text-[0.625rem] text-ink-400 dark:text-ink-500">{label}</p>
 
         <p className="mt-0.5 truncate text-xs font-semibold text-ink-700 dark:text-ink-200">
           {value || t("غير متوفر")}

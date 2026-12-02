@@ -531,7 +531,7 @@ export default function CashVoucherEditModal({
               </p>
             )}
 
-            <p className="mt-1 text-[11px] leading-5 text-ink-400">
+            <p className="mt-1 text-[0.6875rem] leading-5 text-ink-400">
               {!canDescribe
                 ? t("السند موصّف بالفعل — التوصيف والتعديل للأدمن أو المحاسب فقط. يمكنك تعديل بيانات الحركة.")
                 : voucher?.isDraft
@@ -566,7 +566,7 @@ export default function CashVoucherEditModal({
                 />
 
                 {isResolvingRate && (
-                  <p className="mt-1 flex items-center gap-1 text-[11px] text-ink-400">
+                  <p className="mt-1 flex items-center gap-1 text-[0.6875rem] text-ink-400">
                     <Loader2 size={11} className="animate-spin" />
                     {t("جاري جلب سعر")} {currency} {t("بتاريخ السند...")}
                   </p>
@@ -587,7 +587,7 @@ export default function CashVoucherEditModal({
                 error={errors.partnerExchangeRate?.message}
               />
 
-              <p className="mt-1 text-[11px] leading-5 text-ink-400">
+              <p className="mt-1 text-[0.6875rem] leading-5 text-ink-400">
                 {t("الخزنة بعملة")} {currency} {t("وحساب الشريك بعملة")} {partnerCurrency}{t(". السعر بوحدات العملة الأساسية لكل وحدة من عملة الشريك. لو اترك فارغًا، النظام بيدوّر سعر مناسب يغطي تاريخ السند.")}
               </p>
             </div>

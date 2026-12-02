@@ -407,7 +407,7 @@ export default function SalariesPage() {
           >
             <table className="cards-on-phone w-full text-start border-collapse min-w-[1200px]">
               <thead>
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+                <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
                   <th className="p-2.5 border-e border-ink-400/5 w-8">
                     <input
                       type="checkbox"
@@ -510,7 +510,7 @@ export default function SalariesPage() {
                         </button>
 
                         {row.employeeCode && (
-                          <div className="text-[11px] text-ink-400 mt-0.5">
+                          <div className="text-[0.6875rem] text-ink-400 mt-0.5">
                             {row.employeeCode}
                           </div>
                         )}
@@ -532,34 +532,34 @@ export default function SalariesPage() {
                         </span>
                       </td>
 
-                      <td className="p-2.5 num text-[12px] border-e border-ink-400/5">
+                      <td className="p-2.5 num text-[0.75rem] border-e border-ink-400/5">
                         <div>{formatDate(row.startDate)}</div>
                         <div className="text-ink-400">{formatDate(row.endDate)}</div>
                       </td>
 
-                      <td className="p-2.5 num text-positive text-[13px] border-e border-ink-400/5">
+                      <td className="p-2.5 num text-positive text-[0.8125rem] border-e border-ink-400/5">
                         {fmtMoney(row.bonus)}
                       </td>
 
-                      <td className="p-2.5 num text-negative text-[13px] border-e border-ink-400/5">
+                      <td className="p-2.5 num text-negative text-[0.8125rem] border-e border-ink-400/5">
                         {fmtMoney(row.deduction)}
                       </td>
 
-                      <td className="p-2.5 num font-medium text-[13px] border-e border-ink-400/5">
+                      <td className="p-2.5 num font-medium text-[0.8125rem] border-e border-ink-400/5">
                         {fmtMoney(row.grossSalary)}
                       </td>
 
-                      <td className="p-2.5 num font-bold text-[13px] border-e border-ink-400/5">
+                      <td className="p-2.5 num font-bold text-[0.8125rem] border-e border-ink-400/5">
                         {fmtMoney(row.netSalary)}
                       </td>
 
                       <td className="p-2.5 border-e border-ink-400/5">
                         {isMoved ? (
-                          <span className="inline-flex whitespace-nowrap rounded-md bg-primary-500/10 px-2 py-1 text-[11px] text-primary-500">
+                          <span className="inline-flex whitespace-nowrap rounded-md bg-primary-500/10 px-2 py-1 text-[0.6875rem] text-primary-500">
                             {t("مُرحّل")}
                           </span>
                         ) : (
-                          <span className="inline-flex whitespace-nowrap rounded-md bg-amber-500/10 px-2 py-1 text-[11px] text-amber-600">
+                          <span className="inline-flex whitespace-nowrap rounded-md bg-amber-500/10 px-2 py-1 text-[0.6875rem] text-amber-600">
                             {t("لم يُرحّل")}
                           </span>
                         )}

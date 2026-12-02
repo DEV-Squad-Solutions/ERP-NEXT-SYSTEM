@@ -366,7 +366,7 @@ export default function CashFlowPage({ companyName = "" }) {
                           >
                             {g.name}
                             {g.code && (
-                              <span className="me-2 text-[11px] font-normal text-ink-400">
+                              <span className="me-2 text-[0.6875rem] font-normal text-ink-400">
                                 {g.code}
                               </span>
                             )}
@@ -383,7 +383,7 @@ export default function CashFlowPage({ companyName = "" }) {
                                 {row.accountName || "—"}
                               </span>
                               {row.accountCode && (
-                                <span className="me-2 text-[11px] text-ink-400">
+                                <span className="me-2 text-[0.6875rem] text-ink-400">
                                   {row.accountCode}
                                 </span>
                               )}
@@ -427,7 +427,7 @@ export default function CashFlowPage({ companyName = "" }) {
                             {row.financialStatementLineName || "—"}
                           </span>
                           {row.financialStatementLineCode && (
-                            <span className="me-2 text-[11px] text-ink-400">
+                            <span className="me-2 text-[0.6875rem] text-ink-400">
                               {row.financialStatementLineCode}
                             </span>
                           )}
@@ -516,7 +516,7 @@ export default function CashFlowPage({ companyName = "" }) {
                             {row.accountName || "—"}
                           </span>
                           {row.accountCode && (
-                            <span className="text-[11px] text-ink-400">
+                            <span className="text-[0.6875rem] text-ink-400">
                               {row.accountCode}
                             </span>
                           )}

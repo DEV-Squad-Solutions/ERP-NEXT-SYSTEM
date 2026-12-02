@@ -52,7 +52,7 @@ const errorText = (error) => {
 function Field({ label, value, onChange, type = "text", dir, optional }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[11px] font-semibold text-ink-600">
+      <span className="mb-1.5 block text-[0.6875rem] font-semibold text-ink-600">
         {label}
         {optional ? t(" (اختياري)") : ""}
       </span>

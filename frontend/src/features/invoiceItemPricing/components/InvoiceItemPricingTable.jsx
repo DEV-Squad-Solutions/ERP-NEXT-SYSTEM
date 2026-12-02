@@ -113,7 +113,7 @@ export default function InvoiceItemPricingTable({
       >
         <table className="w-full text-start border-collapse min-w-[1100px]">
           <thead>
-            <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+            <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
               <th className="p-2.5 font-medium border-e border-ink-400/5">
                 {t("الفاتورة")}
               </th>
@@ -156,7 +156,7 @@ export default function InvoiceItemPricingTable({
                     invoiceNumber={item.invoiceNumber}
                     className="text-sm font-medium"
                   />
-                  <p className="text-[10px] text-ink-400 num mt-0.5">
+                  <p className="text-[0.625rem] text-ink-400 num mt-0.5">
                     {formatDate(item.invoiceDate)}
                   </p>
                 </td>
@@ -167,26 +167,26 @@ export default function InvoiceItemPricingTable({
 
                 <td className="p-2.5 border-e border-ink-400/5">
                   <p className="text-sm text-ink-900">{item.itemName}</p>
-                  <p className="text-[10px] text-ink-400 num mt-0.5">
+                  <p className="text-[0.625rem] text-ink-400 num mt-0.5">
                     {item.itemCode} • {item.itemUnitName}
                   </p>
                 </td>
 
-                <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+                <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                   {item.quantity}
                 </td>
 
-                <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+                <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                   {fmt(item.invoiceUnitPrice)}
                 </td>
 
-                <td className="p-2.5 num text-[13px] border-e border-ink-400/5">
+                <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                   {fmt(item.averageCost)}
                 </td>
 
                 <td className="p-2.5 border-e border-ink-400/5">
                   <span
-                    className={`text-[13px] num font-semibold ${
+                    className={`text-[0.8125rem] num font-semibold ${
                       item.manualExpensesTotal > 0
                         ? "text-primary-600"
                         : "text-ink-400"
@@ -195,13 +195,13 @@ export default function InvoiceItemPricingTable({
                     {fmt(item.manualExpensesTotal)}
                   </span>
                   {item.manualExpensesTotal > 0 && (
-                    <p className="text-[10px] text-ink-400 num">
+                    <p className="text-[0.625rem] text-ink-400 num">
                       {fmt(item.manualExpensesPerUnit)} {t("/ وحدة")}
                     </p>
                   )}
                 </td>
 
-                <td className="p-2.5 num text-[13px] font-semibold border-e border-ink-400/5">
+                <td className="p-2.5 num text-[0.8125rem] font-semibold border-e border-ink-400/5">
                   {fmt(item.indicativeUnitCost)}
                 </td>
 
@@ -214,7 +214,7 @@ export default function InvoiceItemPricingTable({
                     <Wallet size={13} />
                     {t("المصروفات")}
                     {item.expenses?.length > 0 && (
-                      <span className="text-[10px] bg-primary-500 text-white rounded-full px-1.5">
+                      <span className="text-[0.625rem] bg-primary-500 text-white rounded-full px-1.5">
                         {item.expenses.length}
                       </span>
                     )}

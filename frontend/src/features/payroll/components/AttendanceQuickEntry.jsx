@@ -842,7 +842,7 @@ export default function AttendanceQuickEntry({ onClose, onSaved }) {
                             px-4
                             py-3
                             text-right
-                            text-[11px]
+                            text-[0.6875rem]
                             font-bold
                             text-ink-600
                             w-[25%]
@@ -857,7 +857,7 @@ export default function AttendanceQuickEntry({ onClose, onSaved }) {
                             px-3
                             py-3
                             text-right
-                            text-[11px]
+                            text-[0.6875rem]
                             font-bold
                             text-ink-600
                             w-[16%]
@@ -872,7 +872,7 @@ export default function AttendanceQuickEntry({ onClose, onSaved }) {
                             px-3
                             py-3
                             text-center
-                            text-[11px]
+                            text-[0.6875rem]
                             font-bold
                             text-ink-600
                             w-[22%]
@@ -887,7 +887,7 @@ export default function AttendanceQuickEntry({ onClose, onSaved }) {
                             px-3
                             py-3
                             text-center
-                            text-[11px]
+                            text-[0.6875rem]
                             font-bold
                             text-ink-600
                             w-[12%]
@@ -902,7 +902,7 @@ export default function AttendanceQuickEntry({ onClose, onSaved }) {
                             px-3
                             py-3
                             text-center
-                            text-[11px]
+                            text-[0.6875rem]
                             font-bold
                             text-ink-600
                             w-[12%]
@@ -917,7 +917,7 @@ export default function AttendanceQuickEntry({ onClose, onSaved }) {
                             px-3
                             py-3
                             text-center
-                            text-[11px]
+                            text-[0.6875rem]
                             font-bold
                             text-ink-600
                             w-[13%]
@@ -1147,7 +1147,7 @@ function AttendanceTableRow({
 
             <div
               className="
-                text-[10px]
+                text-[0.625rem]
                 text-ink-400
                 mt-0.5
               "
@@ -1299,7 +1299,7 @@ function AttendanceMobileCard({
 
             <div
               className="
-                text-[10px]
+                text-[0.625rem]
                 text-ink-400
                 mt-0.5
               "
@@ -1335,7 +1335,7 @@ function AttendanceMobileCard({
             flex
             items-center
             gap-1.5
-            text-[10px]
+            text-[0.625rem]
             font-semibold
             text-ink-500
             mb-2
@@ -1431,7 +1431,7 @@ function StatusButtons({
               ${compact ? "h-8 px-2" : "h-9 px-2.5"}
               rounded-lg
               border
-              text-[10px]
+              text-[0.625rem]
               font-semibold
               transition-all
               duration-200
@@ -1528,7 +1528,7 @@ function TimeInput({ label, value, disabled, onChange }) {
     <div className="flex flex-col gap-1 min-w-0">
       <span
         className="
-          text-[9px]
+          text-[0.5625rem]
           text-ink-400
           font-medium
         "
@@ -1581,7 +1581,7 @@ function MobileRatio({ label, value, disabled, onChange }) {
     >
       <div
         className="
-          text-[10px]
+          text-[0.625rem]
           font-semibold
           text-ink-500
           mb-1.5
@@ -1741,7 +1741,7 @@ function Stat({ icon: Icon, label, value, className }) {
         py-2
         rounded-lg
         border
-        text-[11px]
+        text-[0.6875rem]
         font-medium
         transition-all
         duration-200

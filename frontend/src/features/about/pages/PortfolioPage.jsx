@@ -166,14 +166,14 @@ export default function PortfolioPage() {
         />
         <div className="relative mx-auto max-w-5xl px-4 pb-14 pt-6 sm:px-6 sm:pb-20">
           <div className="flex items-center justify-between">
-            <Link to="/about" className="inline-flex items-center gap-1.5 text-[12px] font-medium text-white/65 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-gold-400/60">
+            <Link to="/about" className="inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-white/65 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-gold-400/60">
               <ArrowRight size={14} aria-hidden="true" className="ltr:rotate-180" />
               {c.back}
             </Link>
             <button
               type="button"
               onClick={() => setLang(lang === "ar" ? "en" : "ar")}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.07] px-3 text-[12px] font-semibold outline-none transition-colors hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.07] px-3 text-[0.75rem] font-semibold outline-none transition-colors hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60"
             >
               <Languages size={14} aria-hidden="true" />
               {c.toggle}
@@ -182,7 +182,7 @@ export default function PortfolioPage() {
 
           <div className="mt-10 flex flex-col items-center text-center">
             <img src="/logo.jpg" alt="Dev Squad Solutions" width="96" height="96" className="h-20 w-20 rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 sm:h-24 sm:w-24" />
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/70">
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-[0.6875rem] font-medium tracking-wide text-white/70">
               <Workflow size={12} className="text-gold-400" aria-hidden="true" />
               {c.eyebrow}
             </p>
@@ -190,12 +190,12 @@ export default function PortfolioPage() {
             <p className="mt-2 bg-gradient-to-r from-gold-400 to-amber-200 bg-clip-text text-sm font-semibold tracking-[0.18em] text-transparent" dir="ltr">
               DEV SQUAD SOLUTIONS
             </p>
-            <p className="mt-5 max-w-2xl text-[15px] leading-8 text-white/70">{c.sub}</p>
+            <p className="mt-5 max-w-2xl text-[0.9375rem] leading-8 text-white/70">{c.sub}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a href="#contact" className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-amber-300 px-6 text-[13px] font-bold text-[#070d1a] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white/60">
+              <a href="#contact" className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-amber-300 px-6 text-[0.8125rem] font-bold text-[#070d1a] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white/60">
                 {c.cta}
               </a>
-              <a href="#work" className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-6 text-[13px] font-semibold outline-none transition-all hover:-translate-y-0.5 hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60">
+              <a href="#work" className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-6 text-[0.8125rem] font-semibold outline-none transition-all hover:-translate-y-0.5 hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60">
                 {c.seeWork}
               </a>
             </div>
@@ -210,7 +210,7 @@ export default function PortfolioPage() {
             <motion.div key={f.l} {...rise(i)} className="relative overflow-hidden rounded-2xl border border-ink-200/70 bg-white p-3 text-center shadow-card sm:p-5">
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-500 to-gold-400" />
               <p className="font-display text-xl font-bold text-primary-500 sm:text-3xl" dir="ltr">{f.v}</p>
-              <p className="mt-1 text-[11px] leading-5 text-ink-500 sm:text-[12px]">{f.l}</p>
+              <p className="mt-1 text-[0.6875rem] leading-5 text-ink-500 sm:text-[0.75rem]">{f.l}</p>
             </motion.div>
           ))}
         </div>
@@ -218,7 +218,7 @@ export default function PortfolioPage() {
 
       <section className="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
         <motion.h2 {...rise()} className="text-2xl font-bold">{c.aboutT}</motion.h2>
-        <div className="mt-4 space-y-4 text-[14px] leading-8 text-ink-600">
+        <div className="mt-4 space-y-4 text-[0.875rem] leading-8 text-ink-600">
           {c.about.map((p) => (
             <motion.p key={p.slice(0, 20)} {...rise()}>{p}</motion.p>
           ))}
@@ -228,7 +228,7 @@ export default function PortfolioPage() {
       <section className="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
         <motion.div {...rise()}>
           <h2 className="text-2xl font-bold">{c.servicesT}</h2>
-          <p className="mt-1 text-[13px] text-ink-500">{c.servicesS}</p>
+          <p className="mt-1 text-[0.8125rem] text-ink-500">{c.servicesS}</p>
         </motion.div>
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {c.services.map((s, i) => {
@@ -239,8 +239,8 @@ export default function PortfolioPage() {
                   <Icon size={19} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-[14px] font-bold text-ink-900">{s.n}</h3>
-                  <p className="mt-1 text-[12px] leading-6 text-ink-500">{s.d}</p>
+                  <h3 className="text-[0.875rem] font-bold text-ink-900">{s.n}</h3>
+                  <p className="mt-1 text-[0.75rem] leading-6 text-ink-500">{s.d}</p>
                 </div>
               </motion.div>
             );
@@ -251,15 +251,15 @@ export default function PortfolioPage() {
       <section className="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
         <motion.div {...rise()}>
           <h2 className="text-2xl font-bold">{c.processT}</h2>
-          <p className="mt-1 text-[13px] text-ink-500">{c.processS}</p>
+          <p className="mt-1 text-[0.8125rem] text-ink-500">{c.processS}</p>
         </motion.div>
         <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {c.process.map((p, i) => (
             <motion.li key={p.n} {...rise(i)} className="relative overflow-hidden rounded-2xl border border-ink-200/70 bg-white p-4 shadow-card">
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-500 to-gold-400" />
-              <p className="text-[11px] font-semibold tracking-widest text-gold-500">{c.step} {String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-1 text-[15px] font-bold">{p.n}</h3>
-              <p className="mt-1 text-[12px] leading-6 text-ink-500">{p.d}</p>
+              <p className="text-[0.6875rem] font-semibold tracking-widest text-gold-500">{c.step} {String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-1 text-[0.9375rem] font-bold">{p.n}</h3>
+              <p className="mt-1 text-[0.75rem] leading-6 text-ink-500">{p.d}</p>
             </motion.li>
           ))}
         </ol>
@@ -268,15 +268,15 @@ export default function PortfolioPage() {
       <section id="work" className="mx-auto max-w-5xl scroll-mt-4 px-4 pt-12 sm:px-6">
         <motion.div {...rise()}>
           <h2 className="text-2xl font-bold">{c.workT}</h2>
-          <p className="mt-1 text-[13px] leading-6 text-ink-500">{c.workS}</p>
+          <p className="mt-1 text-[0.8125rem] leading-6 text-ink-500">{c.workS}</p>
         </motion.div>
         <div className="mt-6 grid grid-cols-1 gap-3 lg:grid-cols-3">
           {c.works.map((w, i) => (
             <motion.article key={w.n} {...rise(i)} className="flex flex-col rounded-2xl border border-ink-200/70 bg-white p-5 shadow-card">
-              <p className="text-[11px] font-semibold text-primary-500">{w.m}</p>
+              <p className="text-[0.6875rem] font-semibold text-primary-500">{w.m}</p>
               <h3 className="mt-1 text-lg font-bold" dir="auto">{w.n}</h3>
-              <p className="mt-2 flex-1 text-[12px] leading-6 text-ink-500">{w.d}</p>
-              <a href={w.l} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-ink-200 text-[12px] font-semibold text-ink-800 outline-none transition-colors hover:border-primary-500/50 hover:text-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500/40">
+              <p className="mt-2 flex-1 text-[0.75rem] leading-6 text-ink-500">{w.d}</p>
+              <a href={w.l} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-ink-200 text-[0.75rem] font-semibold text-ink-800 outline-none transition-colors hover:border-primary-500/50 hover:text-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500/40">
                 {w.b}
                 <ArrowUpRight size={13} aria-hidden="true" className="rtl:-scale-x-100" />
               </a>
@@ -287,8 +287,8 @@ export default function PortfolioPage() {
 
       <section className="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
         <motion.div {...rise()} className="rounded-2xl border border-dashed border-ink-300 bg-white/60 p-4">
-          <h3 className="text-[14px] font-bold">{c.thisT}</h3>
-          <p className="mt-1 text-[12px] leading-6 text-ink-500">{c.this}</p>
+          <h3 className="text-[0.875rem] font-bold">{c.thisT}</h3>
+          <p className="mt-1 text-[0.75rem] leading-6 text-ink-500">{c.this}</p>
         </motion.div>
       </section>
 
@@ -297,25 +297,25 @@ export default function PortfolioPage() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary-700/40 to-transparent" />
           <div className="relative">
             <h2 className="text-xl font-bold sm:text-2xl">{c.contactT}</h2>
-            <p className="mt-2 max-w-xl text-[13px] leading-7 text-white/65">{c.contactS}</p>
+            <p className="mt-2 max-w-xl text-[0.8125rem] leading-7 text-white/65">{c.contactS}</p>
             <ContactNumbers className="mt-5" callLabel={c.call} />
             <div className="mt-4 flex flex-wrap gap-2">
-              <a href={`mailto:${DEVSQUAD.email}`} className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-4 text-[12px] font-semibold outline-none transition-colors hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60">
+              <a href={`mailto:${DEVSQUAD.email}`} className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-4 text-[0.75rem] font-semibold outline-none transition-colors hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60">
                 <Mail size={14} aria-hidden="true" />
                 <span dir="ltr">{DEVSQUAD.email}</span>
               </a>
-              <a href={DEVSQUAD.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-4 text-[12px] font-semibold outline-none transition-colors hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60">
+              <a href={DEVSQUAD.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-4 text-[0.75rem] font-semibold outline-none transition-colors hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60">
                 <Linkedin size={14} />
                 LinkedIn
               </a>
-              <a href={DEVSQUAD.website} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-4 text-[12px] font-semibold outline-none transition-colors hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60">
+              <a href={DEVSQUAD.website} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-4 text-[0.75rem] font-semibold outline-none transition-colors hover:border-gold-400/60 focus-visible:ring-2 focus-visible:ring-gold-400/60">
                 <Globe size={14} aria-hidden="true" />
                 {c.site}
               </a>
             </div>
           </div>
         </motion.div>
-        <p className="mt-8 text-center text-[11px] text-ink-400">
+        <p className="mt-8 text-center text-[0.6875rem] text-ink-400">
           © {new Date().getFullYear()} {DEVSQUAD.name}. {c.rights}
         </p>
       </section>

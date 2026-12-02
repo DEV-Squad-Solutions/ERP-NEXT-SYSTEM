@@ -66,7 +66,7 @@ export default function FiscalYearSwitcher() {
           "border border-ink-200",
           "bg-white",
           "px-2.5 py-1.5",
-          "text-[11px] font-bold",
+          "text-[0.6875rem] font-bold",
           "text-ink-700",
           "transition-all duration-200",
           "hover:border-primary-300",
@@ -132,24 +132,24 @@ export default function FiscalYearSwitcher() {
                   />
 
                   <div className="flex flex-col items-start">
-                    <span className="text-[13px] font-bold text-ink-800 dark:text-white">
+                    <span className="text-[0.8125rem] font-bold text-ink-800 dark:text-white">
                       {year.name}
                     </span>
 
-                    <span className="text-[11px] text-ink-400 dark:text-ink-400">
+                    <span className="text-[0.6875rem] text-ink-400 dark:text-ink-400">
                       {formatDate(year.startDate)} — {formatDate(year.endDate)}
                     </span>
                   </div>
 
                   {year.isCurrent && (
-                    <span className="rounded-md bg-primary-500/10 px-1.5 py-0.5 text-[10px] font-bold text-primary-600 dark:text-primary-400">
+                    <span className="rounded-md bg-primary-500/10 px-1.5 py-0.5 text-[0.625rem] font-bold text-primary-600 dark:text-primary-400">
                       {t("الحالية")}
                     </span>
                   )}
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-medium text-ink-500 dark:text-ink-300">
+                  <span className="text-[0.6875rem] font-medium text-ink-500 dark:text-ink-300">
                     {FISCAL_YEAR_STATUS_LABELS[year.status] || year.status}
                   </span>
 

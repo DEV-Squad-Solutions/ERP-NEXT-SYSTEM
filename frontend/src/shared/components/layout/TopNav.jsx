@@ -22,7 +22,7 @@ function Leaf({ item, onPick }) {
       end={item.end}
       onClick={onPick}
       className={({ isActive: a }) =>
-        `flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition-colors ${
+        `flex items-center gap-2.5 rounded-lg px-3 py-2 text-[0.8125rem] transition-colors ${
           a
             ? "bg-primary-500/10 font-semibold text-primary-600 dark:text-primary-300"
             : "text-ink-600 hover:bg-ink-400/10 hover:text-ink-900 dark:text-white/75 dark:hover:bg-white/[0.07] dark:hover:text-white"
@@ -77,7 +77,7 @@ function Panel({ item, onPick }) {
         <div className="grid items-start gap-x-2" style={{ gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))` }}>
           {groups.map((g) => (
             <div key={g.title} className="p-1">
-              <p className="px-3 pb-1.5 pt-1 text-[11px] font-bold tracking-wide text-primary-500">{g.title}</p>
+              <p className="px-3 pb-1.5 pt-1 text-[0.6875rem] font-bold tracking-wide text-primary-500">{g.title}</p>
               {g.leaves.map((l) => (
                 <Leaf key={l.path} item={l} onPick={onPick} />
               ))}
@@ -158,7 +158,7 @@ export default function TopNav({ onSwitchLayout }) {
         {items.map((item) => {
           const Icon = item.icon;
           const active = isActive(item, pathname);
-          const cls = `flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
+          const cls = `flex items-center gap-1.5 rounded-lg px-3 py-2 text-[0.8125rem] font-medium transition-colors ${
             active
               ? "bg-primary-500/10 text-primary-600 dark:text-primary-300"
               : "text-ink-600 hover:bg-ink-400/10 hover:text-ink-900 dark:text-white/75 dark:hover:bg-white/[0.07] dark:hover:text-white"
@@ -198,7 +198,7 @@ export default function TopNav({ onSwitchLayout }) {
           onClick={onSwitchLayout}
           title={t("نقل القائمة إلى الجانب")}
           aria-label={t("نقل القائمة إلى الجانب")}
-          className="flex items-center gap-1.5 rounded-lg px-2 py-2 text-[12px] font-medium text-ink-500 hover:bg-ink-400/10 dark:text-white/70 dark:hover:bg-white/[0.07]"
+          className="flex items-center gap-1.5 rounded-lg px-2 py-2 text-[0.75rem] font-medium text-ink-500 hover:bg-ink-400/10 dark:text-white/70 dark:hover:bg-white/[0.07]"
         >
           <PanelLeft size={16} /><span className="hidden xl:inline">{t("جانبي")}</span>
         </button>

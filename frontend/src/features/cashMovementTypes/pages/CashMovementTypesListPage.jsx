@@ -70,7 +70,7 @@ function DefaultBadges({ type }) {
       {badges.map((b) => (
         <span
           key={b}
-          className="rounded-full bg-gold/15 px-2 py-0.5 text-[11px] font-medium text-gold-900"
+          className="rounded-full bg-gold/15 px-2 py-0.5 text-[0.6875rem] font-medium text-gold-900"
         >
           {b}
         </span>
@@ -371,7 +371,7 @@ export default function CashMovementTypesListPage() {
                     <td data-label={t("الاسم")} className="px-4 py-3 font-medium text-ink">
                       {seededName(type.name)}
                       {!type.forPartner && (
-                        <span className="ms-2 rounded bg-ink/5 px-1.5 py-0.5 text-[10px] text-ink/50">
+                        <span className="ms-2 rounded bg-ink/5 px-1.5 py-0.5 text-[0.625rem] text-ink/50">
                           {t("عام")}
                         </span>
                       )}

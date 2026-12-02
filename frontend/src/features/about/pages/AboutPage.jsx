@@ -72,7 +72,7 @@ export default function AboutPage() {
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 start-1/2 h-72 w-[34rem] -translate-x-1/2 rounded-full bg-primary-500/30 blur-3xl rtl:translate-x-1/2" />
 
         <div className="relative mx-auto max-w-5xl px-4 pb-14 pt-6 sm:px-6 sm:pb-20">
-          <Link to="/" className="inline-flex items-center gap-1.5 rounded-lg text-[12px] font-medium text-white/65 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-gold-400/60">
+          <Link to="/" className="inline-flex items-center gap-1.5 rounded-lg text-[0.75rem] font-medium text-white/65 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-gold-400/60">
             <ArrowRight size={14} aria-hidden="true" className="ltr:rotate-180" />
             {t("الرجوع لتسجيل الدخول")}
           </Link>
@@ -92,7 +92,7 @@ export default function AboutPage() {
               />
             </motion.div>
 
-            <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/70 backdrop-blur">
+            <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-[0.6875rem] font-medium tracking-wide text-white/70 backdrop-blur">
               <Users size={12} className="text-gold-400" aria-hidden="true" />
               {t("فريق التطوير")}
             </p>
@@ -102,12 +102,12 @@ export default function AboutPage() {
             <p className="mt-2 bg-gradient-to-r from-gold-400 to-amber-200 bg-clip-text text-base font-semibold tracking-[0.18em] text-transparent" dir="ltr">
               {DEVSQUAD.tagline.toUpperCase()}
             </p>
-            <p className="mt-5 max-w-xl text-[15px] leading-8 text-white/70">
+            <p className="mt-5 max-w-xl text-[0.9375rem] leading-8 text-white/70">
               {t("فريق برمجيات طوّر هذا النظام. تجد هنا روابط الفريق وما يشمله النظام.")}
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link to="/portfolio" className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-amber-300 px-5 text-[13px] font-bold text-[#070d1a] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white/60">
+              <Link to="/portfolio" className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-amber-300 px-5 text-[0.8125rem] font-bold text-[#070d1a] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white/60">
                 {t("أعمال الشركة")}
                 <ArrowUpRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
               </Link>
@@ -117,7 +117,7 @@ export default function AboutPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-5 text-[13px] font-semibold text-white outline-none backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold-400/60 hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-gold-400/60"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-5 text-[0.8125rem] font-semibold text-white outline-none backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold-400/60 hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-gold-400/60"
                 >
                   <Icon size={16} />
                   {label}
@@ -138,7 +138,7 @@ export default function AboutPage() {
                 <Icon size={20} aria-hidden="true" />
               </span>
               <p className="mt-3 font-display text-lg font-bold text-ink-900" dir="ltr">{word}</p>
-              <p className="mt-1 text-[12px] leading-6 text-ink-500">{t(text)}</p>
+              <p className="mt-1 text-[0.75rem] leading-6 text-ink-500">{t(text)}</p>
             </motion.div>
           ))}
         </div>
@@ -147,7 +147,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <motion.div {...rise()}>
           <h2 className="font-display text-2xl font-bold text-ink-900">{t("ماذا يشمل هذا النظام")}</h2>
-          <p className="mt-1 text-[13px] text-ink-500">{t("أقسام النظام الموجودة فعليًا في هذا الإصدار.")}</p>
+          <p className="mt-1 text-[0.8125rem] text-ink-500">{t("أقسام النظام الموجودة فعليًا في هذا الإصدار.")}</p>
         </motion.div>
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {PRODUCT_AREAS.map(({ icon: Icon, title, text }, i) => (
@@ -160,14 +160,14 @@ export default function AboutPage() {
                 <Icon size={19} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[14px] font-bold text-ink-900">{t(title)}</h3>
-                <p className="mt-1 text-[12px] leading-6 text-ink-500">{t(text)}</p>
+                <h3 className="text-[0.875rem] font-bold text-ink-900">{t(title)}</h3>
+                <p className="mt-1 text-[0.75rem] leading-6 text-ink-500">{t(text)}</p>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <motion.div {...rise()} className="mt-8 rounded-2xl border border-dashed border-ink-300 bg-white/60 p-4 text-[12px] leading-6 text-ink-500">
+        <motion.div {...rise()} className="mt-8 rounded-2xl border border-dashed border-ink-300 bg-white/60 p-4 text-[0.75rem] leading-6 text-ink-500">
           {t("تفاصيل أعضاء الفريق وخبراته تُضاف هنا عند اعتمادها من الفريق.")}
         </motion.div>
 
@@ -176,11 +176,11 @@ export default function AboutPage() {
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-display text-xl font-bold">{t("تابع الفريق")}</h2>
-              <p className="mt-1 text-[13px] text-white/65">{t("روابط الشركة الرسمية.")}</p>
+              <p className="mt-1 text-[0.8125rem] text-white/65">{t("روابط الشركة الرسمية.")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               {CONTACTS.map(({ href, icon: Icon, label }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-4 text-[12px] font-semibold outline-none transition-colors hover:border-gold-400/60 hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-gold-400/60">
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-4 text-[0.75rem] font-semibold outline-none transition-colors hover:border-gold-400/60 hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-gold-400/60">
                   <Icon size={14} />
                   {label}
                   <ArrowUpRight size={12} aria-hidden="true" className="rtl:-scale-x-100" />
@@ -195,7 +195,7 @@ export default function AboutPage() {
           <ContactNumbers tone="light" callLabel={t("اتصال")} className="mt-3" />
         </div>
 
-        <p className="mt-8 text-center text-[11px] text-ink-400">
+        <p className="mt-8 text-center text-[0.6875rem] text-ink-400">
           © {new Date().getFullYear()} {DEVSQUAD.name}. {t("جميع الحقوق محفوظة")}
         </p>
       </section>

@@ -796,7 +796,7 @@ const AttendanceTakingPage = () => {
               type="button"
               onClick={selectAllFiltered}
               disabled={!filteredRows.length}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-ink-200 bg-white px-2 text-[13px] whitespace-nowrap font-semibold text-ink-700 transition active:bg-ink-50 disabled:opacity-50 sm:h-10 sm:flex-none"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-ink-200 bg-white px-2 text-[0.8125rem] whitespace-nowrap font-semibold text-ink-700 transition active:bg-ink-50 disabled:opacity-50 sm:h-10 sm:flex-none"
             >
               <Check size={16} className="hidden shrink-0 min-[420px]:block" />
               {t("تحديد الظاهر")}
@@ -805,7 +805,7 @@ const AttendanceTakingPage = () => {
               type="button"
               onClick={markAllPresent}
               disabled={!filteredRows.length}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-positive/30 bg-positive/5 px-2 text-[13px] whitespace-nowrap font-semibold text-positive transition active:bg-positive/10 disabled:opacity-50 sm:h-10 sm:flex-none"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-positive/30 bg-positive/5 px-2 text-[0.8125rem] whitespace-nowrap font-semibold text-positive transition active:bg-positive/10 disabled:opacity-50 sm:h-10 sm:flex-none"
             >
               <UserCheck size={16} className="hidden shrink-0 min-[420px]:block" />
               {t("الكل حاضر")}
@@ -814,7 +814,7 @@ const AttendanceTakingPage = () => {
               type="button"
               onClick={markAllAbsent}
               disabled={!filteredRows.length}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-negative/30 bg-negative/5 px-2 text-[13px] whitespace-nowrap font-semibold text-negative transition active:bg-negative/10 disabled:opacity-50 sm:h-10 sm:flex-none"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-negative/30 bg-negative/5 px-2 text-[0.8125rem] whitespace-nowrap font-semibold text-negative transition active:bg-negative/10 disabled:opacity-50 sm:h-10 sm:flex-none"
             >
               <UserX size={16} className="hidden shrink-0 min-[420px]:block" />
               {t("الكل غائب")}
@@ -838,19 +838,19 @@ const AttendanceTakingPage = () => {
             <div className="mx-auto flex max-w-3xl items-center gap-2">
               <div className="min-w-[56px] text-center leading-tight">
                 <div className="num text-lg font-bold text-ink-900">{selectedIds.size}</div>
-                <div className="text-[10px] text-ink-500">{t("المحدد:").replace(":", "")}</div>
+                <div className="text-[0.625rem] text-ink-500">{t("المحدد:").replace(":", "")}</div>
               </div>
               <button
                 type="button"
                 onClick={markSelectedPresent}
-                className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-xl bg-positive px-2 text-[13px] font-bold text-white active:opacity-90"
+                className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-xl bg-positive px-2 text-[0.8125rem] font-bold text-white active:opacity-90"
               >
                 {t("المحدد حاضر")}
               </button>
               <button
                 type="button"
                 onClick={markSelectedAbsent}
-                className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-xl border border-negative/40 bg-white px-2 text-[13px] font-bold text-negative active:bg-negative/5"
+                className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-xl border border-negative/40 bg-white px-2 text-[0.8125rem] font-bold text-negative active:bg-negative/5"
               >
                 {t("المحدد غائب")}
               </button>
@@ -884,7 +884,7 @@ const AttendanceTakingPage = () => {
             <div className={narrow ? "" : "min-w-[1020px]"}>
             {!narrow && (
               <div
-                className="sticky top-0 z-10 grid items-center gap-x-2 border-b border-ink-100 bg-ink-50 px-3 py-2 text-[11px] font-semibold text-ink-500"
+                className="sticky top-0 z-10 grid items-center gap-x-2 border-b border-ink-100 bg-ink-50 px-3 py-2 text-[0.6875rem] font-semibold text-ink-500"
                 style={DESKTOP_GRID}
               >
                 <span />
@@ -940,7 +940,7 @@ const AttendanceTakingPage = () => {
                           <div className="text-xs text-ink-400">#{row.employee.id}</div>
                         </div>
                       )}
-                      <label className={"block min-w-0 text-[11px] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1" + (narrow ? " col-span-2" : "")}>{lbl(t("الحالة"))}
+                      <label className={"block min-w-0 text-[0.6875rem] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1" + (narrow ? " col-span-2" : "")}>{lbl(t("الحالة"))}
                         <CompactSelect
                           value={row.status}
                           onChange={(value) => setEmployeeStatus(employeeId, value)}
@@ -952,17 +952,17 @@ const AttendanceTakingPage = () => {
                           placeholder={t("الحالة")}
                         />
                       </label>
-                      <label className="block min-w-0 text-[11px] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("الحضور"))}
+                      <label className="block min-w-0 text-[0.6875rem] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("الحضور"))}
                         <input type="time" value={present ? row.checkIn || "" : ""} disabled={!present}
                           onChange={(event) => updateRow(employeeId, { checkIn: event.target.value })}
                           className="h-9 md:h-9 max-md:h-[38px] w-full min-w-0 max-w-full appearance-none rounded-lg border border-ink-200 bg-white px-2 text-start text-sm outline-none transition disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-ink-300 focus:border-primary-500" />
                       </label>
-                      <label className="block min-w-0 text-[11px] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("الانصراف"))}
+                      <label className="block min-w-0 text-[0.6875rem] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("الانصراف"))}
                         <input type="time" value={present ? row.checkOut || "" : ""} disabled={!present}
                           onChange={(event) => updateRow(employeeId, { checkOut: event.target.value })}
                           className="h-9 md:h-9 max-md:h-[38px] w-full min-w-0 max-w-full appearance-none rounded-lg border border-ink-200 bg-white px-2 text-start text-sm outline-none transition disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-ink-300 focus:border-primary-500" />
                       </label>
-                      <label className="block min-w-0 text-[11px] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("نسبة اليوم"))}
+                      <label className="block min-w-0 text-[0.6875rem] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("نسبة اليوم"))}
                         <CompactSelect
                           value={present ? (row.workDayRatio ?? 1) : ""}
                           onChange={(value) => updateRow(employeeId, { workDayRatio: normalizeRatio(value, 1) })}
@@ -971,7 +971,7 @@ const AttendanceTakingPage = () => {
                           isDisabled={!present}
                         />
                       </label>
-                      <label className="block min-w-0 text-[11px] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("الإضافي"))}
+                      <label className="block min-w-0 text-[0.6875rem] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("الإضافي"))}
                         <CompactSelect
                           value={row.workOverTimeRatio || ""}
                           onChange={(value) => updateRow(employeeId, { workOverTimeRatio: value })}
@@ -979,7 +979,7 @@ const AttendanceTakingPage = () => {
                           placeholder={t("الإضافي")}
                         />
                       </label>
-                      <label className="block min-w-0 text-[11px] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("الخصم"))}
+                      <label className="block min-w-0 text-[0.6875rem] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("الخصم"))}
                         <CompactSelect
                           value={row.workDaysDeductionRatio || ""}
                           onChange={(value) => updateRow(employeeId, { workDaysDeductionRatio: value })}
@@ -988,7 +988,7 @@ const AttendanceTakingPage = () => {
                           isDisabled={!present}
                         />
                       </label>
-                      <label className="block min-w-0 text-[11px] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("ملاحظات"))}
+                      <label className="block min-w-0 text-[0.6875rem] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("ملاحظات"))}
                         <input type="text" value={row.notes || ""}
                           onChange={(event) => updateRow(employeeId, { notes: event.target.value })}
                           placeholder={t("ملاحظات...")}

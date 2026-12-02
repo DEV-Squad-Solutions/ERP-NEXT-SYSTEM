@@ -102,7 +102,7 @@ export default function CompanySelect() {
           {t("مرحباً")} {fullName || t("بك")}
         </h2>
 
-        <p className="mt-1.5 text-[11px] leading-5 text-ink-400">
+        <p className="mt-1.5 text-[0.6875rem] leading-5 text-ink-400">
           {t("اختر الشركة التي تريد الدخول إليها")}
         </p>
       </div>
@@ -110,7 +110,7 @@ export default function CompanySelect() {
       {error && (
         <div
           role="alert"
-          className="mb-3.5 flex items-start gap-2.5 rounded-xl border border-red-100 bg-red-50 px-3.5 py-2.5 text-[10px] leading-5 text-red-600 motion-safe:animate-[errorIn_0.25s_ease-out_both]"
+          className="mb-3.5 flex items-start gap-2.5 rounded-xl border border-red-100 bg-red-50 px-3.5 py-2.5 text-[0.625rem] leading-5 text-red-600 motion-safe:animate-[errorIn_0.25s_ease-out_both]"
         >
           <span className="min-w-0">{getErrorMessage()}</span>
         </div>
@@ -186,7 +186,7 @@ export default function CompanySelect() {
                       {company.name}
                     </span>
 
-                    <span className="mt-0.5 block truncate text-[10px] text-ink-400">
+                    <span className="mt-0.5 block truncate text-[0.625rem] text-ink-400">
                       {t("الدخول إلى الشركة")}
                     </span>
                   </span>
@@ -222,14 +222,14 @@ export default function CompanySelect() {
 
           <p className="text-xs font-semibold text-ink-600">{t("لا توجد نتائج")}</p>
 
-          <p className="mt-1 text-[10px] text-ink-400">
+          <p className="mt-1 text-[0.625rem] text-ink-400">
             {t("لم نجد شركة تطابق \"")}{search}"
           </p>
 
           <button
             type="button"
             onClick={() => setSearch("")}
-            className="mt-3 text-[10px] font-semibold text-primary-500 transition-colors hover:text-primary-600"
+            className="mt-3 text-[0.625rem] font-semibold text-primary-500 transition-colors hover:text-primary-600"
           >
             {t("عرض جميع الشركات")}
           </button>

@@ -306,25 +306,25 @@ export default function ImportExchangeRatesModal({ isOpen, onClose, onDone }) {
               <div className="text-lg font-bold text-positive">
                 {importResult.importedCount}
               </div>
-              <div className="text-[11px] text-ink-500">{t("مستورد جديد")}</div>
+              <div className="text-[0.6875rem] text-ink-500">{t("مستورد جديد")}</div>
             </div>
             <div className="rounded-xl bg-primary-500/10 p-3 text-center">
               <div className="text-lg font-bold text-primary-600">
                 {formatDate(importResult.updatedCount)}
               </div>
-              <div className="text-[11px] text-ink-500">{t("تم تحديثه")}</div>
+              <div className="text-[0.6875rem] text-ink-500">{t("تم تحديثه")}</div>
             </div>
             <div className="rounded-xl bg-amber-500/10 p-3 text-center">
               <div className="text-lg font-bold text-amber-600">
                 {importResult.skippedCount}
               </div>
-              <div className="text-[11px] text-ink-500">{t("تم تجاوزه")}</div>
+              <div className="text-[0.6875rem] text-ink-500">{t("تم تجاوزه")}</div>
             </div>
             <div className="rounded-xl bg-negative/10 p-3 text-center">
               <div className="text-lg font-bold text-negative">
                 {importResult.failedCount}
               </div>
-              <div className="text-[11px] text-ink-500">{t("فشل")}</div>
+              <div className="text-[0.6875rem] text-ink-500">{t("فشل")}</div>
             </div>
           </div>
 
@@ -353,7 +353,7 @@ export default function ImportExchangeRatesModal({ isOpen, onClose, onDone }) {
                       <td className="px-3 py-2">{item.rate ?? "—"}</td>
                       <td className="px-3 py-2">
                         <span
-                          className={`inline-flex whitespace-nowrap rounded-md px-2 py-1 text-[11px] ${style.cls}`}
+                          className={`inline-flex whitespace-nowrap rounded-md px-2 py-1 text-[0.6875rem] ${style.cls}`}
                         >
                           {style.label}
                         </span>

@@ -1638,7 +1638,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
                   {wbTotal.toLocaleString(getLocale(), {
                     maximumFractionDigits: 2,
                   })}
-                  <span className="text-[11px] text-ink-400">
+                  <span className="text-[0.6875rem] text-ink-400">
                     {t("(يتحسب تلقائيًا)")}
                   </span>
                 </div>
@@ -1700,7 +1700,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
                         {partyContainerStoreData?.containerStore?.name ||
                           t("لا يوجد مخزن عبوات مرتبط بالعميل")}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-ink-400">
+                      <p className="mt-0.5 text-[0.6875rem] text-ink-400">
                         {containerMovementCount > 0
                           ? t("{0} عبوة متحركة في الفاتورة", { 0: containerMovementCount })
                           : t("لسه مفيش حركات عبوات")}
@@ -2021,7 +2021,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
                           }}
                         />
                         {isReturnInvoice && (
-                          <p className="mt-1 text-[11px] text-ink-400">
+                          <p className="mt-1 text-[0.6875rem] text-ink-400">
                             {fullReturnState
                               ? t("خصم الفاتورة الأصلية بيتطبق تلقائيًا لأنه مرتجع كامل")
                               : t("مفيش خصم على المرتجع الجزئي")}
@@ -2054,7 +2054,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
                           }}
                         />
                         {isCashPayment && (
-                          <p className="mt-1 text-[11px] text-ink-400">
+                          <p className="mt-1 text-[0.6875rem] text-ink-400">
                             {t("نقدي - بيتحسب تلقائيًا بقيمة الصافي كامل")}
                           </p>
                         )}

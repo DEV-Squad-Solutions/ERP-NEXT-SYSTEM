@@ -47,7 +47,7 @@ const SidebarSection = memo(function SidebarSection({ label }) {
   return (
     <li className="select-none px-2 pt-5 pb-2">
       <div className="flex items-center gap-2">
-        <span className="whitespace-nowrap text-[11px] font-bold tracking-[0.12em] text-white/60 uppercase">
+        <span className="whitespace-nowrap text-[0.6875rem] font-bold tracking-[0.12em] text-white/60 uppercase">
           {label}
         </span>
 
@@ -78,7 +78,7 @@ const SidebarLink = memo(function SidebarLink({
         [
           "group relative flex min-h-10 items-center gap-3",
           "rounded-xl px-3 py-2",
-          "text-[13px]",
+          "text-[0.8125rem]",
           "outline-none",
           "transition-[background-color,color,transform]",
           "duration-200 ease-out",
@@ -180,7 +180,7 @@ const SidebarSubLink = memo(function SidebarSubLink({
         [
           "group relative flex min-h-8.5 items-center gap-2.5",
           "rounded-lg py-1.5 ps-3 pe-2",
-          "text-[13px]",
+          "text-[0.8125rem]",
           "outline-none",
           "transition-[background-color,color,transform]",
           "duration-200",
@@ -311,7 +311,7 @@ const SidebarNestedGroup = memo(function SidebarNestedGroup({
         className={[
           "group flex w-full min-h-8.5 items-center gap-2.5",
           "rounded-lg py-1.5 ps-3 pe-2",
-          "text-[13px]",
+          "text-[0.8125rem]",
           "outline-none",
           "transition-[background-color,color]",
           "duration-200",
@@ -434,7 +434,7 @@ const SidebarGroup = memo(function SidebarGroup({
         className={[
           "group flex w-full min-h-10 items-center gap-3",
           "rounded-xl px-3 py-2",
-          "text-[13px]",
+          "text-[0.8125rem]",
           "outline-none",
           "transition-[background-color,color]",
           "duration-200",
@@ -727,7 +727,7 @@ function Sidebar({ isOpen, onClose, hideOnDesktop = false, onSwitchLayout, pinne
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="mb-0.5 flex items-center gap-1 text-[11px] font-medium text-white/60">
+                  <span className="mb-0.5 flex items-center gap-1 text-[0.6875rem] font-medium text-white/60">
                     {t("الشركة الحالية")}
                     {company && canViewCompany && (
                       <Info
@@ -740,7 +740,7 @@ function Sidebar({ isOpen, onClose, hideOnDesktop = false, onSwitchLayout, pinne
                   <span
                     className={[
                       "block truncate",
-                      "font-display text-[13px]",
+                      "font-display text-[0.8125rem]",
                       "font-semibold text-white",
                       company && canViewCompany
                         ? "group-hover:text-gold-400"
@@ -878,16 +878,16 @@ function Sidebar({ isOpen, onClose, hideOnDesktop = false, onSwitchLayout, pinne
             </span>
 
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[12px] font-semibold text-white/75 transition-colors group-hover:text-white/75">
+              <span className="block truncate text-[0.75rem] font-semibold text-white/75 transition-colors group-hover:text-white/75">
                 Dev Squad Solutions
               </span>
 
-              <span className="mt-0.5 block text-[10px] text-white/55">
+              <span className="mt-0.5 block text-[0.625rem] text-white/55">
                 © {new Date().getFullYear()} {t("جميع الحقوق محفوظة")}
               </span>
             </span>
 
-            <span className="text-[11px] text-white/30 transition-colors group-hover:text-gold-400">
+            <span className="text-[0.6875rem] text-white/30 transition-colors group-hover:text-gold-400">
               ↗
             </span>
           </a>

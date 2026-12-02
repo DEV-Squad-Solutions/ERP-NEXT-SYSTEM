@@ -28,7 +28,7 @@ export function Cards({ items }) {
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
       {items.map(([label, value]) => (
         <div key={label} className="rounded-2xl border border-ink-400/10 bg-white p-3">
-          <div className="text-[11px] text-ink-500">{label}</div>
+          <div className="text-[0.6875rem] text-ink-500">{label}</div>
           <div className="num mt-1 text-base font-bold text-ink-900 sm:text-lg">{value}</div>
         </div>
       ))}

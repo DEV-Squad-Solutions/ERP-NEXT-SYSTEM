@@ -139,7 +139,7 @@ function InfoCard({ icon, label, value, numeric = false }) {
       <div className="flex items-center gap-1.5 text-ink-400 mb-1">
         {icon}
 
-        <span className="text-[11px]">{label}</span>
+        <span className="text-[0.6875rem]">{label}</span>
       </div>
 
       <p
@@ -156,7 +156,7 @@ function RatioCard({ label, value }) {
 
   return (
     <div className="rounded-xl border border-ink-400/10 bg-white p-3">
-      <p className="text-[11px] text-ink-400 mb-1">{label}</p>
+      <p className="text-[0.6875rem] text-ink-400 mb-1">{label}</p>
 
       <p className="text-sm font-semibold text-ink-900">
         {normalizedValue

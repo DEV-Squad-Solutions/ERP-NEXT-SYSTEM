@@ -426,7 +426,7 @@ function SummaryCard({ label, value, positive, negative, primary, icon }) {
 function AttendanceCard({ label, value, negative }) {
   return (
     <div className="rounded-xl bg-ink-900/[0.025] border border-ink-400/5 p-3">
-      <p className="text-[11px] text-ink-400 mb-1">{label}</p>
+      <p className="text-[0.6875rem] text-ink-400 mb-1">{label}</p>
 
       <p
         className={`num text-lg font-bold ${

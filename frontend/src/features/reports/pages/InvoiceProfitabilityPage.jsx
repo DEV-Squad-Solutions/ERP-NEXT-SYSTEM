@@ -133,7 +133,7 @@ function SummaryCard({
           </p>
 
           {description && (
-            <p className="mt-1 text-[11px] text-slate-400">{description}</p>
+            <p className="mt-1 text-[0.6875rem] text-slate-400">{description}</p>
           )}
         </div>
 
@@ -162,7 +162,7 @@ function CostStatusBadge({ status }) {
 
   if (normalized === "final") {
     return (
-      <span className="inline-flex whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">
+      <span className="inline-flex whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-1 text-[0.6875rem] font-medium text-emerald-700">
         {t("مكتملة التكلفة")}
       </span>
     );
@@ -170,7 +170,7 @@ function CostStatusBadge({ status }) {
 
   if (normalized === "pending") {
     return (
-      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">
+      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-[0.6875rem] font-medium text-amber-700">
         <AlertCircle size={12} />
         {t("تكلفة معلقة")}
       </span>
@@ -179,7 +179,7 @@ function CostStatusBadge({ status }) {
 
   if (normalized === "partiallycosted") {
     return (
-      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-medium text-orange-700">
+      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-orange-50 px-2.5 py-1 text-[0.6875rem] font-medium text-orange-700">
         <AlertCircle size={12} />
         {t("تكلفة جزئية")}
       </span>
@@ -187,7 +187,7 @@ function CostStatusBadge({ status }) {
   }
 
   return (
-    <span className="inline-flex whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-[11px] text-slate-600">
+    <span className="inline-flex whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-[0.6875rem] text-slate-600">
       {status}
     </span>
   );
@@ -596,13 +596,13 @@ export default function InvoiceProfitabilityPage() {
                   </h2>
 
                   {hasActiveFilters && (
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[0.625rem] font-medium text-primary">
                       {t("فلاتر مفعلة")}
                     </span>
                   )}
                 </div>
 
-                <p className="mt-0.5 text-[11px] text-slate-400">
+                <p className="mt-0.5 text-[0.6875rem] text-slate-400">
                   {t("حدد الفترة والعميل والمخزن والصنف")}
                 </p>
               </div>
@@ -839,7 +839,7 @@ export default function InvoiceProfitabilityPage() {
                   <strong>{summary.pendingInvoiceCount}</strong>
                 </p>
 
-                <p className="mt-1 text-[11px] text-amber-700">
+                <p className="mt-1 text-[0.6875rem] text-amber-700">
                   {t("الربح المعروض لهذه الفواتير لا يعتبر ربحًا نهائيًا حتى تكتمل التكلفة.")}
                 </p>
               </div>
@@ -872,7 +872,7 @@ export default function InvoiceProfitabilityPage() {
                 {t("فواتير البيع")}
               </h2>
 
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-1 text-[0.6875rem] text-slate-400">
                 {t("إجمالي النتائج:")} {data?.totalCount ?? 0}
               </p>
             </div>
@@ -882,7 +882,7 @@ export default function InvoiceProfitabilityPage() {
                 <RefreshCw size={16} className="animate-spin text-slate-400" />
               )}
 
-              <div className="rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] text-slate-500">
+              <div className="rounded-lg bg-slate-50 px-2.5 py-1 text-[0.6875rem] text-slate-500">
                 {data?.baseCurrency || "EGP"}
               </div>
             </div>

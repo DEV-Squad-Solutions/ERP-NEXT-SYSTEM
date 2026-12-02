@@ -113,7 +113,7 @@ export default function EmployeeStatementTable({
     return (
       <div
         className={[
-          "mt-1 text-[10px] font-normal text-ink-400",
+          "mt-1 text-[0.625rem] font-normal text-ink-400",
           className,
         ].join(" ")}
       >
@@ -150,21 +150,21 @@ export default function EmployeeStatementTable({
             <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
               <th className="w-48 px-4 py-3 text-center">
                 {t("الرصيد")}
-                <div className="mt-0.5 text-[10px] font-normal text-ink-400">
+                <div className="mt-0.5 text-[0.625rem] font-normal text-ink-400">
                   {currency}
                 </div>
               </th>
 
               <th className="w-32 px-4 py-3 text-center text-positive">
                 {t("مدين")}
-                <div className="mt-0.5 text-[10px] font-normal text-ink-400">
+                <div className="mt-0.5 text-[0.625rem] font-normal text-ink-400">
                   {currency}
                 </div>
               </th>
 
               <th className="w-32 px-4 py-3 text-center text-negative">
                 {t("دائن")}
-                <div className="mt-0.5 text-[10px] font-normal text-ink-400">
+                <div className="mt-0.5 text-[0.625rem] font-normal text-ink-400">
                   {currency}
                 </div>
               </th>
@@ -262,7 +262,7 @@ export default function EmployeeStatementTable({
                         {fmtRate(item.exchangeRate)}
                       </span>
 
-                      <div className="mt-0.5 text-[10px] text-ink-400">
+                      <div className="mt-0.5 text-[0.625rem] text-ink-400">
                         {currency} → {baseCurrency}
                       </div>
                     </td>

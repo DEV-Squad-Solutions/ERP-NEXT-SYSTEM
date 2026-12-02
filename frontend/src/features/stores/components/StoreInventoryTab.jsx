@@ -800,7 +800,7 @@ function ItemBalanceModal({
 function DetailCard({ label, value }) {
   return (
     <div className="rounded-xl bg-ink-50/70 px-3.5 py-3">
-      <p className="text-[11px] text-ink-400 mb-1">{label}</p>
+      <p className="text-[0.6875rem] text-ink-400 mb-1">{label}</p>
 
       <p className="text-sm font-semibold text-ink-900 truncate">
         {value ?? "—"}
@@ -812,7 +812,7 @@ function DetailCard({ label, value }) {
 function SummaryChip({ label, value }) {
   return (
     <div className="bg-ink-50 rounded-xl px-3.5 py-2.5">
-      <p className="text-[11px] text-ink-500 mb-0.5">{label}</p>
+      <p className="text-[0.6875rem] text-ink-500 mb-0.5">{label}</p>
 
       <p className="text-sm font-semibold text-ink-900">{value ?? "—"}</p>
     </div>

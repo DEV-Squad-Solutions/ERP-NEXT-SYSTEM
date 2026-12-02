@@ -232,7 +232,7 @@ export default function StockAdjustmentDetailPage() {
                     </span>
                     {line.costStatus === "PartiallyCosted" &&
                       line.pendingCostQuantity > 0 && (
-                        <span className="block text-[11px] text-amber-600 mt-0.5">
+                        <span className="block text-[0.6875rem] text-amber-600 mt-0.5">
                           {t("معلق:")} {fmt(line.pendingCostQuantity)}
                         </span>
                       )}

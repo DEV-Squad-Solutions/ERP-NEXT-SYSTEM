@@ -33,7 +33,7 @@ export default function CashboxCard({ cashbox, onClick, onEdit, onDelete }) {
             </h3>
 
             <span
-              className={`shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+              className={`shrink-0 text-[0.6875rem] font-semibold px-2 py-0.5 rounded-full ${
                 cashbox.isActive
                   ? "text-emerald-700 bg-emerald-700/10"
                   : "text-red-500 bg-red-500/10"
@@ -43,7 +43,7 @@ export default function CashboxCard({ cashbox, onClick, onEdit, onDelete }) {
             </span>
           </div>
 
-          <span className="font-mono text-[11px] text-ink-400">
+          <span className="font-mono text-[0.6875rem] text-ink-400">
             {cashbox.code || "—"}
           </span>
         </button>
@@ -77,7 +77,7 @@ export default function CashboxCard({ cashbox, onClick, onEdit, onDelete }) {
       {/* Current Balance */}
       <button onClick={onClick} className="w-full text-start mt-4">
         <div className="rounded-xl bg-emerald-700/[0.06] px-4 py-3">
-          <p className="text-[11px] text-ink-400 mb-1">{t("الرصيد الحالي")}</p>
+          <p className="text-[0.6875rem] text-ink-400 mb-1">{t("الرصيد الحالي")}</p>
 
           <div className="flex items-end justify-between gap-2">
             <p className="text-xl font-bold text-emerald-700 leading-none">
@@ -93,7 +93,7 @@ export default function CashboxCard({ cashbox, onClick, onEdit, onDelete }) {
         {/* Summary */}
         <div className="grid grid-cols-3 divide-x divide-x-reverse divide-ink-400/10 mt-3">
           <div className="px-2 first:pe-0">
-            <p className="text-[10px] text-ink-400 mb-1">{t("الافتتاحي")}</p>
+            <p className="text-[0.625rem] text-ink-400 mb-1">{t("الافتتاحي")}</p>
 
             <p className="text-sm font-semibold text-ink-800 truncate">
               {formatNumber(cashbox.openingBalance)}
@@ -101,7 +101,7 @@ export default function CashboxCard({ cashbox, onClick, onEdit, onDelete }) {
           </div>
 
           <div className="px-3">
-            <p className="text-[10px] text-ink-400 mb-1">{t("تاريخ الافتتاح")}</p>
+            <p className="text-[0.625rem] text-ink-400 mb-1">{t("تاريخ الافتتاح")}</p>
 
             <p className="text-sm font-semibold text-ink-800 truncate">
               {formatDate(cashbox.openingBalanceDate)}
@@ -109,7 +109,7 @@ export default function CashboxCard({ cashbox, onClick, onEdit, onDelete }) {
           </div>
 
           <div className="px-3 last:ps-0">
-            <p className="text-[10px] text-ink-400 mb-1">{t("العملة")}</p>
+            <p className="text-[0.625rem] text-ink-400 mb-1">{t("العملة")}</p>
 
             <p className="text-sm font-semibold text-ink-800">
               {cashbox.currency || "—"}

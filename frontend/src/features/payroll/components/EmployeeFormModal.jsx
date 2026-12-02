@@ -225,7 +225,7 @@ export default function EmployeeFormModal({
               className={isDaily ? "opacity-50 cursor-not-allowed" : ""}
             />
             {isDaily && (
-              <p className="text-[11px] text-ink-400 mt-1">
+              <p className="text-[0.6875rem] text-ink-400 mt-1">
                 {t("غير مطلوب للموظف اليومي")}
               </p>
             )}

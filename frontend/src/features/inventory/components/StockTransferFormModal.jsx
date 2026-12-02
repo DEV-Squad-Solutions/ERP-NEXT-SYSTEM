@@ -521,7 +521,7 @@ export default function StockTransferFormModal({
               {t("أصناف التحويل")}
             </h3>
 
-            <p className="text-[11px] text-ink-400 mt-0.5">
+            <p className="text-[0.6875rem] text-ink-400 mt-0.5">
               {t("اختر الصنف ليظهر رصيده الحالي في المخزن المصدر")}
             </p>
           </div>
@@ -830,7 +830,7 @@ function StockTransferLine({
             </p>
 
             {hasValidItem && hasValidStore && (
-              <p className="text-[10px] text-ink-400 mt-0.5">
+              <p className="text-[0.625rem] text-ink-400 mt-0.5">
                 {t("الرصيد الحالي في المخزن المصدر:")}{" "}
                 {isStockLoadingState ? (
                   <span className="inline-flex items-center gap-1">
@@ -910,7 +910,7 @@ function StockTransferLine({
             <div className="mt-2 flex items-center gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
               <AlertCircle size={13} className="text-amber-600" />
 
-              <span className="text-[11px] text-amber-700">
+              <span className="text-[0.6875rem] text-amber-700">
                 {t("اختر المخزن المصدر أولاً لمعرفة الرصيد.")}
               </span>
             </div>
@@ -926,7 +926,7 @@ function StockTransferLine({
                 <div className="flex items-center gap-2 rounded-lg bg-ink-400/5 px-3 py-2">
                   <Loader2 size={13} className="animate-spin text-ink-400" />
 
-                  <span className="text-[11px] text-ink-400">
+                  <span className="text-[0.6875rem] text-ink-400">
                     {t("جاري جلب رصيد الصنف من المخزن...")}
                   </span>
                 </div>
@@ -938,12 +938,12 @@ function StockTransferLine({
                   />
 
                   <div>
-                    <span className="text-[11px] text-negative">
+                    <span className="text-[0.6875rem] text-negative">
                       {t("تعذر جلب رصيد الصنف من المخزن المصدر.")}
                     </span>
 
                     {stockError?.data?.detail && (
-                      <p className="text-[10px] text-negative/70 mt-0.5">
+                      <p className="text-[0.625rem] text-negative/70 mt-0.5">
                         {stockError.data.detail}
                       </p>
                     )}
@@ -975,7 +975,7 @@ function StockTransferLine({
                       }
                     />
 
-                    <span className="text-[11px] text-ink-500">
+                    <span className="text-[0.6875rem] text-ink-500">
                       {t("الرصيد المتاح بالمخزن")}
                     </span>
                   </div>
@@ -997,7 +997,7 @@ function StockTransferLine({
           {/* Duplicate */}
 
           {isDuplicate && (
-            <p className="text-[11px] text-negative mt-1.5">
+            <p className="text-[0.6875rem] text-negative mt-1.5">
               {t("هذا الصنف مضاف بالفعل في التحويل.")}
             </p>
           )}
@@ -1054,7 +1054,7 @@ function StockTransferLine({
             hasValidStore &&
             !isStockLoadingState &&
             balance !== null && (
-              <div className="mt-1 flex justify-between text-[10px]">
+              <div className="mt-1 flex justify-between text-[0.625rem]">
                 <span className="text-ink-400">{t("المتاح")}</span>
 
                 <span

@@ -176,7 +176,7 @@ export default function CashHandoverReportModal({
 
       <div className="mt-4 flex flex-wrap items-end gap-2">
         <div>
-          <label className="mb-1 block text-[11px] text-ink-400">
+          <label className="mb-1 block text-[0.6875rem] text-ink-400">
             {t("من تاريخ")}
           </label>
 
@@ -189,7 +189,7 @@ export default function CashHandoverReportModal({
         </div>
 
         <div>
-          <label className="mb-1 block text-[11px] text-ink-400">
+          <label className="mb-1 block text-[0.6875rem] text-ink-400">
             {t("إلى تاريخ")}
           </label>
 
@@ -202,7 +202,7 @@ export default function CashHandoverReportModal({
         </div>
 
         <div>
-          <label className="mb-1 block text-[11px] text-ink-400">{t("الاتجاه")}</label>
+          <label className="mb-1 block text-[0.6875rem] text-ink-400">{t("الاتجاه")}</label>
 
           <select
             value={filters.direction}
@@ -218,7 +218,7 @@ export default function CashHandoverReportModal({
         </div>
 
         <div className="min-w-[160px] flex-1">
-          <label className="mb-1 block text-[11px] text-ink-400">{t("بحث")}</label>
+          <label className="mb-1 block text-[0.6875rem] text-ink-400">{t("بحث")}</label>
 
           <input
             type="text"

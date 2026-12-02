@@ -114,14 +114,14 @@ export default function StatementTable({
               <th className="w-32 px-4 py-3 text-center text-positive">
                 {t("مدين")}{" "}
                 {isForeign && (
-                  <span className="text-[10px] text-ink-400">({currency})</span>
+                  <span className="text-[0.625rem] text-ink-400">({currency})</span>
                 )}
               </th>
 
               <th className="w-32 px-4 py-3 text-center text-negative">
                 {t("دائن")}{" "}
                 {isForeign && (
-                  <span className="text-[10px] text-ink-400">({currency})</span>
+                  <span className="text-[0.625rem] text-ink-400">({currency})</span>
                 )}
               </th>
 
@@ -151,7 +151,7 @@ export default function StatementTable({
                   />
 
                   {isForeign && (
-                    <div className="num mt-1 text-[11px] text-ink-400">
+                    <div className="num mt-1 text-[0.6875rem] text-ink-400">
                       {fmt(item.baseBalanceAmount)} {baseCurrency}
                     </div>
                   )}
@@ -162,7 +162,7 @@ export default function StatementTable({
                   {item.debitAmount > 0 ? fmt(item.debitAmount) : "—"}
 
                   {isForeign && item.debitAmount > 0 && (
-                    <div className="mt-0.5 text-[11px] font-normal text-ink-400">
+                    <div className="mt-0.5 text-[0.6875rem] font-normal text-ink-400">
                       {fmt(item.baseDebitAmount)} {baseCurrency}
                     </div>
                   )}
@@ -173,7 +173,7 @@ export default function StatementTable({
                   {item.creditAmount > 0 ? fmt(item.creditAmount) : "—"}
 
                   {isForeign && item.creditAmount > 0 && (
-                    <div className="mt-0.5 text-[11px] font-normal text-ink-400">
+                    <div className="mt-0.5 text-[0.6875rem] font-normal text-ink-400">
                       {fmt(item.baseCreditAmount)} {baseCurrency}
                     </div>
                   )}
@@ -183,7 +183,7 @@ export default function StatementTable({
                 <td className="px-4 py-3 text-start">
                   <div className="flex items-center justify-end gap-2">
                     {item.isOpeningBalance && (
-                      <span className="rounded-md bg-ink-400/10 px-1.5 py-0.5 text-[10px] font-medium text-ink-500">
+                      <span className="rounded-md bg-ink-400/10 px-1.5 py-0.5 text-[0.625rem] font-medium text-ink-500">
                         {t("رصيد افتتاحي")}
                       </span>
                     )}
@@ -235,7 +235,7 @@ export default function StatementTable({
                 />
 
                 {isForeign && (
-                  <span className="num mt-1 text-[11px] text-ink-400">
+                  <span className="num mt-1 text-[0.6875rem] text-ink-400">
                     {fmt(data.summary.baseOpeningBalanceAmount)} {baseCurrency}
                   </span>
                 )}
@@ -254,7 +254,7 @@ export default function StatementTable({
                 />
 
                 {isForeign && (
-                  <span className="num mt-1 text-[11px] text-ink-400">
+                  <span className="num mt-1 text-[0.6875rem] text-ink-400">
                     {fmt(data.summary.baseClosingBalanceAmount)} {baseCurrency}
                   </span>
                 )}

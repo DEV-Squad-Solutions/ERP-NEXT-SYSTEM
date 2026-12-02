@@ -255,7 +255,7 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
                 <div
                   className={[
                     "hidden min-w-0 items-center gap-0.5",
-                    "text-[11px]",
+                    "text-[0.6875rem]",
                     "font-semibold",
                     "text-ink-500",
                     "animate-[fadeSlideIn_0.25s_ease-out]",
@@ -340,12 +340,12 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
                   className={[
                     "truncate",
                     "font-display",
-                    "text-[14px]",
+                    "text-[0.875rem]",
                     "font-bold",
                     "tracking-tight",
                     "text-ink-900",
                     "dark:text-white",
-                    "sm:text-[15px]",
+                    "sm:text-[0.9375rem]",
                     "lg:text-base",
                   ].join(" ")}
                 >
@@ -398,7 +398,7 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
                   "border",
                   "border-primary-200/70",
                   "bg-primary-50",
-                  "text-[10px]",
+                  "text-[0.625rem]",
                   "font-bold",
                   "tracking-tight",
                   "text-primary-700",
@@ -440,7 +440,7 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
                 <span
                   className={[
                     "max-w-28 truncate",
-                    "text-[11px]",
+                    "text-[0.6875rem]",
                     "font-bold",
                     "text-ink-800",
                     "dark:text-white",
@@ -453,7 +453,7 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
                 <span
                   className={[
                     "mt-1",
-                    "text-[9px]",
+                    "text-[0.5625rem]",
                     "font-medium",
                     isAdmin
                       ? "text-primary-600 dark:text-primary-400"
@@ -570,7 +570,7 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
                 className={[
                   "mt-0.5",
                   "truncate",
-                  "text-[10px]",
+                  "text-[0.625rem]",
                   "font-medium",
                   "text-ink-500",
                   "dark:text-ink-300",
@@ -642,7 +642,7 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
               <p
                 className={[
                   "mt-0.5",
-                  "text-[9px]",
+                  "text-[0.5625rem]",
                   "font-medium",
                   "text-ink-500",
                   "dark:text-ink-300",
@@ -726,7 +726,7 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
               <p
                 className={[
                   "mt-0.5",
-                  "text-[9px]",
+                  "text-[0.5625rem]",
                   "font-medium",
                   "text-ink-500",
                   "dark:text-ink-300",
@@ -820,7 +820,7 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
               <p
                 className={[
                   "mt-0.5",
-                  "text-[9px]",
+                  "text-[0.5625rem]",
                   "font-medium",
                   "text-red-500",
                   "dark:text-red-400/80",

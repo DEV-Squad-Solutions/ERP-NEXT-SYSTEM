@@ -501,7 +501,7 @@ export default function BulkCreatePayrollEntriesPage() {
           >
             {isOutCompany && (
               <div>
-                <label className="block text-[11px] font-medium text-ink-400 mb-1">
+                <label className="block text-[0.6875rem] font-medium text-ink-400 mb-1">
                   {t("من")}
                 </label>
 
@@ -517,7 +517,7 @@ export default function BulkCreatePayrollEntriesPage() {
             )}
 
             <div>
-              <label className="block text-[11px] font-medium text-ink-400 mb-1">
+              <label className="block text-[0.6875rem] font-medium text-ink-400 mb-1">
                 {isOutCompany ? t("إلى") : t("التاريخ")}
               </label>
 
@@ -633,7 +633,7 @@ export default function BulkCreatePayrollEntriesPage() {
                 {t("اختيار الموظفين")}
               </p>
 
-              <p className="text-[11px] text-ink-400">
+              <p className="text-[0.6875rem] text-ink-400">
                 {t("المحدد حاليًا:")}{" "}
                 <span className="font-semibold text-primary-600">
                   {selectedIds.length}
@@ -695,7 +695,7 @@ export default function BulkCreatePayrollEntriesPage() {
                 {t("إجراءات جماعية")}
               </p>
 
-              <p className="text-[11px] text-ink-400 mt-1">
+              <p className="text-[0.6875rem] text-ink-400 mt-1">
                 {t("تطبيق قيم موحدة على الموظفين المحددين")}
               </p>
             </div>
@@ -869,7 +869,7 @@ export default function BulkCreatePayrollEntriesPage() {
           >
             <table className="w-full text-start border-collapse min-w-[1450px]">
               <thead className="sticky top-0 z-[1] bg-white">
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-[11px]">
+                <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
                   <th className="p-2.5 w-10">
                     <input
                       type="checkbox"
@@ -950,7 +950,7 @@ export default function BulkCreatePayrollEntriesPage() {
                               {employee.name}
                             </p>
                             {employee.lastDayOfReceivingSalary && (
-                              <p className="text-[10px] text-ink-400 num">
+                              <p className="text-[0.625rem] text-ink-400 num">
                                 {t("تاريخ اخر صرف:")}
                                 {employee.lastDayOfReceivingSalary}
                               </p>
@@ -1085,12 +1085,12 @@ export default function BulkCreatePayrollEntriesPage() {
 
                       <td className="p-2.5 text-center">
                         {selected ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-positive/10 text-positive px-2.5 py-1 text-[10px] font-semibold">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-positive/10 text-positive px-2.5 py-1 text-[0.625rem] font-semibold">
                             <Check size={11} />
                             {t("سيتم الإنشاء")}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-ink-400/10 text-ink-400 px-2.5 py-1 text-[10px] font-medium">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-ink-400/10 text-ink-400 px-2.5 py-1 text-[0.625rem] font-medium">
                             <X size={11} />
                             {t("غير محدد")}
                           </span>

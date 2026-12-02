@@ -275,7 +275,7 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
             disabled={isSaving}
           />
 
-          <p className="mt-1 text-[11px] text-ink-400">
+          <p className="mt-1 text-[0.6875rem] text-ink-400">
             {t("القيمة الفارغة أو صفر تعني عدم وجود تكلفة على الرحلة.")}
           </p>
         </div>
@@ -297,7 +297,7 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
         </div>
 
         {isEditing && (
-          <div className="rounded-xl border border-gold-200 bg-gold-50/50 px-4 py-3 text-[11px] leading-5 text-gold-700">
+          <div className="rounded-xl border border-gold-200 bg-gold-50/50 px-4 py-3 text-[0.6875rem] leading-5 text-gold-700">
             {t("لو الرحلة مرتبطة بسند قبض أو صرف (حالي أو محذوف)، مش هينفع تغيير السائق أو الطرف أو التاريخ — لكن التكلفة والملاحظات ممكن يتعدلوا.")}
           </div>
         )}

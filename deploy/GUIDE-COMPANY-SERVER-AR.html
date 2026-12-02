@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تشغيل وتحديث ERP على جهاز الشركة</title>
+<style>
+  :root { --ink:#1f2421; --ink2:#5c6560; --hairline:#e4ded4; --sand:#f7f4ee; --warn-bg:#f3eee4; --danger:#b3261e; --teal:#1f7a6d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--sand); color:var(--ink); font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height:1.8; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; background:#fff; min-height:100vh; }
+  h1 { font-size: 30px; margin: 8px 0 4px; }
+  h2 { font-size: 22px; margin: 40px 0 8px; border-bottom:1px solid var(--hairline); padding-bottom:6px; }
+  h3 { font-size: 17px; margin: 24px 0 4px; }
+  .sub { color: var(--ink2); font-size: 14px; margin: 0; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-inline-start: 24px; }
+  li { margin: 4px 0; }
+  code, bdi { font-family: ui-monospace, Consolas, Menlo, monospace; font-size: 0.92em; background: var(--sand); border-radius:4px; padding: 1px 5px; }
+  pre { direction: ltr; text-align: left; background: var(--sand); border:1px solid var(--hairline); border-radius:10px; padding: 12px 14px; font-family: ui-monospace, Consolas, Menlo, monospace; font-size: 13px; line-height:1.6; white-space: pre-wrap; word-break: break-all; margin: 8px 0; }
+  .callout { border-radius: 10px; padding: 12px 16px; margin: 16px 0; border:1px solid var(--hairline); background: var(--warn-bg); }
+  .callout.danger { border-color: var(--danger); background:#fdf1f0; }
+  .callout .t { font-weight:700; display:block; margin-bottom:2px; }
+  .callout.danger .t { color: var(--danger); }
+  table { width:100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border-bottom:1px solid var(--hairline); padding: 8px 10px; text-align: start; vertical-align: top; }
+  th { color: var(--ink2); font-weight:600; }
+  .tag { color: var(--teal); font-weight:700; }
+  footer { margin-top: 48px; padding-top: 16px; border-top:1px solid var(--hairline); color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>تشغيل وتحديث ERP على جهاز الشركة</h1>
+<p class="sub">دليل خطوة بخطوة — كيفية تشغيل نظام ERP على جهاز داخل الشركة وتحديثه بعد ذلك، مع النسخ الاحتياطي والاسترجاع والإعدادات وحل المشاكل الشائعة.</p>
+
+<div class="callout">
+  <span class="t">بصراحة قبل أن تبدأ</span>
+  سكربتات التثبيت وملفات Docker مكتوبة ومراجعة، لكنها لم تُجرّب بعد تشغيلًا كاملًا على Docker حقيقي وقاعدة SQL Server حقيقية. يُفضّل أن يكون أول تشغيل بحضور شخص من فريق التطوير.
+</div>
+
+<h2>المتطلبات على جهاز الشركة</h2>
+<ul>
+  <li>Windows 10 أو 11 (64-bit) أو Windows Server، مع صلاحيات Administrator.</li>
+  <li>Docker Desktop مثبّت ويعمل بوضع Linux containers (الوضع الافتراضي).</li>
+  <li>ذاكرة RAM لا تقل عن 8 جيجا، لأن Docker مع WSL2 يحتاج حوالي 4 جيجا لقاعدة البيانات وحدها.</li>
+  <li>مساحة فارغة على القرص لا تقل عن 20 جيجا.</li>
+  <li>يُفضّل إعطاء الجهاز IP ثابت داخل الشبكة حتى يصل إليه باقي الموظفين بعنوان ثابت.</li>
+</ul>
+
+<h2>طريقتان للتشغيل</h2>
+<table>
+  <tr><th>الطريقة</th><th>متى تُستخدم</th></tr>
+  <tr><td>أ — برنامج التثبيت (Installer) <span class="tag">موصى بها</span></td><td>التشغيل الفعلي على جهاز الشركة: لا يحتاج Git ولا معرفة تقنية، ويقوم بالنسخ الاحتياطي والتحديث من قائمة واحدة.</td></tr>
+  <tr><td>ب — من المصدر مباشرة</td><td>التجربة والاختبار على جهاز تطوير فيه Git وDocker.</td></tr>
+</table>
+
+<h2>أولًا: برنامج التثبيت (الموصى بها)</h2>
+
+<h3>1) تجهيز حزمة التثبيت (على جهاز التطوير)</h3>
+<p>على جهاز فيه الكود (المستودع):</p>
+<pre>git pull
+powershell -ExecutionPolicy Bypass -File .\build\build-images.ps1 -Version 1.0.0
+powershell -ExecutionPolicy Bypass -File .\build\build-package.ps1 -Version 1.0.0</pre>
+<p>أو لبناء ملف تثبيت تنفيذي واحد:</p>
+<pre>powershell -ExecutionPolicy Bypass -File .\build\build-exe.ps1 -Version 1.0.0</pre>
+<p>الناتج إما ملف صور مضغوط <bdi>erp-images-1.0.0.tar</bdi> داخل مجلد deploy، أو ملف تثبيت واحد <bdi>DevSquad-ERP-Installer-1.0.0.exe</bdi> مع ملف تحقق بصيغة sha256.</p>
+
+<h3>2) النقل إلى جهاز الشركة</h3>
+<ul>
+  <li>انسخ مجلد deploy كاملًا (أو ملف التثبيت) إلى مكان ثابت، مثلًا <bdi>C:\ERP\deploy</bdi>.</li>
+  <li>تأكد أن Docker Desktop يعمل قبل تشغيل أي خطوة.</li>
+</ul>
+
+<h3>3) التشغيل لأول مرة</h3>
+<ol>
+  <li>شغّل <bdi>ERP Installer.bat</bdi> كمسؤول.</li>
+  <li>في أول تشغيل سيطلب كلمة مرور لبرنامج التثبيت (8 أحرف فأكثر)، وتُحفظ مشفّرة (PBKDF2) ولا تُحفظ كنص صريح. التصفير: <bdi>tools\Reset installer password.bat</bdi> كمسؤول ثم كتابة <bdi>RESET INSTALLER PASSWORD</bdi>.</li>
+  <li>اختر من القائمة: Install / Update.</li>
+</ol>
+<p>ينفّذ المثبّت ست خطوات مرقمة بالترتيب:</p>
+<table>
+  <tr><th>الخطوة</th><th>ماذا يفعل</th></tr>
+  <tr><td>[1/6] فحص Docker</td><td>يتأكد أن Docker Desktop يعمل.</td></tr>
+  <tr><td>[2/6] نوع التثبيت</td><td>يفحص وجود ملف .env: غير موجود = تثبيت جديد، موجود = تحديث.</td></tr>
+  <tr><td>[3/6] نسخة احتياطية</td><td>في التحديث فقط: يأخذ نسخة من قاعدة البيانات قبل أي تغيير.</td></tr>
+  <tr><td>[4/6] تحميل الصور</td><td>يحمّل ملف صور Docker بصيغة tar.</td></tr>
+  <tr><td>[5/6] التشغيل</td><td>يشغّل النظام عبر docker compose.</td></tr>
+  <tr><td>[6/6] الفحص الصحي</td><td>ينتظر حتى يصبح النظام جاهزًا، حتى خمس دقائق.</td></tr>
+</table>
+
+<h3>4) ملف الإعدادات .env</h3>
+<p>في التثبيت الجديد ينشئ المثبّت الملف تلقائيًا ويولّد أسرارًا قوية. في التحديث لا تُعاد كتابة الأسرار أبدًا، وإن كان الملف ناقصًا يتوقف المثبّت ويطلب <bdi>SQL_SA_PASSWORD</bdi> و<bdi>JWT_SIGNING_KEY</bdi> من ملف .env القديم.</p>
+<div class="callout">
+  <span class="t">احتفظ بنسخة من .env</span>
+  بدون هذا الملف تفقد الوصول لقاعدة البيانات. احفظ نسخة منه في مكان آمن خارج الجهاز.
+</div>
+<table>
+  <tr><th>المفتاح</th><th>المعنى</th></tr>
+  <tr><td><bdi>SQL_SA_PASSWORD</bdi></td><td>كلمة مرور قاعدة البيانات: 8 أحرف فأكثر، بحروف كبيرة وصغيرة ورقم ورمز.</td></tr>
+  <tr><td><bdi>JWT_SIGNING_KEY</bdi></td><td>مفتاح توقيع جلسات الدخول.</td></tr>
+  <tr><td><bdi>ERP_WEB_PORT</bdi></td><td>منفذ الواجهة، الافتراضي 80.</td></tr>
+  <tr><td><bdi>ERP_API_PORT</bdi></td><td>منفذ الـ API، الافتراضي 8080.</td></tr>
+  <tr><td><bdi>SETUP_TOKEN</bdi></td><td>رمز الإعداد لأول مرة، اختياري.</td></tr>
+  <tr><td><bdi>CORS_ORIGIN</bdi></td><td>عنوان الواجهة المسموح له بالاتصال بالـ API.</td></tr>
+</table>
+
+<h3>5) الوصول إلى النظام</h3>
+<ul>
+  <li>من نفس الجهاز: <bdi>http://localhost</bdi></li>
+  <li>من باقي أجهزة الشبكة: <bdi>http://</bdi> ثم IP الجهاز.</li>
+  <li>إن لم تفتح الصفحة من أجهزة أخرى، افتح المنفذ في Windows Firewall (خطوة عامة في ويندوز، لم تُختبر ضمن هذه الحزمة).</li>
+</ul>
+
+<h3>6) تحديث النظام لاحقًا</h3>
+<ol>
+  <li>جهّز حزمة بالإصدار الجديد على جهاز التطوير بنفس خطوات البناء، مع رقم إصدار جديد.</li>
+  <li>انسخها إلى جهاز الشركة وشغّل <bdi>ERP Installer.bat</bdi> ثم اختر Install / Update.</li>
+  <li>يأخذ المثبّت نسخة احتياطية تلقائيًا قبل التحديث.</li>
+  <li>ترقيات قاعدة البيانات (migrations) تُطبَّق تلقائيًا عند بدء الـ API وهي إضافية فقط ولا يمكن التراجع عنها آليًا، لذلك النسخة الاحتياطية قبل التحديث إلزامية عمليًا.</li>
+</ol>
+
+<h3>7) النسخ الاحتياطي</h3>
+<ul>
+  <li>المكان الافتراضي: <bdi>C:\ERP_backup</bdi>، والاحتفاظ 14 يومًا.</li>
+  <li>نسخة يدوية في أي وقت: <bdi>installer\backup.ps1</bdi> أو <bdi>tools\Backup now.bat</bdi>.</li>
+  <li>كل نسخة تمر بأربع مراحل: BACKUP WITH CHECKSUM ثم فحص RESTORE VERIFYONLY ثم نسخ خارج الحاوية ثم حساب بصمة SHA256.</li>
+  <li>انسخ ملفات النسخ الاحتياطي إلى قرص أو جهاز آخر دوريًا، فالنسخة على نفس الجهاز لا تحمي من عطل القرص.</li>
+</ul>
+
+<h3>8) التراجع (Rollback)</h3>
+<p>من قائمة المثبّت اختر Switch version / roll back:</p>
+<ul>
+  <li>كود فقط: يرجع لإصدار سابق مع إبقاء البيانات. انتبه: إن كانت ترقيات القاعدة قد طُبّقت، فالكود القديم وحده قد لا يناسب بنية البيانات الجديدة.</li>
+  <li>كود مع استرجاع بيانات: يرجع بالكود ويسترجع نسخة احتياطية، ويتطلب كتابة <bdi>RESTORE</bdi> تأكيدًا، ويأخذ نسخة أمان إضافية قبل الاسترجاع.</li>
+</ul>
+
+<h3>9) أدوات مساعدة (مجلد tools)</h3>
+<table>
+  <tr><th>الأداة</th><th>وظيفتها</th></tr>
+  <tr><td><bdi>Backup now.bat</bdi></td><td>نسخة احتياطية فورية.</td></tr>
+  <tr><td><bdi>Recover database.bat</bdi></td><td>عند خطأ عدم تطابق كلمة مرور SA — لا تصفّر وحدة التخزين (volume) من داخله أبدًا.</td></tr>
+  <tr><td><bdi>Use existing database.bat</bdi></td><td>تبنّي قاعدة بيانات موجودة، ويتطلب كتابة <bdi>UPGRADE EXISTING DATABASE</bdi> أو <bdi>RESTORE DATABASE</bdi>.</td></tr>
+  <tr><td><bdi>Compare databases.bat</bdi></td><td>مقارنة قاعدتين.</td></tr>
+  <tr><td><bdi>New empty volume.bat</bdi></td><td>إنشاء وحدة تخزين فارغة جديدة.</td></tr>
+  <tr><td><bdi>Reset installer password.bat</bdi></td><td>تصفير كلمة مرور المثبّت، كمسؤول، ثم كتابة <bdi>RESET INSTALLER PASSWORD</bdi>.</td></tr>
+</table>
+
+<h3>10) أوامر ممنوعة على جهاز الشركة</h3>
+<div class="callout danger">
+  <span class="t">هذه الأوامر تمسح بيانات قاعدة البيانات نهائيًا</span>
+  وحدة التخزين التي تحمل البيانات اسمها <bdi>erp_sql_data</bdi>.
+</div>
+<pre>docker compose down -v
+docker volume rm erp_sql_data
+docker system prune --volumes</pre>
+
+<h3>11) فحص الحالة</h3>
+<p>من قائمة المثبّت اختر Status (يشغّل <bdi>installer\status.ps1</bdi>) لعرض حالة الحاويات والخدمة.</p>
+
+<h2>ثانيًا: التشغيل من المصدر (للتجربة والاختبار)</h2>
+<p>على جهاز فيه Git وDocker:</p>
+<pre>git clone https://github.com/DEV-Squad-Solutions/ERP-NEXT-SYSTEM.git
+cd ERP-NEXT-SYSTEM
+copy .env.example .env</pre>
+<p>عدّل ملف .env واملأ: <bdi>SQL_SA_PASSWORD</bdi> و<bdi>JWT_SIGNING_KEY</bdi> و<bdi>BACKUP_ENCRYPTION_KEY_BASE64</bdi> (مفتاح 32 بايت عشوائية بترميز base64)، و<bdi>SETUP_TOKEN</bdi> اختياري. المنافذ الافتراضية هنا: <bdi>ERP_WEB_PORT</bdi> ‏8080 للواجهة و<bdi>ERP_API_PORT</bdi> ‏8081 للـ API. اترك <bdi>BACKUP_RESTORE_ENABLED</bdi> على false.</p>
+<pre>docker compose up --build -d
+docker compose ps</pre>
+<p>افتح المتصفح على <bdi>http://localhost:8080</bdi>.</p>
+<p>التحديث لاحقًا:</p>
+<pre>git pull
+docker compose up --build -d</pre>
+<p>الاستخدام اليومي:</p>
+<pre>docker compose stop        :: إيقاف مؤقت مع بقاء البيانات
+docker compose start       :: تشغيل
+docker compose logs -f api :: متابعة سجل الـ API</pre>
+<ul>
+  <li>ترقيات قاعدة البيانات تُطبَّق تلقائيًا عند بدء الـ API.</li>
+  <li>يوجد volume مشترك <bdi>erp-backups</bdi> للنسخ الاحتياطي الأصلي من داخل التطبيق، وهو غير مُجرّب بعد.</li>
+  <li>تفاصيل أكثر في ملف <bdi>docs/LOCAL-DOCKER-AR.md</bdi> داخل المستودع.</li>
+</ul>
+
+<h2>أول دخول: رمز الإعداد (Setup Token)</h2>
+<p>النظام يطلب رمز إعداد لإنشاء أول حساب مدير (Admin) طالما لا يوجد مدير بعد. إن وضعت <bdi>SETUP_TOKEN</bdi> في .env فهذا هو الرمز (مقارنة حساسة لحالة الأحرف)، وإن تركته فارغًا يولّد النظام رمزًا مؤقتًا ويكتبه في السجل:</p>
+<pre>docker compose logs api | findstr /i "one-time token"</pre>
+<p>بعد تغيير الرمز أعد تشغيل الـ API:</p>
+<pre>docker compose up -d api --force-recreate</pre>
+<div class="callout">
+  <span class="t">الرمز سرّي</span>
+  لا ترسل الرمز في رسائل عامة ولا تحفظه في ملفات مكشوفة.
+</div>
+
+<h2>HTTPS</h2>
+<p>غير مطبَّق حاليًا في المستودع: الحزمة تخدم HTTP عادي داخل الشبكة المحلية (LAN) فقط. إن احتجت تشفيرًا لاحقًا، الخيار المقترح هو reverse proxy أمام النظام (مثل Caddy أو nginx أو IIS) مع شهادة، وهو خيار مستقبلي لم يُختبر ضمن هذه الحزمة.</p>
+<div class="callout">
+  <span class="t">لا تفتح النظام على الإنترنت</span>
+  بدون HTTPS لا تُعرّض النظام خارج الشبكة المحلية.
+</div>
+
+<h2>حل المشاكل الشائعة</h2>
+<table>
+  <tr><th>المشكلة</th><th>الحل</th></tr>
+  <tr><td>Docker غير متاح</td><td>شغّل Docker Desktop وانتظر اكتمال بدئه، وتأكد أنه بوضع Linux containers.</td></tr>
+  <tr><td>لا يوجد ملف tar للصور</td><td>نفّذ خطوة البناء على جهاز التطوير وانسخ الملف الناتج بجانب المثبّت.</td></tr>
+  <tr><td>توقف التحديث ويطلب أسرارًا</td><td>ملف .env موجود لكنه ناقص: انسخ <bdi>SQL_SA_PASSWORD</bdi> و<bdi>JWT_SIGNING_KEY</bdi> من ملف .env القديم.</td></tr>
+  <tr><td>فشلت النسخة الاحتياطية</td><td>لا تكمل التحديث. راجع سجل النسخ وتأكد من مساحة القرص وحالة قاعدة البيانات.</td></tr>
+  <tr><td>خطأ كلمة مرور SA</td><td>استخدم <bdi>Recover database.bat</bdi> من مجلد tools، ولا تصفّر وحدة التخزين.</td></tr>
+  <tr><td>الـ API لم يصبح جاهزًا خلال 5 دقائق</td><td>اعرض السجل بالأمر <bdi>docker compose logs api</bdi> وأرسله لفريق التطوير.</td></tr>
+  <tr><td>الصفحة لا تفتح من جهاز آخر</td><td>تأكد من IP الجهاز، وافتح المنفذ (80 افتراضيًا) في Windows Firewall.</td></tr>
+  <tr><td>نسيت كلمة مرور المثبّت</td><td>شغّل <bdi>Reset installer password.bat</bdi> كمسؤول واكتب <bdi>RESET INSTALLER PASSWORD</bdi>.</td></tr>
+</table>
+
+<h2>قواعد ذهبية</h2>
+<ol>
+  <li>قبل أي تحديث خذ نسخة احتياطية. المثبّت يفعلها تلقائيًا، وتأكد أنت أيضًا.</li>
+  <li>لا تحذف <bdi>erp_sql_data</bdi> ولا تستخدم <bdi>down -v</bdi> إطلاقًا على جهاز فيه بيانات حقيقية.</li>
+  <li>احتفظ بملف .env ونسخة منه في مكان آمن، فبدونه تفقد الوصول لقاعدة البيانات.</li>
+  <li>انسخ ملفات النسخ الاحتياطي إلى جهاز أو قرص ثانٍ بانتظام.</li>
+  <li>لا تُفعّل <bdi>BACKUP_RESTORE_ENABLED</bdi> على بيئة الإنتاج.</li>
+</ol>
+
+<footer>
+  المحتوى من ملفات المستودع الفعلية (مجلد deploy وملفات docker-compose). لم تُختبر السكربتات بعد على Docker حقيقي، وأول تشغيل يُفضّل أن يكون بحضور فريق التطوير.
+</footer>
+
+</main>
+</body>
+</html>

@@ -56,8 +56,8 @@ The Identity seed ensures these test accounts exist:
 
 | Username | Password | Roles | Company access |
 |---|---|---|---|
-| `admin` | `P@ssword123` | `Admin`, `User` | All three seeded companies |
-| `user` | `P@ssword123` | `User` | Primary seeded company only |
+| `admin` | `Fake-Passw0rd-Ex1!` | `Admin`, `User` | All three seeded companies |
+| `user` | `Fake-Passw0rd-Ex1!` | `User` | Primary seeded company only |
 
 The seeder does not delete other application users. It creates one primary company plus two additional simulation companies and assigns all three to `admin`, allowing the company-selection login flow to be tested. It assigns only the primary company to `user`, allowing the direct-login flow to be tested. Seeding remains idempotent and creates three company-specific stores, drivers, and shared customer/supplier business partners, six standard item units, and `Seed:ItemCount` visibly company-labelled mock items per seeded company with deterministic codes. Business-partner, driver, item, item-unit, and store endpoints read the single `company_id` in the selected-company access token and return only that company's data.
 
@@ -163,7 +163,7 @@ Content-Type: application/json
 
 {
   "userName": "admin",
-  "password": "P@ssword123"
+  "password": "Fake-Passw0rd-Ex1!"
 }
 ```
 

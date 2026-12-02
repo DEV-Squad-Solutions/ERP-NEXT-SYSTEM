@@ -48,7 +48,7 @@ public sealed class UserServiceTests
                 "Newest",
                 "User",
                 null,
-                "P@ssword123",
+                "Fake-Passw0rd-Ex1!",
                 [ApplicationRoles.User],
                 [1]));
         var result = await service.GetAllAsync(
@@ -74,7 +74,7 @@ public sealed class UserServiceTests
                 "  New  ",
                 "  User  ",
                 "  01000000000  ",
-                "P@ssword123",
+                "Fake-Passw0rd-Ex1!",
                 [ApplicationRoles.User],
                 [1, 2]));
 
@@ -110,7 +110,7 @@ public sealed class UserServiceTests
                 "Rollback",
                 "User",
                 null,
-                "P@ssword123",
+                "Fake-Passw0rd-Ex1!",
                 [ApplicationRoles.User],
                 [1]));
 
@@ -291,7 +291,7 @@ public sealed class UserServiceTests
                 "Concurrent",
                 "User",
                 null,
-                "P@ssword123",
+                "Fake-Passw0rd-Ex1!",
                 [ApplicationRoles.User],
                 [1]));
 
@@ -314,7 +314,7 @@ public sealed class UserServiceTests
                 "New",
                 "User",
                 null,
-                "P@ssword123",
+                "Fake-Passw0rd-Ex1!",
                 [ApplicationRoles.User],
                 [1]));
 
@@ -602,7 +602,7 @@ public sealed class UserServiceTests
 
             Assert.True((await userManager.CreateAsync(
                 user,
-                "P@ssword123")).Succeeded);
+                "Fake-Passw0rd-Ex1!")).Succeeded);
             Assert.True((await userManager.AddToRoleAsync(user, role)).Succeeded);
 
             context.UserCompanies.Add(new UserCompany

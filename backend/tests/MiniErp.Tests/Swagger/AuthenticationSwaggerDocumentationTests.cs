@@ -16,7 +16,7 @@ public sealed class AuthenticationSwaggerDocumentationTests
     {
         var configuration = Configuration(
             seedEnabled: true,
-            password: "P@ssword123");
+            password: "Fake-Passw0rd-Ex1!");
         var mediaType = new OpenApiMediaType();
         var operation = LoginOperation(mediaType);
 
@@ -25,7 +25,7 @@ public sealed class AuthenticationSwaggerDocumentationTests
 
         var example = Assert.IsType<JsonObject>(mediaType.Example);
         Assert.Equal("admin", example["userName"]?.GetValue<string>());
-        Assert.Equal("P@ssword123", example["password"]?.GetValue<string>());
+        Assert.Equal("Fake-Passw0rd-Ex1!", example["password"]?.GetValue<string>());
     }
 
     [Fact]
@@ -33,7 +33,7 @@ public sealed class AuthenticationSwaggerDocumentationTests
     {
         var configuration = Configuration(
             seedEnabled: false,
-            password: "P@ssword123");
+            password: "Fake-Passw0rd-Ex1!");
         var mediaType = new OpenApiMediaType();
         var operation = LoginOperation(mediaType);
 

@@ -15,7 +15,7 @@ public sealed class UserRequestValidatorTests
             "First",
             "Last",
             null,
-            "P@ssword123",
+            "Fake-Passw0rd-Ex1!",
             ["User"],
             null!);
 

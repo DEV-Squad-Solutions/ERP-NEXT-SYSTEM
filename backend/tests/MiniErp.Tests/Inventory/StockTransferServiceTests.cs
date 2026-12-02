@@ -242,11 +242,16 @@ public sealed class StockTransferServiceTests
             movement.StoreId == 4 && movement.QuantityIn == 4m);
     }
 
+    // Since the fiscal-year carryforward fix (6852cd3f) only the current fiscal year accepts new
+    // transactions. This test used to expect a transfer in an open non-current year to be costed in
+    // that year (4576353c); the guard now refuses it, so the test asserts the current rule.
     [Fact]
-    public async Task Create_InOpenNonCurrentFiscalYear_CostsTheTransferInItsOwnYear()
+    public async Task Create_InOpenNonCurrentFiscalYear_IsRejected_ByTheCurrentYearRule()
     {
         await using var database = await InventoryDocumentTestDatabase.CreateAsync();
-        // 2026 stays open, but 2027 is the current fiscal year.
+        // Cost the source stock while 2026 is still the current year.
+        await AddSourceCostAsync(database, 10m, 20m);
+        // 2026 stays open, but 2027 becomes the current fiscal year.
         await database.Context.Database.ExecuteSqlRawAsync(
             """
             UPDATE FiscalYears
@@ -262,32 +267,15 @@ public sealed class StockTransferServiceTests
                 100, 1, '2027', '2027-01-01', '2027-12-31', 1,
                 1, randomblob(8), 'test', '2027-01-01', 'test', 0);
             """);
-        await AddSourceCostAsync(database, 10m, 20m);
 
         var result = await database.CreateStockTransferService().AddAsync(
             Request(4m));
 
-        Assert.True(result.IsSuccess, result.Error.Description);
-        Assert.Equal(1, result.Value.FiscalYearId);
-        var line = Assert.Single(result.Value.Lines);
-        Assert.Equal(10m, line.SourceUnitCost);
-        Assert.Equal(10m, line.DestinationUnitCost);
-        Assert.Equal(40m, line.DestinationTotalCost);
-        Assert.Equal(10m, line.DestinationAverageCostAfter);
-        Assert.Equal(40m, line.DestinationInventoryValueAfter);
-
-        var movements = await database.Context.ItemMovements
-            .AsNoTracking()
-            .Where(movement =>
-                movement.ReferenceNumber == result.Value.DocumentNumber)
-            .ToListAsync();
-        Assert.Equal(2, movements.Count);
-        Assert.All(movements, movement =>
-        {
-            Assert.Equal(1, movement.FiscalYearId);
-            Assert.Equal(10m, movement.UnitCost);
-            Assert.Equal(40m, movement.TotalCost);
-        });
+        Assert.True(result.IsFailure);
+        Assert.Equal("FiscalYears.QueryDateOutsideRange", result.Error.Code);
+        Assert.Empty(await database.Context.ItemMovements.AsNoTracking()
+            .Where(movement => movement.MovementType == ItemMovementType.TransferOut)
+            .ToListAsync());
     }
 
     [Fact]

@@ -24,6 +24,10 @@ try { Start-Transcript -Path $logFile -Force | Out-Null } catch { }
 $script:Lang = "en"
 . (Join-Path $PSScriptRoot "messages-ar.ps1")
 $script:AR = $AR
+function Get-LanIp {
+    try { $ip = [Net.Dns]::GetHostAddresses([Net.Dns]::GetHostName()) | Where-Object { $_.AddressFamily -eq 'InterNetwork' -and $_.ToString() -notlike '127.*' -and $_.ToString() -notlike '169.254.*' } | Select-Object -First 1; if ($ip) { return $ip.ToString() } } catch { }
+    return "<server-ip>"
+}
 function Show-Ar([string]$key, [string]$kind = "Information") {
     if ($script:Lang -ne "ar") { return }
     try {
@@ -344,7 +348,7 @@ try {
     $version = $null
     if ($tar) { $version = ($tar.BaseName -replace '^erp-images-', '') }
     else { $version = Get-EnvValue $envText "ERP_VERSION" }
-    if (-not $version) { Fail "No erp-images-*.tar file found next to this script." "Copy the erp-images-<version>.tar file from the USB drive into the "images" folder of this package, then run again." "notar" }
+    if (-not $version) { Fail "No erp-images-*.tar file found next to this script." "Copy the erp-images-<version>.tar file from the USB drive into the images folder of this package, then run again." "notar" }
     $env:ERP_VERSION = $version
     Ok "Version to install: $version"
 
@@ -395,7 +399,7 @@ try {
             if ($pwBad) { Info "Diagnosis: SQL Server is running but refuses the password in .env. The password stored inside the data volume is a different one." }
             elseif ($dl -match 'memory|Insufficient|OutOfMemory') { Info "Diagnosis: SQL Server may be short of memory. Give Docker Desktop more RAM (at least 4 GB) and run again." }
             else { Info "Diagnosis: not clear from the log. Send the log file to your developer." }
-            if ($pwBad) { Info "DO NOT reset or delete anything: the data volume may hold your real data. If you KNOW the old password: use the "DB password" button in the installer (or tools\Recover database.bat, option 4): old + new + confirm, changed inside the database. If you do not: tools\Recover database.bat (copies the files first, then works on a COPY only)." }
+            if ($pwBad) { Info "DO NOT reset or delete anything: the data volume may hold your real data. If you KNOW the old password: use the DB password button in the installer (or tools\Recover database.bat, option 4): old + new + confirm, changed inside the database. If you do not: tools\Recover database.bat (copies the files first, then works on a COPY only)." }
             if (-not $dbReady) { Fail "The database container did not become healthy in 3 minutes." "Send the log file to your developer (it now contains the last 40 lines of the database log, no passwords)." "docker2" }
         }
 
@@ -501,7 +505,7 @@ try {
     Line "  +------------------------------------------------------------+" Green
     Line ("  Mode      : {0}" -f $(if ($isUpdate) { "UPDATE" } else { "FRESH INSTALL" })) White
     Line "  Version   : $version" White
-    Line ("  Open      : http://localhost{0}   (other PCs: http://192.168.1.5{0})" -f $(if ($webPort -ne "80") { ":$webPort" } else { "" })) White
+    Line ("  Open      : http://localhost{0}   (other PCs: http://{1}{0})" -f $(if ($webPort -ne "80") { ":$webPort" } else { "" }), (Get-LanIp)) White
     Line "  Health    : http://localhost:$apiPort/health/ready" White
     if ($script:setupToken) { Line "  Setup token (type it once on the first-run page to create the first Admin): $($script:setupToken)" Yellow }
     foreach ($ob in $script:oldBackups) { Line "  Old SQL backup : $ob" White }

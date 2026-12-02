@@ -724,7 +724,8 @@ function Finish-Run {
         if ($mode -eq "STATUS") { Set-Step 1 "ok"; Show-Result "ok" ((L "okTitle")); return }
         if ($mode -eq "IMAGES") { Show-Result "ok" ((L "okTitle") + "`r`n" + $d[2]); if ($script:retryOp) { $r = $script:retryOp; $script:retryOp = $null; Start-Op $r }; return }
         if ($mode -eq "EXISTING") { Show-Result "ok" ((L "okTitle") + "`r`n" + $d[2]); return }
-        $lines = @((L "okTitle"), ("{0}: {1}" -f (L "version"), $ver), ("{0}: {1}" -f (L "open"), $(if ($wp -eq "80") { "http://localhost   (http://192.168.1.5)" } else { "http://localhost:$wp   (http://192.168.1.5:$wp)" })))
+        $lan = "<server-ip>"; try { $ipx = [Net.Dns]::GetHostAddresses([Net.Dns]::GetHostName()) | Where-Object { $_.AddressFamily -eq "InterNetwork" -and $_.ToString() -notlike "127.*" -and $_.ToString() -notlike "169.254.*" } | Select-Object -First 1; if ($ipx) { $lan = $ipx.ToString() } } catch { }
+        $lines = @((L "okTitle"), ("{0}: {1}" -f (L "version"), $ver), ("{0}: {1}" -f (L "open"), $(if ($wp -eq "80") { "http://localhost   (http://$lan)" } else { "http://localhost:$wp   (http://${lan}:$wp)" })))
         if ($bak) { $lines += ("{0}: {1}" -f (L "backup"), $bak) }
         if ($oldBak) { $lines += ("{0}: {1}" -f (L "oldbak"), $oldBak) }
         if ($lf) { $lines += ("{0}: {1}" -f (L "logfile"), $lf) }

@@ -56,9 +56,9 @@ public sealed class PriceChangeCustomerAccountHttpTests(ITestOutputHelper output
         Assert.Equal(40m, before - after == 0 ? 0m : Math.Abs(after - before)); // 4 x (30 - 20)
     }
 
-    private static object TwoLineSale(string number, int a, int b) => new
+    private static object TwoLineSale(string number, int a, int b, string type = "Sales") => new
     {
-        invoiceNumber = number, invoiceType = "Sales", itemsCategoryId = 4, contentType = "Items", paymentTerm = "Credit",
+        invoiceNumber = number, invoiceType = type, itemsCategoryId = 4, contentType = "Items", paymentTerm = "Credit",
         invoiceDate = "2026-11-10", dueDate = "2026-12-10", storeId = 5, businessPartnerId = 39, partnerInvoiceNo = (string?)null,
         cashboxId = (int?)null, exchangeRate = (decimal?)null, cashboxExchangeRate = (decimal?)null,
         wbWeight = 0m, wbScaleDifference = 0m, wbDiscount = 0m, containerStoreId = (int?)null, countryId = (int?)null, driverId = (int?)null,
@@ -112,6 +112,36 @@ public sealed class PriceChangeCustomerAccountHttpTests(ITestOutputHelper output
 
         var partial = await admin.GetFromJsonAsync<JsonElement>("/api/v1/Invoices?pageSize=100&PriceStatus=PartiallyPriced&search=PC-S-3");
         Assert.Equal(0, partial.GetProperty("items").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task SupplierSide_UnpricedPurchase_BecomesPartiallyPriced_ThenPriced_AndTheSupplierAccountFollowsPricedLinesOnly()
+    {
+        await using var host = await ApiHost.CreateAsync(output, items: 5);
+        var admin = await host.ClientForAsync("manager1");
+        var itemsJson = await admin.GetFromJsonAsync<JsonElement>("/api/v1/Items?pageSize=50");
+        var ids = itemsJson.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("id").GetInt32()).ToArray();
+        int itemA = ids[0], itemB = ids[1];
+        var start = await Balance(admin, 39);
+        var create = await admin.PostAsJsonAsync("/api/v1/Invoices", TwoLineSale("PC-PUR-1", itemA, itemB, "Purchase"));
+        output.WriteLine(await create.Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.Created, create.StatusCode);
+        Assert.Equal("Unpriced", await Status(admin, "PC-PUR-1"));
+        Assert.Equal(start, await Balance(admin, 39)); // nothing priced, nothing owed
+
+        object Req(int item, decimal price, int expected) => new
+        {
+            items = new[] { new { itemId = item, newPrice = price } }, fromDate = "2026-11-01", toDate = "2026-11-30",
+            currency = "EGP", invoiceType = "Purchase", expectedInvoiceCount = expected, partnerId = 39,
+        };
+
+        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Req(itemA, 7m, 1))).StatusCode);
+        Assert.Equal("PartiallyPriced", await Status(admin, "PC-PUR-1"));
+        Assert.Equal(start + 14m, await Balance(admin, 39)); // we owe the supplier for item A only: 2 x 7
+
+        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Req(itemB, 4m, 1))).StatusCode);
+        Assert.Equal("AllItemsPriced", await Status(admin, "PC-PUR-1"));
+        Assert.Equal(start + 14m + 12m, await Balance(admin, 39));
     }
 
     private static async Task<JsonElement> Json(HttpResponseMessage r) => JsonDocument.Parse(await r.Content.ReadAsStringAsync()).RootElement.Clone();

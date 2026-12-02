@@ -1,0 +1,11 @@
+{
+  "name": "erp-screenshots",
+  "private": true,
+  "type": "module",
+  "description": "Regenerates docs/screenshots from the real frontend with demo data. Run: npm install && npm run shots",
+  "scripts": {
+    "shots": "node capture.mjs",
+    "check": "node capture.mjs --check"
+  },
+  "dependencies": { "puppeteer-core": "^25.19.0" }
+}

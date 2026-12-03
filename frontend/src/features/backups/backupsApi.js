@@ -72,8 +72,17 @@ export const backupsApi = baseApi.injectEndpoints({
       invalidatesTags: ["Backups"],
     }),
     deleteBackup: builder.mutation({
-      query: (id) => ({ url: `/Backups/${id}`, method: "DELETE" }),
+      query: ({ id, confirmationToken }) => ({
+        url: `/Backups/${id}`,
+        method: "DELETE",
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
+      }),
       invalidatesTags: ["Backups"],
+    }),
+    stepUpConfirm: builder.mutation({
+      query: (data) => ({ url: "Auth/step-up-confirm", method: "POST", body: data }),
     }),
   }),
 });
@@ -87,6 +96,7 @@ export const {
   useLazyGetRestorePreviewQuery,
   useRestoreBackupMutation,
   useDeleteBackupMutation,
+  useStepUpConfirmMutation,
   useGetGoogleStatusQuery,
   useSaveGoogleClientMutation,
   useConnectGoogleMutation,

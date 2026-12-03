@@ -29,6 +29,7 @@ import {
   useLazyGetRestorePreviewQuery,
   useRestoreBackupMutation,
   useDeleteBackupMutation,
+  useStepUpConfirmMutation,
   useUpdateBackupSettingsMutation,
 } from "../backupsApi";
 
@@ -454,19 +455,31 @@ function FoldersCard() {
 
 function DeleteModal({ backup, onClose }) {
   const [del, { isLoading }] = useDeleteBackupMutation();
+  const [stepUpConfirm, { isLoading: suBusy }] = useStepUpConfirmMutation();
+  const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
   const [fail, setFail] = useState(null);
+  const busy = isLoading || suBusy;
   const run = async () => {
     setFail(null);
     try {
-      await del(backup.id).unwrap();
+      const { confirmationToken } = await stepUpConfirm({
+        userName: userName.trim(),
+        password,
+        action: "backups.delete",
+        targetId: String(backup.id),
+      }).unwrap();
+      await del({ id: backup.id, confirmationToken }).unwrap();
       toast.success(t("تم حذف النسخة الاحتياطية"));
       onClose();
     } catch (e) {
       setFail(errMsg(e));
+    } finally {
+      setPassword("");
     }
   };
   return (
-    <Modal isOpen onClose={isLoading ? () => {} : onClose} title={t("حذف هذه النسخة")}>
+    <Modal isOpen onClose={busy ? () => {} : onClose} title={t("حذف هذه النسخة")}>
       <div className="space-y-3 text-[0.8125rem] text-ink-800 dark:text-white">
         <div className="rounded-lg bg-red-500/10 p-3 text-red-700 dark:text-red-300">
           {t("سيتم حذف ملف النسخة من الخادم ومن Google Drive وسجلها نهائياً. لا يمكن التراجع عن هذا الإجراء.")}
@@ -474,10 +487,30 @@ function DeleteModal({ backup, onClose }) {
         <div dir="ltr" className="rounded-lg bg-ink-400/5 p-2 text-[0.75rem]">
           {backup.fileName}<br />ID: {backup.id}<br />{fmt(backup.createdAtUtc)} - {size(backup.sizeBytes)} - {backup.databaseName}
         </div>
+        <div className="space-y-2 rounded-xl border border-ink-400/10 bg-ink-400/5 px-4 py-3">
+          <p className="text-[0.75rem] font-semibold">{t("تأكيد هوية المدير (مطلوب لتنفيذ الحذف)")}</p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <input
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
+              placeholder={t("اسم المستخدم")}
+              autoComplete="username"
+              className="h-9 rounded-lg border border-ink-400/15 bg-white px-3 text-sm outline-none transition-colors focus:border-primary-500 dark:bg-ink-900"
+            />
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={t("كلمة المرور")}
+              autoComplete="current-password"
+              className="h-9 rounded-lg border border-ink-400/15 bg-white px-3 text-sm outline-none transition-colors focus:border-primary-500 dark:bg-ink-900"
+            />
+          </div>
+        </div>
         {fail && <div className="rounded-lg bg-red-500/10 p-2 text-red-700 dark:text-red-300">{fail}</div>}
         <div className="flex justify-end gap-2">
-          <button type="button" className={btnGhost} onClick={onClose} disabled={isLoading}>{t("إلغاء")}</button>
-          <Button variant="danger" onClick={run} loading={isLoading}>{t("تأكيد الحذف")}</Button>
+          <button type="button" className={btnGhost} onClick={onClose} disabled={busy}>{t("إلغاء")}</button>
+          <Button variant="danger" onClick={run} loading={busy} disabled={!userName.trim() || !password}>{t("تأكيد الحذف")}</Button>
         </div>
       </div>
     </Modal>

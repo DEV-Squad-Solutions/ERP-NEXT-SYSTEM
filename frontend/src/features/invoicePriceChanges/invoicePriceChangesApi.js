@@ -12,12 +12,18 @@ export const invoicePriceChangesApi = baseApi.injectEndpoints({
       }),
     }),
     applyInvoicePriceChange: builder.mutation({
-      query: (body) => ({
+      query: ({ confirmationToken, ...body }) => ({
         url: "InvoicePriceChanges/apply",
         method: "POST",
         body,
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
       }),
       invalidatesTags: tagsFor("Invoice"),
+    }),
+    stepUpConfirm: builder.mutation({
+      query: (data) => ({ url: "Auth/step-up-confirm", method: "POST", body: data }),
     }),
   }),
 });
@@ -25,4 +31,5 @@ export const invoicePriceChangesApi = baseApi.injectEndpoints({
 export const {
   usePreviewInvoicePriceChangeMutation,
   useApplyInvoicePriceChangeMutation,
+  useStepUpConfirmMutation,
 } = invoicePriceChangesApi;

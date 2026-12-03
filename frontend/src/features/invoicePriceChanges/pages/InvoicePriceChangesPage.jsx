@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import Button from "../../../shared/components/ui/Button";
+import Modal from "../../../shared/components/ui/Modal";
 import DateInput from "../../../shared/components/ui/DateInput";
 import NumericInput from "../../../shared/components/ui/NumericInput";
 import SearchableSelect from "../../../shared/components/ui/SearchableSelect";
@@ -11,6 +12,7 @@ import { useGetPartiesSelectQuery } from "../../partners/partiesApi";
 import {
   useApplyInvoicePriceChangeMutation,
   usePreviewInvoicePriceChangeMutation,
+  useStepUpConfirmMutation,
 } from "../invoicePriceChangesApi";
 
 const CURRENCIES = ["EGP", "USD", "EUR", "GBP", "SAR", "AED", "KWD"];
@@ -60,6 +62,10 @@ export default function InvoicePriceChangesPage() {
     usePreviewInvoicePriceChangeMutation();
   const [runApply, { isLoading: applying }] =
     useApplyInvoicePriceChangeMutation();
+  const [stepUpConfirm, { isLoading: suBusy }] = useStepUpConfirmMutation();
+  const [applyOpen, setApplyOpen] = useState(false);
+  const [suUser, setSuUser] = useState("");
+  const [suPass, setSuPass] = useState("");
 
   const duplicate = useMemo(() => {
     const ids = rows.map((r) => r.itemId).filter(Boolean);
@@ -106,18 +112,34 @@ export default function InvoicePriceChangesPage() {
     }
   };
 
-  const onApply = async () => {
+  const onApply = () => {
+    setSuUser("");
+    setSuPass("");
+    setApplyOpen(true);
+  };
+
+  const doApply = async () => {
     try {
+      const { confirmationToken } = await stepUpConfirm({
+        userName: suUser.trim(),
+        password: suPass,
+        action: "invoice-price-changes.apply",
+        targetId: null,
+      }).unwrap();
       const res = await runApply({
         ...body(),
         expectedInvoiceCount: preview.invoicesEligible,
         confirmIncludePosted: includePosted ? confirmPosted : false,
+        confirmationToken,
       }).unwrap();
       setResult(res);
       setPreview(null);
+      setApplyOpen(false);
       toast.success(t("تم تعديل الأسعار"));
     } catch (e) {
       toast.error(errorText(e));
+    } finally {
+      setSuPass("");
     }
   };
 
@@ -398,6 +420,52 @@ export default function InvoicePriceChangesPage() {
           )}
         </div>
       )}
+
+      <Modal
+        isOpen={applyOpen}
+        onClose={applying || suBusy ? () => {} : () => setApplyOpen(false)}
+        title={t("تأكيد هوية المدير")}
+      >
+        <div className="space-y-3 text-[0.8125rem] text-ink-800 dark:text-white">
+          <p className="text-ink-500 dark:text-white/60">
+            {t("تطبيق تعديل الأسعار إجراء حساس. أدخل اسم المستخدم وكلمة المرور للمتابعة.")}
+          </p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <input
+              value={suUser}
+              onChange={(e) => setSuUser(e.target.value)}
+              placeholder={t("اسم المستخدم")}
+              autoComplete="username"
+              className="h-9 rounded-lg border border-ink-400/15 bg-white px-3 text-sm outline-none transition-colors focus:border-primary-500 dark:bg-ink-900"
+            />
+            <input
+              type="password"
+              value={suPass}
+              onChange={(e) => setSuPass(e.target.value)}
+              placeholder={t("كلمة المرور")}
+              autoComplete="current-password"
+              className="h-9 rounded-lg border border-ink-400/15 bg-white px-3 text-sm outline-none transition-colors focus:border-primary-500 dark:bg-ink-900"
+            />
+          </div>
+          <div className="flex justify-end gap-2 border-t border-ink-400/10 pt-2">
+            <Button
+              variant="outline"
+              onClick={() => setApplyOpen(false)}
+              disabled={applying || suBusy}
+            >
+              {t("إلغاء")}
+            </Button>
+            <Button
+              variant="danger"
+              onClick={doApply}
+              loading={applying || suBusy}
+              disabled={!suUser.trim() || !suPass}
+            >
+              {t("تأكيد التطبيق")}
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

@@ -3,6 +3,9 @@ const variants = {
   primary:
     "bg-primary-500 text-white shadow-sm hover:bg-primary-600 hover:shadow-card focus-visible:ring-primary-500/30 dark:bg-primary-400 dark:hover:bg-primary-300",
 
+  secondary:
+    "bg-ink-400/10 text-ink-700 hover:bg-ink-400/15 focus-visible:ring-ink-400/20 dark:bg-white/[0.08] dark:text-ink-100 dark:hover:bg-white/[0.12]",
+
   gold: "bg-gold-500 text-white shadow-sm hover:bg-gold-600 hover:shadow-card focus-visible:ring-gold-500/30",
 
   outline:

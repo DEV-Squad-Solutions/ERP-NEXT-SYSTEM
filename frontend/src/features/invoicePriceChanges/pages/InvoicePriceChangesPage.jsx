@@ -50,6 +50,7 @@ export default function InvoicePriceChangesPage() {
   const [toDate, setToDate] = useState("");
   const [currency, setCurrency] = useState("EGP");
   const [invoiceType, setInvoiceType] = useState("");
+  const [priceStatuses, setPriceStatuses] = useState([]);
   const [includePosted, setIncludePosted] = useState(false);
   const [confirmPosted, setConfirmPosted] = useState(false);
   const [preview, setPreview] = useState(null);
@@ -79,6 +80,7 @@ export default function InvoicePriceChangesPage() {
     toDate,
     currency,
     invoiceType: invoiceType || null,
+    priceStatuses: priceStatuses.length ? priceStatuses : null,
     includePosted,
     partnerId: partnerId || null,
   });
@@ -208,6 +210,41 @@ export default function InvoicePriceChangesPage() {
               ))}
             </select>
           </label>
+          <div className="text-[0.8125rem] sm:col-span-2 lg:col-span-4">
+            {t("حالة التسعير")}
+            <div className="mt-1 flex flex-wrap gap-1.5">
+              {[
+                { value: "Unpriced", label: t("غير مسعرة") },
+                { value: "PartiallyPriced", label: t("مسعرة جزئيا") },
+                { value: "AllItemsPriced", label: t("مسعرة بالكامل") },
+              ].map((option) => {
+                const selected = priceStatuses.includes(option.value);
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={touch(() =>
+                      setPriceStatuses(
+                        selected
+                          ? priceStatuses.filter((v) => v !== option.value)
+                          : [...priceStatuses, option.value],
+                      ),
+                    )}
+                    className={`h-8 rounded-full border px-3 text-xs font-medium transition-colors ${
+                      selected
+                        ? "border-primary-500 bg-primary-500 text-white"
+                        : "border-ink-400/25 bg-white text-ink-600 hover:border-primary-400 dark:bg-ink-900 dark:text-white"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+            <span className="mt-1 block text-ink-500">
+              {t("من غير اختيار بيتم تطبيق التغيير على كل الحالات.")}
+            </span>
+          </div>
           <label className="text-[0.8125rem]">
             {t("نوع الفاتورة")}
             <select

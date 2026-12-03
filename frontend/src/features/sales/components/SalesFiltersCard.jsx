@@ -23,9 +23,10 @@ const paymentOptions = [
   { value: "2", label: t("آجل") },
 ];
 
-const statusOptions = [
-  { value: "1", label: t("غير مسعرة") },
-  { value: "2", label: t("متسعرة") },
+const priceStatusOptions = [
+  { value: "3", label: t("غير مسعرة") },
+  { value: "4", label: t("مسعرة جزئيا") },
+  { value: "2", label: t("مسعرة بالكامل") },
 ];
 
 export default function SalesFiltersCard({
@@ -243,15 +244,41 @@ export default function SalesFiltersCard({
 
                 <div>
                   <label className="block mb-1.5 text-sm font-medium">
-                    {t("الحالة")}
+                    {t("حالة التسعير")}
                   </label>
 
-                  <CompactSelect
-                    options={statusOptions}
-                    value={draft.status}
-                    onChange={(v) => set("status", v)}
-                    placeholder={t("الكل")}
-                  />
+                  <div className="flex flex-wrap gap-1.5">
+                    {priceStatusOptions.map((option) => {
+                      const selected = (draft.priceStatuses || []).includes(
+                        option.value,
+                      );
+                      return (
+                        <button
+                          key={option.value}
+                          type="button"
+                          onClick={() => {
+                            const current = draft.priceStatuses || [];
+                            set(
+                              "priceStatuses",
+                              selected
+                                ? current.filter((v) => v !== option.value)
+                                : [...current, option.value],
+                            );
+                          }}
+                          className={`h-8 rounded-full border px-3 text-xs font-medium transition-colors ${
+                            selected
+                              ? "border-primary-500 bg-primary-500 text-white"
+                              : "border-ink-400/20 bg-white text-ink-600 hover:border-primary-400"
+                          }`}
+                        >
+                          {option.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-1 text-[0.6875rem] text-ink-400">
+                    {t("من غير اختيار بيظهر الكل")}
+                  </p>
                 </div>
 
                 <Input

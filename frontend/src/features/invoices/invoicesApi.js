@@ -25,7 +25,7 @@ function buildInvoiceParams({
   storeId,
   driverId,
   paymentMethod,
-  status,
+  priceStatuses,
   country,
   itemsCategoryId,
   currency,
@@ -40,7 +40,10 @@ function buildInvoiceParams({
     storeId: storeId || undefined,
     driverId: driverId || undefined,
     paymentTerm: paymentMethod || undefined,
-    PriceStatus: status || undefined,
+    PriceStatuses:
+      Array.isArray(priceStatuses) && priceStatuses.length
+        ? priceStatuses
+        : undefined,
     CountryId: country || undefined,
     itemsCategoryId: itemsCategoryId || undefined,
     currency: currency || undefined,
@@ -48,6 +51,22 @@ function buildInvoiceParams({
     fromDate: fromDate || undefined,
     toDate: toDate || undefined,
   };
+}
+
+// URLSearchParams serializes arrays as "a,b"; ASP.NET binds list parameters
+// only from repeated keys, so list filters are appended one by one.
+function toQueryString(params) {
+  const search = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === "") return;
+    if (Array.isArray(value)) {
+      value.forEach((item) => search.append(key, item));
+    } else {
+      search.append(key, value);
+    }
+  });
+  const qs = search.toString();
+  return qs ? `?${qs}` : "";
 }
 
 function getInvoiceListTags(movementType) {
@@ -76,27 +95,23 @@ const invoiceInvalidationTags = tagsFor("Invoice");
 export const invoicesApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getInvoices: builder.query({
-      query: ({ page = 1, pageSize = 25, ...filters } = {}) => ({
-        url: "Invoices",
-        params: {
+      query: ({ page = 1, pageSize = 25, ...filters } = {}) =>
+        `Invoices${toQueryString({
           PageNumber: page,
           PageSize: pageSize,
           ...buildInvoiceParams(filters),
-        },
-      }),
+        })}`,
       providesTags: (result, error, arg) =>
         getInvoiceListTags(arg?.movementType),
     }),
 
     getInvoicesForSummary: builder.query({
-      query: (filters = {}) => ({
-        url: "Invoices",
-        params: {
+      query: (filters = {}) =>
+        `Invoices${toQueryString({
           PageNumber: 1,
           PageSize: 100,
           ...buildInvoiceParams(filters),
-        },
-      }),
+        })}`,
       providesTags: [
         { type: "Invoice", id: "LIST" },
         { type: "Sale", id: "LIST" },

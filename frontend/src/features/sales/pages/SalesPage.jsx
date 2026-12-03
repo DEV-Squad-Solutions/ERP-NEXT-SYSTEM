@@ -26,7 +26,7 @@ const emptyFilters = {
   storeId: "",
   driverId: "",
   paymentMethod: "",
-  status: "",
+  priceStatuses: [],
   itemId: "",
   fromDate: "",
   toDate: "",

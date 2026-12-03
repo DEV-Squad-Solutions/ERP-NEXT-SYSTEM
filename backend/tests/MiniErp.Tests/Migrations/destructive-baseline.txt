@@ -1,0 +1,6 @@
+# Migrations that shipped before the additive-only guard existed. They are already applied everywhere.
+# NEVER add a new migration id here without the owner's written approval and a stated reason.
+20260829094402_modify-employee  # dropped EmployeeTransactions (payroll redesign)
+20260830185827_RemovePayrollPeriodTable
+20260903203728_ScopePricingExpensesToItem  # recreated InvoiceLinePricingExpenses with no data copy
+20260908185639_AddJournalLineCurrency  # nullable->required; reviewed below

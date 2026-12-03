@@ -1,0 +1,243 @@
+{
+  "_migrations": [
+    "20260826065406_createdatabase"
+  ],
+  "AspNetRoleClaims": {
+    "rows": 0
+  },
+  "AspNetRoles": {
+    "rows": 2
+  },
+  "AspNetUserClaims": {
+    "rows": 0
+  },
+  "AspNetUserLogins": {
+    "rows": 0
+  },
+  "AspNetUserRoles": {
+    "rows": 3
+  },
+  "AspNetUsers": {
+    "rows": 2
+  },
+  "AspNetUserTokens": {
+    "rows": 0
+  },
+  "BusinessPartnerMovements": {
+    "rows": 1130,
+    "sum:BaseCredit": "129728.000000",
+    "sum:BaseDebit": "250471.000000",
+    "sum:Credit": "129728.000000",
+    "sum:Debit": "250471.000000",
+    "sum:ExchangeRate": "1130.000000"
+  },
+  "BusinessPartners": {
+    "rows": 9,
+    "sum:CreditLimit": "675000.000000"
+  },
+  "Cashboxes": {
+    "rows": 3,
+    "sum:BaseOpeningBalance": "300000.000000",
+    "sum:OpeningBalance": "300000.000000",
+    "sum:OpeningExchangeRate": "3.000000"
+  },
+  "CashboxTransfers": {
+    "rows": 0
+  },
+  "CashMovementTypes": {
+    "rows": 21
+  },
+  "CashVouchers": {
+    "rows": 603,
+    "sum:Amount": "154766.000000",
+    "sum:BaseAmount": "3000.000000",
+    "sum:ExchangeRate": "603.000000"
+  },
+  "Companies": {
+    "rows": 3
+  },
+  "CompanySettings": {
+    "rows": 3
+  },
+  "ContainerMovements": {
+    "rows": 0
+  },
+  "Containers": {
+    "rows": 9
+  },
+  "Countries": {
+    "rows": 4
+  },
+  "Drivers": {
+    "rows": 9
+  },
+  "DriverTrips": {
+    "rows": 0,
+    "sum:Cost": "0.000000",
+    "sum:Price": "0.000000"
+  },
+  "EmployeeAttendances": {
+    "rows": 0
+  },
+  "Employees": {
+    "rows": 24,
+    "sum:DailySalary": "51600.000000",
+    "sum:MonthlySalary": "52800.000000"
+  },
+  "EmployeeTransactions": {
+    "rows": 0,
+    "sum:Amount": "0.000000",
+    "sum:RunningBalance": "0.000000"
+  },
+  "EntityIdentifierSequences": {
+    "rows": 3
+  },
+  "ExchangeRates": {
+    "rows": 18,
+    "sum:Rate": "1073.850999"
+  },
+  "InventoryCostAllocations": {
+    "rows": 1125,
+    "sum:Quantity": "2037.000000",
+    "sum:TotalCost": "94805.000000",
+    "sum:UnitCost": "52762.000000"
+  },
+  "InventoryCountLines": {
+    "rows": 0,
+    "sum:PhysicalQuantity": "0.000000",
+    "sum:SystemQuantity": "0.000000"
+  },
+  "InventoryCounts": {
+    "rows": 0
+  },
+  "InvoiceContainerLines": {
+    "rows": 0
+  },
+  "InvoiceLines": {
+    "rows": 2682,
+    "sum:BaseTotal": "377499.000000",
+    "sum:BaseUnitPrice": "127463.000000",
+    "sum:Price": "127463.000000",
+    "sum:Quantity": "8007.000000",
+    "sum:ReturnUnitCost": "0.000000",
+    "sum:Total": "377499.000000",
+    "sum:Weight": "8007.000000"
+  },
+  "InvoicePayments": {
+    "rows": 0,
+    "sum:AppliedAmount": "0.000000",
+    "sum:AppliedBaseAmount": "0.000000",
+    "sum:CashboxAmount": "0.000000",
+    "sum:CashboxBaseAmount": "0.000000",
+    "sum:CashboxToBaseRate": "0.000000",
+    "sum:InvoiceToBaseRate": "0.000000",
+    "sum:RealizedExchangeDifference": "0.000000"
+  },
+  "Invoices": {
+    "rows": 1130,
+    "sum:BaseDiscountAmount": "0.000000",
+    "sum:BasePaidAmountAtInvoiceRate": "300.000000",
+    "sum:BaseSubtotal": "377499.000000",
+    "sum:BaseTotal": "377499.000000",
+    "sum:DiscountAmount": "0.000000",
+    "sum:ExchangeRate": "1130.000000",
+    "sum:PaidAmount": "300.000000",
+    "sum:Total": "377499.000000",
+    "sum:WBDiscount": "0.000000",
+    "sum:WBScaleDifference": "0.000000",
+    "sum:WBTotal": "0.000000",
+    "sum:WBWeight": "0.000000"
+  },
+  "ItemMovements": {
+    "rows": 2691,
+    "sum:AverageCostAfter": "18929.650562",
+    "sum:InventoryValueAfter": "97822.162794",
+    "sum:PendingCostQuantity": "2615.000000",
+    "sum:QuantityAfter": "-30867.000000",
+    "sum:QuantityIn": "2951.000000",
+    "sum:QuantityOut": "5278.000000",
+    "sum:TotalCost": "252842.989566",
+    "sum:UnitCost": "83095.724209"
+  },
+  "Items": {
+    "rows": 4500
+  },
+  "ItemsCategories": {
+    "rows": 9
+  },
+  "ItemStoreBalances": {
+    "rows": 129,
+    "sum:AverageCost": "593.020979",
+    "sum:InventoryValue": "5957.510431",
+    "sum:Quantity": "-2327.000000"
+  },
+  "ItemUnits": {
+    "rows": 18
+  },
+  "PartnerOpeningBalances": {
+    "rows": 6,
+    "sum:Amount": "12750.000000",
+    "sum:BaseAmount": "270000.000000",
+    "sum:ExchangeRate": "153.000000"
+  },
+  "PayrollEntries": {
+    "rows": 48,
+    "sum:Bonus": "3600.000000",
+    "sum:CalculatedSalary": "0.000000",
+    "sum:Deduction": "480.000000",
+    "sum:Deductionbydayunit": "0.000000",
+    "sum:GrossSalary": "208800.000000",
+    "sum:NetSalary": "3120.000000",
+    "sum:Overtimebydayunit": "0.000000",
+    "sum:RequiredWorkingDays": "624.000000",
+    "sum:SalaryPerDay": "107261.540000",
+    "sum:WorkedDaysbydayunit": "0.000000"
+  },
+  "PayrollPeriods": {
+    "rows": 0,
+    "sum:TotalAbsentDays": "0.000000",
+    "sum:TotalCredits": "0.000000",
+    "sum:TotalDebits": "0.000000",
+    "sum:TotalGrossSalary": "0.000000",
+    "sum:TotalNetSalary": "0.000000",
+    "sum:TotalOvertimeDays": "0.000000",
+    "sum:TotalWorkedDays": "0.000000"
+  },
+  "RefreshTokens": {
+    "rows": 4
+  },
+  "StockAdjustmentLines": {
+    "rows": 0,
+    "sum:Quantity": "0.000000",
+    "sum:UnitCost": "0.000000"
+  },
+  "StockAdjustments": {
+    "rows": 0
+  },
+  "StockOpeningBalanceLines": {
+    "rows": 9,
+    "sum:Price": "108.750000",
+    "sum:Quantity": "222.000000",
+    "sum:Total": "2672.250000",
+    "sum:Weight": "23.250000"
+  },
+  "StockOpeningBalances": {
+    "rows": 3
+  },
+  "StockTransferLines": {
+    "rows": 0,
+    "sum:Quantity": "0.000000"
+  },
+  "StockTransfers": {
+    "rows": 0
+  },
+  "StoreContainers": {
+    "rows": 9
+  },
+  "Stores": {
+    "rows": 12
+  },
+  "UserCompanies": {
+    "rows": 4
+  }
+}

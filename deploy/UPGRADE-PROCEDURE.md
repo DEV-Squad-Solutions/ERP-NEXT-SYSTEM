@@ -38,6 +38,6 @@ Historical exceptions (already applied on every install, listed in `Migrations/d
 
 ## Test status (honest)
 - Real upgrade test on SQL Server 2022 (2026-12-03, see `deploy/upgrade-test/`): first migrated version (10a86211, 1 migration) loaded with 1,136 invoices, 609 cash vouchers, 25 employees, 50 payroll entries, 4,500 items; upgraded to main (49 migrations) the way the app does at startup. 127 checks (row counts and money sums of every old table/column): 0 differences. Dropped tables EmployeeTransactions and PayrollPeriods held 0 rows in this data, so their loss path was not exercised.
-- PRE-CHECK REQUIRED: migration 20260926165941 aborts safely (no data change) if a company has transactions but no Fiscal Year covering their dates. Create the fiscal year(s) for every company first (or the upgrade stays blocked and the API reports Degraded).
+- Fiscal years: migration 20260926165941 now first creates one open fiscal year (Jan 1 of the earliest to Dec 31 of the latest transaction year) for any company that has transactions and no fiscal year (`EnsureFiscalYearsStep`, additive only). Companies that already have fiscal years are untouched, and if their data falls outside them the migration still stops safely (nothing changed) and the owner must fix the years. Verified in run 2 (deploy/upgrade-test/README.md).
 - Migration guard: 4 tests.
 - Not run: the PowerShell auto switch-back, and Docker/Windows paths.

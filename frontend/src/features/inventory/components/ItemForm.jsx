@@ -23,9 +23,10 @@ export default function ItemForm({ onSuccess }) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
     reset,
   } = useForm({
+    mode: "onChange",
     resolver: zodResolver(itemSchema),
     defaultValues: {
       name: "",
@@ -88,7 +89,7 @@ export default function ItemForm({ onSuccess }) {
         />
       </div>
 
-      <Button type="submit" disabled={isLoading} className="w-full">
+      <Button type="submit" disabled={isLoading || !isValid} className="w-full">
         {isLoading ? t("جاري الحفظ...") : t("حفظ الصنف")}
       </Button>
     </form>

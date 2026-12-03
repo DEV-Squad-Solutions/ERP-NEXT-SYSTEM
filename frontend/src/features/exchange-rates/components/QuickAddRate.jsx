@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateQuickRate } from "../../../lib/formValidators";
 import { useSelector } from "react-redux";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
@@ -25,6 +27,8 @@ export default function QuickAddRate({ disabled, onSaved }) {
   const [currency, setCurrency] = useState("");
   const [rate, setRate] = useState("");
   const [date, setDate] = useState(today());
+  const values = useMemo(() => ({ currency, rate, date }), [currency, rate, date]);
+  const v = useFormValidation(values, validateQuickRate);
 
   const options =
     (Array.isArray(currencies) ? currencies : []).map((c) => ({ value: c.value, label: c.description ? `${c.value} — ${c.description}` : c.value }));
@@ -32,9 +36,8 @@ export default function QuickAddRate({ disabled, onSaved }) {
   async function submit(e) {
     e.preventDefault();
     const n = Number(rate);
-    if (!currency) return toast.error(t("اختر العملة"));
-    if (!(n > 0)) return toast.error(t("السعر لازم يكون أكبر من صفر"));
-    if (!date) return toast.error(t("التاريخ مطلوب"));
+    v.touchAll();
+    if (!v.isValid) return;
     const warning = getFiscalYearDateWarning(date, fiscalYear);
     if (warning) return toast.error(warning);
     try {
@@ -60,13 +63,15 @@ export default function QuickAddRate({ disabled, onSaved }) {
       </div>
       <div>
         <label className="mb-1 block text-xs font-medium text-ink-400">{t("السعر")}</label>
-        <input type="number" inputMode="decimal" step="any" min="0" value={rate} onChange={(e) => setRate(e.target.value)} className={field} disabled={disabled} />
+        <input type="number" inputMode="decimal" step="any" min="0" value={rate} onChange={(e) => setRate(e.target.value)} onBlur={() => v.touch("rate")} className={field} disabled={disabled} />
+        {v.shown.rate && <p role="alert" className="field-error">{v.shown.rate}</p>}
       </div>
       <div>
         <label className="mb-1 block text-xs font-medium text-ink-400">{t("تاريخ السعر")}</label>
-        <input type="date" value={date} min={fiscalYear?.startDate} max={fiscalYear?.endDate} onChange={(e) => setDate(e.target.value)} className={field} disabled={disabled} />
+        <input type="date" value={date} min={fiscalYear?.startDate} max={fiscalYear?.endDate} onChange={(e) => setDate(e.target.value)} onBlur={() => v.touch("date")} className={field} disabled={disabled} />
+        {v.shown.date && <p role="alert" className="field-error">{v.shown.date}</p>}
       </div>
-      <Button type="submit" disabled={disabled || isLoading} className="w-full sm:col-span-2 lg:col-span-1 lg:w-auto">
+      <Button type="submit" disabled={disabled || isLoading || !v.isValid} className="w-full sm:col-span-2 lg:col-span-1 lg:w-auto">
         <Plus size={16} />
         {isLoading ? t("جارِ الحفظ...") : t("إضافة")}
       </Button>

@@ -16,6 +16,8 @@ import {
 } from "../driverOpeningBalancesApi";
 
 import { t } from "../../../i18n";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateDriverOpeningBalance } from "../../../lib/formValidators";
 const balanceTypeOptions = [
   { value: "Receivable", label: t("مدين (مستحق للشركة)") },
   { value: "Payable", label: t("دائن (مستحق على الشركة)") },
@@ -71,6 +73,8 @@ export default function DriverOpeningBalanceModal({
 
   const [form, setForm] = useState(emptyForm());
 
+  const v = useFormValidation(form, validateDriverOpeningBalance, undefined);
+
   const isEditing = Boolean(editingItem);
   const isSaving = isCreating || isUpdating;
 
@@ -94,6 +98,8 @@ export default function DriverOpeningBalanceModal({
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    v.touchAll();
+    if (!v.isValid) return;
 
     if (!form.driverId) {
       toast.error(t("اختر السائق"));
@@ -182,6 +188,7 @@ export default function DriverOpeningBalanceModal({
             placeholder={t("اختر السائق")}
             isDisabled={isEditing || isSaving}
           />
+{v.shown.driverId && (<p role="alert" className="field-error">{v.shown.driverId}</p>)}
 
           {isEditing && (
             <p className="mt-1 text-[0.6875rem] text-ink-400">
@@ -210,12 +217,13 @@ export default function DriverOpeningBalanceModal({
               {t("المبلغ")}
             </label>
 
-            <NumericInput
+            <NumericInput onBlur={() => v.touch("amount")}
               value={form.amount}
               decimals
               onChange={(value) => setField("amount", value)}
               disabled={isSaving}
             />
+{v.shown.amount && (<p role="alert" className="field-error">{v.shown.amount}</p>)}
           </div>
         </div>
 
@@ -224,7 +232,7 @@ export default function DriverOpeningBalanceModal({
             {t("ملاحظات")}
           </label>
 
-          <textarea
+          <textarea onBlur={() => v.touch("notes")}
             rows={3}
             maxLength={1000}
             value={form.notes}
@@ -233,6 +241,7 @@ export default function DriverOpeningBalanceModal({
             className="w-full resize-none rounded-lg border border-ink-400/15 bg-white px-3 py-2 text-sm font-medium text-ink-800 outline-none transition-all duration-200 placeholder:text-ink-400 hover:border-ink-400/25 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10"
             disabled={isSaving}
           />
+{v.shown.notes && (<p role="alert" className="field-error">{v.shown.notes}</p>)}
         </div>
 
         <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row">
@@ -246,7 +255,7 @@ export default function DriverOpeningBalanceModal({
             {t("إلغاء")}
           </Button>
 
-          <Button type="submit" disabled={isSaving} className="flex-1">
+          <Button type="submit" disabled={isSaving || !v.isValid} className="flex-1">
             {isSaving ? (
               <>
                 <Loader2 size={16} className="animate-spin" />

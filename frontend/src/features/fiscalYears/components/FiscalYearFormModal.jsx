@@ -15,6 +15,7 @@ import {
 } from "../fiscalYearsApi";
 
 import { t } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const getDefaultDates = (year = new Date().getFullYear()) => ({
   startDate: `${year}-01-01`,
   endDate: `${year}-12-31`,
@@ -43,6 +44,14 @@ const schema = z
       });
     }
   });
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    name: rules.text(v.name, { required: true, max: LIMITS.name }),
+    startDate: rules.date(v.startDate),
+    endDate: rules.date(v.endDate),
+  });
+});
 
 const defaultValues = {
   name: String(new Date().getFullYear()),
@@ -74,9 +83,10 @@ export default function FiscalYearFormModal({
     setError,
     watch,
     setValue,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     defaultValues,
   });
 
@@ -270,7 +280,7 @@ export default function FiscalYearFormModal({
             {t("إلغاء")}
           </Button>
 
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting || !isValid}>
             {isSubmitting ? t("جارِ الحفظ...") : t("حفظ")}
           </Button>
         </div>

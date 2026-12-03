@@ -20,6 +20,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { LIMITS as FORM_LIMITS } from "../../../lib/formRules";
 const ENTRY_TYPE_LABELS = {
   [JournalEntryType.Manual]: t("يدوي"),
   [JournalEntryType.Adjustment]: t("تسوية"),
@@ -733,6 +734,13 @@ export default function JournalEntryFormPage() {
       );
     }
 
+    if (description.trim().length > FORM_LIMITS.journalDescription) {
+      errors.push(t("وصف القيد يجب ألا يتجاوز {n} حرفًا", { n: FORM_LIMITS.journalDescription }));
+    }
+    if (lines.some((l) => (l.description ?? "").trim().length > FORM_LIMITS.journalLineDescription)) {
+      errors.push(t("وصف السطر يجب ألا يتجاوز {n} حرفًا", { n: FORM_LIMITS.journalLineDescription }));
+    }
+
     return errors;
   };
 
@@ -1147,6 +1155,7 @@ export default function JournalEntryFormPage() {
               <input
                 type="text"
                 value={description}
+                maxLength={FORM_LIMITS.journalDescription}
                 disabled={isReadOnly}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder={t("وصف القيد...")}
@@ -1239,6 +1248,7 @@ export default function JournalEntryFormPage() {
                         <input
                           type="text"
                           value={line.description}
+                          maxLength={FORM_LIMITS.journalLineDescription}
                           disabled={isReadOnly}
                           onChange={(event) =>
                             updateLine(line.key, {

@@ -1,0 +1,170 @@
+// Validators for the controlled (useState) forms. Each returns { field: message } and mirrors the backend request rules.
+// Pure functions on purpose: they are unit-tested in formValidators.test.js.
+import { rules, LIMITS } from "./formRules.js";
+import { t } from "../i18n/index.js";
+
+const R = rules;
+const isForeign = (ctx) => Boolean(ctx?.isForeign);
+
+// Quick cash voucher (draft) modal
+export function validateCashVoucherQuick(f, ctx) {
+  return {
+    voucherDate: R.date(f.voucherDate),
+    amount: R.amount(f.amount),
+    exchangeRate: isForeign(ctx) ? R.rate(f.exchangeRate) : null,
+    description: R.text(f.description, { max: LIMITS.description }),
+  };
+}
+
+// Expense quick entry (payment voucher with party)
+export function validateExpenseQuick(f, ctx) {
+  return {
+    voucherDate: R.date(f.voucherDate),
+    cashboxId: R.select(f.cashboxId),
+    cashMovementTypeId: R.select(f.cashMovementTypeId),
+    amount: R.amount(f.amount),
+    exchangeRate: isForeign(ctx) ? R.rate(f.exchangeRate) : null,
+    businessPartnerId: f.partyType === "Partner" ? R.select(f.businessPartnerId) : null,
+    driverId: f.partyType === "Driver" ? R.select(f.driverId) : null,
+    employeeId: f.partyType === "Employee" ? R.select(f.employeeId) : null,
+    externalPartyName:
+      f.partyType === "Other" ? R.text(f.externalPartyName, { required: true, max: LIMITS.externalParty }) : null,
+    referenceNumber: R.text(f.referenceNumber, { max: LIMITS.reference }),
+    description: R.text(f.description, { max: LIMITS.description }),
+    notes: R.text(f.notes, { max: LIMITS.notes }),
+  };
+}
+
+export function validateDriverOpeningBalance(f) {
+  return {
+    driverId: R.select(f.driverId),
+    amount: R.amount(f.amount),
+    notes: R.text(f.notes, { max: LIMITS.notes }),
+  };
+}
+
+export function validateDriverTrip(f) {
+  return {
+    driverId: R.select(f.driverId),
+    tripDate: R.date(f.tripDate),
+    actualDriverName: R.text(f.actualDriverName, { max: LIMITS.externalParty }),
+    cost: R.amount(f.cost, { required: false, kind: "nonNegative" }),
+    notes: R.text(f.notes, { max: LIMITS.notes }),
+  };
+}
+
+export function validateDriver(f) {
+  return {
+    name: R.text(f.name, { required: true, max: LIMITS.name }),
+    phoneNumber: R.text(f.phoneNumber, { max: LIMITS.phone }),
+    nationalId: R.text(f.nationalId, { max: LIMITS.nationalId }),
+    licenseNumber: R.text(f.licenseNumber, { required: true, max: LIMITS.licenseNumber }),
+    licenseExpiryDate: R.date(f.licenseExpiryDate, { required: false }),
+  };
+}
+
+export function validatePartnerOpeningBalance(f) {
+  return {
+    businessPartnerId: R.select(f.businessPartnerId),
+    documentDate: R.date(f.documentDate),
+    amount: R.amount(f.amount),
+    exchangeRate: f.currency !== "EGP" ? R.rate(f.exchangeRate) : null,
+    notes: R.text(f.notes, { max: LIMITS.notes }),
+  };
+}
+
+export function validateEmployeeOpeningBalance(f) {
+  return {
+    employeeId: R.select(f.employeeId),
+    documentDate: R.date(f.documentDate),
+    amount: R.amount(f.amount),
+    notes: R.text(f.notes, { max: LIMITS.notes }),
+  };
+}
+
+export function validateStore(f) {
+  return {
+    name: R.text(f.name, { required: true, max: LIMITS.name }),
+    address: R.text(f.address, { max: LIMITS.address }),
+  };
+}
+
+export function validateQuickRate(f) {
+  return {
+    currency: R.select(f.currency),
+    rate: R.rate(f.rate, { required: true }),
+    date: R.date(f.date),
+  };
+}
+
+// Manual container movement: whole units only.
+export function validateContainerMovement(f) {
+  let units = R.number(f.units, { kind: "positive", scale: 0, intDigits: 9 });
+  return {
+    containerId: R.select(f.containerId),
+    units,
+    movementDate: R.date(f.movementDate),
+    description: R.text(f.description, { max: LIMITS.description }),
+  };
+}
+
+// Item pricing expenses: name required (unique, case-insensitive), amount > 0, at most 25 rows.
+export function validateLineExpenses(rows) {
+  const seen = new Map();
+  rows.forEach((r, i) => {
+    const k = String(r.name ?? "").trim().toLowerCase();
+    if (k) seen.set(k, [...(seen.get(k) || []), i]);
+  });
+  const perRow = rows.map((r, i) => {
+    const k = String(r.name ?? "").trim().toLowerCase();
+    return {
+      name:
+        R.text(r.name, { required: true, max: LIMITS.name }) ||
+        (k && seen.get(k).length > 1 ? R.M.duplicate() : null),
+      amount: R.amount(r.amount),
+      notes: R.text(r.notes, { max: LIMITS.notes }),
+    };
+  });
+  const tooMany = rows.length > LIMITS.maxExpenses ? R.M.maxLines(LIMITS.maxExpenses) : null;
+  const valid = !tooMany && perRow.every((e) => !e.name && !e.amount && !e.notes);
+  return { rows: perRow, list: tooMany, valid };
+}
+
+const mismatch = (a, b) => (b !== "" && a !== b ? t("كلمتا المرور غير متطابقتين") : null);
+
+// Change password (logged in) and reset password
+export function validatePasswordChange(f) {
+  return {
+    cur: R.text(f.cur, { required: true, max: LIMITS.password }),
+    pw: R.password(f.pw),
+    pw2: mismatch(f.pw, f.pw2) || (f.pw2 === "" ? R.M.required() : null),
+  };
+}
+
+export function validateNewPassword(f) {
+  return { pw: R.password(f.pw), pw2: mismatch(f.pw, f.pw2) || (f.pw2 === "" ? R.M.required() : null) };
+}
+
+export function validateRegistrationRequest(f) {
+  return {
+    firstName: R.text(f.firstName, { required: true, max: LIMITS.shortName }),
+    lastName: R.text(f.lastName, { required: true, max: LIMITS.shortName }),
+    userName: R.userName(f.userName, { max: 64, strict: true }),
+    email: R.email(f.email, { required: true }),
+    phoneNumber: R.text(f.phoneNumber, { max: 32 }),
+    password: R.password(f.password),
+    pw2: mismatch(f.password, f.pw2) || (f.pw2 === "" ? R.M.required() : null),
+    note: R.text(f.note, { max: LIMITS.shortNotes }),
+  };
+}
+
+export function validateForgotPassword(f) {
+  return { email: R.email(f.email, { required: true }) };
+}
+
+export function validateCategoryDraft(f) {
+  return {
+    name: R.text(f.name, { required: true, max: LIMITS.name }),
+    notes: R.text(f.notes, { max: LIMITS.notes }),
+  };
+}

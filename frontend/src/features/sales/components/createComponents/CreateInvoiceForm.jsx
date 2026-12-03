@@ -55,6 +55,7 @@ import { selectSelectedFiscalYear } from "../../../fiscalYears/fiscalYearSlice";
 import { getFiscalYearDateWarning } from "../../../../lib/fiscalYearDateRange";
 
 import { t } from "../../../../i18n";
+import { rules as formRules, LIMITS as FORM_LIMITS } from "../../../../lib/formRules";
 import { getLocale } from "../../../../i18n";
 const emptyLine = () => ({
   itemId: null,
@@ -831,6 +832,35 @@ export default function CreateInvoiceForm({ onSuccess }) {
       addMessage("dueDate", headerErrors.dueDate);
     }
 
+    {
+      const numErr = formRules.text(header.invoiceNumber, { max: FORM_LIMITS.invoiceNumber });
+      if (numErr && !headerErrors.invoiceNumber) {
+        headerErrors.invoiceNumber = numErr;
+        addMessage("invoiceNumber", numErr);
+      }
+      const notesErr = formRules.text(header.generalNotes, { max: FORM_LIMITS.notes });
+      if (notesErr) {
+        headerErrors.generalNotes = notesErr;
+        addMessage("generalNotes", notesErr);
+      }
+      const discErr = formRules.amount(header.discount, { required: false, kind: "nonNegative" });
+      if (discErr) {
+        headerErrors.discount = discErr;
+        addMessage("discount", discErr);
+      } else if (discount > invoiceTotal + 0.005) {
+        headerErrors.discount = t("الخصم لا يمكن أن يزيد عن إجمالي الفاتورة");
+        addMessage("discount", headerErrors.discount);
+      }
+      const paidErr = formRules.amount(header.paid, { required: false, kind: "nonNegative" });
+      if (paidErr) {
+        headerErrors.paid = paidErr;
+        addMessage("paid", paidErr);
+      } else if (paid > netTotal + 0.005 && !isReturnInvoice) {
+        headerErrors.paid = t("المدفوع لا يمكن أن يزيد عن صافي الفاتورة");
+        addMessage("paid", headerErrors.paid);
+      }
+    }
+
     const foreignCurrency = Boolean(
       header.currency && header.currency !== "EGP",
     );
@@ -905,6 +935,13 @@ export default function CreateInvoiceForm({ onSuccess }) {
         errs.quantity = t("أدخل الكمية أو (العدد والوزن)");
       }
 
+      {
+        const qErr = formRules.quantity(line.quantity, { required: false, kind: "nonNegative" });
+        const pErr = formRules.amount(line.price, { required: false, kind: "nonNegative" });
+        if (qErr && !errs.quantity) errs.quantity = qErr;
+        if (pErr) errs.price = pErr;
+      }
+
       if (!line.isTemporaryItem && line.itemId) {
         const key = String(line.itemId);
 
@@ -930,6 +967,11 @@ export default function CreateInvoiceForm({ onSuccess }) {
       }
     });
 
+    if (lines.filter(lineHasItem).length > FORM_LIMITS.maxLines) {
+      headerErrors.lines = formRules.M.maxLines(FORM_LIMITS.maxLines);
+      addMessage("lines", headerErrors.lines);
+    }
+
     const validLineCount = lines.filter(
       (line) => lineHasItem(line) && lineHasQuantity(line),
     ).length;
@@ -949,6 +991,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
           errs.duplicate ||
           errs.quantity ||
           errs.reason ||
+          errs.price ||
           t("بيانات غير مكتملة");
         addMessage(`line-${index}`, t("سطر {0}: {1}", { 0: index + 1, 1: text }));
       });
@@ -972,6 +1015,10 @@ export default function CreateInvoiceForm({ onSuccess }) {
     returnLines,
     invoiceDateWarning,
     invoiceNumberReadOnly,
+    discount,
+    paid,
+    invoiceTotal,
+    netTotal,
   ]);
 
   const submitInvoice = useCallback(
@@ -1125,6 +1172,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
                 <LedgerField
                   label={t("رقم الفاتورة")}
                   value={header.invoiceNumber}
+                  maxLength={FORM_LIMITS.invoiceNumber}
                   onChange={(e) =>
                     setHeaderField("invoiceNumber", e.target.value)
                   }
@@ -1605,6 +1653,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
             <div className="grid grid-cols-1">
               <LedgerField
                 label={t("ملاحظات عامة")}
+                maxLength={FORM_LIMITS.notes}
                 value={header.generalNotes}
                 onChange={(e) => setHeaderField("generalNotes", e.target.value)}
               />

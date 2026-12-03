@@ -9,6 +9,8 @@ import {
 } from "../driversApi";
 
 import { t } from "../../../i18n";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateDriver } from "../../../lib/formValidators";
 const emptyForm = {
   name: "",
   phoneNumber: "",
@@ -35,6 +37,8 @@ export default function QuickAddDriverModal({
   const isEdit = Boolean(driver);
 
   const [form, setForm] = useState(emptyForm);
+
+  const v = useFormValidation(form, validateDriver, undefined);
   const [nameError, setNameError] = useState("");
 
   const [createDriver, { isLoading: isCreating }] = useCreateDriverMutation();
@@ -72,6 +76,8 @@ export default function QuickAddDriverModal({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    v.touchAll();
+    if (!v.isValid) return;
 
     if (isLoading) return;
 
@@ -108,7 +114,7 @@ export default function QuickAddDriverModal({
       title={isEdit ? t("تعديل بيانات السائق") : t("إضافة سائق جديد")}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        <Input
+        <Input maxLength={200} onBlur={() => v.touch("name")}
           label={t("اسم السائق")}
           value={form.name}
           onChange={(e) => {
@@ -119,28 +125,28 @@ export default function QuickAddDriverModal({
           disabled={isLoading}
         />
 
-        <Input
+        <Input maxLength={50} onBlur={() => v.touch("phoneNumber")} error={v.shown.phoneNumber}
           label={t("رقم الهاتف")}
           value={form.phoneNumber}
           onChange={handleChange("phoneNumber")}
           disabled={isLoading}
         />
 
-        <Input
+        <Input maxLength={50} onBlur={() => v.touch("nationalId")} error={v.shown.nationalId}
           label={t("الرقم القومي")}
           value={form.nationalId}
           onChange={handleChange("nationalId")}
           disabled={isLoading}
         />
 
-        <Input
+        <Input maxLength={100} onBlur={() => v.touch("licenseNumber")} error={v.shown.licenseNumber}
           label={t("رقم الرخصة")}
           value={form.licenseNumber}
           onChange={handleChange("licenseNumber")}
           disabled={isLoading}
         />
 
-        <Input
+        <Input onBlur={() => v.touch("licenseExpiryDate")} error={v.shown.licenseExpiryDate}
           label={t("تاريخ انتهاء الرخصة")}
           type="date"
           value={form.licenseExpiryDate}
@@ -161,7 +167,7 @@ export default function QuickAddDriverModal({
           </label>
         )}
 
-        <Button type="submit" disabled={isLoading} className="w-full">
+        <Button type="submit" disabled={isLoading || !v.isValid} className="w-full">
           {isLoading ? t("جاري الحفظ...") : isEdit ? t("حفظ التعديلات") : t("إضافة")}
         </Button>
       </form>

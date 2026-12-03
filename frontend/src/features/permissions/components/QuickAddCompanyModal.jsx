@@ -36,11 +36,11 @@ const INVOICE_NUMBER_MODES = [
 ];
 
 const schema = z.object({
-  name: z.string().min(1, t("اسم الشركة مطلوب")).max(200),
-  address: z.string().min(1, t("العنوان مطلوب")).max(500),
-  commercialRegister: z.string().min(1, t("السجل التجاري مطلوب")).max(50),
-  taxNumber: z.string().min(1, t("الرقم الضريبي مطلوب")).max(50),
-  managerName: z.string().min(1, t("اسم المدير مطلوب")).max(200),
+  name: z.string().trim().min(1, t("اسم الشركة مطلوب")).max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
+  address: z.string().trim().min(1, t("العنوان مطلوب")).max(500, t("يجب ألا يتجاوز {max} حرفًا", { max: 500 })),
+  commercialRegister: z.string().trim().min(1, t("السجل التجاري مطلوب")).max(50, t("يجب ألا يتجاوز {max} حرفًا", { max: 50 })),
+  taxNumber: z.string().trim().min(1, t("الرقم الضريبي مطلوب")).max(50, t("يجب ألا يتجاوز {max} حرفًا", { max: 50 })),
+  managerName: z.string().trim().min(1, t("اسم المدير مطلوب")).max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
   stockBalanceCheckMode: z.enum(["None", "DateCheck", "FinalCheck", "Both"]),
   baseCurrency: z.enum(["EGP", "USD", "EUR", "GBP", "SAR", "AED", "KWD"]),
   invoiceNumberMode: z.enum(["Auto", "Manual"]),
@@ -80,8 +80,9 @@ export default function QuickAddCompanyModal({
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
+    mode: "onChange",
     resolver: zodResolver(schema),
     defaultValues: emptyValues,
   });
@@ -221,7 +222,7 @@ export default function QuickAddCompanyModal({
           </p>
         </div>
 
-        <Button type="submit" disabled={isLoading} className="w-full">
+        <Button type="submit" disabled={isLoading || !isValid} className="w-full">
           {isLoading ? t("جاري الحفظ...") : isEdit ? t("حفظ التعديلات") : t("إضافة")}
         </Button>
       </form>

@@ -30,6 +30,7 @@ import DescriptionCascadeSelect from "./DescriptionCascadeSelect";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const schema = z.object({
   voucherDate: z.string().min(1, t("التاريخ مطلوب")),
 
@@ -56,6 +57,18 @@ const schema = z.object({
   description: z.string().optional(),
 
   notes: z.string().optional(),
+});
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    voucherDate: rules.date(v.voucherDate),
+    amount: rules.amount(v.amount),
+    exchangeRate: rules.rate(v.exchangeRate),
+    partnerExchangeRate: rules.rate(v.partnerExchangeRate),
+    referenceNumber: rules.text(v.referenceNumber, { max: LIMITS.reference }),
+    description: rules.text(v.description, { max: LIMITS.description }),
+    notes: rules.text(v.notes, { max: LIMITS.notes }),
+  });
 });
 
 /**
@@ -116,9 +129,10 @@ export default function CashVoucherEditModal({
     reset,
     watch,
     setValue,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
 
     defaultValues: {
       voucherDate: todayInCairo(),
@@ -728,7 +742,7 @@ export default function CashVoucherEditModal({
                 </Button>
               )}
 
-              <Button type="submit" disabled={saving}>
+              <Button type="submit" disabled={saving || !isValid}>
                 <Save size={16} />
                 {isDraft ? t("توصيف وترحيل") : t("حفظ التعديلات")}
               </Button>

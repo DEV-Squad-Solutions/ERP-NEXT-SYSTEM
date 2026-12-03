@@ -20,6 +20,8 @@ import { useLazyResolveExchangeRateQuery } from "../../exchange-rates/exchangeRa
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validatePartnerOpeningBalance } from "../../../lib/formValidators";
 /* =========================================================
    OPTIONS
 ========================================================= */
@@ -100,6 +102,8 @@ export default function PartnerOpeningBalanceModal({
   ======================================================= */
 
   const [form, setForm] = useState(emptyForm());
+
+  const v = useFormValidation(form, validatePartnerOpeningBalance, undefined);
 
   const selectedFiscalYear = useSelector(selectSelectedFiscalYear);
   const dateWarning = getFiscalYearDateWarning(
@@ -285,6 +289,8 @@ export default function PartnerOpeningBalanceModal({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    v.touchAll();
+    if (!v.isValid) return;
 
     if (dateWarning) {
       toast.error(dateWarning);
@@ -393,6 +399,7 @@ export default function PartnerOpeningBalanceModal({
             onChange={(value) => setField("businessPartnerId", value)}
             placeholder={t("اختر العميل أو المورد")}
           />
+{v.shown.businessPartnerId && (<p role="alert" className="field-error">{v.shown.businessPartnerId}</p>)}
           {errors.businessPartnerId && (
             <p role="alert" className="field-error">{errors.businessPartnerId}</p>
           )}
@@ -414,7 +421,7 @@ export default function PartnerOpeningBalanceModal({
             {t("التاريخ")}
           </label>
 
-          <DateInput
+          <DateInput onBlur={() => v.touch("documentDate")}
             type="date"
             value={form.documentDate}
             min={selectedFiscalYear?.startDate}
@@ -442,6 +449,7 @@ export default function PartnerOpeningBalanceModal({
               "dark:hover:border-white/[0.15]",
             ].join(" ")}
           />
+{v.shown.documentDate && (<p role="alert" className="field-error">{v.shown.documentDate}</p>)}
         </div>
 
         {/* =================================================
@@ -519,11 +527,12 @@ export default function PartnerOpeningBalanceModal({
               {t("المبلغ")}
             </label>
 
-            <NumericInput
+            <NumericInput onBlur={() => v.touch("amount")}
               value={form.amount}
               decimals
               onChange={(value) => setField("amount", value)}
             />
+{v.shown.amount && (<p role="alert" className="field-error">{v.shown.amount}</p>)}
             {errors.amount && (
               <p role="alert" className="field-error">{errors.amount}</p>
             )}
@@ -551,12 +560,13 @@ export default function PartnerOpeningBalanceModal({
                 )}
               </label>
 
-              <NumericInput
+              <NumericInput onBlur={() => v.touch("exchangeRate")}
                 value={form.exchangeRate}
                 decimals
                 onChange={handleExchangeRateChange}
                 disabled={isExchangeRateLoading}
               />
+{v.shown.exchangeRate && (<p role="alert" className="field-error">{v.shown.exchangeRate}</p>)}
 
               {/* RATE STATUS */}
 
@@ -599,7 +609,7 @@ export default function PartnerOpeningBalanceModal({
             {t("ملاحظات")}
           </label>
 
-          <textarea
+          <textarea onBlur={() => v.touch("notes")}
             rows={3}
             maxLength={1000}
             value={form.notes}
@@ -630,6 +640,7 @@ export default function PartnerOpeningBalanceModal({
               "dark:hover:border-white/[0.15]",
             ].join(" ")}
           />
+{v.shown.notes && (<p role="alert" className="field-error">{v.shown.notes}</p>)}
         </div>
 
         {/* =================================================
@@ -676,7 +687,7 @@ export default function PartnerOpeningBalanceModal({
 
           <button
             type="submit"
-            disabled={isSaving}
+            disabled={isSaving || !v.isValid}
             className={[
               "flex h-10 flex-1",
               "items-center justify-center gap-2",

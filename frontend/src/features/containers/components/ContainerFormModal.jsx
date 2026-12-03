@@ -13,8 +13,8 @@ import {
 
 import { t } from "../../../i18n";
 const containerSchema = z.object({
-  name: z.string().min(1, t("اسم العبوة مطلوب")),
-  description: z.string().optional(),
+  name: z.string().trim().min(1, t("اسم العبوة مطلوب")).max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
+  description: z.string().trim().max(1000, t("يجب ألا يتجاوز {max} حرفًا", { max: 1000 })).optional(),
   isActive: z.preprocess((v) => v === "true" || v === true, z.boolean()),
 });
 
@@ -33,8 +33,9 @@ export default function ContainerFormModal({ isOpen, onClose, container }) {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
+    mode: "onChange",
     resolver: zodResolver(containerSchema),
     defaultValues: { name: "", description: "", isActive: true },
   });
@@ -116,7 +117,7 @@ export default function ContainerFormModal({ isOpen, onClose, container }) {
           <Button type="button" variant="outline" onClick={onClose}>
             {t("إلغاء")}
           </Button>
-          <Button type="submit" disabled={isCreating || isUpdating}>
+          <Button type="submit" disabled={isCreating || isUpdating || !isValid}>
             {isEditing ? t("حفظ التعديلات") : t("إضافة")}
           </Button>
         </div>

@@ -17,12 +17,21 @@ import {
 import { useGetCurrenciesSelectQuery } from "../../currencies/currenciesApi";
 
 import { t } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const schema = z.object({
   currency: z.string().min(1, t("اختر العملة")),
   rate: z.coerce.number().positive(t("السعر لازم يكون أكبر من صفر")),
   rateDate: z.string().min(1, t("التاريخ مطلوب")),
   notes: z.string().optional(),
   updateLinkedTransactions: z.boolean().optional(),
+});
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    rate: rules.rate(v.rate, { required: true }),
+    rateDate: rules.date(v.rateDate),
+    notes: rules.text(v.notes, { max: 500 }),
+  });
 });
 
 const defaultValues = {
@@ -53,9 +62,10 @@ export default function CurrencyFormModal({ isOpen, rate, onClose, onSaved }) {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     defaultValues,
   });
 
@@ -212,7 +222,7 @@ export default function CurrencyFormModal({ isOpen, rate, onClose, onSaved }) {
             {t("إلغاء")}
           </Button>
 
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting || !isValid}>
             {isSubmitting ? t("جارِ الحفظ...") : t("حفظ")}
           </Button>
         </div>

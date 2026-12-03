@@ -12,6 +12,7 @@ import { useUpdateCashboxTransferMutation } from "../cashboxTransfersApi";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const schema = z
   .object({
     fromCashboxId: z.coerce.number({
@@ -30,6 +31,14 @@ const schema = z
     message: t("لا يمكن التحويل لنفس الخزنة"),
     path: ["toCashboxId"],
   });
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    amount: rules.amount(v.amount),
+    date: rules.date(v.date),
+    notes: rules.text(v.notes, { max: LIMITS.notes }),
+  });
+});
 
 /**
  * @param {{ isOpen: boolean, onClose: () => void, cashboxes: Array, transfer: object|null, onDone?: () => void }} props
@@ -50,9 +59,10 @@ export default function CashboxTransferEditModal({
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     values: transfer
       ? {
           fromCashboxId: transfer.sourceCashboxId,
@@ -167,7 +177,7 @@ export default function CashboxTransferEditModal({
           <Button type="button" variant="outline" onClick={onClose}>
             {t("إلغاء")}
           </Button>
-          <Button type="submit" disabled={isLoading}>
+          <Button type="submit" disabled={isLoading || !isValid}>
             {isLoading ? t("جاري الحفظ...") : t("حفظ التعديلات")}
           </Button>
         </div>

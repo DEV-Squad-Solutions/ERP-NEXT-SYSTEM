@@ -56,8 +56,9 @@ export default function CountryFormModal({
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
+    mode: "onChange",
     resolver: zodResolver(countrySchema),
     defaultValues: {
       name: "",
@@ -195,7 +196,7 @@ export default function CountryFormModal({
             {t("إلغاء")}
           </Button>
 
-          <Button type="submit" disabled={isLoading}>
+          <Button type="submit" disabled={isLoading || !isValid}>
             {isLoading
               ? t("جاري الحفظ...")
               : isEditing

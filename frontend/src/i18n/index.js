@@ -2,7 +2,7 @@
 // same text in Arabic and the English dictionary entry when English is active.
 // A missing English entry falls back to the Arabic text, so nothing breaks.
 // Switching language stores the choice and reloads the page.
-import en from "./en";
+import en from "./en.js";
 
 const STORAGE_KEY = "lang";
 export const SUPPORTED_LANGUAGES = ["ar", "en"];

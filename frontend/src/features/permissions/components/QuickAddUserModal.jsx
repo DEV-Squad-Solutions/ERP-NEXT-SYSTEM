@@ -17,18 +17,18 @@ import StepUpDialog from "../../../shared/components/StepUpDialog";
 
 import { t } from "../../../i18n";
 const baseShape = {
-  userName: z.string().min(1, t("اسم المستخدم مطلوب")).max(256),
-  email: z.string().min(1, t("الإيميل مطلوب")).email(t("إيميل غير صحيح")).max(256),
-  firstName: z.string().min(1, t("الاسم الأول مطلوب")).max(100),
-  lastName: z.string().min(1, t("اسم العائلة مطلوب")).max(100),
-  phoneNumber: z.string().optional().or(z.literal("")),
+  userName: z.string().trim().min(1, t("اسم المستخدم مطلوب")).max(256, t("يجب ألا يتجاوز {max} حرفًا", { max: 256 })),
+  email: z.string().trim().min(1, t("الإيميل مطلوب")).email(t("إيميل غير صحيح")).max(256, t("يجب ألا يتجاوز {max} حرفًا", { max: 256 })),
+  firstName: z.string().trim().min(1, t("الاسم الأول مطلوب")).max(100, t("يجب ألا يتجاوز {max} حرفًا", { max: 100 })),
+  lastName: z.string().trim().min(1, t("اسم العائلة مطلوب")).max(100, t("يجب ألا يتجاوز {max} حرفًا", { max: 100 })),
+  phoneNumber: z.string().trim().max(50, t("يجب ألا يتجاوز {max} حرفًا", { max: 50 })).optional().or(z.literal("")),
   roles: z.array(z.string()).min(1, t("اختر دور واحد على الأقل")),
   companyIds: z.array(z.number()).min(1, t("اختر شركة واحدة على الأقل")),
 };
 
 const createSchema = z.object({
   ...baseShape,
-  password: z.string().min(8, t("8 أحرف على الأقل")).max(128),
+  password: z.string().min(8, t("8 أحرف على الأقل")).max(128, t("يجب ألا يتجاوز {max} حرفًا", { max: 128 })),
 });
 const editSchema = z.object(baseShape);
 
@@ -69,8 +69,9 @@ export default function QuickAddUserModal({
     handleSubmit,
     reset,
     control,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
+    mode: "onChange",
     resolver: zodResolver(isEdit ? editSchema : createSchema),
     defaultValues: emptyValues,
   });
@@ -261,7 +262,7 @@ export default function QuickAddUserModal({
           )}
         </div>
 
-        <Button type="submit" disabled={isLoading} className="w-full">
+        <Button type="submit" disabled={isLoading || !isValid} className="w-full">
           {isLoading ? t("جاري الحفظ...") : isEdit ? t("حفظ التعديلات") : t("إضافة")}
         </Button>
       </form>

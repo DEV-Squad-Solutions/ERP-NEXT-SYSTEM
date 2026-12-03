@@ -21,6 +21,7 @@ import {
 import { attendanceStatusOptions, dayRatioOptions } from "../payroll.constants";
 
 import { t } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const schema = z
   .object({
     employeeId: z.string().min(1, t("الموظف مطلوب")),
@@ -60,6 +61,14 @@ const schema = z
       });
     }
   });
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    workDate: rules.date(v.workDate),
+    workLocation: rules.text(v.workLocation, { max: LIMITS.workLocation }),
+    notes: rules.text(v.notes, { max: LIMITS.shortNotes }),
+  });
+});
 
 const defaultValues = {
   employeeId: "",
@@ -183,9 +192,10 @@ export default function AttendanceFormModal({ isOpen, onClose, attendance }) {
     handleSubmit,
     watch,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     defaultValues,
   });
 
@@ -491,7 +501,7 @@ export default function AttendanceFormModal({ isOpen, onClose, attendance }) {
             {t("إلغاء")}
           </Button>
 
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting || !isValid}>
             {isSubmitting
               ? t("جارِ الحفظ...")
               : isEdit

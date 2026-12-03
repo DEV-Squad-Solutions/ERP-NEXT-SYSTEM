@@ -13,7 +13,7 @@ import {
 
 import { t } from "../../../i18n";
 const unitSchema = z.object({
-  name: z.string().min(1, t("اسم الوحدة مطلوب")),
+  name: z.string().trim().min(1, t("اسم الوحدة مطلوب")).max(100, t("يجب ألا يتجاوز {max} حرفًا", { max: 100 })),
   isActive: z.preprocess((v) => v === "true" || v === true, z.boolean()),
 });
 
@@ -30,8 +30,9 @@ export default function UnitFormModal({ isOpen, onClose, unit }) {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
+    mode: "onChange",
     resolver: zodResolver(unitSchema),
     defaultValues: { name: "", isActive: true },
   });
@@ -97,7 +98,7 @@ export default function UnitFormModal({ isOpen, onClose, unit }) {
           <Button type="button" variant="outline" onClick={onClose}>
             {t("إلغاء")}
           </Button>
-          <Button type="submit" disabled={isCreating || isUpdating}>
+          <Button type="submit" disabled={isCreating || isUpdating || !isValid}>
             {isEditing ? t("حفظ التعديلات") : t("إضافة")}
           </Button>
         </div>

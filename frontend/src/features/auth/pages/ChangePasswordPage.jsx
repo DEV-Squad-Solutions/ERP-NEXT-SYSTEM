@@ -1,3 +1,6 @@
+import { useMemo } from "react";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validatePasswordChange } from "../../../lib/formValidators";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
@@ -14,13 +17,15 @@ export default function ChangePasswordPage() {
   const [pw, setPw] = useState("");
   const [pw2, setPw2] = useState("");
   const [local, setLocal] = useState("");
+  const values = useMemo(() => ({ cur, pw, pw2 }), [cur, pw, pw2]);
+  const v = useFormValidation(values, validatePasswordChange);
   const [change, { isLoading, error }] = useChangePasswordMutation();
 
   const submit = async (e) => {
     e.preventDefault();
     setLocal("");
-    if (pw.length < 8) return setLocal(t("كلمة المرور لازم تكون 8 أحرف على الأقل"));
-    if (pw !== pw2) return setLocal(t("كلمتا المرور غير متطابقتين"));
+    v.touchAll();
+    if (!v.isValid) return;
     const res = await change({ currentPassword: cur, newPassword: pw });
     if (!res.error) {
       toast.success(t("تم تغيير كلمة المرور"));
@@ -41,17 +46,17 @@ export default function ChangePasswordPage() {
       <form onSubmit={submit} className="space-y-3.5 rounded-2xl border border-ink-100 bg-white p-5">
         <input type="password" dir="ltr" autoComplete="current-password" value={cur}
           onChange={(e) => setCur(e.target.value)} placeholder={t("كلمة المرور الحالية")}
-          aria-label={t("كلمة المرور الحالية")} disabled={isLoading} className={inputCls} />
+          aria-label={t("كلمة المرور الحالية")} disabled={isLoading} maxLength={128} className={inputCls} />
         <input type="password" dir="ltr" autoComplete="new-password" value={pw}
           onChange={(e) => setPw(e.target.value)} placeholder={t("كلمة مرور جديدة")}
-          aria-label={t("كلمة مرور جديدة")} disabled={isLoading} className={inputCls} />
+          aria-label={t("كلمة مرور جديدة")} disabled={isLoading} maxLength={128} className={inputCls} />
         <input type="password" dir="ltr" autoComplete="new-password" value={pw2}
           onChange={(e) => setPw2(e.target.value)} placeholder={t("تأكيد كلمة المرور")}
-          aria-label={t("تأكيد كلمة المرور")} disabled={isLoading} className={inputCls} />
-        {(local || error) && (
-          <p role="alert" className="text-[0.6875rem] text-red-600">{local || errText(error)}</p>
+          aria-label={t("تأكيد كلمة المرور")} disabled={isLoading} maxLength={128} className={inputCls} />
+        {(v.shown.pw || v.shown.pw2 || local || error) && (
+          <p role="alert" className="text-[0.6875rem] text-red-600">{v.shown.pw || v.shown.pw2 || local || errText(error)}</p>
         )}
-        <button type="submit" disabled={isLoading || !cur || !pw || !pw2}
+        <button type="submit" disabled={isLoading || !v.isValid}
           className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary-500 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-primary-600 active:scale-[0.985] disabled:opacity-50">
           {isLoading ? <Loader2 size={17} className="animate-spin" /> : t("حفظ كلمة المرور")}
         </button>

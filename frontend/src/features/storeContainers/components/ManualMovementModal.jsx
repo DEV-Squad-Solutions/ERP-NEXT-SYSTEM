@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateContainerMovement } from "../../../lib/formValidators";
 import { ArrowDownLeft, ArrowUpRight, Boxes } from "lucide-react";
 import { toast } from "sonner";
 
@@ -55,6 +57,8 @@ export default function ManualMovementModal({
   const [units, setUnits] = useState("");
   const [movementDate, setMovementDate] = useState(todayInCairo());
   const [description, setDescription] = useState("");
+  const values = useMemo(() => ({ containerId, units, movementDate, description }), [containerId, units, movementDate, description]);
+  const v = useFormValidation(values, validateContainerMovement);
 
   const containerOptions = useMemo(() => {
     const list = containers.filter(
@@ -126,6 +130,8 @@ export default function ManualMovementModal({
     event.preventDefault();
 
     const numericUnits = Number(units);
+    v.touchAll();
+    if (!v.isValid) return;
 
     if (!containerId) {
       toast.error(t("اختر العبوة أولًا"));
@@ -271,6 +277,8 @@ export default function ManualMovementModal({
             step="1"
             inputMode="numeric"
             value={units}
+            error={v.shown.units}
+            onBlur={() => v.touch("units")}
             onChange={(event) => setUnits(event.target.value)}
             placeholder={t("مثال: 50")}
           />
@@ -279,6 +287,8 @@ export default function ManualMovementModal({
             label={t("تاريخ الحركة")}
             type="date"
             value={movementDate}
+            error={v.shown.movementDate}
+            onBlur={() => v.touch("movementDate")}
             onChange={(event) => setMovementDate(event.target.value)}
           />
         </div>
@@ -286,6 +296,7 @@ export default function ManualMovementModal({
         <Input
           label={t("البيان (اختياري)")}
           value={description}
+          error={v.shown.description}
           onChange={(event) => setDescription(event.target.value)}
           placeholder={t("مثال: جرد يدوي أو تسوية عدد")}
           maxLength={1000}
@@ -303,7 +314,7 @@ export default function ManualMovementModal({
 
           <Button
             type="submit"
-            disabled={saving || containerOptions.length === 0}
+            disabled={saving || containerOptions.length === 0 || !v.isValid}
             className="flex-1"
           >
             {saving

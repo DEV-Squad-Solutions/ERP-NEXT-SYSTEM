@@ -30,7 +30,7 @@ const schema = z
       .string()
       .trim()
       .min(1, t("اسم النوع مطلوب"))
-      .max(100, t("الاسم طويل جدًا")),
+      .max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
     direction: z.enum(["Receipt", "Payment"], {
       errorMap: () => ({ message: t("اختر اتجاه الحركة") }),
     }),
@@ -48,7 +48,7 @@ const schema = z
     isDefaultForPurchaseReturn: z.boolean(),
     notes: z
       .string()
-      .max(500, t("الملاحظات طويلة جدًا"))
+      .max(1000, t("يجب ألا يتجاوز {max} حرفًا", { max: 1000 }))
       .optional()
       .or(z.literal("")),
   })
@@ -154,8 +154,9 @@ export default function CashMovementTypeFormModal({
     watch,
     reset,
     setValue,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
+    mode: "onChange",
     resolver: zodResolver(schema),
     defaultValues: DEFAULT_VALUES,
   });
@@ -439,7 +440,7 @@ export default function CashMovementTypeFormModal({
           </button>
           <button
             type="submit"
-            disabled={isSaving}
+            disabled={isSaving || !isValid}
             className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
           >
             {isSaving

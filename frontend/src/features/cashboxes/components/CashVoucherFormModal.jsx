@@ -3,7 +3,9 @@ import { selectSelectedFiscalYear } from "../../fiscalYears/fiscalYearSlice";
 import { getFiscalYearDateWarning } from "../../../lib/fiscalYearDateRange";
 import { todayInCairo } from "../../../lib/date";
 import { round2 } from "../../../lib/number";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateCashVoucherQuick } from "../../../lib/formValidators";
 import { toast } from "sonner";
 import { ArrowDownCircle, ArrowUpCircle, Loader2 } from "lucide-react";
 
@@ -63,6 +65,8 @@ export default function CashVoucherFormModal({
     Boolean(currency) && Boolean(baseCurrency) && currency !== baseCurrency;
 
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
+  const validationCtx = useMemo(() => ({ isForeign }), [isForeign]);
+  const v = useFormValidation(form, validateCashVoucherQuick, validationCtx);
 
   const lastResolvedKeyRef = useRef(null);
 
@@ -100,8 +104,9 @@ export default function CashVoucherFormModal({
       return;
     }
 
-    if (!Number(form.amount) || Number(form.amount) <= 0) {
-      toast.error(t("أدخل مبلغ أكبر من صفر"));
+    v.touchAll();
+    if (!v.isValid) {
+      toast.error(Object.values(v.errors)[0]);
       return;
     }
 
@@ -164,7 +169,7 @@ export default function CashVoucherFormModal({
           </button>
         </div>
 
-        <Input
+        <Input onBlur={() => v.touch("voucherDate")} error={v.shown.voucherDate}
           label={t("التاريخ")}
           type="date"
           min={selectedFiscalYear?.startDate}
@@ -178,7 +183,7 @@ export default function CashVoucherFormModal({
             isForeign ? "sm:grid-cols-2" : ""
           }`}
         >
-          <Input
+          <Input onBlur={() => v.touch("amount")} error={v.shown.amount}
             label={currency ? t("المبلغ ({0})", { 0: currency }) : t("المبلغ")}
             type="number"
             min="0"
@@ -189,7 +194,7 @@ export default function CashVoucherFormModal({
 
           {isForeign && (
             <div>
-              <Input
+              <Input onBlur={() => v.touch("exchangeRate")} error={v.shown.exchangeRate}
                 label={t("سعر الصرف ({0})", { 0: baseCurrency })}
                 type="number"
                 min="0"
@@ -217,20 +222,21 @@ export default function CashVoucherFormModal({
           <label className="mb-1.5 block text-sm font-medium text-ink-900">
             {t("البيان (اختياري)")}
           </label>
-          <textarea
+          <textarea maxLength={1000} onBlur={() => v.touch("description")}
             value={form.description}
             onChange={(e) => set("description", e.target.value)}
             rows={2}
             placeholder={t("مثال: استلام دفعة تحت حساب")}
             className="w-full rounded-xl border border-ink-400/15 bg-white px-3.5 py-2.5 text-sm focus:border-primary-500 focus:outline-none"
           />
+{v.shown.description && (<p role="alert" className="field-error">{v.shown.description}</p>)}
         </div>
 
         <p className="text-xs text-ink-400">
           {t("رقم السند بيتولد تلقائيًا من السيرفر. التوصيف (نوع الحركة والطرف) بيتحدد لاحقًا من زر التعديل في الكشف. سعر الصرف بيتسجّل مع المسودة لو اتحط هنا، وبيتحل تلقائيًا وقت التوصيف لو فاضي.")}
         </p>
 
-        <Button type="submit" disabled={isLoading} className="w-full">
+        <Button type="submit" disabled={isLoading || !v.isValid} className="w-full">
           {isLoading ? <Loader2 size={16} className="animate-spin" /> : null}
           {t("حفظ السند")}
         </Button>

@@ -1,5 +1,8 @@
 // features/itemsCategories/pages/ItemsCategoriesPage.jsx
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateCategoryDraft } from "../../../lib/formValidators";
+import { LIMITS } from "../../../lib/formRules";
 import { toast } from "sonner";
 import {
   Tag,
@@ -41,6 +44,7 @@ export default function ItemsCategoriesPage() {
   const [pageSize, setPageSize] = useState(20);
   const [isAdding, setIsAdding] = useState(false);
   const [newCategory, setNewCategory] = useState(emptyDraft());
+  const catV = useFormValidation(useMemo(() => ({ name: newCategory.name, notes: newCategory.notes }), [newCategory.name, newCategory.notes]), validateCategoryDraft);
 
   const { data, isLoading, isFetching, isError, refetch } =
     useGetItemsCategoriesQuery({
@@ -78,8 +82,9 @@ export default function ItemsCategoriesPage() {
   };
 
   const handleSave = async () => {
-    if (!newCategory.name.trim()) {
-      toast.error(t("اسم التصنيف مطلوب"));
+    catV.touchAll();
+    if (!catV.isValid) {
+      toast.error(catV.shown.name || catV.errors.name || catV.errors.notes || t("اسم التصنيف مطلوب"));
       return;
     }
 
@@ -87,7 +92,7 @@ export default function ItemsCategoriesPage() {
       await createCategory({
         name: newCategory.name.trim(),
         isActive: newCategory.isActive,
-        notes: newCategory.notes || undefined,
+        notes: newCategory.notes.trim() || undefined,
       }).unwrap();
 
       toast.success(t("تم إضافة التصنيف بنجاح"));
@@ -264,6 +269,7 @@ export default function ItemsCategoriesPage() {
                         type="text"
                         placeholder={t("اسم التصنيف")}
                         value={newCategory.name}
+                        maxLength={LIMITS.name}
                         onChange={(e) =>
                           setNewCategory((n) => ({
                             ...n,
@@ -278,6 +284,7 @@ export default function ItemsCategoriesPage() {
                         type="text"
                         placeholder={t("ملاحظات (اختياري)")}
                         value={newCategory.notes}
+                        maxLength={LIMITS.notes}
                         onChange={(e) =>
                           setNewCategory((n) => ({
                             ...n,
@@ -305,7 +312,7 @@ export default function ItemsCategoriesPage() {
                         </label>
                         <button
                           onClick={handleSave}
-                          disabled={isSaving}
+                          disabled={isSaving || !catV.isValid}
                           className="w-7 h-7 flex items-center justify-center rounded-md bg-positive/15 text-positive hover:bg-positive/25 transition-colors disabled:opacity-50"
                           title={t("حفظ")}
                         >

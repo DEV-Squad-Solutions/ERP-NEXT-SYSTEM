@@ -26,7 +26,7 @@ const NORMAL_BALANCES = [
 ];
 
 const schema = z.object({
-  name: z.string().trim().min(1, t("الاسم مطلوب")),
+  name: z.string().trim().min(1, t("الاسم مطلوب")).max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
   parentAccountId: z.union([z.number(), z.null()]).optional(),
   accountType: z.enum(["Asset", "Liability", "Equity", "Revenue", "Expense"], {
     errorMap: () => ({ message: t("نوع الحساب مطلوب") }),
@@ -74,8 +74,9 @@ export default function AccountFormModal({
     setValue,
     reset,
     setError,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
+    mode: "onChange",
     resolver: zodResolver(schema),
     defaultValues: {
       name: "",
@@ -282,7 +283,7 @@ export default function AccountFormModal({
           </button>
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || !isValid}
             className="rounded-lg bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
           >
             {isSubmitting

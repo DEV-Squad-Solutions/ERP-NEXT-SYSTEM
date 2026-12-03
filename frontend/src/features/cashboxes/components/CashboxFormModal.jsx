@@ -15,6 +15,7 @@ import {
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const schema = z.object({
   name: z.string().min(2, t("اسم الخزنة مطلوب")),
 
@@ -38,6 +39,16 @@ const schema = z.object({
   isActive: z.boolean(),
 
   notes: z.string().optional(),
+});
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    name: rules.text(v.name, { required: true, max: LIMITS.name }),
+    notes: rules.text(v.notes, { max: LIMITS.notes }),
+    openingBalance: rules.amount(v.openingBalance, { kind: "nonNegative" }),
+    openingBalanceDate: rules.date(v.openingBalanceDate),
+    openingExchangeRate: rules.rate(v.openingExchangeRate),
+  });
 });
 
 const emptyValues = {
@@ -77,9 +88,10 @@ export default function CashboxFormModal({
     handleSubmit,
     control,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     defaultValues: emptyValues,
   });
 
@@ -297,7 +309,7 @@ export default function CashboxFormModal({
             {t("إلغاء")}
           </Button>
 
-          <Button type="submit" disabled={isLoading}>
+          <Button type="submit" disabled={isLoading || !isValid}>
             {isLoading
               ? t("جاري الحفظ...")
               : isEdit

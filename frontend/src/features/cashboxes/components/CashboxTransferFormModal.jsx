@@ -27,6 +27,7 @@ import { useLazyResolveExchangeRateQuery } from "../../exchange-rates/exchangeRa
 
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const today = todayInCairo();
 
 // ⚠️ افتراض — استبدلها بمصدر عملة الشركة الأساسية الفعلي عندك
@@ -82,6 +83,16 @@ const schema = z
     message: t("لا يمكن التحويل لنفس الخزنة"),
     path: ["destinationCashboxId"],
   });
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    amount: rules.amount(v.amount),
+    transferDate: rules.date(v.transferDate),
+    description: rules.text(v.description, { max: LIMITS.description }),
+    notes: rules.text(v.notes, { max: LIMITS.notes }),
+    conversionRate: rules.rate(v.conversionRate),
+  });
+});
 
 const emptyValues = {
   sourceCashboxId: "",
@@ -171,9 +182,10 @@ export default function CashboxTransferFormModal({
     watch,
     reset,
     setValue,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     defaultValues: emptyValues,
   });
 
@@ -737,7 +749,7 @@ export default function CashboxTransferFormModal({
             {t("إلغاء")}
           </Button>
 
-          <Button type="submit" disabled={isLoading}>
+          <Button type="submit" disabled={isLoading || !isValid}>
             {isLoading
               ? t("جاري تنفيذ التحويل...")
               : isEdit

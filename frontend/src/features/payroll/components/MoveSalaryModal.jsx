@@ -16,9 +16,17 @@ import Button from "../../../shared/components/ui/Button";
 import { useMoveSalaryMutation } from "../payrollApi";
 
 import { t } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const schema = z.object({
   postingDate: z.string().min(1, t("التاريخ مطلوب")),
   notes: z.string().optional(),
+});
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    postingDate: rules.date(v.postingDate),
+    notes: rules.text(v.notes, { max: LIMITS.shortNotes }),
+  });
 });
 
 const defaultValues = {
@@ -43,8 +51,8 @@ export default function MoveSalaryModal({
     register,
     handleSubmit,
     reset,
-    formState: { errors },
-  } = useForm({ resolver: zodResolver(schema), defaultValues });
+    formState: { errors, isValid },
+  } = useForm({ mode: "onChange", resolver: zodResolver(schemaChecked), defaultValues });
 
   const wasOpenRef = { current: false };
   useEffect(() => {
@@ -105,7 +113,7 @@ export default function MoveSalaryModal({
           <Button type="button" variant="outline" onClick={onClose}>
             {t("إلغاء")}
           </Button>
-          <Button type="submit" disabled={isLoading}>
+          <Button type="submit" disabled={isLoading || !isValid}>
             {isLoading ? t("جارِ الترحيل...") : t("ترحيل")}
           </Button>
         </div>

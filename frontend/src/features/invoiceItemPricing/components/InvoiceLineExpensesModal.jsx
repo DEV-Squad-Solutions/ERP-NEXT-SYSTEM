@@ -1,5 +1,6 @@
 // features/invoiceItemPricing/components/InvoiceLineExpensesModal.jsx
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { validateLineExpenses } from "../../../lib/formValidators";
 import { toast } from "sonner";
 import { Plus, Trash2, Save, Loader2 } from "lucide-react";
 
@@ -63,15 +64,13 @@ export default function InvoiceLineExpensesModal({
     );
   };
 
+  const check = useMemo(() => validateLineExpenses(rows), [rows]);
+
   const total = rows.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
 
   const handleSubmit = async () => {
-    const invalidRow = rows.find(
-      (row) => !row.name.trim() || row.amount === "" || Number(row.amount) < 0,
-    );
-
-    if (invalidRow) {
-      toast.error(t("تأكد من إدخال اسم وقيمة صحيحة لكل مصروف"));
+    if (!check.valid) {
+      toast.error(check.list || t("تأكد من إدخال اسم وقيمة صحيحة لكل مصروف"));
       return;
     }
 
@@ -126,7 +125,7 @@ export default function InvoiceLineExpensesModal({
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-ink-900">{t("المصروفات")}</p>
 
-            <Button variant="outline" className="h-8" onClick={addRow}>
+            <Button variant="outline" className="h-8" onClick={addRow} disabled={rows.length >= 25}>
               <Plus size={13} />
               {t("إضافة مصروف")}
             </Button>
@@ -149,6 +148,8 @@ export default function InvoiceLineExpensesModal({
                     <Input
                       placeholder={t("اسم المصروف")}
                       value={row.name}
+                      maxLength={200}
+                      error={check.rows[index]?.name}
                       onChange={(event) =>
                         updateRow(index, "name", event.target.value)
                       }
@@ -162,6 +163,7 @@ export default function InvoiceLineExpensesModal({
                       step="0.01"
                       placeholder={t("القيمة")}
                       value={row.amount}
+                      error={check.rows[index]?.amount}
                       onChange={(event) =>
                         updateRow(index, "amount", event.target.value)
                       }
@@ -172,6 +174,8 @@ export default function InvoiceLineExpensesModal({
                     <Input
                       placeholder={t("ملاحظات (اختياري)")}
                       value={row.notes}
+                      maxLength={1000}
+                      error={check.rows[index]?.notes}
                       onChange={(event) =>
                         updateRow(index, "notes", event.target.value)
                       }
@@ -206,7 +210,7 @@ export default function InvoiceLineExpensesModal({
             {t("إلغاء")}
           </Button>
 
-          <Button onClick={handleSubmit} disabled={isSaving}>
+          <Button onClick={handleSubmit} disabled={isSaving || !check.valid}>
             {isSaving ? (
               <Loader2 size={14} className="animate-spin" />
             ) : (

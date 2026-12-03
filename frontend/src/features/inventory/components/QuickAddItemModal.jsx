@@ -16,9 +16,9 @@ import { t } from "../../../i18n";
 const schema = z.object({
   itemUnitId: z.coerce.number().min(1, t("اختر الوحدة")),
 
-  name: z.string().min(2, t("اسم الصنف مطلوب")),
+  name: z.string().trim().min(2, t("اسم الصنف مطلوب")).max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
 
-  description: z.string().optional(),
+  description: z.string().trim().max(1000, t("يجب ألا يتجاوز {max} حرفًا", { max: 1000 })).optional(),
 
   isActive: z.boolean(),
 });
@@ -51,8 +51,9 @@ export default function QuickAddItemModal({
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
+    mode: "onChange",
     resolver: zodResolver(schema),
     defaultValues: emptyDefaults,
   });
@@ -185,7 +186,7 @@ export default function QuickAddItemModal({
         </label>
 
         {/* Submit */}
-        <Button type="submit" disabled={isLoading} className="w-full">
+        <Button type="submit" disabled={isLoading || !isValid} className="w-full">
           {isLoading
             ? isEditMode
               ? t("جاري الحفظ...")

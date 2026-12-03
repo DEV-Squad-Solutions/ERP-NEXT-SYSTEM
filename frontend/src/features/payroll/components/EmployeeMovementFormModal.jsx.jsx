@@ -19,6 +19,7 @@ import {
 } from "../payroll.constants";
 
 import { t } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 function getToday() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(
@@ -46,6 +47,15 @@ const schema = z
       });
     }
   });
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    amount: rules.amount(v.amount),
+    exchangeRate: v.currency !== "EGP" ? rules.rate(v.exchangeRate) : null,
+    movementDate: rules.date(v.movementDate),
+    notes: rules.text(v.notes, { max: LIMITS.notes }),
+  });
+});
 
 const defaultValues = {
   employeeId: "",
@@ -75,9 +85,10 @@ export default function EmployeeMovementFormModal({
     reset,
     watch,
     setValue,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     defaultValues,
   });
 
@@ -278,7 +289,7 @@ export default function EmployeeMovementFormModal({
           >
             {t("إلغاء")}
           </Button>
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting || !isValid}>
             {isSubmitting ? t("جارِ الحفظ...") : t("حفظ الحركة")}
           </Button>
         </div>

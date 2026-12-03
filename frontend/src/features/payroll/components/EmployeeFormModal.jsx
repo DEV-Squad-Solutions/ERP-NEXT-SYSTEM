@@ -23,6 +23,7 @@ import {
 } from "../payroll.constants";
 
 import { t } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const schema = z.object({
   name: z.string().min(1, t("اسم الموظف مطلوب")),
   jobTitle: z.string().min(1, t("الوظيفة مطلوبة")),
@@ -44,6 +45,23 @@ const schema = z.object({
   workPlaceStatus: z.string().min(1, t("مكان العمل مطلوب")),
   placeName: z.string().optional(),
   isActive: z.boolean().default(true),
+});
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  const days = Number(v.requiredWorkingDaysPerMonth);
+  applyChecks(ctx, {
+    name: rules.text(v.name, { required: true, max: LIMITS.name }),
+    jobTitle: rules.text(v.jobTitle, { required: true, max: LIMITS.name }),
+    phoneNumber: rules.text(v.phoneNumber, { max: LIMITS.phone }),
+    email: rules.email(v.email),
+    address: rules.text(v.address, { max: LIMITS.address }),
+    placeName: rules.text(v.placeName, { max: LIMITS.name }),
+    salary: rules.amount(v.salary),
+    requiredWorkingDaysPerMonth:
+      v.type === "Monthly" && v.requiredWorkingDaysPerMonth !== undefined && (!Number.isInteger(days) || days < 1 || days > 31)
+        ? t("أيام العمل الشهرية من 1 إلى 31")
+        : null,
+  });
 });
 
 const defaultValues = {
@@ -79,9 +97,10 @@ export default function EmployeeFormModal({
     handleSubmit,
     reset,
     setValue,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     defaultValues,
   });
 
@@ -273,7 +292,7 @@ export default function EmployeeFormModal({
           <Button type="button" variant="outline" onClick={onClose}>
             {t("إلغاء")}
           </Button>
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting || !isValid}>
             {isSubmitting ? t("جارِ الحفظ...") : t("حفظ")}
           </Button>
         </div>

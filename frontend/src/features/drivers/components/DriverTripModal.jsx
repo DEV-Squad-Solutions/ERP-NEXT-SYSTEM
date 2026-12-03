@@ -20,6 +20,8 @@ import {
 } from "../driversApi";
 
 import { t } from "../../../i18n";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateDriverTrip } from "../../../lib/formValidators";
 function todayISO() {
   return new Date().toLocaleDateString("en-CA");
 }
@@ -70,6 +72,8 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
 
   const [form, setForm] = useState(emptyForm());
 
+  const v = useFormValidation(form, validateDriverTrip, undefined);
+
   const isEditing = Boolean(editingItem);
   const isSaving = isCreating || isUpdating;
 
@@ -118,6 +122,8 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    v.touchAll();
+    if (!v.isValid) return;
 
     if (!form.driverId) {
       toast.error(t("اختر السائق"));
@@ -222,9 +228,10 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
               placeholder={t("اختر السائق")}
               isDisabled={isSaving}
             />
+{v.shown.driverId && (<p role="alert" className="field-error">{v.shown.driverId}</p>)}
           </div>
 
-          <Input
+          <Input onBlur={() => v.touch("tripDate")}
             label={t("تاريخ الرحلة")}
             type="date"
             value={form.tripDate}
@@ -251,7 +258,7 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
             />
           </div>
 
-          <Input
+          <Input onBlur={() => v.touch("actualDriverName")} error={v.shown.actualDriverName}
             label={t("اسم السائق الفعلي (اختياري)")}
             value={form.actualDriverName}
             maxLength={200}
@@ -267,13 +274,14 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
             {t("تكلفة الرحلة")} <span className="text-ink-400">{t("(اختياري)")}</span>
           </label>
 
-          <NumericInput
+          <NumericInput onBlur={() => v.touch("cost")}
             value={form.cost}
             decimals
             onChange={(value) => setField("cost", value)}
             placeholder="0.00"
             disabled={isSaving}
           />
+{v.shown.cost && (<p role="alert" className="field-error">{v.shown.cost}</p>)}
 
           <p className="mt-1 text-[0.6875rem] text-ink-400">
             {t("القيمة الفارغة أو صفر تعني عدم وجود تكلفة على الرحلة.")}
@@ -285,7 +293,7 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
             {t("ملاحظات")}
           </label>
 
-          <textarea
+          <textarea onBlur={() => v.touch("notes")}
             rows={3}
             maxLength={1000}
             value={form.notes}
@@ -294,6 +302,7 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
             className="w-full resize-none rounded-lg border border-ink-400/15 bg-white px-3 py-2 text-sm font-medium text-ink-800 outline-none transition-all duration-200 placeholder:text-ink-400 hover:border-ink-400/25 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10"
             disabled={isSaving}
           />
+{v.shown.notes && (<p role="alert" className="field-error">{v.shown.notes}</p>)}
         </div>
 
         {isEditing && (
@@ -313,7 +322,7 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
             {t("إلغاء")}
           </Button>
 
-          <Button type="submit" disabled={isSaving} className="flex-1">
+          <Button type="submit" disabled={isSaving || !v.isValid} className="flex-1">
             {isSaving ? (
               <>
                 <Loader2 size={16} className="animate-spin" />

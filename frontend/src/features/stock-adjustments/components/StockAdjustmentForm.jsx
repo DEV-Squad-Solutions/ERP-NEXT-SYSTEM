@@ -31,6 +31,7 @@ const lineSchema = z.object({
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const schema = z
   .object({
     storeId: z.coerce.number().min(1, t("اختر المخزن")),
@@ -60,6 +61,21 @@ const schema = z
       });
     }
   });
+
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    documentNumber: rules.text(v.documentNumber, { required: true, max: LIMITS.code }),
+    documentDate: rules.date(v.documentDate),
+    reason: rules.text(v.reason, { max: LIMITS.description }),
+  });
+  (v.lines || []).forEach((line, i) => {
+    applyChecks(ctx, {
+      [`lines.${i}.quantity`]: rules.quantity(line.quantity),
+      [`lines.${i}.unitCost`]: rules.unitCost(line.unitCost, { required: false }),
+      [`lines.${i}.reason`]: rules.text(line.reason, { max: LIMITS.description }),
+    });
+  });
+});
 
 const emptyLine = { itemId: "", quantity: "", reason: "", unitCost: "" };
 
@@ -114,9 +130,10 @@ export default function StockAdjustmentForm({ adjustment, isEditMode }) {
     handleSubmit,
     watch,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     defaultValues,
   });
 
@@ -372,7 +389,7 @@ export default function StockAdjustmentForm({ adjustment, isEditMode }) {
       </div>
 
       <div className="flex items-center gap-3">
-        <Button type="submit" disabled={isSaving}>
+        <Button type="submit" disabled={isSaving || !isValid}>
           {isSaving
             ? t("جاري الحفظ...")
             : isEditMode

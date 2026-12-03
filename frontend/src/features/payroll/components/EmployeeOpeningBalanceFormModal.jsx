@@ -18,6 +18,8 @@ import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import Button from "../../../shared/components/ui/Button";
 
 import { t } from "../../../i18n";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateEmployeeOpeningBalance } from "../../../lib/formValidators";
 function getToday() {
   const date = new Date();
   const year = date.getFullYear();
@@ -43,6 +45,7 @@ export default function EmployeeOpeningBalanceFormModal({
 }) {
   const selectedFiscalYear = useSelector(selectSelectedFiscalYear);
   const [form, setForm] = useState(emptyForm);
+  const v = useFormValidation(form, validateEmployeeOpeningBalance, undefined);
 
   const { data: employees } = useGetEmployeesSelectQuery();
 
@@ -82,6 +85,8 @@ export default function EmployeeOpeningBalanceFormModal({
   };
 
   const handleSubmit = async () => {
+    v.touchAll();
+    if (!v.isValid) return;
     const fiscalYearWarning = [form.documentDate]
       .map((value) => getFiscalYearDateWarning(value, selectedFiscalYear))
       .find(Boolean);
@@ -169,11 +174,12 @@ export default function EmployeeOpeningBalanceFormModal({
             placeholder={t("اختر موظف")}
             disabled={isEditing}
           />
+{v.shown.employeeId && (<p role="alert" className="field-error">{v.shown.employeeId}</p>)}
         </div>
 
         {/* التاريخ + نوع الرصيد */}
         <div className="grid grid-cols-2 gap-3">
-          <Input
+          <Input onBlur={() => v.touch("documentDate")} error={v.shown.documentDate}
             label={t("تاريخ المستند")}
             type="date"
             min={selectedFiscalYear?.startDate}
@@ -196,7 +202,7 @@ export default function EmployeeOpeningBalanceFormModal({
         </div>
 
         {/* القيمة */}
-        <Input
+        <Input onBlur={() => v.touch("amount")} error={v.shown.amount}
           label={t("القيمة بالجنيه المصري")}
           type="number"
           min="0"
@@ -223,13 +229,14 @@ export default function EmployeeOpeningBalanceFormModal({
             {t("ملاحظات")}
           </label>
 
-          <textarea
+          <textarea maxLength={1000} onBlur={() => v.touch("notes")}
             value={form.notes}
             onChange={(event) => setField("notes", event.target.value)}
             rows={2}
             className="w-full rounded-lg border border-ink-400/15 bg-white px-3 py-2 text-sm outline-none focus:border-primary-500 transition-colors resize-none"
             placeholder={t("ملاحظات اختيارية...")}
           />
+{v.shown.notes && (<p role="alert" className="field-error">{v.shown.notes}</p>)}
         </div>
 
         {/* الأزرار */}
@@ -238,7 +245,7 @@ export default function EmployeeOpeningBalanceFormModal({
             {t("إلغاء")}
           </Button>
 
-          <Button onClick={handleSubmit} disabled={isSaving}>
+          <Button onClick={handleSubmit} disabled={isSaving || !v.isValid}>
             {isSaving ? (
               <Loader2 size={14} className="animate-spin" />
             ) : (

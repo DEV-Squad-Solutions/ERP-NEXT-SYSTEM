@@ -1,3 +1,6 @@
+import { useMemo as useMemoV } from "react";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateNewPassword, validateRegistrationRequest, validateForgotPassword } from "../../../lib/formValidators";
 import { useState } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -72,10 +75,13 @@ export function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [forgot, { isLoading, error }] = useForgotPasswordMutation();
+  const fvals = useMemoV(() => ({ email }), [email]);
+  const fv = useFormValidation(fvals, validateForgotPassword);
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    fv.touchAll();
+    if (!fv.isValid) return;
     const res = await forgot({ email: email.trim() });
     if (!res.error) setSent(true);
   };
@@ -105,12 +111,15 @@ export function ForgotPasswordPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onBlur={() => fv.touch("email")}
+              maxLength={256}
               disabled={isLoading}
               className={inputCls}
             />
+            {fv.shown.email && <p role="alert" className="mt-1 text-[0.6875rem] text-red-600">{fv.shown.email}</p>}
           </div>
           <ErrorBox error={error} />
-          <button type="submit" disabled={isLoading || !email.trim()} className={btnCls}>
+          <button type="submit" disabled={isLoading || !fv.isValid} className={btnCls}>
             {isLoading ? (
               <>
                 <Loader2 size={17} className="animate-spin" />
@@ -135,12 +144,14 @@ export function ResetPasswordPage() {
   const [pw2, setPw2] = useState("");
   const [reset, { isLoading, error }] = useResetPasswordMutation();
   const [local, setLocal] = useState("");
+  const rvals = useMemoV(() => ({ pw, pw2 }), [pw, pw2]);
+  const rv = useFormValidation(rvals, validateNewPassword);
 
   const submit = async (e) => {
     e.preventDefault();
     setLocal("");
-    if (pw.length < 8) return setLocal(t("كلمة المرور لازم تكون 8 أحرف على الأقل"));
-    if (pw !== pw2) return setLocal(t("كلمتا المرور غير متطابقتين"));
+    rv.touchAll();
+    if (!rv.isValid) return;
     const res = await reset({ email, token, newPassword: pw });
     if (!res.error) {
       toast.success(t("تم تغيير كلمة المرور. سجّل الدخول بالجديدة."));
@@ -168,13 +179,13 @@ export function ResetPasswordPage() {
       <form onSubmit={submit} className="space-y-3.5">
         <input type="password" dir="ltr" autoComplete="new-password" value={pw}
           onChange={(e) => setPw(e.target.value)} placeholder={t("كلمة مرور جديدة")}
-          aria-label={t("كلمة مرور جديدة")} disabled={isLoading} className={inputCls} />
+          aria-label={t("كلمة مرور جديدة")} disabled={isLoading} maxLength={128} className={inputCls} />
         <input type="password" dir="ltr" autoComplete="new-password" value={pw2}
           onChange={(e) => setPw2(e.target.value)} placeholder={t("تأكيد كلمة المرور")}
-          aria-label={t("تأكيد كلمة المرور")} disabled={isLoading} className={inputCls} />
-        {local && <p role="alert" className="text-[0.6875rem] text-red-600">{local}</p>}
+          aria-label={t("تأكيد كلمة المرور")} disabled={isLoading} maxLength={128} className={inputCls} />
+        {(rv.shown.pw || rv.shown.pw2 || local) && <p role="alert" className="text-[0.6875rem] text-red-600">{rv.shown.pw || rv.shown.pw2 || local}</p>}
         <ErrorBox error={error} />
-        <button type="submit" disabled={isLoading || !pw || !pw2} className={btnCls}>
+        <button type="submit" disabled={isLoading || !rv.isValid} className={btnCls}>
           {isLoading ? <Loader2 size={17} className="animate-spin" /> : t("حفظ كلمة المرور")}
         </button>
       </form>
@@ -188,13 +199,15 @@ export function RegisterRequestPage() {
   const [local, setLocal] = useState("");
   const [done, setDone] = useState(false);
   const [submit, { isLoading, error }] = useSubmitRegistrationMutation();
+  const gvals = useMemoV(() => ({ ...f, pw2 }), [f, pw2]);
+  const gv = useFormValidation(gvals, validateRegistrationRequest);
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
 
   const onSubmit = async (e) => {
     e.preventDefault();
     setLocal("");
-    if (f.password.length < 8) return setLocal(t("كلمة المرور لازم تكون 8 أحرف على الأقل"));
-    if (f.password !== pw2) return setLocal(t("كلمتا المرور غير متطابقتين"));
+    gv.touchAll();
+    if (!gv.isValid) return;
     const res = await submit({ ...f, phoneNumber: f.phoneNumber || null, note: f.note || null });
     if (!res.error) setDone(true);
   };
@@ -209,18 +222,18 @@ export function RegisterRequestPage() {
       ) : (
         <form onSubmit={onSubmit} className="space-y-3">
           <div className="grid grid-cols-2 gap-2">
-            <input className={inputCls} placeholder={t("الاسم الأول")} aria-label={t("الاسم الأول")} value={f.firstName} onChange={set("firstName")} disabled={isLoading} />
-            <input className={inputCls} placeholder={t("الاسم الأخير")} aria-label={t("الاسم الأخير")} value={f.lastName} onChange={set("lastName")} disabled={isLoading} />
+            <input className={inputCls} placeholder={t("الاسم الأول")} aria-label={t("الاسم الأول")} value={f.firstName} onChange={set("firstName")} maxLength={100} onBlur={() => gv.touch("firstName")} disabled={isLoading} />
+            <input className={inputCls} placeholder={t("الاسم الأخير")} aria-label={t("الاسم الأخير")} value={f.lastName} onChange={set("lastName")} maxLength={100} onBlur={() => gv.touch("lastName")} disabled={isLoading} />
           </div>
-          <input className={inputCls} dir="ltr" autoComplete="username" placeholder={t("اسم المستخدم")} aria-label={t("اسم المستخدم")} value={f.userName} onChange={set("userName")} disabled={isLoading} />
-          <input className={inputCls} dir="ltr" type="email" autoComplete="email" placeholder={t("البريد الإلكتروني")} aria-label={t("البريد الإلكتروني")} value={f.email} onChange={set("email")} disabled={isLoading} />
-          <input className={inputCls} dir="ltr" type="tel" placeholder={t("رقم الهاتف (اختياري)")} aria-label={t("رقم الهاتف (اختياري)")} value={f.phoneNumber} onChange={set("phoneNumber")} disabled={isLoading} />
-          <input className={inputCls} dir="ltr" type="password" autoComplete="new-password" placeholder={t("كلمة مرور جديدة")} aria-label={t("كلمة مرور جديدة")} value={f.password} onChange={set("password")} disabled={isLoading} />
-          <input className={inputCls} dir="ltr" type="password" autoComplete="new-password" placeholder={t("تأكيد كلمة المرور")} aria-label={t("تأكيد كلمة المرور")} value={pw2} onChange={(e) => setPw2(e.target.value)} disabled={isLoading} />
+          <input className={inputCls} dir="ltr" autoComplete="username" placeholder={t("اسم المستخدم")} aria-label={t("اسم المستخدم")} value={f.userName} onChange={set("userName")} maxLength={64} onBlur={() => gv.touch("userName")} disabled={isLoading} />
+          <input className={inputCls} dir="ltr" type="email" autoComplete="email" placeholder={t("البريد الإلكتروني")} aria-label={t("البريد الإلكتروني")} value={f.email} onChange={set("email")} maxLength={256} onBlur={() => gv.touch("email")} disabled={isLoading} />
+          <input className={inputCls} dir="ltr" type="tel" placeholder={t("رقم الهاتف (اختياري)")} aria-label={t("رقم الهاتف (اختياري)")} value={f.phoneNumber} onChange={set("phoneNumber")} maxLength={32} onBlur={() => gv.touch("phoneNumber")} disabled={isLoading} />
+          <input className={inputCls} dir="ltr" type="password" autoComplete="new-password" placeholder={t("كلمة مرور جديدة")} aria-label={t("كلمة مرور جديدة")} value={f.password} onChange={set("password")} maxLength={128} onBlur={() => gv.touch("password")} disabled={isLoading} />
+          <input className={inputCls} dir="ltr" type="password" autoComplete="new-password" placeholder={t("تأكيد كلمة المرور")} aria-label={t("تأكيد كلمة المرور")} value={pw2} onChange={(e) => setPw2(e.target.value)} maxLength={128} onBlur={() => gv.touch("pw2")} disabled={isLoading} />
           <input className={inputCls} placeholder={t("ملاحظة للمسؤول (اختياري)")} aria-label={t("ملاحظة للمسؤول (اختياري)")} value={f.note} onChange={set("note")} maxLength={500} disabled={isLoading} />
-          {local && <p role="alert" className="text-[0.6875rem] text-red-600">{local}</p>}
+          {(Object.values(gv.shown)[0] || local) && <p role="alert" className="text-[0.6875rem] text-red-600">{Object.values(gv.shown)[0] || local}</p>}
           <ErrorBox error={error} />
-          <button type="submit" disabled={isLoading || !f.firstName || !f.lastName || !f.userName || !f.email || !f.password} className={btnCls}>
+          <button type="submit" disabled={isLoading || !gv.isValid} className={btnCls}>
             {isLoading ? <Loader2 size={17} className="animate-spin" /> : t("إرسال الطلب")}
           </button>
         </form>

@@ -35,6 +35,7 @@ import { selectSelectedFiscalYear } from "../../fiscalYears/fiscalYearSlice";
 import { getFiscalYearDateWarning } from "../../../lib/fiscalYearDateRange";
 
 import { t } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 // ============================================================
 // Schema
 // ============================================================
@@ -119,6 +120,20 @@ const schema = z
     }
   });
 
+const schemaChecked = schema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    transferDate: rules.date(v.transferDate),
+    notes: rules.text(v.notes, { max: LIMITS.notes }),
+    destinationStoreId: rules.different(v.sourceStoreId, v.destinationStoreId),
+  });
+  (v.lines || []).forEach((line, i) => {
+    applyChecks(ctx, {
+      [`lines.${i}.quantity`]: rules.quantity(line.quantity),
+      [`lines.${i}.notes`]: rules.text(line.notes, { max: LIMITS.notes }),
+    });
+  });
+});
+
 // ============================================================
 // Default values
 // ============================================================
@@ -191,9 +206,10 @@ export default function StockTransferFormModal({
     handleSubmit,
     reset,
     setValue,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(schema),
+    mode: "onChange",
+    resolver: zodResolver(schemaChecked),
     defaultValues: getDefaultValues(),
   });
 
@@ -597,12 +613,10 @@ export default function StockTransferFormModal({
 
           <Button
             type="submit"
-            disabled={
-              isSubmitting ||
+            disabled={isSubmitting ||
               !sourceStoreId ||
               !destinationStoreId ||
-              String(sourceStoreId) === String(destinationStoreId)
-            }
+              String(sourceStoreId) === String(destinationStoreId) || !isValid}
           >
             {isSubmitting ? (
               <>

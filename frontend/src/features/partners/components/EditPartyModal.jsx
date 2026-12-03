@@ -11,6 +11,7 @@ import Button from "../../../shared/components/ui/Button";
 import { useUpdatePartyMutation } from "../partiesApi";
 
 import { t } from "../../../i18n";
+import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
 const CURRENCIES = [
   { value: "EGP", label: t("جنيه مصري") },
   { value: "USD", label: t("دولار أمريكي") },
@@ -45,6 +46,17 @@ const editPartySchema = z.object({
   special: z.boolean(),
 });
 
+const editPartySchemaChecked = editPartySchema.superRefine((v, ctx) => {
+  applyChecks(ctx, {
+    name: rules.text(v.name, { required: true, max: LIMITS.name }),
+    email: rules.email(v.email),
+    address: rules.text(v.address, { max: LIMITS.address }),
+    phoneNumber: rules.text(v.phoneNumber, { max: LIMITS.phone }),
+    taxNumber: rules.text(v.taxNumber, { max: LIMITS.taxNumberPartner }),
+    creditLimit: rules.amount(v.creditLimit, { required: false, kind: "nonNegative" }),
+  });
+});
+
 const DEFAULT_VALUES = {
   name: "",
   email: "",
@@ -64,9 +76,10 @@ export default function EditPartyModal({ isOpen, onClose, party }) {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    resolver: zodResolver(editPartySchema),
+    mode: "onChange",
+    resolver: zodResolver(editPartySchemaChecked),
     defaultValues: DEFAULT_VALUES,
   });
 
@@ -216,7 +229,7 @@ export default function EditPartyModal({ isOpen, onClose, party }) {
             {t("إلغاء")}
           </Button>
 
-          <Button type="submit" disabled={isLoading} className="flex-1">
+          <Button type="submit" disabled={isLoading || !isValid} className="flex-1">
             {isLoading ? t("جاري الحفظ...") : t("حفظ التعديلات")}
           </Button>
         </div>

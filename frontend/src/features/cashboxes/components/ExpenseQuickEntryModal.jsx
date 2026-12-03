@@ -7,6 +7,8 @@ import { todayInCairo } from "../../../lib/date";
 // src/features/cashboxes/components/ExpenseQuickEntryModal.jsx
 
 import { useState, useEffect, useMemo } from "react";
+import { useFormValidation } from "../../../shared/hooks/useFormValidation";
+import { validateExpenseQuick } from "../../../lib/formValidators";
 
 import { useGetCashboxesQuery } from "../cashboxesApi";
 import { useGetCashMovementTypeOptionsQuery } from "../cashMovementTypesApi";
@@ -78,6 +80,8 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
     selectedCashbox.currency !== selectedCashbox.baseCurrency;
 
   const forPartner = form.partyType === "Partner";
+  const validationCtx = useMemo(() => ({ isForeign: Boolean(isForeignCurrency) }), [isForeignCurrency]);
+  const v = useFormValidation(form, validateExpenseQuick, validationCtx);
 
   const { data: rawMovementTypeOptions = [], isFetching: loadingTypes } =
     useGetCashMovementTypeOptionsQuery({ forPartner }, { skip: !isOpen });
@@ -139,16 +143,10 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
   const [createCashVoucher, { isLoading: isSaving }] =
     useCreateCashVoucherMutation();
 
-  const canSubmit =
-    Boolean(form.cashboxId) &&
-    Boolean(form.cashMovementTypeId) &&
-    Number(form.amount) > 0 &&
-    (form.partyType !== "Partner" || Boolean(form.businessPartnerId)) &&
-    (form.partyType !== "Driver" || Boolean(form.driverId)) &&
-    (form.partyType !== "Employee" || Boolean(form.employeeId)) &&
-    (form.partyType !== "Other" || Boolean(form.externalPartyName.trim()));
+  const canSubmit = v.isValid;
 
   async function handleSubmit() {
+    v.touchAll();
     if (!canSubmit) return;
 
     const fiscalYearWarning = [form.voucherDate]
@@ -226,7 +224,7 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
             <label className="mb-1.5 block text-sm font-medium text-ink">
               {t("التاريخ")}
             </label>
-            <DateInput
+            <DateInput error={v.shown.voucherDate}
               type="date"
                             min={selectedFiscalYear?.startDate}
               max={selectedFiscalYear?.endDate}
@@ -242,13 +240,14 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
             <label className="mb-1.5 block text-sm font-medium text-ink">
               {t("سعر الصرف (اختياري - يستخدم السعر المسجل لو فاضي)")}
             </label>
-            <input
+            <input onBlur={() => v.touch("exchangeRate")}
               type="number"
               value={form.exchangeRate}
               onChange={(e) => setField("exchangeRate", e.target.value)}
               placeholder={t("سعر الصرف")}
               className="w-full rounded-xl border border-gold/30 bg-white px-3 py-2 text-sm outline-none transition focus:border-emerald-600"
             />
+{v.shown.exchangeRate && (<p role="alert" className="field-error">{v.shown.exchangeRate}</p>)}
           </div>
         )}
 
@@ -304,6 +303,7 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
                 : t("اختر نوع المصروف")
             }
           />
+{v.shown.cashMovementTypeId && (<p role="alert" className="field-error">{v.shown.cashMovementTypeId}</p>)}
         </div>
 
         {form.partyType === "Partner" && (
@@ -317,6 +317,7 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
               onChange={(value) => setField("businessPartnerId", value || "")}
               placeholder={t("اختر العميل / المورد")}
             />
+{v.shown.businessPartnerId && (<p role="alert" className="field-error">{v.shown.businessPartnerId}</p>)}
           </div>
         )}
 
@@ -331,6 +332,7 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
               onChange={(value) => setField("driverId", value || "")}
               placeholder={t("اختر السائق")}
             />
+{v.shown.driverId && (<p role="alert" className="field-error">{v.shown.driverId}</p>)}
           </div>
         )}
 
@@ -345,6 +347,7 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
               onChange={(value) => setField("employeeId", value || "")}
               placeholder={t("اختر الموظف")}
             />
+{v.shown.employeeId && (<p role="alert" className="field-error">{v.shown.employeeId}</p>)}
           </div>
         )}
 
@@ -353,13 +356,14 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
             <label className="mb-1.5 block text-sm font-medium text-ink">
               {t("اسم الطرف")}
             </label>
-            <input
+            <input maxLength={200} onBlur={() => v.touch("externalPartyName")}
               type="text"
               value={form.externalPartyName}
               onChange={(e) => setField("externalPartyName", e.target.value)}
               placeholder={t("اكتب اسم الطرف")}
               className="w-full rounded-xl border border-gold/30 bg-white px-3 py-2 text-sm outline-none transition focus:border-emerald-600"
             />
+{v.shown.externalPartyName && (<p role="alert" className="field-error">{v.shown.externalPartyName}</p>)}
           </div>
         )}
 
@@ -368,13 +372,14 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
           <label className="mb-1.5 block text-sm font-medium text-ink">
             {t("المبلغ")}
           </label>
-          <input
+          <input onBlur={() => v.touch("amount")}
             type="number"
             value={form.amount}
             onChange={(e) => setField("amount", e.target.value)}
             placeholder="0.00"
             className="w-full rounded-xl border border-gold/30 bg-white px-3 py-2 text-sm outline-none transition focus:border-emerald-600"
           />
+{v.shown.amount && (<p role="alert" className="field-error">{v.shown.amount}</p>)}
         </div>
 
         {/* الوصف والملاحظات */}
@@ -383,24 +388,26 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
             <label className="mb-1.5 block text-sm font-medium text-ink">
               {t("رقم مرجعي")}
             </label>
-            <input
+            <input maxLength={100} onBlur={() => v.touch("referenceNumber")}
               type="text"
               value={form.referenceNumber}
               onChange={(e) => setField("referenceNumber", e.target.value)}
               className="w-full rounded-xl border border-gold/30 bg-white px-3 py-2 text-sm outline-none transition focus:border-emerald-600"
             />
+{v.shown.referenceNumber && (<p role="alert" className="field-error">{v.shown.referenceNumber}</p>)}
           </div>
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-ink">
               {t("الوصف")}
             </label>
-            <input
+            <input maxLength={1000} onBlur={() => v.touch("description")}
               type="text"
               value={form.description}
               onChange={(e) => setField("description", e.target.value)}
               className="w-full rounded-xl border border-gold/30 bg-white px-3 py-2 text-sm outline-none transition focus:border-emerald-600"
             />
+{v.shown.description && (<p role="alert" className="field-error">{v.shown.description}</p>)}
           </div>
         </div>
 
@@ -408,12 +415,13 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
           <label className="mb-1.5 block text-sm font-medium text-ink">
             {t("ملاحظات")}
           </label>
-          <textarea
+          <textarea maxLength={1000} onBlur={() => v.touch("notes")}
             value={form.notes}
             onChange={(e) => setField("notes", e.target.value)}
             rows={2}
             className="w-full rounded-xl border border-gold/30 bg-white px-3 py-2 text-sm outline-none transition focus:border-emerald-600"
           />
+{v.shown.notes && (<p role="alert" className="field-error">{v.shown.notes}</p>)}
         </div>
 
         {/* Actions */}

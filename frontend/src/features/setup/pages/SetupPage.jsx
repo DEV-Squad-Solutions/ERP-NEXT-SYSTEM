@@ -15,6 +15,7 @@ import {
 } from "../setupApi";
 
 import { t } from "../../../i18n";
+import { validateAdminUser, validateCompanyBasic } from "../../../lib/formValidators";
 import { getDir } from "../../../i18n";
 const ALL_ROLES = ["Admin", "User", "Accountant", "Cashier"];
 
@@ -49,7 +50,12 @@ const errorText = (error) => {
   );
 };
 
-function Field({ label, value, onChange, type = "text", dir, optional }) {
+const LIMIT_BY_FIELD = { phoneNumber: 50, password: 128, userName: 256, email: 256, firstName: 100, lastName: 100, name: 200, managerName: 200, commercialRegister: 50, taxNumber: 50, address: 500 };
+const visibleErrors = (errs, values) =>
+  Object.fromEntries(Object.entries(errs).map(([k, v]) => [k, v && String(values[k] ?? "") !== "" ? v : null]));
+const hasErrors = (errs) => Object.values(errs).some(Boolean);
+
+function Field({ label, value, onChange, type = "text", dir, optional, error, maxLength }) {
   return (
     <label className="block">
       <span className="mb-1.5 block text-[0.6875rem] font-semibold text-ink-600">
@@ -60,37 +66,41 @@ function Field({ label, value, onChange, type = "text", dir, optional }) {
         type={type}
         value={value}
         dir={dir}
+        maxLength={maxLength}
         onChange={(e) => onChange(e.target.value)}
         className="h-11 w-full rounded-xl border border-ink-200 bg-white px-3 text-sm outline-none focus:border-primary-500"
       />
+      {error && <span role="alert" className="mt-1 block text-[0.6875rem] text-red-600">{error}</span>}
     </label>
   );
 }
 
 function AdminFields({ admin, setAdmin }) {
+  const errs = visibleErrors(validateAdminUser(admin), admin);
   const set = (key) => (value) => setAdmin((prev) => ({ ...prev, [key]: value }));
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <Field label={t("الاسم الأول")} value={admin.firstName} onChange={set("firstName")} />
-      <Field label={t("الاسم الأخير")} value={admin.lastName} onChange={set("lastName")} />
-      <Field label={t("اسم المستخدم")} value={admin.userName} onChange={set("userName")} dir="ltr" />
-      <Field label={t("البريد الإلكتروني")} type="email" value={admin.email} onChange={set("email")} dir="ltr" />
-      <Field label={t("الهاتف")} value={admin.phoneNumber} onChange={set("phoneNumber")} dir="ltr" optional />
-      <Field label={t("كلمة المرور (8 أحرف على الأقل)")} type="password" value={admin.password} onChange={set("password")} dir="ltr" />
+      <Field label={t("الاسم الأول")} value={admin.firstName} onChange={set("firstName")} error={errs.firstName} maxLength={LIMIT_BY_FIELD.firstName} />
+      <Field label={t("الاسم الأخير")} value={admin.lastName} onChange={set("lastName")} error={errs.lastName} maxLength={LIMIT_BY_FIELD.lastName} />
+      <Field label={t("اسم المستخدم")} value={admin.userName} onChange={set("userName")} error={errs.userName} maxLength={LIMIT_BY_FIELD.userName} dir="ltr" />
+      <Field label={t("البريد الإلكتروني")} type="email" value={admin.email} onChange={set("email")} error={errs.email} maxLength={LIMIT_BY_FIELD.email} dir="ltr" />
+      <Field label={t("الهاتف")} value={admin.phoneNumber} onChange={set("phoneNumber")} error={errs.phoneNumber} maxLength={LIMIT_BY_FIELD.phoneNumber} dir="ltr" optional />
+      <Field label={t("كلمة المرور (8 أحرف على الأقل)")} type="password" value={admin.password} onChange={set("password")} error={errs.password} maxLength={LIMIT_BY_FIELD.password} dir="ltr" />
     </div>
   );
 }
 
 function CompanyFields({ company, setCompany }) {
+  const errs = visibleErrors(validateCompanyBasic(company), company);
   const set = (key) => (value) => setCompany((prev) => ({ ...prev, [key]: value }));
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <Field label={t("اسم الشركة")} value={company.name} onChange={set("name")} />
-      <Field label={t("اسم المدير")} value={company.managerName} onChange={set("managerName")} />
-      <Field label={t("السجل التجاري")} value={company.commercialRegister} onChange={set("commercialRegister")} />
-      <Field label={t("الرقم الضريبي")} value={company.taxNumber} onChange={set("taxNumber")} />
+      <Field label={t("اسم الشركة")} value={company.name} onChange={set("name")} error={errs.name} maxLength={LIMIT_BY_FIELD.name} />
+      <Field label={t("اسم المدير")} value={company.managerName} onChange={set("managerName")} error={errs.managerName} maxLength={LIMIT_BY_FIELD.managerName} />
+      <Field label={t("السجل التجاري")} value={company.commercialRegister} onChange={set("commercialRegister")} error={errs.commercialRegister} maxLength={LIMIT_BY_FIELD.commercialRegister} />
+      <Field label={t("الرقم الضريبي")} value={company.taxNumber} onChange={set("taxNumber")} error={errs.taxNumber} maxLength={LIMIT_BY_FIELD.taxNumber} />
       <div className="sm:col-span-2">
-        <Field label={t("العنوان")} value={company.address} onChange={set("address")} />
+        <Field label={t("العنوان")} value={company.address} onChange={set("address")} error={errs.address} maxLength={LIMIT_BY_FIELD.address} />
       </div>
     </div>
   );
@@ -129,6 +139,7 @@ function FirstRunSetup() {
   const submit = async (e) => {
     e.preventDefault();
     setError("");
+    if (hasErrors(validateAdminUser(admin)) || hasErrors(validateCompanyBasic(company))) return;
     try {
       await initialize({
         admin: { ...admin, phoneNumber: admin.phoneNumber || null },
@@ -159,7 +170,7 @@ function FirstRunSetup() {
         </Card>
       )}
       {error && <p className="text-sm error-text">{error}</p>}
-      <Button loading={isLoading || loggingIn}>{t("إنشاء وبدء الاستخدام")}</Button>
+      <Button loading={isLoading || loggingIn} disabled={hasErrors(validateAdminUser(admin)) || hasErrors(validateCompanyBasic(company))}>{t("إنشاء وبدء الاستخدام")}</Button>
     </form>
   );
 }
@@ -176,6 +187,7 @@ function AdminSetup() {
   const submitCompany = async (e) => {
     e.preventDefault();
     setError("");
+    if (hasErrors(validateCompanyBasic(company))) return;
     try {
       await createCompany(company).unwrap();
       toast.success(t("تمت إضافة الشركة"));
@@ -188,6 +200,7 @@ function AdminSetup() {
   const submitAdmin = async (e) => {
     e.preventDefault();
     setError("");
+    if (hasErrors(validateAdminUser(admin))) return;
     const companyIds = (Array.isArray(companies) ? companies : [])
       .map((c) => c.id ?? c.value)
       .filter(Boolean);
@@ -210,13 +223,13 @@ function AdminSetup() {
       <form onSubmit={submitCompany}>
         <Card title={t("إضافة شركة")}>
           <CompanyFields company={company} setCompany={setCompany} />
-          <Button loading={addingCompany}>{t("إضافة الشركة")}</Button>
+          <Button loading={addingCompany} disabled={hasErrors(validateCompanyBasic(company))}>{t("إضافة الشركة")}</Button>
         </Card>
       </form>
       <form onSubmit={submitAdmin}>
         <Card title={t("إضافة أدمن (يُربط بكل الشركات الحالية)")}>
           <AdminFields admin={admin} setAdmin={setAdmin} />
-          <Button loading={addingUser}>{t("إضافة الأدمن")}</Button>
+          <Button loading={addingUser} disabled={hasErrors(validateAdminUser(admin))}>{t("إضافة الأدمن")}</Button>
         </Card>
       </form>
       {error && <p className="text-sm error-text">{error}</p>}

@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux";
+import { validateBulkMoveSalary } from "../../../lib/formValidators";
 import { selectSelectedFiscalYear } from "../../fiscalYears/fiscalYearSlice";
 import { getFiscalYearDateWarning } from "../../../lib/fiscalYearDateRange";
 // features/payroll/components/BulkMoveSalaryModal.jsx
@@ -55,6 +56,12 @@ export default function BulkMoveSalaryModal({
       return;
     }
 
+    const firstErr = Object.values(validateBulkMoveSalary(data)).find(Boolean);
+    if (firstErr) {
+      toast.error(firstErr);
+      return;
+    }
+
     try {
       await bulkMoveSalary({
         payrollEntryIds: payrollEntryIds.map(Number),
@@ -96,6 +103,7 @@ export default function BulkMoveSalaryModal({
 
         <Input
           label={t("ملاحظات عامة")}
+          maxLength={500}
           {...register("notes")}
           placeholder={t("أضف ملاحظات إن وجدت")}
         />

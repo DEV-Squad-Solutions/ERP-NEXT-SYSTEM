@@ -168,3 +168,60 @@ export function validateCategoryDraft(f) {
     notes: R.text(f.notes, { max: LIMITS.notes }),
   };
 }
+
+export function validatePayrollEntry(f) {
+  return {
+    employeeId: R.select(f.employeeId),
+    startDate: R.date(f.startDate),
+    endDate: R.firstError(R.date(f.endDate), R.dateOrder(f.startDate, f.endDate)),
+    bonus: R.amount(f.bonus, { required: false, kind: "nonNegative" }),
+    deduction: R.amount(f.deduction, { required: false, kind: "nonNegative" }),
+    overtimebydayunit: R.amount(f.overtimebydayunit, { required: false, kind: "nonNegative" }),
+    cashboxId: R.select(f.cashboxId),
+    cashMovementTypeId: R.select(f.cashMovementTypeId),
+  };
+}
+
+export function validateBulkMoveSalary(f) {
+  return {
+    defaultPostingDate: R.date(f.defaultPostingDate),
+    notes: R.text(f.notes, { max: LIMITS.shortNotes }),
+  };
+}
+
+export function validateRateImport(f) {
+  return {
+    rateDate: R.firstError(R.date(f.rateDate), R.notAfterDays(f.rateDate, LIMITS.futureRateDays)),
+  };
+}
+
+export function validateStockOpeningHeader(f) {
+  return {
+    storeId: R.select(f.storeId),
+    documentNumber: R.text(f.documentNumber, { required: true, max: LIMITS.code }),
+    documentDate: R.date(f.documentDate),
+  };
+}
+
+// First admin / admin user (setup page, add admin)
+export function validateAdminUser(f) {
+  return {
+    firstName: R.text(f.firstName, { required: true, max: LIMITS.shortName }),
+    lastName: R.text(f.lastName, { required: true, max: LIMITS.shortName }),
+    userName: R.userName(f.userName),
+    email: R.email(f.email, { required: true }),
+    phoneNumber: R.text(f.phoneNumber, { max: LIMITS.phone }),
+    password: R.password(f.password),
+  };
+}
+
+// Company basics: the API requires all five fields
+export function validateCompanyBasic(f) {
+  return {
+    name: R.text(f.name, { required: true, max: LIMITS.name }),
+    managerName: R.text(f.managerName, { required: true, max: LIMITS.name }),
+    commercialRegister: R.text(f.commercialRegister, { required: true, max: LIMITS.code }),
+    taxNumber: R.text(f.taxNumber, { required: true, max: LIMITS.code }),
+    address: R.text(f.address, { required: true, max: LIMITS.address }),
+  };
+}

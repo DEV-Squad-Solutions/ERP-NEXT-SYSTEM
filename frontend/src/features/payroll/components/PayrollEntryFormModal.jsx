@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux";
+import { validatePayrollEntry } from "../../../lib/formValidators";
 import { selectSelectedFiscalYear } from "../../fiscalYears/fiscalYearSlice";
 import { getFiscalYearDateWarning } from "../../../lib/fiscalYearDateRange";
 // features/payroll/components/PayrollEntryFormModal.jsx
@@ -66,8 +67,9 @@ export default function PayrollEntryFormModal({ isOpen, onClose }) {
       return;
     }
 
-    if (!data.employeeId) {
-      toast.error(t("الموظف مطلوب"));
+    const firstErr = Object.values(validatePayrollEntry(data)).find(Boolean);
+    if (firstErr) {
+      toast.error(firstErr);
       return;
     }
 

@@ -58,3 +58,34 @@ test("item category: name required <= 200, notes <= 1000", () => {
   assert.ok(V.validateCategoryDraft({ name: "ok", notes: "a".repeat(1001) }).notes);
   assert.equal(clean(V.validateCategoryDraft({ name: "ok", notes: "" })).length, 0);
 });
+
+test("payroll entry: dates ordered, bonus/deduction >= 0 with 2 decimals, cashbox and type required", () => {
+  const ok = { employeeId: "1", startDate: "2026-01-01", endDate: "2026-01-31", bonus: "0", deduction: "5.5", overtimebydayunit: "", cashboxId: "3", cashMovementTypeId: "4" };
+  assert.equal(clean(V.validatePayrollEntry(ok)).length, 0);
+  assert.ok(V.validatePayrollEntry({ ...ok, endDate: "2025-12-31" }).endDate);
+  assert.ok(V.validatePayrollEntry({ ...ok, bonus: "-1" }).bonus);
+  assert.ok(V.validatePayrollEntry({ ...ok, deduction: "1.234" }).deduction);
+  assert.ok(V.validatePayrollEntry({ ...ok, cashboxId: "" }).cashboxId);
+});
+
+test("bulk move salary notes <= 500, rate import date not far in the future, stock opening header", () => {
+  assert.ok(V.validateBulkMoveSalary({ defaultPostingDate: "2026-01-01", notes: "a".repeat(501) }).notes);
+  assert.equal(clean(V.validateBulkMoveSalary({ defaultPostingDate: "2026-01-01", notes: "" })).length, 0);
+  assert.ok(V.validateRateImport({ rateDate: "2999-01-01" }).rateDate);
+  assert.equal(V.validateRateImport({ rateDate: "2020-01-01" }).rateDate, null);
+  assert.ok(V.validateStockOpeningHeader({ storeId: "1", documentNumber: "a".repeat(51), documentDate: "2026-01-01" }).documentNumber);
+  assert.ok(V.validateStockOpeningHeader({ storeId: "", documentNumber: "x", documentDate: "2026-01-01" }).storeId);
+});
+
+test("setup: admin user and company basics", () => {
+  const a = { firstName: "A", lastName: "B", userName: "admin", email: "a@b.co", phoneNumber: "", password: "longenough1" };
+  assert.equal(clean(V.validateAdminUser(a)).length, 0);
+  assert.ok(V.validateAdminUser({ ...a, password: "short" }).password);
+  assert.ok(V.validateAdminUser({ ...a, userName: "a".repeat(257) }).userName);
+  assert.ok(V.validateAdminUser({ ...a, phoneNumber: "1".repeat(51) }).phoneNumber);
+  const c = { name: "N", managerName: "M", commercialRegister: "1", taxNumber: "2", address: "X" };
+  assert.equal(clean(V.validateCompanyBasic(c)).length, 0);
+  assert.ok(V.validateCompanyBasic({ ...c, taxNumber: "" }).taxNumber);
+  assert.ok(V.validateCompanyBasic({ ...c, commercialRegister: "1".repeat(51) }).commercialRegister);
+  assert.ok(V.validateCompanyBasic({ ...c, address: "x".repeat(501) }).address);
+});

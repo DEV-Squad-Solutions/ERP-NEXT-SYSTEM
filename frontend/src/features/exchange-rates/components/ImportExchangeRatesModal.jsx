@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux";
+import { validateRateImport } from "../../../lib/formValidators";
 import { selectSelectedFiscalYear } from "../../fiscalYears/fiscalYearSlice";
 import { getFiscalYearDateWarning } from "../../../lib/fiscalYearDateRange";
 // features/exchange-rates/components/ImportExchangeRatesModal.jsx
@@ -73,6 +74,12 @@ export default function ImportExchangeRatesModal({ isOpen, onClose, onDone }) {
       return;
     }
 
+    const rateDateError = validateRateImport({ rateDate }).rateDate;
+    if (rateDateError) {
+      toast.error(rateDateError);
+      return;
+    }
+
     try {
       await previewImport({
         rateDate,
@@ -94,6 +101,12 @@ export default function ImportExchangeRatesModal({ isOpen, onClose, onDone }) {
 
     if (fiscalYearWarning) {
       toast.error(fiscalYearWarning);
+      return;
+    }
+
+    const rateDateError = validateRateImport({ rateDate }).rateDate;
+    if (rateDateError) {
+      toast.error(rateDateError);
       return;
     }
 

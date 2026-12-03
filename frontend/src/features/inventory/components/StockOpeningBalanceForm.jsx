@@ -193,6 +193,7 @@ export default function StockOpeningBalanceForm({
         <div className="grid grid-cols-1 sm:grid-cols-3">
           <LedgerField
             label={t("رقم المستند")}
+            maxLength={50}
             value={header.documentNumber}
             onChange={(e) => setHeaderField("documentNumber", e.target.value)}
           />

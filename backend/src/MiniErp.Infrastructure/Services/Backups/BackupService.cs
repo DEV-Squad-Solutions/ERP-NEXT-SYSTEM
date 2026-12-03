@@ -738,7 +738,7 @@ public sealed class BackupService(
             {
                 // A restored database brings back the credential hashes, security stamps and refresh tokens of its moment in time.
                 // Revoke every session now so nothing issued before or inside the backup keeps working after the restore.
-                try { await InvalidateAllSessionsAsync(ct); }
+                try { await SessionInvalidator.InvalidateAllAsync(db, ct); }
                 catch (Exception ex) { logger.LogError(ex, "Could not invalidate sessions after restore {BackupId}.", id); failure = "Sessions could not be invalidated after restore: " + ex.Message; }
             }
 
@@ -802,17 +802,6 @@ public sealed class BackupService(
     private async Task<HistorySnapshot> SnapshotAsync(CancellationToken ct) => new(
         await db.BackupSettings.AsNoTracking().ToListAsync(ct), await db.BackupRecords.AsNoTracking().ToListAsync(ct),
         await db.BackupRestoreOperations.AsNoTracking().ToListAsync(ct), await db.BackupAuditEntries.AsNoTracking().OrderBy(x => x.Id).ToListAsync(ct));
-
-    /// <summary>Rotates every user's security stamp and revokes all refresh tokens. Passwords themselves are not changed.</summary>
-    private async Task InvalidateAllSessionsAsync(CancellationToken ct)
-    {
-        var stamp = Guid.NewGuid().ToString("N");
-        var now = DateTimeOffset.UtcNow;
-        await db.Set<MiniErp.Infrastructure.Identity.RefreshToken>().Where(t => t.RevokedAtUtc == null)
-            .ExecuteUpdateAsync(u => u.SetProperty(t => t.RevokedAtUtc, now), ct);
-        await db.Set<MiniErp.Infrastructure.Identity.ApplicationUser>()
-            .ExecuteUpdateAsync(u => u.SetProperty(x => x.SecurityStamp, stamp), ct);
-    }
 
     private async Task ResetContextAsync()
     {

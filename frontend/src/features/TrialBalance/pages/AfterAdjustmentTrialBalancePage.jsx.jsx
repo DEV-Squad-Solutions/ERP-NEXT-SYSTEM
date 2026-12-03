@@ -352,6 +352,12 @@ export default function AfterAdjustmentTrialBalancePage() {
                 </tfoot>
               )}
             </table>
+
+            {totals && items.length > 0 && (
+              <p className="mt-3 text-[0.75rem] leading-5 text-ink-500" role="note">
+                {t("هذا ميزان تشغيلي: يعرض الخزائن والعملاء والموردين والسائقين والموظفين والإيرادات والمصروفات فقط، ولا يشمل حسابات حقوق الملكية (مثل مقابل الأرصدة الافتتاحية) والمخزون، لذلك قد لا يتساوى المدين والدائن فيه. القيود المحاسبية نفسها متزنة.")}
+              </p>
+            )}
           </div>
         </div>
       )}

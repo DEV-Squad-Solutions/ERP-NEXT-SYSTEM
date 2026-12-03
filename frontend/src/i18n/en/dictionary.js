@@ -3136,5 +3136,6 @@ export default {
  "وصف القيد يجب ألا يتجاوز {n} حرفًا": "Entry description must not exceed {n} characters",
  "وصف السطر يجب ألا يتجاوز {n} حرفًا": "Line description must not exceed {n} characters",
  "أدخل قيمة صحيحة": "Enter a valid value",
- "القيمة صغيرة جدًا": "The value is too small"
+ "القيمة صغيرة جدًا": "The value is too small",
+ "هذا ميزان تشغيلي: يعرض الخزائن والعملاء والموردين والسائقين والموظفين والإيرادات والمصروفات فقط، ولا يشمل حسابات حقوق الملكية (مثل مقابل الأرصدة الافتتاحية) والمخزون، لذلك قد لا يتساوى المدين والدائن فيه. القيود المحاسبية نفسها متزنة.": "This is an operational trial balance: it shows cashboxes, customers and suppliers, drivers, employees, revenue and expenses only. It does not include equity accounts (such as the opening balance offset) or inventory, so debit and credit may not match here. The journal entries themselves are balanced."
 };

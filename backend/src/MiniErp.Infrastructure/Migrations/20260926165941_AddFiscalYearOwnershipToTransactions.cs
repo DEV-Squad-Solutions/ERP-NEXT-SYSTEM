@@ -143,6 +143,9 @@ namespace MiniErp.Infrastructure.Migrations
                 nullable: false,
                 defaultValue: 0);
 
+            // Companies upgraded from a version without fiscal years get one covering their data (additive only).
+            EnsureFiscalYearsStep.Add(migrationBuilder);
+
             BackfillFiscalYear(
                 migrationBuilder,
                 "Invoices",

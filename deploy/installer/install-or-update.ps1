@@ -535,6 +535,20 @@ try {
     if (-not $ok) {
         Line "      Last lines of the API log:" Yellow
         docker logs --tail 40 erp-api
+        # Automatic safe rollback of the CODE only (the database is never touched here; migrations are additive-only, guarded by a CI test).
+        if ($isUpdate -and $prevVer -and $prevVer -ne "none" -and $prevVer -ne $version) {
+            try {
+                docker image inspect "erp-api:$prevVer" *> $null
+                if ($LASTEXITCODE -eq 0) {
+                    Line "      Update failed. Switching the program back to the previous version $prevVer (your data is not changed)." Yellow
+                    $envBack = [IO.File]::ReadAllText($envFile)
+                    $envBack = Set-EnvValue $envBack "ERP_VERSION" $prevVer
+                    [IO.File]::WriteAllText($envFile, $envBack, (New-Object Text.UTF8Encoding($false)))
+                    & docker compose -p erp up -d --no-deps api frontend
+                    Line "      Program switched back to $prevVer. Your backup: $bakName" Yellow
+                }
+            } catch { Line "      Automatic switch-back did not complete. Use rollback.ps1. Your backup: $bakName" Yellow }
+        }
         Fail "The API did not become ready in time." "Send the log file (and the lines above) to your developer. Do not delete anything." "health"
     }
     Ok "System is ready"

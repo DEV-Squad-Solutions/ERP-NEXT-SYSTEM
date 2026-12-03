@@ -119,3 +119,5 @@ The installer asks for a password before anything that changes the system (insta
 - Forgot it: run `tools\Reset installer password.bat` as Administrator on this PC and type `RESET INSTALLER PASSWORD`. The old gate file is kept as `.installer-gate.json.reset-<time>`. Nothing else is touched.
 - `.env`, its backups, the state file and the logs folder are restricted to your Windows user, Administrators and SYSTEM each time the installer starts a protected action. `.env` and its backups do contain the database password and the JWT key: copy them only to a private place.
 - Honest limit: this gate stops casual or accidental use. Someone who is Administrator on this PC, can edit these scripts or can run `docker` directly is not stopped by it. Keep the PC itself physically and account-wise private.
+
+- Upgrade safety and procedure: see [UPGRADE-PROCEDURE.md](UPGRADE-PROCEDURE.md).

@@ -25,4 +25,6 @@ public sealed record InvoiceFilterRequest(
     DateOnly? FromDate = null,
     DateOnly? ToDate = null,
     int? ItemId = null,
-    int? FiscalYearId = null);
+    int? FiscalYearId = null,
+    /// <summary>Several pricing states at once (OR). Combined with <see cref="PriceStatus"/> when both are sent.</summary>
+    IReadOnlyList<InvoicePriceStatus>? PriceStatuses = null);

@@ -30,6 +30,10 @@ public sealed class InvoiceFilterRequestValidator
             .IsInEnum()
             .When(filter => filter.PriceStatus.HasValue);
 
+        RuleForEach(filter => filter.PriceStatuses)
+            .IsInEnum()
+            .When(filter => filter.PriceStatuses != null);
+
         RuleFor(filter => filter.BusinessPartnerId)
             .GreaterThan(0)
             .When(filter => filter.BusinessPartnerId.HasValue);

@@ -52,7 +52,7 @@ public sealed class InvoicePriceChangeService(
     {
         var classified = await ClassifyAsync(
             request.Items, request.FromDate, request.ToDate, request.Currency,
-            request.InvoiceType, request.IncludePosted, request.PartnerId, cancellationToken);
+            request.InvoiceType, request.IncludePosted, request.PartnerId, cancellationToken, request.PriceStatuses);
         if (classified.IsFailure)
         {
             return Result<InvoicePriceChangePreviewResponse>.Failure(classified.Errors);
@@ -86,7 +86,7 @@ public sealed class InvoicePriceChangeService(
 
         var classified = await ClassifyAsync(
             request.Items, request.FromDate, request.ToDate, request.Currency,
-            request.InvoiceType, request.IncludePosted, request.PartnerId, cancellationToken);
+            request.InvoiceType, request.IncludePosted, request.PartnerId, cancellationToken, request.PriceStatuses);
         if (classified.IsFailure)
         {
             return Result<InvoicePriceChangeApplyResponse>.Failure(classified.Errors);
@@ -245,7 +245,8 @@ public sealed class InvoicePriceChangeService(
                 newTotal = row.NewTotal,
                 from = request.FromDate,
                 to = request.ToDate,
-                partnerId = request.PartnerId
+                partnerId = request.PartnerId,
+                priceStatuses = request.PriceStatuses?.Select(x => x.ToString()).ToArray()
             }),
             ClientIp = ip,
             IsPermanent = true
@@ -261,7 +262,8 @@ public sealed class InvoicePriceChangeService(
         InvoiceType? invoiceType,
         bool includePosted,
         int? partnerId,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        IReadOnlyList<InvoicePriceStatus>? priceStatuses = null)
     {
         if (items is null || items.Count == 0)
             return Result<Classified>.Failure(Invalid("يجب تحديد صنف واحد على الأقل.", "Items"));
@@ -316,6 +318,9 @@ public sealed class InvoicePriceChangeService(
             query = query.Where(i => i.InvoiceType == type);
         if (partnerId is { } onlyPartner)
             query = query.Where(i => i.BusinessPartnerId == onlyPartner);
+        query = MiniErp.Infrastructure.Services.Invoices.InvoicePriceStatusFilter.Apply(
+            query,
+            MiniErp.Infrastructure.Services.Invoices.InvoicePriceStatusFilter.Combine(null, priceStatuses));
         var invoices = await query
             .OrderBy(i => i.InvoiceDate).ThenBy(i => i.Id)
             .ToListAsync(cancellationToken);

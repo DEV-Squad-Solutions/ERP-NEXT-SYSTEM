@@ -205,6 +205,12 @@ public sealed partial class InvoiceQueryService(
             return InvalidFilter(InvoiceFilterErrorKind.PriceStatus);
         }
 
+        if (filters.PriceStatuses != null &&
+            filters.PriceStatuses.Any(status => !Enum.IsDefined(typeof(InvoicePriceStatus), status)))
+        {
+            return InvalidFilter(InvoiceFilterErrorKind.PriceStatus);
+        }
+
         if (filters.BusinessPartnerId is <= 0)
         {
             return InvalidFilter(InvoiceFilterErrorKind.BusinessPartnerId);
@@ -336,29 +342,9 @@ public sealed partial class InvoiceQueryService(
                 invoice.PaymentTerm == filters.PaymentTerm.Value);
         }
 
-        if (filters.PriceStatus == InvoicePriceStatus.HasMissingPrice)
-        {
-            query = query.Where(invoice =>
-                invoice.Lines.Any(line => line.Price == 0m));
-        }
-        else if (filters.PriceStatus == InvoicePriceStatus.Unpriced)
-        {
-            query = query.Where(invoice =>
-                invoice.Lines.Any() &&
-                invoice.Lines.All(line => line.Price == 0m));
-        }
-        else if (filters.PriceStatus == InvoicePriceStatus.PartiallyPriced)
-        {
-            query = query.Where(invoice =>
-                invoice.Lines.Any(line => line.Price == 0m) &&
-                invoice.Lines.Any(line => line.Price > 0m));
-        }
-        else if (filters.PriceStatus == InvoicePriceStatus.AllItemsPriced)
-        {
-            query = query.Where(invoice =>
-                invoice.Lines.Any() &&
-                invoice.Lines.All(line => line.Price > 0m));
-        }
+        query = InvoicePriceStatusFilter.Apply(
+            query,
+            InvoicePriceStatusFilter.Combine(filters.PriceStatus, filters.PriceStatuses));
 
         if (filters.FromDate.HasValue)
         {

@@ -17,7 +17,8 @@ public sealed record InvoicePriceChangePreviewRequest(
     CurrencyCode Currency,
     InvoiceType? InvoiceType = null,
     bool IncludePosted = false,
-    int? PartnerId = null);
+    int? PartnerId = null,
+    IReadOnlyList<MiniErp.Application.Features.Invoices.InvoicePriceStatus>? PriceStatuses = null);
 
 /// <summary>
 /// Same filters as the preview. ExpectedInvoiceCount must equal the number of invoices the
@@ -33,7 +34,8 @@ public sealed record InvoicePriceChangeApplyRequest(
     InvoiceType? InvoiceType = null,
     bool IncludePosted = false,
     bool ConfirmIncludePosted = false,
-    int? PartnerId = null);
+    int? PartnerId = null,
+    IReadOnlyList<MiniErp.Application.Features.Invoices.InvoicePriceStatus>? PriceStatuses = null);
 
 public enum InvoicePriceChangeSkipReason
 {

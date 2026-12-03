@@ -37,5 +37,7 @@ Historical exceptions (already applied on every install, listed in `Migrations/d
 - Production restore on the hosted live system stays disabled (`Backup:RestoreEnabled=false`) unless the owner enables it.
 
 ## Test status (honest)
-- Verified: the migration guard (4 tests, run on this code base; it catches each destructive operation type and allows additive ones).
-- Not verified here: the PowerShell change (automatic switch-back) was not run, there is no PowerShell or Docker in the dev sandbox. A full upgrade test of an old-version database to current on real SQL Server was not run for the same reason. Run the rehearsal above on a Windows machine with Docker before shipping the next installer.
+- Real upgrade test on SQL Server 2022 (2026-12-03, see `deploy/upgrade-test/`): first migrated version (10a86211, 1 migration) loaded with 1,136 invoices, 609 cash vouchers, 25 employees, 50 payroll entries, 4,500 items; upgraded to main (49 migrations) the way the app does at startup. 127 checks (row counts and money sums of every old table/column): 0 differences. Dropped tables EmployeeTransactions and PayrollPeriods held 0 rows in this data, so their loss path was not exercised.
+- PRE-CHECK REQUIRED: migration 20260926165941 aborts safely (no data change) if a company has transactions but no Fiscal Year covering their dates. Create the fiscal year(s) for every company first (or the upgrade stays blocked and the API reports Degraded).
+- Migration guard: 4 tests.
+- Not run: the PowerShell auto switch-back, and Docker/Windows paths.

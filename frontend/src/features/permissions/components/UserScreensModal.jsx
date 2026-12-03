@@ -10,6 +10,7 @@ import {
   useSetUserScreenAccessMutation,
 } from "../../screenAccess/screenAccessApi";
 
+import StepUpDialog from "../../../shared/components/StepUpDialog";
 import { t } from "../../../i18n";
 /** الأدمن يحدد الشاشات اللي تظهر للمستخدم (المحدد = ظاهر). */
 export default function UserScreensModal({ isOpen, onClose, user }) {
@@ -30,10 +31,15 @@ export default function UserScreensModal({ isOpen, onClose, user }) {
       prev.includes(path) ? prev.filter((p) => p !== path) : [...prev, path],
     );
 
-  const handleSave = async () => {
+  const [stepUpOpen, setStepUpOpen] = useState(false);
+
+  const handleSave = () => setStepUpOpen(true);
+
+  const confirmSave = async (confirmationToken) => {
     try {
-      await save({ userId, hiddenScreens: hidden }).unwrap();
+      await save({ userId, hiddenScreens: hidden, confirmationToken }).unwrap();
       toast.success(t("تم حفظ الشاشات"));
+      setStepUpOpen(false);
       onClose();
     } catch {
       toast.error(t("تعذر حفظ الشاشات"));
@@ -45,6 +51,7 @@ export default function UserScreensModal({ isOpen, onClose, user }) {
   );
 
   return (
+    <>
     <Modal
       isOpen={isOpen}
       onClose={onClose}
@@ -87,5 +94,16 @@ export default function UserScreensModal({ isOpen, onClose, user }) {
         </div>
       )}
     </Modal>
+    <StepUpDialog
+      isOpen={stepUpOpen}
+      onClose={() => setStepUpOpen(false)}
+      action="screen-access.set"
+      targetId={userId}
+      title={t("تأكيد هوية المدير")}
+      description={t("تغيير الشاشات الظاهرة لمستخدم إجراء حساس. أدخل اسم المستخدم وكلمة المرور للمتابعة.")}
+      confirmLabel={t("تأكيد الحفظ")}
+      onConfirmed={confirmSave}
+    />
+    </>
   );
 }

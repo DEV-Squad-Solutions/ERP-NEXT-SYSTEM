@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import Modal from "../../../shared/components/ui/Modal";
 import Button from "../../../shared/components/ui/Button";
+import StepUpDialog from "../../../shared/components/StepUpDialog";
 
 import { useGetCashboxOptionsQuery } from "../../cashboxes/cashboxesApi";
 import {
@@ -99,7 +100,9 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
     });
   };
 
-  const handleSave = async () => {
+  const [pendingSave, setPendingSave] = useState(null);
+
+  const handleSave = () => {
     if (!userId) return;
 
     const permissions = allCashboxes
@@ -112,15 +115,21 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
             canExecute: Boolean(g.canExecute),
           }));
 
+    setPendingSave({
+      userId,
+      allCashboxes,
+      revision: permissionData?.revision,
+      permissions,
+    });
+  };
+
+  const confirmSave = async (confirmationToken) => {
+    if (!pendingSave) return;
     try {
-      await replacePermissions({
-        userId,
-        allCashboxes,
-        revision: permissionData?.revision,
-        permissions,
-      }).unwrap();
+      await replacePermissions({ ...pendingSave, confirmationToken }).unwrap();
 
       toast.success(t("تم حفظ صلاحيات الخزائن"));
+      setPendingSave(null);
       onClose();
     } catch (err) {
       if (err?.status === 409) {
@@ -135,6 +144,7 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
   };
 
   return (
+    <>
     <Modal
       isOpen={isOpen}
       onClose={onClose}
@@ -297,5 +307,16 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
         </div>
       )}
     </Modal>
+    <StepUpDialog
+      isOpen={Boolean(pendingSave)}
+      onClose={() => setPendingSave(null)}
+      action="user-cashbox-permissions.set"
+      targetId={userId}
+      title={t("تأكيد هوية المدير")}
+      description={t("تغيير صلاحيات الخزائن لمستخدم إجراء حساس. أدخل اسم المستخدم وكلمة المرور للمتابعة.")}
+      confirmLabel={t("تأكيد الحفظ")}
+      onConfirmed={confirmSave}
+    />
+    </>
   );
 }

@@ -1,5 +1,5 @@
 // src/features/permissions/components/QuickAddUserModal.jsx
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -13,6 +13,7 @@ import {
   useGetRolesQuery,
 } from "../usersApi";
 import { useGetCompaniesForSelectQuery } from "../companiesApi";
+import StepUpDialog from "../../../shared/components/StepUpDialog";
 
 import { t } from "../../../i18n";
 const baseShape = {
@@ -92,21 +93,30 @@ export default function QuickAddUserModal({
     );
   }, [user, isOpen, reset]);
 
-  const onSubmit = async (data) => {
+  // إضافة أو تعديل مستخدم إجراء حساس: أكّد هوية المدير أولا (step-up)
+  const [pendingData, setPendingData] = useState(null);
+
+  const onSubmit = (data) => setPendingData(data);
+
+  const confirmSave = async (confirmationToken) => {
+    const data = pendingData;
+    if (!data) return;
     try {
       const response = isEdit
         ? await updateUser({
             id: user.id,
             ...data,
             password: undefined,
+            confirmationToken,
           }).unwrap()
-        : await createUser(data).unwrap();
+        : await createUser({ ...data, confirmationToken }).unwrap();
 
       toast.success(
         isEdit ? t("تم تحديث بيانات المستخدم") : t("تم إضافة المستخدم بنجاح"),
       );
 
       const savedUser = response?.data ?? response;
+      setPendingData(null);
       onSaved?.(savedUser);
       onClose();
     } catch (err) {
@@ -115,10 +125,12 @@ export default function QuickAddUserModal({
           ? t("اسم المستخدم أو الإيميل مستخدم بالفعل")
           : t("تعذر الحفظ، حاول مرة أخرى");
       toast.error(message);
+      setPendingData(null);
     }
   };
 
   return (
+    <>
     <Modal
       isOpen={isOpen}
       onClose={onClose}
@@ -254,5 +266,18 @@ export default function QuickAddUserModal({
         </Button>
       </form>
     </Modal>
+    <StepUpDialog
+      isOpen={Boolean(pendingData)}
+      onClose={() => setPendingData(null)}
+      action={isEdit ? "users.update" : "users.create"}
+      targetId={isEdit ? user?.id : null}
+      title={t("تأكيد هوية المدير")}
+      description={isEdit
+        ? t("تعديل بيانات مستخدم إجراء حساس. أدخل اسم المستخدم وكلمة المرور للمتابعة.")
+        : t("إضافة مستخدم جديد إجراء حساس. أدخل اسم المستخدم وكلمة المرور للمتابعة.")}
+      confirmLabel={isEdit ? t("تأكيد التعديل") : t("تأكيد الإضافة")}
+      onConfirmed={confirmSave}
+    />
+    </>
   );
 }

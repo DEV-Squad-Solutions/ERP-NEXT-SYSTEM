@@ -16,6 +16,6 @@ public sealed class UserPermissionsController(IUserPermissionService service) : 
     [Authorize(Roles = "Admin")] [HttpGet("users/{userId:guid}")]
     public async Task<IActionResult> ForUser(Guid userId, CancellationToken ct) => this.ToActionResult(await service.GetForUserAsync(userId, ct));
 
-    [Authorize(Roles = "Admin")] [HttpPut("users/{userId:guid}")]
+    [Authorize(Roles = "Admin")] [RequireStepUp("user-permissions.set")] [HttpPut("users/{userId:guid}")]
     public async Task<IActionResult> Set(Guid userId, UserPermissionsRequest request, CancellationToken ct) => this.ToActionResult(await service.SetForUserAsync(userId, request, ct));
 }

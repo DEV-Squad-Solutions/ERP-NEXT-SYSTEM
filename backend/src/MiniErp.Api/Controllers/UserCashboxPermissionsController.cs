@@ -17,6 +17,7 @@ public sealed class UserCashboxPermissionsController(IUserCashboxPermissionServi
     public async Task<IActionResult> Get(Guid userId, CancellationToken cancellationToken) =>
         this.ToActionResult(await service.GetAsync(userId, cancellationToken));
 
+    [RequireStepUp("user-cashbox-permissions.set")]
     [HttpPut]
     [ProducesResponseType<UserCashboxPermissionsResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]

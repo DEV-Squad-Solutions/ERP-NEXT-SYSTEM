@@ -11,10 +11,13 @@ export const screenAccessApi = baseApi.injectEndpoints({
       providesTags: (_r, _e, userId) => [{ type: "ScreenAccess", id: userId }],
     }),
     setUserScreenAccess: builder.mutation({
-      query: ({ userId, hiddenScreens }) => ({
+      query: ({ userId, hiddenScreens, confirmationToken }) => ({
         url: `/ScreenAccess/users/${userId}`,
         method: "PUT",
         body: { hiddenScreens },
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
       }),
       invalidatesTags: (_r, _e, { userId }) => [
         { type: "ScreenAccess", id: userId },

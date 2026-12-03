@@ -20,8 +20,8 @@ public sealed class RequireStepUpAttribute(string action) : Attribute, IAsyncAct
         ActionExecutingContext context,
         ActionExecutionDelegate next)
     {
-        var targetId = context.RouteData.Values
-            .TryGetValue("id", out var routeId)
+        var values = context.RouteData.Values;
+        var targetId = values.TryGetValue("id", out var routeId) || values.TryGetValue("userId", out routeId)
             ? routeId?.ToString()
             : null;
 

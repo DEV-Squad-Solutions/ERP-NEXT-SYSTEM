@@ -47,6 +47,7 @@ public sealed class UsersController(IUserService userService) : ApiControllerBas
         return this.ToActionResult(result);
     }
 
+    [RequireStepUp("users.create")]
     [HttpPost]
     [ProducesResponseType<UserResponse>(StatusCodes.Status201Created)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
@@ -79,6 +80,7 @@ public sealed class UsersController(IUserService userService) : ApiControllerBas
                 result.Value);
     }
 
+    [RequireStepUp("users.update")]
     [HttpPut("{id:guid}")]
     [ProducesResponseType<UserResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
@@ -114,6 +116,7 @@ public sealed class UsersController(IUserService userService) : ApiControllerBas
         return this.ToActionResult(result);
     }
 
+    [RequireStepUp("users.assign-companies")]
     [HttpPut("{id:guid}/companies")]
     [ProducesResponseType<UserResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
@@ -148,6 +151,7 @@ public sealed class UsersController(IUserService userService) : ApiControllerBas
         return this.ToActionResult(result);
     }
 
+    [RequireStepUp("users.delete")]
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]

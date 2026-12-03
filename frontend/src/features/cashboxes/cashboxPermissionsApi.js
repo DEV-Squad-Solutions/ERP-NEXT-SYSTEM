@@ -36,10 +36,13 @@ export const cashboxPermissionsApi = baseApi.injectEndpoints({
     }),
 
     replaceUserCashboxPermissions: builder.mutation({
-      query: ({ userId, allCashboxes, revision, permissions }) => ({
+      query: ({ userId, allCashboxes, revision, permissions, confirmationToken }) => ({
         url: `Users/${userId}/cashbox-permissions`,
         method: "PUT",
         body: { allCashboxes, revision, permissions },
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
       }),
       invalidatesTags: (result, error, { userId }) => [
         { type: "CashboxPermission", id: userId },

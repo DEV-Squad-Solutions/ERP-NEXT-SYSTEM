@@ -26,19 +26,25 @@ export const usersApi = baseApi.injectEndpoints({
     }),
 
     createUser: builder.mutation({
-      query: (body) => ({
+      query: ({ confirmationToken, ...body }) => ({
         url: "/Users",
         method: "POST",
         body,
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
       }),
       invalidatesTags: [{ type: "User", id: "LIST" }],
     }),
 
     updateUser: builder.mutation({
-      query: ({ id, ...body }) => ({
+      query: ({ id, confirmationToken, ...body }) => ({
         url: `/Users/${id}`,
         method: "PUT",
         body,
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
       }),
       invalidatesTags: (_result, _error, { id }) => [
         { type: "User", id },
@@ -47,19 +53,25 @@ export const usersApi = baseApi.injectEndpoints({
     }),
 
     deleteUser: builder.mutation({
-      query: (id) => ({
+      query: ({ id, confirmationToken }) => ({
         url: `/Users/${id}`,
         method: "DELETE",
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
       }),
       invalidatesTags: [{ type: "User", id: "LIST" }],
     }),
 
     assignCompaniesToUser: builder.mutation({
       // Body المتوقع: { companyIds: [1,2,3] } - عدّلها لو شكل الـ payload مختلف عندك
-      query: ({ id, companyIds }) => ({
+      query: ({ id, companyIds, confirmationToken }) => ({
         url: `/Users/${id}/companies`,
         method: "PUT",
         body: { companyIds },
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
       }),
       invalidatesTags: (_result, _error, { id }) => [
         { type: "User", id },

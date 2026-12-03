@@ -15,10 +15,13 @@ export const userPermissionsApi = baseApi.injectEndpoints({
       providesTags: (_r, _e, userId) => [{ type: "UserPermissions", id: userId }],
     }),
     setUserPermissions: builder.mutation({
-      query: ({ userId, permissions }) => ({
+      query: ({ userId, permissions, confirmationToken }) => ({
         url: `/UserPermissions/users/${userId}`,
         method: "PUT",
         body: { permissions },
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
       }),
       invalidatesTags: ["UserPermissions"],
     }),

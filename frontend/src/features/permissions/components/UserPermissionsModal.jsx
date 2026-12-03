@@ -9,6 +9,7 @@ import {
   useGetUserPermissionsQuery,
   useSetUserPermissionsMutation,
 } from "../userPermissionsApi";
+import StepUpDialog from "../../../shared/components/StepUpDialog";
 import { t } from "../../../i18n";
 
 /** الأدمن يحدد الصلاحيات الإضافية للمستخدم. الأدمن نفسه عنده كل الصلاحيات دائما. */
@@ -26,10 +27,15 @@ export default function UserPermissionsModal({ isOpen, onClose, user }) {
   const toggle = (key) =>
     setSelected((p) => (p.includes(key) ? p.filter((x) => x !== key) : [...p, key]));
 
-  const onSave = async () => {
+  const [stepUpOpen, setStepUpOpen] = useState(false);
+
+  const onSave = () => setStepUpOpen(true);
+
+  const confirmSave = async (confirmationToken) => {
     try {
-      await save({ userId, permissions: selected }).unwrap();
+      await save({ userId, permissions: selected, confirmationToken }).unwrap();
       toast.success(t("تم حفظ الصلاحيات"));
+      setStepUpOpen(false);
       onClose();
     } catch {
       toast.error(t("تعذر حفظ الصلاحيات"));
@@ -39,6 +45,7 @@ export default function UserPermissionsModal({ isOpen, onClose, user }) {
   const isAdminUser = user?.roles?.some((r) => String(r).toLowerCase() === "admin");
 
   return (
+    <>
     <Modal isOpen={isOpen} onClose={onClose} title={t("صلاحيات إضافية لـ {0}", { 0: user?.userName || "" })}>
       {isLoading ? (
         <div className="flex justify-center py-6"><Loader2 className="animate-spin" size={18} /></div>
@@ -59,5 +66,16 @@ export default function UserPermissionsModal({ isOpen, onClose, user }) {
         </div>
       )}
     </Modal>
+    <StepUpDialog
+      isOpen={stepUpOpen}
+      onClose={() => setStepUpOpen(false)}
+      action="user-permissions.set"
+      targetId={userId}
+      title={t("تأكيد هوية المدير")}
+      description={t("تغيير صلاحيات مستخدم إجراء حساس. أدخل اسم المستخدم وكلمة المرور للمتابعة.")}
+      confirmLabel={t("تأكيد الحفظ")}
+      onConfirmed={confirmSave}
+    />
+    </>
   );
 }

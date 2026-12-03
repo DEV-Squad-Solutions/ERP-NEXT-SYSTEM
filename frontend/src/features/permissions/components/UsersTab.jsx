@@ -20,6 +20,7 @@ import QuickAddUserModal from "../components/QuickAddUserModal";
 import UserCashboxPermissionsModal from "../components/UserCashboxPermissionsModal";
 import UserScreensModal from "../components/UserScreensModal";
 import UserPermissionsModal from "../components/UserPermissionsModal";
+import StepUpDialog from "../../../shared/components/StepUpDialog";
 
 import { t } from "../../../i18n";
 export default function UsersTab() {
@@ -28,6 +29,7 @@ export default function UsersTab() {
   const [editingUser, setEditingUser] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
+  const [stepUpUser, setStepUpUser] = useState(null);
   const [cashboxUser, setCashboxUser] = useState(null);
   const [screensUser, setScreensUser] = useState(null);
   const [permsUser, setPermsUser] = useState(null);
@@ -53,12 +55,15 @@ export default function UsersTab() {
     setShowModal(true);
   };
 
-  const handleDelete = async (user) => {
-    if (!confirm(t("متأكد من حذف المستخدم \"{0}\"؟", { 0: user.userName }))) return;
-    setDeletingId(user.id);
+  const handleDelete = (user) => setStepUpUser(user);
+
+  const confirmDelete = async (confirmationToken) => {
+    if (!stepUpUser) return;
+    setDeletingId(stepUpUser.id);
     try {
-      await deleteUser(user.id).unwrap();
+      await deleteUser({ id: stepUpUser.id, confirmationToken }).unwrap();
       toast.success(t("تم حذف المستخدم"));
+      setStepUpUser(null);
     } catch (err) {
       toast.error(err?.data?.detail || t("تعذر حذف المستخدم"));
     } finally {
@@ -268,6 +273,17 @@ export default function UsersTab() {
         isOpen={Boolean(cashboxUser)}
         onClose={() => setCashboxUser(null)}
         user={cashboxUser}
+      />
+
+      <StepUpDialog
+        isOpen={Boolean(stepUpUser)}
+        onClose={() => setStepUpUser(null)}
+        action="users.delete"
+        targetId={stepUpUser?.id}
+        title={t("حذف المستخدم")}
+        description={t("حذف المستخدم \"{0}\" إجراء حساس. أدخل اسم المستخدم وكلمة المرور للمتابعة.", { 0: stepUpUser?.userName || "" })}
+        confirmLabel={t("تأكيد الحذف")}
+        onConfirmed={confirmDelete}
       />
     </div>
   );

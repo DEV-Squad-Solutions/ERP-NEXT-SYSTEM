@@ -25,6 +25,7 @@ public sealed class ScreenAccessController(IScreenAccessService service)
             await service.GetForUserAsync(userId, cancellationToken));
 
     [Authorize(Roles = "Admin")]
+    [RequireStepUp("screen-access.set")]
     [HttpPut("users/{userId:guid}")]
     [ProducesResponseType<ScreenAccessResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]

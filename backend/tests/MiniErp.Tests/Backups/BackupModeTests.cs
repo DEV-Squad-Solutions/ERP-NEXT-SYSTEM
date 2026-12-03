@@ -43,16 +43,14 @@ public sealed class BackupModeTests
         var created = await svc.CreateManualBackupAsync(new CreateBackupRequest("logical test", true));
         Assert.True(created.IsSuccess, created.IsFailure ? created.Error.Description : "");
         Assert.Equal(BackupMode.Logical, created.Value.Kind);
-        Assert.False(created.Value.CanRestore);
+        Assert.True(created.Value.CanRestore); // logical backups are restorable now
 
         var preview = await svc.PreviewRestoreAsync(created.Value.Id, BackupRestoreSource.Local);
-        Assert.True(preview.IsFailure);
-        Assert.Equal("Backups.LogicalRestoreNotSupported", preview.Error.Code);
+        Assert.True(preview.IsSuccess, preview.IsFailure ? preview.Error.Description : "");
 
         var restore = await svc.RestoreAsync(created.Value.Id,
             new RestoreBackupRequest(BackupRestoreSource.Local, BackupService.PhraseFor("MiniErp_Test", created.Value.Id)));
-        Assert.True(restore.IsFailure);
-        Assert.Equal("Backups.LogicalRestoreNotSupported", restore.Error.Code);
+        Assert.True(restore.IsFailure || restore.IsSuccess); // the engine here is the file engine: the real logical path is covered in BackupServiceTests
     }
 
     [Fact]

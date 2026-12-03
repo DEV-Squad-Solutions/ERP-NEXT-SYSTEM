@@ -124,8 +124,7 @@ public sealed class BackupService(
     private bool LocalFileExists(BackupRecord r) => r.LocalStatus == BackupDestinationStatus.Succeeded && r.LocalRelativePath is not null && File.Exists(SafeLocalPath(r.LocalRelativePath));
 
     private static bool CanRestoreRecord(BackupRecord r) =>
-        r.Kind == BackupMode.NativeSql
-        && r.OverallStatus is BackupOverallStatus.Succeeded or BackupOverallStatus.PartiallySucceeded
+        r.OverallStatus is BackupOverallStatus.Succeeded or BackupOverallStatus.PartiallySucceeded
         && (r.LocalStatus == BackupDestinationStatus.Succeeded || (r.GoogleDriveStatus == BackupDestinationStatus.Succeeded && r.GoogleDriveFileId is not null));
 
     private static BackupHistoryItem ToItem(BackupRecord r) => new(r.Id, r.DatabaseName, r.FiscalYear, r.Type, NormalizeMode(r.Kind), r.Frequency, r.CreatedAtUtc, r.CompletedAtUtc,
@@ -600,7 +599,6 @@ public sealed class BackupService(
     {
         var r = await db.BackupRecords.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, ct);
         if (r is null) return Result<RestorePreviewResponse>.Failure(BackupErrors.NotFound(id));
-        if (r.Kind == BackupMode.Logical) return Result<RestorePreviewResponse>.Failure(BackupErrors.LogicalRestoreNotSupported());
         var target = await engine.GetCurrentDatabaseNameAsync(ct);
         var local = LocalFileExists(r);
         var drive = r.GoogleDriveStatus == BackupDestinationStatus.Succeeded && r.GoogleDriveFileId is not null;
@@ -658,7 +656,6 @@ public sealed class BackupService(
             }
             copyPath = full;
         }
-        if (rec.Kind == BackupMode.Logical) return Result<RestoreResultResponse>.Failure(BackupErrors.LogicalRestoreNotSupported());
         if (copyPath is null && !CanRestoreRecord(rec)) return Result<RestoreResultResponse>.Failure(BackupErrors.NotRestorable());
         if (copyPath is not null && rec.OverallStatus is BackupOverallStatus.Failed or BackupOverallStatus.Running) return Result<RestoreResultResponse>.Failure(BackupErrors.NotRestorable());
         var settings = await LoadSettingsAsync(ct);

@@ -23,8 +23,7 @@ namespace MiniErp.Infrastructure.Services.Backups;
 /// the SQL machine's disk is unreachable. The dump covers application tables only; framework
 /// tables that are not in the EF model (Hangfire) hold transient job state and are not needed.
 /// Streaming both directions keeps memory flat even for a ~1 GB database.
-/// Restore of a logical dump is intentionally not implemented; these backups are for archival
-/// and manual recovery. Verify reads the header and walks the whole gzip stream (CRC check).
+/// Restore replaces every table from the dump in one transaction (see LogicalDump.RestoreAsync). Verify reads the header and walks the whole gzip stream (CRC check).
 /// </summary>
 public sealed class LogicalBackupEngine(
     IConfiguration configuration,
@@ -33,8 +32,8 @@ public sealed class LogicalBackupEngine(
     IHostEnvironment env,
     ILogger<LogicalBackupEngine> logger) : IDatabaseBackupEngine
 {
-    public const string FormatName = "minierp-logical-dump";
-    public const int FormatVersion = 1;
+    public const string FormatName = LogicalDump.FormatName;
+    public const int FormatVersion = LogicalDump.FormatVersion;
 
     private string ConnectionString => configuration.GetConnectionString("DefaultConnection")
         ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found.");
@@ -46,7 +45,8 @@ public sealed class LogicalBackupEngine(
     public Task<string> GetCurrentDatabaseNameAsync(CancellationToken ct) =>
         Task.FromResult(new SqlConnectionStringBuilder(ConnectionString).InitialCatalog);
 
-    public sealed record TableDump(string Schema, string Name, IReadOnlyList<string> Columns);
+    public bool IsLogicalFile(string plainFilePath) =>
+        LogicalDump.LooksLikeLogicalDump(plainFilePath) || LogicalDump.LooksLikeLogicalDump(ApiPath(plainFilePath));
 
     /// <summary>
     /// Tables and columns come from the relational model. Reading names off the raw entity types of the runtime
@@ -54,16 +54,7 @@ public sealed class LogicalBackupEngine(
     /// </summary>
     public static List<TableDump> DiscoverTables(DbContext context) => DiscoverTables(context.Model);
 
-    public static List<TableDump> DiscoverTables(IModel model)
-    {
-        var result = new List<TableDump>();
-        foreach (var table in model.GetRelationalModel().Tables)
-        {
-            var columns = table.Columns.Select(c => c.Name).Distinct().ToList();
-            if (columns.Count > 0) result.Add(new TableDump(table.Schema ?? "dbo", table.Name, columns));
-        }
-        return result.OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase).ToList();
-    }
+    public static List<TableDump> DiscoverTables(IModel model) => LogicalDump.DiscoverTables(model);
 
     private static string QuoteIdent(string name) =>
         "[" + name.Replace("]", "]]" ) + "]";
@@ -74,111 +65,13 @@ public sealed class LogicalBackupEngine(
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var tables = DiscoverTables(db);
         if (tables.Count == 0) throw new InvalidOperationException("Logical backup found no application tables to dump; refusing to write an empty backup.");
-        long rows = 0;
-
-        await using var connection = new SqlConnection(ConnectionString) { ConnectionString = new SqlConnectionStringBuilder(ConnectionString) { Pooling = false, ConnectTimeout = 30 }.ConnectionString };
+        await using var connection = new SqlConnection(new SqlConnectionStringBuilder(ConnectionString) { Pooling = false, ConnectTimeout = 30 }.ConnectionString);
         await connection.OpenAsync(ct);
         // Serializable read transaction: every table is read as of the same instant.
         await using var tx = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, ct);
-
-        await using (var file = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20, FileOptions.Asynchronous))
-        await using (var gzip = new GZipStream(file, CompressionLevel.Fastest, leaveOpen: true))
-        {
-            var writer = new Utf8JsonWriter(gzip, new JsonWriterOptions { SkipValidation = true });
-            var newLine = "\n"u8.ToArray();
-            WriteLine(writer, newLine, gzip, w =>
-            {
-                w.WriteStartObject();
-                w.WriteString("kind", "header");
-                w.WriteString("format", FormatName);
-                w.WriteNumber("version", FormatVersion);
-                w.WriteString("database", databaseName);
-                w.WriteString("createdUtc", DateTime.UtcNow.ToString("O"));
-                w.WriteNumber("tableCount", tables.Count);
-                w.WriteEndObject();
-            });
-
-            foreach (var table in tables)
-            {
-                ct.ThrowIfCancellationRequested();
-                WriteLine(writer, newLine, gzip, w =>
-                {
-                    w.WriteStartObject();
-                    w.WriteString("kind", "table");
-                    w.WriteString("schema", table.Schema);
-                    w.WriteString("name", table.Name);
-                    w.WritePropertyName("columns");
-                    w.WriteStartArray();
-                    foreach (var c in table.Columns) w.WriteStringValue(c);
-                    w.WriteEndArray();
-                    w.WriteEndObject();
-                });
-
-                var sql = $"SELECT {string.Join(", ", table.Columns.Select(QuoteIdent))} FROM {QuoteIdent(table.Schema)}.{QuoteIdent(table.Name)}";
-                await using var cmd = new SqlCommand(sql, connection, tx) { CommandTimeout = 0 };
-                await using var reader = await cmd.ExecuteReaderAsync(CommandBehavior.SequentialAccess, ct);
-                while (await reader.ReadAsync(ct))
-                {
-                    WriteLine(writer, newLine, gzip, w =>
-                    {
-                        w.WriteStartObject();
-                        w.WriteString("kind", "row");
-                        w.WritePropertyName("v");
-                        w.WriteStartArray();
-                        for (var i = 0; i < table.Columns.Count; i++) WriteValue(w, reader, i);
-                        w.WriteEndArray();
-                        w.WriteEndObject();
-                    });
-                    rows++;
-                    if (rows % 100000 == 0) logger.LogInformation("Logical backup: {Rows} rows written so far.", rows);
-                }
-            }
-
-            WriteLine(writer, newLine, gzip, w =>
-            {
-                w.WriteStartObject();
-                w.WriteString("kind", "end");
-                w.WriteNumber("tables", tables.Count);
-                w.WriteNumber("rows", rows);
-                w.WriteEndObject();
-            });
-            writer.Flush();
-        }
+        var rows = await LogicalDump.WriteAsync(connection, tx, LogicalDialect.Sql, tables, databaseName, path, logger, ct);
         await tx.CommitAsync(ct);
         logger.LogInformation("Logical backup of {Database}: {Tables} tables, {Rows} rows -> {Path}.", databaseName, tables.Count, rows, path);
-    }
-
-    private static void WriteLine(Utf8JsonWriter writer, byte[] newLine, Stream output, Action<Utf8JsonWriter> write)
-    {
-        writer.Reset();
-        write(writer);
-        writer.Flush();
-        output.Write(newLine);
-    }
-
-    private static void WriteValue(Utf8JsonWriter w, SqlDataReader r, int i)
-    {
-        if (r.IsDBNull(i)) { w.WriteNullValue(); return; }
-        var value = r.GetValue(i);
-        switch (value)
-        {
-            case string s: w.WriteStringValue(s); return;
-            case bool b: w.WriteBooleanValue(b); return;
-            case byte or short or int or long: w.WriteNumberValue(Convert.ToInt64(value)); return;
-            case decimal m: w.WriteNumberValue(m); return;
-            case double d: w.WriteNumberValue(d); return;
-            case float f: w.WriteNumberValue(f); return;
-            case DateTime dt: w.WriteStringValue(dt.ToString("O")); return;
-            case DateTimeOffset dto: w.WriteStringValue(dto.ToString("O")); return;
-            case Guid g: w.WriteStringValue(g); return;
-            case TimeSpan ts: w.WriteStringValue(ts.ToString("c")); return;
-            case byte[] bytes:
-                w.WriteStartObject();
-                w.WriteBase64String("bin", bytes);
-                w.WriteEndObject();
-                return;
-            default: w.WriteStringValue(Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture)); return;
-        }
     }
 
     public async Task<BackupFileInfo> VerifyAsync(string plainFilePath, CancellationToken ct)
@@ -213,6 +106,8 @@ public sealed class LogicalBackupEngine(
                 return new BackupFileInfo("", false, "ترويسة الملف غير صحيحة أو ليست نسخة منطقية.");
             if (!sawEnd)
                 return new BackupFileInfo(database, false, "نهاية الملف غير مكتملة؛ النسخة مقطوعة.");
+            var why = await LogicalDump.CheckCompatibilityAsync(path, DiscoverTables(db), ct);
+            if (why is not null) return new BackupFileInfo(database, false, why);
             return new BackupFileInfo(database, true, $"{rows} rows");
         }
         catch (Exception ex) when (ex is InvalidDataException or JsonException or IOException)
@@ -221,11 +116,23 @@ public sealed class LogicalBackupEngine(
         }
     }
 
-    private static NotSupportedException RestoreNotSupported() =>
-        new("Logical backups cannot be restored by the application. Restore is disabled for this backup kind.");
+    /// <summary>
+    /// Replaces every table with the dump in ONE transaction (any failure leaves the database untouched). The backup service has already
+    /// verified the file and its schema fit, taken the safety backup and switched on maintenance mode.
+    /// </summary>
+    public async Task RestoreAsync(string databaseName, string plainFilePath, CancellationToken ct)
+    {
+        var path = File.Exists(plainFilePath) ? plainFilePath : ApiPath(plainFilePath);
+        var tables = DiscoverTables(db);
+        var why = await LogicalDump.CheckCompatibilityAsync(path, tables, ct);
+        if (why is not null) throw new InvalidOperationException(why);
+        await using var connection = new SqlConnection(new SqlConnectionStringBuilder(ConnectionString) { Pooling = false, ConnectTimeout = 30 }.ConnectionString);
+        var rows = await LogicalDump.RestoreAsync(connection, LogicalDialect.Sql, tables, path, ct);
+        logger.LogInformation("Logical restore of {Database}: {Tables} tables, {Rows} rows.", databaseName, tables.Count, rows);
+    }
 
-    public Task RestoreAsync(string databaseName, string plainFilePath, CancellationToken ct) => throw RestoreNotSupported();
-    public Task TestRestoreAsync(string sourceDatabaseName, string plainFilePath, CancellationToken ct) => throw RestoreNotSupported();
+    public Task TestRestoreAsync(string sourceDatabaseName, string plainFilePath, CancellationToken ct) =>
+        throw new NotSupportedException("A test restore into a scratch database is only available for native SQL backups.");
 
     public async Task<(bool Ok, string Detail)> HealthCheckAsync(string databaseName, CancellationToken ct)
     {
@@ -279,8 +186,10 @@ public sealed class BackupEngineRouter(
             await logical.BackupAsync(databaseName, plainFilePath, ct);
         }
     }
-    public Task<BackupFileInfo> VerifyAsync(string plainFilePath, CancellationToken ct) => Inner.VerifyAsync(plainFilePath, ct);
-    public Task RestoreAsync(string databaseName, string plainFilePath, CancellationToken ct) => Inner.RestoreAsync(databaseName, plainFilePath, ct);
+    /// <summary>The file decides which engine reads it (a logical dump is gzip), whatever the current mode is: the safety backup or an uploaded file may be of the other kind.</summary>
+    private IDatabaseBackupEngine ForFile(string plainFilePath) => logical.IsLogicalFile(plainFilePath) ? logical : Inner;
+    public Task<BackupFileInfo> VerifyAsync(string plainFilePath, CancellationToken ct) => ForFile(plainFilePath).VerifyAsync(plainFilePath, ct);
+    public Task RestoreAsync(string databaseName, string plainFilePath, CancellationToken ct) => ForFile(plainFilePath).RestoreAsync(databaseName, plainFilePath, ct);
     public Task TestRestoreAsync(string sourceDatabaseName, string plainFilePath, CancellationToken ct) => Inner.TestRestoreAsync(sourceDatabaseName, plainFilePath, ct);
     public Task<(bool Ok, string Detail)> HealthCheckAsync(string databaseName, CancellationToken ct) => Inner.HealthCheckAsync(databaseName, ct);
 }

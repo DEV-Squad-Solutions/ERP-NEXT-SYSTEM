@@ -560,4 +560,136 @@ public sealed class BackupServiceTests
         await using var dbo = off.NewContext();
         Assert.True((await off.NewService(dbo).RestoreFromUploadAsync(up5, goodKey(), UploadReq())).IsFailure);
     }
+
+    // ------------------------------------------------------------ logical engine (real dump/restore code on SQLite)
+
+    private static async Task<(BackupHarness h, Guid id)> LogicalScenario()
+    {
+        var h = new BackupHarness(logical: true);
+        await AddUser(h, "alice", "OLD-ALICE-HASH");
+        await AddUser(h, "bob", "OLD-BOB-HASH");
+        var b = await Create(h, "v1");
+        await using (var db = h.NewContext())
+        {
+            await db.Set<ApplicationUser>().Where(u => u.UserName == "alice").ExecuteUpdateAsync(x => x.SetProperty(u => u.PasswordHash, "NEW-ALICE-HASH").SetProperty(u => u.SecurityStamp, "new-stamp"));
+            await db.Set<ApplicationUser>().Where(u => u.UserName == "bob").ExecuteDeleteAsync();
+        }
+        await AddUser(h, "carol", "CAROL-HASH");
+        return (h, b.Id);
+    }
+
+    [Fact]
+    public async Task Logical_Restore_ById_RestoresRows_KeepsCurrentLogins_RevokesSessions()
+    {
+        var (h, id) = await LogicalScenario();
+        using var _ = h;
+        await using var db = h.NewContext();
+        var r = await h.NewService(db).RestoreAsync(id, Confirm(id));
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        Assert.Equal(BackupRestoreStatus.Succeeded, r.Value.Status);
+        var alice = await UserByName(h, "alice");
+        Assert.Equal("NEW-ALICE-HASH", alice!.PasswordHash);
+        Assert.NotEqual("new-stamp", alice.SecurityStamp);
+        var bob = await UserByName(h, "bob");
+        Assert.NotNull(bob);
+        Assert.True(bob!.LockoutEnd > DateTimeOffset.UtcNow.AddYears(50));
+        Assert.Null(await UserByName(h, "carol"));
+        Assert.Empty(Leftovers(h).Where(f => f.EndsWith(".bak") || f.Contains("restore-") || f.Contains("rollback-")));
+        // the safety backup brings the pre-restore state back
+        await using var db2 = h.NewContext();
+        var back = await h.NewService(db2).RestoreAsync(r.Value.SafetyBackupId!.Value, Confirm(r.Value.SafetyBackupId.Value));
+        Assert.True(back.IsSuccess, back.IsFailure ? back.Error.Description : "");
+        Assert.NotNull(await UserByName(h, "carol"));
+        Assert.Null(await UserByName(h, "bob"));
+    }
+
+    [Fact]
+    public async Task Logical_Restore_FromFile_TakesOldLogins()
+    {
+        var (h, id) = await LogicalScenario();
+        using var _ = h;
+        await using var db = h.NewContext();
+        var r = await h.NewService(db).RestoreAsync(id, Confirm(id) with { CredentialMode = RestoreCredentialMode.FromFile });
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        Assert.Equal("OLD-ALICE-HASH", (await UserByName(h, "alice"))!.PasswordHash);
+    }
+
+    [Fact]
+    public async Task Logical_UploadRestore_CrossEnvironment_WithItsKey_Works_AndLeavesNoFiles()
+    {
+        using var a = new BackupHarness(logical: true);
+        using var b = new BackupHarness(logical: true);
+        await AddUser(a, "alice", "A-ALICE-HASH");
+        await AddUser(a, "zed", "A-ZED-HASH");
+        var rec = await Create(a, "x");
+        await AddUser(b, "bee", "B-HASH");
+        var upload = await CopyOfBackupFile(a, rec.Id);
+        await using var db = b.NewContext();
+        var r = await b.NewService(db).RestoreFromUploadAsync(upload, Convert.FromBase64String(a.KeyBase64), UploadReq(RestoreCredentialMode.FromFile));
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        Assert.Equal("A-ALICE-HASH", (await UserByName(b, "alice"))!.PasswordHash);
+        Assert.NotNull(await UserByName(b, "zed"));
+        Assert.Null(await UserByName(b, "bee"));
+        Assert.False(File.Exists(upload));
+        Assert.Empty(Leftovers(b).Where(f => f.EndsWith(".bak") || f.Contains("upload-") || f.Contains("restore-") || f.Contains("rollback-")));
+    }
+
+    private static async Task<string> DumpPath(BackupHarness h, string dir)
+    {
+        var p = Path.Combine(dir, "dump-" + Guid.NewGuid().ToString("N") + ".gz");
+        await h.Active.BackupAsync("MiniErp_Test", p, default);
+        return p;
+    }
+
+    private static string EditDump(string path, Func<List<string>, List<string>> edit)
+    {
+        List<string> lines;
+        using (var f = File.OpenRead(path))
+        using (var g = new System.IO.Compression.GZipStream(f, System.IO.Compression.CompressionMode.Decompress))
+        using (var r = new StreamReader(g)) lines = r.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries).ToList();
+        lines = edit(lines);
+        var outp = path + ".edited";
+        using (var f = File.Create(outp))
+        using (var g = new System.IO.Compression.GZipStream(f, System.IO.Compression.CompressionLevel.Fastest))
+        using (var w = new StreamWriter(g)) foreach (var l in lines) w.Write(l + "\n");
+        return outp;
+    }
+
+    [Fact]
+    public async Task Logical_Engine_RefusesDumpsOfAnotherSchema_AndTamperedFiles_BeforeChangingAnything()
+    {
+        using var h = new BackupHarness(logical: true);
+        await AddUser(h, "alice", "ALICE-HASH");
+        var good = await DumpPath(h, h.Dir);
+        await AddUser(h, "later", "LATER-HASH");
+
+        // a table is missing from the file
+        var noTable = EditDump(good, ls => { var i = ls.FindIndex(l => l.Contains("\"kind\":\"table\"")); var j = ls.FindIndex(i + 1, l => l.Contains("\"kind\":\"table\"")); ls.RemoveRange(i, j - i); return ls; });
+        Assert.StartsWith("The backup was made by a different version", (await h.Active.VerifyAsync(noTable, default)).Detail);
+        await Assert.ThrowsAnyAsync<Exception>(() => h.Active.RestoreAsync("MiniErp_Test", noTable, default));
+        Assert.NotNull(await UserByName(h, "later"));
+
+        // a column is renamed
+        var badCol = EditDump(good, ls => { var i = ls.FindIndex(l => l.Contains("\"kind\":\"table\"")); ls[i] = ls[i].Replace("\"Id\"", "\"IdX\""); return ls; });
+        Assert.False((await h.Active.VerifyAsync(badCol, default)).Readable);
+        await Assert.ThrowsAnyAsync<Exception>(() => h.Active.RestoreAsync("MiniErp_Test", badCol, default));
+
+        // truncated (no end marker) and a corrupt row: rolled back, live data untouched
+        var trunc = EditDump(good, ls => ls.Where(l => !l.Contains("\"kind\":\"end\"")).ToList());
+        await Assert.ThrowsAnyAsync<Exception>(() => h.Active.RestoreAsync("MiniErp_Test", trunc, default));
+        var badRow = EditDump(good, ls => { var i = ls.FindLastIndex(l => l.Contains("\"kind\":\"row\"")); ls[i] = "{\"kind\":\"row\",\"v\":[1"; return ls; });
+        await Assert.ThrowsAnyAsync<Exception>(() => h.Active.RestoreAsync("MiniErp_Test", badRow, default));
+        Assert.NotNull(await UserByName(h, "later"));
+        Assert.NotNull(await UserByName(h, "alice"));
+    }
+
+    [Fact]
+    public async Task Router_Sniffs_LogicalFiles_ByContent()
+    {
+        using var h = new BackupHarness(logical: true);
+        var p = await DumpPath(h, h.Dir);
+        Assert.True(LogicalDump.LooksLikeLogicalDump(p));
+        var junk = Path.Combine(h.Dir, "j.bak"); File.WriteAllText(junk, "MSSQL");
+        Assert.False(LogicalDump.LooksLikeLogicalDump(junk));
+    }
 }

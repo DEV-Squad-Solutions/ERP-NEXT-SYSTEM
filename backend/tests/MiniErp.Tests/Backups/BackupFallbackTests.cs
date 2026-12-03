@@ -49,7 +49,7 @@ public sealed class BackupFallbackTests
         Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
         Assert.Equal(BackupOverallStatus.Succeeded, r.Value.OverallStatus);
         Assert.Equal(BackupMode.Logical, r.Value.Kind);
-        Assert.False(r.Value.CanRestore);
+        Assert.True(r.Value.CanRestore);
         Assert.StartsWith("Note:", r.Value.ErrorDetails);
         Assert.Contains("permission denied", r.Value.ErrorDetails);
         Assert.False(string.IsNullOrWhiteSpace(r.Value.FailureHint));

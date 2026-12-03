@@ -113,6 +113,58 @@ public sealed class SqliteFileBackupEngine(string dbPath, string name) : IDataba
     }
 }
 
+/// <summary>The real logical dump/restore code (shared with SQL Server) run against SQLite. Stands in for the live logical engine in tests.</summary>
+public sealed class SqliteLogicalEngine(string dbPath, string name) : IDatabaseBackupEngine
+{
+    public int RestoreCalls { get; private set; }
+    private ApplicationDbContext Ctx() => new(new DbContextOptionsBuilder<ApplicationDbContext>().UseSqlite($"Data Source={dbPath};Pooling=False").Options);
+
+    public Task<string> GetCurrentDatabaseNameAsync(CancellationToken ct) => Task.FromResult(name);
+
+    public async Task BackupAsync(string databaseName, string plainFilePath, CancellationToken ct)
+    {
+        SqliteConnection.ClearAllPools();
+        Directory.CreateDirectory(Path.GetDirectoryName(plainFilePath)!);
+        await using var ctx = Ctx();
+        var tables = LogicalDump.DiscoverTables(ctx.Model);
+        await using var c = new SqliteConnection($"Data Source={dbPath};Pooling=False");
+        await c.OpenAsync(ct);
+        await using var tx = await c.BeginTransactionAsync(ct);
+        await LogicalDump.WriteAsync(c, tx, LogicalDialect.Sqlite, tables, databaseName, plainFilePath, null, ct);
+    }
+
+    public async Task<BackupFileInfo> VerifyAsync(string plainFilePath, CancellationToken ct)
+    {
+        try
+        {
+            await using var ctx = Ctx();
+            var tables = LogicalDump.DiscoverTables(ctx.Model);
+            var why = await LogicalDump.CheckCompatibilityAsync(plainFilePath, tables, ct);
+            if (why is not null) return new BackupFileInfo("", false, why);
+            var ended = false;
+            await foreach (var r in LogicalDump.ReadAsync(plainFilePath, ct)) if (r.Kind == "end") ended = true;
+            return new BackupFileInfo(name, ended, ended ? "ok" : "no end marker");
+        }
+        catch (Exception ex) { return new BackupFileInfo("", false, ex.Message); }
+    }
+
+    public async Task RestoreAsync(string databaseName, string plainFilePath, CancellationToken ct)
+    {
+        RestoreCalls++;
+        SqliteConnection.ClearAllPools();
+        await using var ctx = Ctx();
+        var tables = LogicalDump.DiscoverTables(ctx.Model);
+        var why = await LogicalDump.CheckCompatibilityAsync(plainFilePath, tables, ct);
+        if (why is not null) throw new InvalidOperationException(why);
+        await using var c = new SqliteConnection($"Data Source={dbPath};Pooling=False");
+        await LogicalDump.RestoreAsync(c, LogicalDialect.Sqlite, tables, plainFilePath, ct);
+    }
+
+    public Task TestRestoreAsync(string sourceDatabaseName, string plainFilePath, CancellationToken ct) => throw new NotSupportedException();
+
+    public Task<(bool Ok, string Detail)> HealthCheckAsync(string databaseName, CancellationToken ct) => Task.FromResult((true, "ok"));
+}
+
 public sealed class FakeCloud : IBackupCloudStorage
 {
     public Dictionary<string, byte[]> Files { get; } = new();
@@ -150,10 +202,12 @@ public sealed class BackupHarness : IDisposable
     public BackupOptions Options { get; }
     public BackupMaintenanceState Maintenance { get; } = new();
 
-    public BackupHarness(bool restoreEnabled = true)
+    public IDatabaseBackupEngine Active { get; }
+    public BackupHarness(bool restoreEnabled = true, bool logical = false)
     {
         Directory.CreateDirectory(Dir);
         Engine = new SqliteFileBackupEngine(DbPath, "MiniErp_Test");
+        Active = logical ? new SqliteLogicalEngine(DbPath, "MiniErp_Test") : Engine;
         Options = new BackupOptions
         {
             LocalRoot = Path.Combine(Dir, "local"), SqlStagingDirectory = Path.Combine(Dir, "staging"), RestoreEnabled = restoreEnabled,
@@ -167,7 +221,7 @@ public sealed class BackupHarness : IDisposable
     public ApplicationDbContext NewContext() =>
         new(new DbContextOptionsBuilder<ApplicationDbContext>().UseSqlite($"Data Source={DbPath};Pooling=False").Options);
 
-    public BackupService NewService(ApplicationDbContext db, params string[] roles) => new(db, Engine, Cloud, new AesGcmBackupEncryptor(Microsoft.Extensions.Options.Options.Create(Options)),
+    public BackupService NewService(ApplicationDbContext db, params string[] roles) => new(db, Active, Cloud, new AesGcmBackupEncryptor(Microsoft.Extensions.Options.Options.Create(Options)),
         Maintenance, Microsoft.Extensions.Options.Options.Create(Options), new TestUser(roles.Length == 0 ? ["Admin"] : roles), Clock, new TestEnv(Dir), NullLogger<BackupService>.Instance);
 
     public void SetContent(string note)

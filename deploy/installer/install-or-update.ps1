@@ -8,7 +8,8 @@ param(
     [string]$BackupDir = "C:\ERP_backup",
     [int]$HealthTimeoutSec = 300,
     [switch]$Gui,          # used by the graphical installer: no menus, prompts go through files in -IoDir
-    [string]$IoDir = ""
+    [string]$IoDir = "",
+    [string]$RestoreBakFile = ""   # optional: an old SQL Server backup (.bak) to restore into the NEW database during a fresh install
 )
 $ErrorActionPreference = "Continue"
 $Root = $(if (Test-Path (Join-Path $PSScriptRoot "docker-compose.yml")) { $PSScriptRoot } else { Split-Path $PSScriptRoot -Parent })   # folder with .env, docker-compose.yml, images, logs
@@ -273,6 +274,22 @@ try {
     $jwt = Get-EnvValue $envText "JWT_SIGNING_KEY"
 
     if ($isUpdate) { Ok "Mode: UPDATE (existing database found)" } else { Ok "Mode: FRESH INSTALL (no existing database)" }
+
+    # ---- optional: restore an old database backup during a FRESH install (never replaces an existing database) ----
+    $restoreBak = $null
+    if (-not $isUpdate -and -not $RestoreBakFile -and -not $Gui) {
+        $RestoreBakFile = (Read-Host "Old database backup (.bak) to restore into the new system? Type the full path, or press Enter to skip").Trim().Trim('"')
+    }
+    if ($RestoreBakFile) {
+        if ($isUpdate) { Info "A database already exists here, so the old backup was NOT restored (restore at install time is for fresh installs only). Use 'Use existing database' to restore into a copy." }
+        else {
+            $restoreBak = Get-Item -LiteralPath $RestoreBakFile -ErrorAction SilentlyContinue
+            if (-not $restoreBak -or $restoreBak.PSIsContainer) { Fail "The backup file was not found: $RestoreBakFile" "Check the path (or pick the file again). Nothing was changed." "other" }
+            if ($restoreBak.Extension -ne ".bak") { Fail "Only a SQL Server backup (.bak) can be restored during install. This file is '$($restoreBak.Extension)'." "For a backup file made by the ERP app itself (.enc or .gz), finish the install first, then use Backups > Restore from file inside the app. Nothing was changed." "other" }
+            if ($restoreBak.Length -lt 1MB) { Fail "The backup file is too small to be a real database backup ($($restoreBak.Length) bytes)." "Pick the right file. Nothing was changed." "other" }
+            Ok ("Old backup selected: {0} ({1:N1} MB). It will be verified, then restored after the database starts." -f $restoreBak.Name, ($restoreBak.Length / 1MB))
+        }
+    }
     if (-not $envText) {
         $ex = Join-Path $Root ".env.example"
         $envText = $(if (Test-Path $ex) { [IO.File]::ReadAllText($ex, [Text.Encoding]::UTF8) } else { "" })
@@ -463,6 +480,43 @@ try {
     else { Run-Docker compose -p erp up -d }
     Ok "Containers started"
 
+    # ---------- 5b. Optional: restore the old backup into the NEW (empty) database ----------
+    $script:restoredFrom = $null
+    if ($restoreBak) {
+        Info "Restoring the old backup into the new database (the API is stopped while this runs)"
+        $env:SQLCMDPASSWORD = $sa
+        function Sql([string]$q) { return (docker exec -e SQLCMDPASSWORD erp-db /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -h -1 -W -b -Q $q 2>&1 | Out-String) }
+        function Abort-Restore([string]$m) { docker start erp-api *> $null; Remove-Item Env:\SQLCMDPASSWORD -ErrorAction SilentlyContinue; Fail $m "The new system is installed with an EMPTY database; nothing was lost. Send the log file to your developer." "other" }
+        $up = $false
+        for ($i = 0; $i -lt 40 -and -not $up; $i++) { $q = Sql "SELECT 1"; if ($LASTEXITCODE -eq 0) { $up = $true } else { Start-Sleep -Seconds 3 } }
+        if (-not $up) { Abort-Restore "The database did not accept connections in time, so the old backup was not restored." }
+        docker stop erp-api *> $null
+        # safety: only restore into a database that is still empty (this install created it a moment ago)
+        $exists = Sql "SET NOCOUNT ON; SELECT CASE WHEN DB_ID('MiniErp') IS NULL THEN 'NONE' ELSE 'EXISTS' END"
+        if ($exists -match 'EXISTS') {
+            $n = Sql "SET NOCOUNT ON; SELECT CASE WHEN OBJECT_ID('MiniErp.dbo.AspNetUsers') IS NULL THEN 0 ELSE (SELECT COUNT(*) FROM MiniErp.dbo.AspNetUsers) END"
+            if ($n -notmatch '(?m)^\s*0\s*$') { Abort-Restore "The new database already has users in it, so it was NOT replaced by the old backup." }
+        }
+        docker cp $restoreBak.FullName "erp-db:/tmp/erp_old.bak" | Out-Null
+        $v = Sql "RESTORE VERIFYONLY FROM DISK = N'/tmp/erp_old.bak' WITH CHECKSUM"
+        if ($LASTEXITCODE -ne 0 -or $v -notmatch 'valid') { docker exec -u 0 erp-db rm -f /tmp/erp_old.bak *> $null; Write-Host $v; Abort-Restore "The old backup did not verify (RESTORE VERIFYONLY with checksum). It was not restored." }
+        $fl = Sql "RESTORE FILELISTONLY FROM DISK = N'/tmp/erp_old.bak'"
+        $moves = @(); $mn = 0
+        foreach ($l in ($fl -split "`n")) {
+            $t = @($l.Trim() -split '\s+')
+            if ($t.Count -ge 3 -and $t[1] -like "/*" -and ($t[2] -eq "D" -or $t[2] -eq "L")) { $mn++; $moves += ("MOVE N'{0}' TO N'/var/opt/mssql/data/MiniErp_{1}{2}'" -f $t[0], $mn, [IO.Path]::GetExtension($t[1])) }
+        }
+        if ($moves.Count -lt 2) { docker exec -u 0 erp-db rm -f /tmp/erp_old.bak *> $null; Abort-Restore "Could not read the file list of the old backup. It was not restored." }
+        $r = Sql ("ALTER DATABASE [MiniErp] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; RESTORE DATABASE [MiniErp] FROM DISK = N'/tmp/erp_old.bak' WITH REPLACE, " + ($moves -join ", ") + ", RECOVERY, CHECKSUM, STATS = 20; ALTER DATABASE [MiniErp] SET MULTI_USER")
+        $rc = $LASTEXITCODE
+        docker exec -u 0 erp-db rm -f /tmp/erp_old.bak *> $null
+        if ($rc -ne 0) { Write-Host $r; Abort-Restore "Restoring the old backup failed." }
+        Remove-Item Env:\SQLCMDPASSWORD -ErrorAction SilentlyContinue
+        docker start erp-api *> $null
+        $script:restoredFrom = $restoreBak.Name
+        Ok "Old backup restored. The API now starts and upgrades the data to this version if needed."
+    }
+
     # ---------- 6. Health ----------
     Step 6 "Waiting for the system to be ready (up to $HealthTimeoutSec seconds)"
     $ok = $false
@@ -509,6 +563,7 @@ try {
     Line "  Health    : http://localhost:$apiPort/health/ready" White
     if ($script:setupToken) { Line "  Setup token (type it once on the first-run page to create the first Admin): $($script:setupToken)" Yellow }
     foreach ($ob in $script:oldBackups) { Line "  Old SQL backup : $ob" White }
+    if ($script:restoredFrom) { Line "  Restored  : $($script:restoredFrom) (sign in with the users of that backup; no setup token is needed)" Yellow }
     Line "  Backup    : $bakName" White
     Line "  Log file  : $logFile" White
     Write-Host ""

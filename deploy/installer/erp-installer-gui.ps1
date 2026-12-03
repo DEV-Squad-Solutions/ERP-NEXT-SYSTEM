@@ -799,7 +799,21 @@ function Start-Op([string]$op) {
     $script:ioDir = Join-Path $env:TEMP ("erp-installer-" + [guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Force -Path $script:ioDir | Out-Null
     $script:outFile = Join-Path $script:ioDir "out.txt"
+    # Optional: restore an old SQL Server backup (.bak) during a fresh install (the installer ignores it if a database already exists)
+    $restoreArg = ""
+    if ($op -eq "install") {
+        try {
+            $ar = ($script:lang -eq "ar")
+            $q = $(if ($ar) { "هل تريد استرجاع نسخة قاعدة بيانات قديمة (ملف .bak) أثناء التثبيت؟`n(يعمل فقط في التثبيت الجديد. تقدر تتخطى.)" } else { "Restore an old database backup (.bak file) during this install?`n(Fresh installs only. You can skip.)" })
+            if ([System.Windows.Forms.MessageBox]::Show($q, "ERP", [System.Windows.Forms.MessageBoxButtons]::YesNo) -eq [System.Windows.Forms.DialogResult]::Yes) {
+                $dlg = New-Object System.Windows.Forms.OpenFileDialog
+                $dlg.Filter = "SQL Server backup (*.bak)|*.bak"; $dlg.Title = $(if ($ar) { "اختر ملف النسخة الاحتياطية القديمة" } else { "Choose the old backup file" })
+                if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { $restoreArg = (' -RestoreBakFile "{0}"' -f $dlg.FileName.Replace('"', '')) }
+            }
+        } catch { $restoreArg = "" }
+    }
     $inner = ('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "{0}" -Gui -IoDir "{1}" -BackupDir "{2}" > "{3}" 2>&1' -f (Join-Path $PSScriptRoot $engine), $script:ioDir, $BackupDir, $script:outFile)
+    if ($restoreArg) { $inner = $inner.Replace(' > "' + $script:outFile + '"', ($restoreArg + ' > "' + $script:outFile + '"')) }
     if ($op -like "ex*") { $inner = $inner.Replace(' > "' + $script:outFile + '"', (' -Mode {0} -Lang {1} > "{2}"' -f $exMode, $script:lang, $script:outFile)) }
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = "cmd.exe"; $psi.Arguments = '/s /c "' + $inner + '"'

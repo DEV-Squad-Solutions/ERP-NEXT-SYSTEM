@@ -193,6 +193,12 @@ if cmd == "exec":
             print("YES" if os.path.exists(flag) else "NO"); sys.exit(0)
         if "backup database" in qlower:
             print("BACKUP DATABASE successfully processed."); sys.exit(0)
+        if "filelistonly" in qlower:
+            print("MiniErp  /var/opt/mssql/data/MiniErp.mdf  D  PRIMARY\nMiniErp_log  /var/opt/mssql/data/MiniErp_log.ldf  L"); sys.exit(0)
+        if "aspnetusers" in qlower:
+            print("0"); sys.exit(0)
+        if "restore database" in qlower:
+            open(os.path.join(STATE, "restored"), "w").write(q); sys.exit(0)
         if "restore verifyonly" in qlower:
             print("The backup set is valid."); sys.exit(0)
         if "restore database" in qlower or "restore " in qlower:

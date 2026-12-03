@@ -61,6 +61,9 @@ Double-click `ERP Installer.bat`, choose **[2] Switch version / roll back** (or 
 - Backups listed in `release-history.txt` are never removed by the 14-day cleanup.
 - **Status (read-only):** choose **[3]** or run `installer\status.ps1`: running version, containers, latest backup, last update.
 
+## Restore an old database during a fresh install
+On a **fresh install** (no database yet) the installer can restore an old SQL Server backup: in the window it asks "Restore an old database backup?" and opens a file picker; in console mode it asks for a path; or run `install-or-update.ps1 -RestoreBakFile "C:\path\old.bak"`. The file is verified (checksum) first, restored into the new empty `MiniErp` database, then the API starts and upgrades the data to the current version. Only native `.bak` files work here (for the app's `.enc`/`.gz` backups, install first, then use Restore from file inside the app). If a database already exists the option is ignored (nothing is replaced).
+
 ## Manual restore (emergency only, ask first)
 The menu ([2] then [2]) does this safely with a safety backup and a typed confirmation. By hand:
 1. `powershell -ExecutionPolicy Bypass -File .\installer\backup.ps1`

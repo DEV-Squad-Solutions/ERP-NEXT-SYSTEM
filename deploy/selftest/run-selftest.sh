@@ -44,6 +44,13 @@ answers; STUB_DELAY=12 run fresh-install "SUCCESS" deploy/installer/install-or-u
 grep -q 'Mode      : FRESH INSTALL' "$W/out-fresh-install.txt" && check "mode is FRESH INSTALL" ok || check "mode is FRESH INSTALL" bad
 grep -Eq '^SQL_SA_PASSWORD=.+' "$W/deploy/.env" && grep -Eq '^JWT_SIGNING_KEY=.{32,}' "$W/deploy/.env" && check ".env has both secrets" ok || check ".env has both secrets" bad
 grep -q 'Sa_Test.9876xyz' "$W"/deploy/logs/*.log 2>/dev/null && check "SQL password NOT in log" bad || check "SQL password NOT in log" ok
+echo "== 3b. Fresh install with an old .bak restored during install"
+rm -rf "$W/state/containers"/* "$W/state/hasdb" "$W/state/restored" "$W/deploy/.env"; head -c 2200000 /dev/urandom > "$W/old.bak"; head -c 3000000 /dev/urandom > "$W/old.enc"; answers
+STUB_DELAY=12 run fresh-restore "Old backup restored" deploy/installer/install-or-update.ps1 -Gui -IoDir "$W/io" -BackupDir "$W/backup" -RestoreBakFile "$W/old.bak"
+[ -f "$W/state/restored" ] && grep -qi 'WITH REPLACE' "$W/state/restored" && grep -q 'MOVE' "$W/state/restored" && check "RESTORE DATABASE WITH REPLACE + MOVE was issued" ok || check "RESTORE DATABASE WITH REPLACE + MOVE was issued" bad
+rm -rf "$W/state/containers"/* "$W/state/hasdb" "$W/state/restored" "$W/deploy/.env"; answers
+STUB_DELAY=12 run restore-wrong-type "Only a SQL Server backup" deploy/installer/install-or-update.ps1 -Gui -IoDir "$W/io" -BackupDir "$W/backup" -RestoreBakFile "$W/old.enc"
+[ ! -f "$W/state/restored" ] && check "wrong file type restores nothing" ok || check "wrong file type restores nothing" bad
 echo "== 4. Bad SQL password is rejected (not saved)"
 rm -rf "$W/state/containers"/* "$W/state/hasdb" "$W/deploy/.env"; answers; echo 'bad pw #1' > "$W/io/answer-p1.txt"; echo 'Sa_Test.9876xyz' > "$W/io/answer-p2.txt"; echo 'jwtjwtjwtjwtjwtjwtjwtjwtjwtjwtjwtjwtjwtjw1234' > "$W/io/answer-p3.txt"
 STUB_DELAY=12 run bad-password "Not accepted" deploy/installer/install-or-update.ps1 -Gui -IoDir "$W/io" -BackupDir "$W/backup"

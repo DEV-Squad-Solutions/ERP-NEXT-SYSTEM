@@ -1,4 +1,4 @@
-using Mapster;
+﻿using Mapster;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -6344,7 +6344,15 @@ public sealed partial class InvoiceServiceTests
         Assert.True(result.IsSuccess);
         var invoice = Assert.Single(result.Value.Items);
         Assert.Equal(expectedInvoiceNumber, invoice.InvoiceNumber);
-        Assert.Equal(priceStatus, invoice.PriceStatus);
+        // HasMissingPrice is a filter that matches both the Unpriced and PartiallyPriced statuses an invoice reports.
+        if (priceStatus == InvoicePriceStatus.HasMissingPrice)
+        {
+            Assert.True(invoice.PriceStatus is InvoicePriceStatus.Unpriced or InvoicePriceStatus.PartiallyPriced);
+        }
+        else
+        {
+            Assert.Equal(priceStatus, invoice.PriceStatus);
+        }
     }
 
     [Fact]

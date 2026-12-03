@@ -48,20 +48,34 @@ function isWrapped(row) {
  * Phone rule: every header button stays on ONE line. When the row would wrap, the buttons shrink to icon-only
  * (text hidden by CSS, label kept as aria-label/title) and the row stops wrapping.
  */
+function isPrimaryControl(el) {
+  const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+  if (!m || m.length < 3) return false;
+  const [r, g, b, a = "1"] = m.map(Number);
+  if (Number(a) < 0.5) return false;
+  return 0.299 * r + 0.587 * g + 0.114 * b < 140; // solid dark/blue button = the page's main action
+}
+
+function compact(el) {
+  const label = (el.getAttribute("aria-label") || el.getAttribute("title") || el.textContent || "").trim();
+  if (label) {
+    el.setAttribute("aria-label", label);
+    if (!el.getAttribute("title")) el.setAttribute("title", label);
+  }
+  el.setAttribute("data-compact-btn", "");
+}
+
 function fitHeaderRow(row) {
   if (!row) return;
-  row.removeAttribute("data-compact-actions");
+  row.querySelectorAll("[data-compact-btn]").forEach((el) => el.removeAttribute("data-compact-btn"));
   row.style.flexWrap = "";
   if (window.innerWidth >= 640 || !isWrapped(row)) return;
   row.style.flexWrap = "nowrap";
-  row.querySelectorAll("button, a[href]").forEach((el) => {
-    const label = (el.getAttribute("aria-label") || el.getAttribute("title") || el.textContent || "").trim();
-    if (label) {
-      el.setAttribute("aria-label", label);
-      if (!el.getAttribute("title")) el.setAttribute("title", label);
-    }
-  });
-  row.setAttribute("data-compact-actions", "");
+  const controls = [...row.querySelectorAll("button, a[href]")];
+  // 1) secondary buttons (refresh, export, filter, print...) shrink to icons; the main action keeps its text.
+  controls.filter((el) => !isPrimaryControl(el)).forEach(compact);
+  // 2) only if the row still does not fit, the main action shrinks too.
+  if (isWrapped(row)) controls.forEach(compact);
 }
 
 function mountSlot(found) {

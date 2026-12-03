@@ -774,14 +774,9 @@ html.dark .dark\:bg-slate-800 { background-color: rgb(var(--c-dk-elevated)); }
 html.dark .dark\:border-slate-800,
 html.dark .dark\:border-slate-700 { border-color: rgb(255 255 255 / 0.1); }
 
-/* Phone header rows: when the buttons would not fit on one line they shrink to icon-only (see PagePrintBar). */
-[data-compact-actions] {
-  flex-wrap: nowrap !important;
-  min-width: 0;
-}
-[data-compact-actions] > button,
-[data-compact-actions] > a,
-[data-compact-actions] > span > button {
+/* Phone header rows: when the buttons would not fit on one line the secondary ones shrink to icon-only first
+   (see PagePrintBar); the page's main action keeps its text. */
+[data-compact-btn] {
   font-size: 0 !important;
   gap: 0 !important;
   padding-inline: 0.625rem !important;
@@ -789,6 +784,6 @@ html.dark .dark\:border-slate-700 { border-color: rgb(255 255 255 / 0.1); }
   justify-content: center;
   flex-shrink: 0;
 }
-[data-compact-actions] svg {
+[data-compact-btn] svg {
   font-size: 1rem;
 }

@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Xunit.Abstractions;
@@ -72,7 +72,7 @@ public sealed class ItemPriceChangeEndToEndHttpTests(ITestOutputHelper output)
         output.WriteLine($"[{type}] unpaid BEFORE: total={inv1.GetProperty("total").GetDecimal()} balance={balBefore} journal(entries={jBefore.Entries},debit={jBefore.Debit},credit={jBefore.Credit})");
         Assert.Equal(130m, inv1.GetProperty("total").GetDecimal());
 
-        var apply = await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Change(type, target, 25m, 1));
+        var apply = await PriceChangeTestHelper.ApplyAsync(admin, Change(type, target, 25m, 1));
         Assert.Equal(HttpStatusCode.OK, apply.StatusCode);
         var inv1b = await Find(admin, "E2E-1"); var jAfter = await Journal(admin, id1, "E2E-1"); var balAfter = await Balance(admin);
         output.WriteLine($"[{type}] unpaid AFTER : total={inv1b.GetProperty("total").GetDecimal()} balance={balAfter} journal(entries={jAfter.Entries},debit={jAfter.Debit},credit={jAfter.Credit})");
@@ -98,7 +98,7 @@ public sealed class ItemPriceChangeEndToEndHttpTests(ITestOutputHelper output)
         Assert.Equal(1, preview.GetProperty("paidInvoicesNotIncluded").GetInt32());
         Assert.Equal(bal2, await Balance(admin)); // nothing moved
 
-        var withPaid = await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Change(type, target, 25m, 1, includePosted: true));
+        var withPaid = await PriceChangeTestHelper.ApplyAsync(admin, Change(type, target, 25m, 1, includePosted: true));
         output.WriteLine($"[{type}] paid include-paid apply: {(int)withPaid.StatusCode}");
         Assert.Equal(HttpStatusCode.OK, withPaid.StatusCode);
         var inv2b = await Find(admin, "E2E-2"); var j2b = await Journal(admin, id2, "E2E-2"); var bal2b = await Balance(admin);

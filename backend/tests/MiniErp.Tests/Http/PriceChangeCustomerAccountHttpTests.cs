@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Xunit.Abstractions;
@@ -47,7 +47,7 @@ public sealed class PriceChangeCustomerAccountHttpTests(ITestOutputHelper output
 
         var preview = await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/preview", new { items = new[] { new { itemId = 10, newPrice = 30m } }, fromDate = "2026-11-01", toDate = "2026-11-30", currency = "EGP", invoiceType = "Sales", partnerId = 39 });
         output.WriteLine("preview " + (int)preview.StatusCode + " " + await preview.Content.ReadAsStringAsync());
-        var apply = await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Change(30m, 1));
+        var apply = await PriceChangeTestHelper.ApplyAsync(admin, Change(30m, 1));
         output.WriteLine("apply " + (int)apply.StatusCode + " " + await apply.Content.ReadAsStringAsync());
         Assert.Equal(HttpStatusCode.OK, apply.StatusCode);
 
@@ -102,11 +102,11 @@ public sealed class PriceChangeCustomerAccountHttpTests(ITestOutputHelper output
             currency = "EGP", invoiceType = "Sales", expectedInvoiceCount = expected, partnerId = 39,
         };
 
-        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Req(itemA, 7m, 1))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await PriceChangeTestHelper.ApplyAsync(admin, Req(itemA, 7m, 1))).StatusCode);
         Assert.Equal("PartiallyPriced", await Status(admin, "PC-S-3"));
         Assert.Equal(start - 14m, await Balance(admin, 39)); // only item 10: 2 x 7
 
-        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Req(itemB, 4m, 1))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await PriceChangeTestHelper.ApplyAsync(admin, Req(itemB, 4m, 1))).StatusCode);
         Assert.Equal("AllItemsPriced", await Status(admin, "PC-S-3"));
         Assert.Equal(start - 14m - 12m, await Balance(admin, 39)); // plus item 11: 3 x 4
 
@@ -135,11 +135,11 @@ public sealed class PriceChangeCustomerAccountHttpTests(ITestOutputHelper output
             currency = "EGP", invoiceType = "Purchase", expectedInvoiceCount = expected, partnerId = 39,
         };
 
-        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Req(itemA, 7m, 1))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await PriceChangeTestHelper.ApplyAsync(admin, Req(itemA, 7m, 1))).StatusCode);
         Assert.Equal("PartiallyPriced", await Status(admin, "PC-PUR-1"));
         Assert.Equal(start + 14m, await Balance(admin, 39)); // we owe the supplier for item A only: 2 x 7
 
-        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Req(itemB, 4m, 1))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await PriceChangeTestHelper.ApplyAsync(admin, Req(itemB, 4m, 1))).StatusCode);
         Assert.Equal("AllItemsPriced", await Status(admin, "PC-PUR-1"));
         Assert.Equal(start + 14m + 12m, await Balance(admin, 39));
     }

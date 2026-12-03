@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using Microsoft.AspNetCore.Authorization;
@@ -57,6 +57,11 @@ public sealed class EndpointMatrixTests(ITestOutputHelper output)
         return sb.ToString().Replace("//", "/");
     }
 
+    // The restore upload accepts multipart/form-data only. Routing answers 415 to a JSON body before authorization runs,
+    // so this matrix (JSON bodies) cannot see its 401/403. StepUpRestoreUploadHttpTests covers its auth with a real multipart body.
+    private static bool MultipartOnly(Ep e, HttpStatusCode s) =>
+        s == HttpStatusCode.UnsupportedMediaType && e.Route.EndsWith("/Backups/restore-upload", StringComparison.OrdinalIgnoreCase);
+
     private static bool Allowed(Ep e, string role) => e.Anonymous || e.RoleSets.All(s => s.Contains(role));
 
     private static async Task<HttpStatusCode> SendAsync(HttpClient c, Ep e)
@@ -86,12 +91,12 @@ public sealed class EndpointMatrixTests(ITestOutputHelper output)
         {
             var a = await SendAsync(anon, e);
             result[(e.Method, e.Route, "anon")] = a;
-            if (!e.Anonymous && a != HttpStatusCode.Unauthorized) violations.Add($"{e.Method} {e.Route} anonymous -> {(int)a} (want 401)");
+            if (!e.Anonymous && a != HttpStatusCode.Unauthorized && !MultipartOnly(e, a)) violations.Add($"{e.Method} {e.Route} anonymous -> {(int)a} (want 401)");
             foreach (var (role, _) in Roles.Where(r => !Allowed(e, r.Role)))
             {
                 var s = await SendAsync(clients[role], e);
                 result[(e.Method, e.Route, role)] = s;
-                if (s != HttpStatusCode.Forbidden) violations.Add($"{e.Method} {e.Route} as {role} -> {(int)s} (want 403)");
+                if (s != HttpStatusCode.Forbidden && !MultipartOnly(e, s)) violations.Add($"{e.Method} {e.Route} as {role} -> {(int)s} (want 403)");
             }
         }
         foreach (var e in ordered)

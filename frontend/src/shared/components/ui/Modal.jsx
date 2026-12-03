@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
@@ -13,6 +13,9 @@ import { t } from "../../../i18n";
  * }} props
  */
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export default function Modal({
   isOpen,
   onClose,
@@ -20,6 +23,51 @@ export default function Modal({
   children,
   wide = false,
 }) {
+  const panelRef = useRef(null);
+
+  /* =========================================================
+     FOCUS MANAGEMENT (WCAG dialog pattern)
+     On open: move focus into the dialog. Tab cycles inside it.
+     On close: return focus to whatever had it before.
+  ========================================================= */
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const previouslyFocused = document.activeElement;
+    const panel = panelRef.current;
+
+    panel?.querySelector(FOCUSABLE_SELECTOR)?.focus();
+
+    const trapTab = (event) => {
+      if (event.key !== "Tab" || !panel) return;
+
+      const focusables = panel.querySelectorAll(FOCUSABLE_SELECTOR);
+
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", trapTab);
+
+    return () => {
+      document.removeEventListener("keydown", trapTab);
+      if (previouslyFocused && previouslyFocused.focus) {
+        previouslyFocused.focus();
+      }
+    };
+  }, [isOpen]);
+
   /* =========================================================
      BODY SCROLL LOCK
   ========================================================= */
@@ -93,6 +141,7 @@ export default function Modal({
       ===================================================== */}
 
       <div
+        ref={panelRef}
         className={[
           "relative z-10",
           "my-auto",

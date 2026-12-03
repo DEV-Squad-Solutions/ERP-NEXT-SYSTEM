@@ -153,7 +153,6 @@ export default function JournalEntriesListPrintTemplate({
         className="journal-print-page"
         style={{
           width: "100%",
-          minHeight: "194mm",
           margin: 0,
           padding: 0,
           boxSizing: "border-box",

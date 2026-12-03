@@ -32,7 +32,6 @@ export default function PayrollDetailPrintTemplate({ entry }) {
       dir={getDir()}
       style={{
         width: "100%", maxWidth: "210mm",
-        minHeight: "297mm",
         padding: "16mm",
         fontFamily: "'Cairo', 'Tajawal', sans-serif",
         color: "#0A2540",

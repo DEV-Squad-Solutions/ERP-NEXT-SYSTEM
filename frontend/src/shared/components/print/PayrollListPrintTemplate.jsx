@@ -53,7 +53,6 @@ export default function PayrollListPrintTemplate({ rows, filters }) {
       dir={getDir()}
       style={{
         width: "297mm",
-        minHeight: "210mm",
         padding: "12mm",
         fontFamily: "'Cairo', 'Tajawal', sans-serif",
         color: "#0A2540",

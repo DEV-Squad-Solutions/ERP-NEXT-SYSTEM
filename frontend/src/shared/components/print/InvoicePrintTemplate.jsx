@@ -32,7 +32,6 @@ export default function InvoicePrintTemplate({ invoice }) {
       dir={getDir()}
       style={{
         width: "100%", maxWidth: "210mm",
-        minHeight: "297mm",
         padding: "15mm",
         fontFamily: "'Cairo', 'Tajawal', sans-serif",
         color: "#0A2540",

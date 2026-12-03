@@ -36,7 +36,6 @@ export default function CashboxLedgerPrintTemplate({
       dir={getDir()}
       style={{
         width: "297mm",
-        minHeight: "210mm",
         padding: "12mm",
         boxSizing: "border-box",
         fontFamily: "Cairo, Tajawal, sans-serif",

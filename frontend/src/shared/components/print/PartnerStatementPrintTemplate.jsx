@@ -254,7 +254,6 @@ export default function PartnerStatementPrintTemplate({
 
             .partner-statement-print-page {
               width: 297mm !important;
-              min-height: 210mm !important;
               margin: 0 !important;
               padding: 12mm !important;
               box-sizing: border-box !important;
@@ -293,7 +292,6 @@ export default function PartnerStatementPrintTemplate({
         dir={getDir()}
         style={{
           width: "297mm",
-          minHeight: "210mm",
           padding: "12mm",
           fontFamily: "'Cairo', 'Tajawal', sans-serif",
           color: "#0A2540",

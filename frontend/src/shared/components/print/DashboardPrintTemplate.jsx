@@ -49,7 +49,6 @@ export default function DashboardPrintTemplate({ data }) {
       className="bg-white p-8 font-sans text-slate-900"
       style={{
         width: "277mm",
-        minHeight: "190mm",
       }}
     >
       {/* Header */}

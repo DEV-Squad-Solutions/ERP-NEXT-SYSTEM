@@ -203,4 +203,51 @@ public sealed class FiscalYearsController(IFiscalYearService fiscalYearService)
 
         return this.ToActionResult(result);
     }
+
+    [Authorize(Roles = "Admin")]
+    [HttpGet("{id:int}/delete-review")]
+    [ProducesResponseType<FiscalYearDeleteReviewResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetDeleteReview(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var result = await fiscalYearService.GetDeleteReviewAsync(
+            id,
+            cancellationToken);
+        return this.ToActionResult(result);
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpGet("deleted")]
+    [ProducesResponseType<IReadOnlyList<FiscalYearResponse>>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetDeleted(
+        CancellationToken cancellationToken)
+    {
+        var result = await fiscalYearService.GetDeletedAsync(cancellationToken);
+        return this.ToActionResult(result);
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost("{id:int}/restore")]
+    [ProducesResponseType<FiscalYearResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> Restore(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var result = await fiscalYearService.RestoreAsync(
+            id,
+            cancellationToken);
+        if (result.IsSuccess)
+        {
+            TryEnqueueRealtime<FiscalYearsRealtimeJob>(
+                "Restored",
+                id,
+                realtime => job => job.ExecuteAsync(realtime));
+        }
+
+        return this.ToActionResult(result);
+    }
 }

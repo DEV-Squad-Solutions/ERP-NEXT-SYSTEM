@@ -774,6 +774,215 @@ public sealed class FiscalYearServiceTests
     }
 
     [Fact]
+    public async Task Delete_YearWithJournalsAndSetup_SoftDeletes_KeepsData_AndHidesIt()
+    {
+        await using var database = await FiscalYearTestDatabase.CreateAsync();
+        var service = database.CreateService(companyId: 1);
+        var current = await service.AddAsync(
+            new FiscalYearRequest(
+                "2026",
+                new DateOnly(2026, 1, 1),
+                new DateOnly(2026, 12, 31)));
+        var year = await service.AddAsync(
+            new FiscalYearRequest(
+                "2027",
+                new DateOnly(2027, 1, 1),
+                new DateOnly(2027, 12, 31),
+                IsCurrent: false));
+        await SeedLinkedDataAsync(database, year.Value.Id);
+
+        var delete = await service.DeleteAsync(year.Value.Id);
+
+        Assert.True(delete.IsSuccess);
+        database.ClearTracking();
+        // Hidden from the list, the picker and direct reads.
+        Assert.DoesNotContain(
+            (await service.GetAllAsync(new PaginationRequest())).Value.Items,
+            item => item.Id == year.Value.Id);
+        Assert.DoesNotContain(
+            (await service.GetSelectAsync()).Value,
+            item => item.Id == year.Value.Id);
+        Assert.Equal(
+            "FiscalYears.NotFound",
+            (await service.GetByIdAsync(year.Value.Id)).Error.Code);
+        // The row and everything linked to it is still in the database.
+        var stored = await database.Context.FiscalYears
+            .IgnoreQueryFilters()
+            .SingleAsync(entity => entity.Id == year.Value.Id);
+        Assert.True(stored.IsDeleted);
+        Assert.NotNull(stored.DeletedOn);
+        Assert.True(await database.Context.JournalEntries
+            .IgnoreQueryFilters()
+            .AnyAsync(entry => entry.FiscalYearId == year.Value.Id));
+        Assert.True(await database.Context.AccountMappings
+            .IgnoreQueryFilters()
+            .AnyAsync(mapping => mapping.FiscalYearId == year.Value.Id));
+        // It shows in the deleted-years list.
+        var deleted = (await service.GetDeletedAsync()).Value;
+        Assert.Contains(deleted, item => item.Id == year.Value.Id);
+    }
+
+    [Fact]
+    public async Task DeleteReview_ReportsCounts_AndBlocksCurrentAndClosedYears()
+    {
+        await using var database = await FiscalYearTestDatabase.CreateAsync();
+        var service = database.CreateService(companyId: 1);
+        var current = await service.AddAsync(
+            new FiscalYearRequest(
+                "2026",
+                new DateOnly(2026, 1, 1),
+                new DateOnly(2026, 12, 31)));
+        var year = await service.AddAsync(
+            new FiscalYearRequest(
+                "2027",
+                new DateOnly(2027, 1, 1),
+                new DateOnly(2027, 12, 31),
+                IsCurrent: false));
+        await SeedLinkedDataAsync(database, year.Value.Id);
+
+        var review = (await service.GetDeleteReviewAsync(year.Value.Id)).Value;
+
+        Assert.True(review.CanDelete);
+        Assert.Null(review.BlockReason);
+        Assert.Equal(1, review.JournalCount);
+        Assert.Equal(0, review.InvoiceCount);
+        Assert.True(review.HasData);
+        Assert.False(review.RecentBackupExists);
+        Assert.False(review.LaterYearOpeningBalancesExist);
+
+        var currentReview = (await service.GetDeleteReviewAsync(current.Value.Id)).Value;
+        Assert.False(currentReview.CanDelete);
+        Assert.Equal("Current", currentReview.BlockReason);
+        Assert.True(currentReview.IsCurrent);
+
+        Assert.Equal(
+            "FiscalYears.NotFound",
+            (await service.GetDeleteReviewAsync(9999)).Error.Code);
+    }
+
+    [Fact]
+    public async Task Restore_BringsBackTheYear_WithItsData_AndRestoreOfMissingYearFails()
+    {
+        await using var database = await FiscalYearTestDatabase.CreateAsync();
+        var service = database.CreateService(companyId: 1);
+        await service.AddAsync(
+            new FiscalYearRequest(
+                "2026",
+                new DateOnly(2026, 1, 1),
+                new DateOnly(2026, 12, 31)));
+        var year = await service.AddAsync(
+            new FiscalYearRequest(
+                "2027",
+                new DateOnly(2027, 1, 1),
+                new DateOnly(2027, 12, 31),
+                IsCurrent: false));
+        await SeedLinkedDataAsync(database, year.Value.Id);
+        Assert.True((await service.DeleteAsync(year.Value.Id)).IsSuccess);
+        database.ClearTracking();
+
+        var restored = await service.RestoreAsync(year.Value.Id);
+
+        Assert.True(restored.IsSuccess);
+        Assert.False(restored.Value.IsCurrent);
+        database.ClearTracking();
+        var stored = await database.Context.FiscalYears
+            .SingleAsync(entity => entity.Id == year.Value.Id);
+        Assert.False(stored.IsDeleted);
+        Assert.Null(stored.DeletedOn);
+        Assert.True(await database.Context.JournalEntries
+            .AnyAsync(entry => entry.FiscalYearId == year.Value.Id));
+        Assert.Contains(
+            (await service.GetSelectAsync()).Value,
+            item => item.Id == year.Value.Id);
+        Assert.Empty((await service.GetDeletedAsync()).Value);
+
+        Assert.Equal(
+            "FiscalYears.NotFound",
+            (await service.RestoreAsync(year.Value.Id)).Error.Code);
+    }
+
+    [Fact]
+    public async Task Restore_Conflicts_WhenAnotherYearNowHasTheSameName()
+    {
+        await using var database = await FiscalYearTestDatabase.CreateAsync();
+        var service = database.CreateService(companyId: 1);
+        await service.AddAsync(
+            new FiscalYearRequest(
+                "2026",
+                new DateOnly(2026, 1, 1),
+                new DateOnly(2026, 12, 31)));
+        var year = await service.AddAsync(
+            new FiscalYearRequest(
+                "2027",
+                new DateOnly(2027, 1, 1),
+                new DateOnly(2027, 12, 31),
+                IsCurrent: false));
+        Assert.True((await service.DeleteAsync(year.Value.Id)).IsSuccess);
+        var replacement = await service.AddAsync(
+            new FiscalYearRequest(
+                "2027",
+                new DateOnly(2030, 1, 1),
+                new DateOnly(2030, 12, 31),
+                IsCurrent: false));
+        Assert.True(replacement.IsSuccess);
+
+        var restore = await service.RestoreAsync(year.Value.Id);
+
+        Assert.False(restore.IsSuccess);
+        Assert.Equal("FiscalYears.NameExists", restore.Error.Code);
+    }
+
+    [Fact]
+    public async Task Delete_CurrentYear_IsStillRefused()
+    {
+        await using var database = await FiscalYearTestDatabase.CreateAsync();
+        var service = database.CreateService(companyId: 1);
+        var current = await service.AddAsync(
+            new FiscalYearRequest(
+                "2026",
+                new DateOnly(2026, 1, 1),
+                new DateOnly(2026, 12, 31)));
+
+        var delete = await service.DeleteAsync(current.Value.Id);
+
+        Assert.False(delete.IsSuccess);
+        Assert.Equal("FiscalYears.CurrentCannotBeDeleted", delete.Error.Code);
+    }
+
+    private static async Task SeedLinkedDataAsync(
+        FiscalYearTestDatabase database,
+        int fiscalYearId)
+    {
+        var accountId = 900000 + fiscalYearId;
+        await database.Context.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO Accounts (
+                Id, CompanyId, Code, Name, AccountType, NormalBalance,
+                IsPosting, IsActive, RowVersion, CreatedById, CreatedOn,
+                CreatedByPc, IsDeleted)
+            VALUES (
+                {accountId}, 1, '9900', 'Soft delete test', 1, 1, 1, 1,
+                randomblob(8), '', '2026-01-01', '', 0);
+
+            INSERT INTO AccountMappings (
+                CompanyId, FiscalYearId, MappingType, SourceId, AccountId,
+                RowVersion, CreatedById, CreatedOn, CreatedByPc, IsDeleted)
+            VALUES (
+                1, {fiscalYearId}, 17, NULL, {accountId}, randomblob(8),
+                '', '2026-01-01', '', 0);
+
+            INSERT INTO JournalEntries (
+                CompanyId, FiscalYearId, EntryNumber, EntryDate,
+                Description, EntryType, SourceType, SourceId, Status,
+                PostedOn, RowVersion, CreatedById, CreatedOn, CreatedByPc,
+                IsDeleted)
+            VALUES (
+                1, {fiscalYearId}, 'JV-SOFT-1', '2027-06-30', 'linked',
+                1, NULL, NULL, 1, '2027-06-30', randomblob(8), '',
+                '2027-06-30', '', 0);
+            """);
+    }
+
+    [Fact]
     public async Task OtherCompanyYear_IsNotVisibleOrMutable()
     {
         await using var database = await FiscalYearTestDatabase.CreateAsync();
@@ -1601,13 +1810,35 @@ public sealed class FiscalYearServiceTests
                 CREATE TABLE Invoices (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     CompanyId INTEGER NOT NULL,
+                    FiscalYearId INTEGER NOT NULL DEFAULT 0,
                     ExchangeRateId INTEGER NULL,
                     IsDeleted INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE FinancialStatementLines (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    CompanyId INTEGER NOT NULL,
+                    FiscalYearId INTEGER NOT NULL DEFAULT 0,
+                    IsDeleted INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE StockOpeningBalances (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    CompanyId INTEGER NOT NULL,
+                    FiscalYearId INTEGER NOT NULL DEFAULT 0,
+                    IsDeleted INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE BackupRecords (
+                    Id TEXT PRIMARY KEY,
+                    OverallStatus INTEGER NOT NULL DEFAULT 3,
+                    CompletedAtUtc TEXT NULL
                 );
 
                 CREATE TABLE CashVouchers (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     CompanyId INTEGER NOT NULL,
+                    FiscalYearId INTEGER NOT NULL DEFAULT 0,
                     ExchangeRateId INTEGER NULL,
                     PartnerExchangeRateId INTEGER NULL,
                     PartnerCurrency INTEGER NULL,
@@ -1620,6 +1851,7 @@ public sealed class FiscalYearServiceTests
                 CREATE TABLE PartnerOpeningBalances (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     CompanyId INTEGER NOT NULL,
+                    FiscalYearId INTEGER NOT NULL DEFAULT 0,
                     ExchangeRateId INTEGER NULL,
                     IsDeleted INTEGER NOT NULL DEFAULT 0
                 );

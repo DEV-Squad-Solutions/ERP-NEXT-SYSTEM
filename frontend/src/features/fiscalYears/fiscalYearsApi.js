@@ -52,6 +52,20 @@ export const fiscalYearsApi = baseApi.injectEndpoints({
       query: (id) => ({ url: `FiscalYears/${id}/reopen`, method: "POST" }),
       invalidatesTags: tagsFor("FiscalYear"),
     }),
+
+    getFiscalYearDeleteReview: builder.query({
+      query: (id) => `FiscalYears/${id}/delete-review`,
+    }),
+
+    getDeletedFiscalYears: builder.query({
+      query: () => "FiscalYears/deleted",
+      providesTags: [{ type: "FiscalYear", id: "LIST" }],
+    }),
+
+    restoreFiscalYear: builder.mutation({
+      query: (id) => ({ url: `FiscalYears/${id}/restore`, method: "POST" }),
+      invalidatesTags: tagsFor("FiscalYear"),
+    }),
   }),
 });
 
@@ -64,4 +78,7 @@ export const {
   useDeleteFiscalYearMutation,
   useCloseFiscalYearMutation,
   useReopenFiscalYearMutation,
+  useGetFiscalYearDeleteReviewQuery,
+  useGetDeletedFiscalYearsQuery,
+  useRestoreFiscalYearMutation,
 } = fiscalYearsApi;

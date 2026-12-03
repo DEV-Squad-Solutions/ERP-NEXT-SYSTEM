@@ -11,6 +11,7 @@ using MiniErp.Application.Features.AccountingReadiness;
 using MiniErp.Application.Features.AccountMappings;
 using MiniErp.Application.Features.Companies;
 using MiniErp.Domain.Entities.Accounting;
+using MiniErp.Domain.Entities.Backups;
 using MiniErp.Domain.Entities.Companies;
 using MiniErp.Domain.Enums;
 using MiniErp.Infrastructure.Persistence;
@@ -351,35 +352,153 @@ public sealed partial class FiscalYearService
             return Result.Failure(CurrentCannotBeDeleted());
         }
 
-        if (await dbContext.FinancialStatementLines
-                .IgnoreQueryFilters()
-                .AnyAsync(
-                    line =>
-                        line.CompanyId == companyId &&
-                        line.FiscalYearId == id,
-                    cancellationToken) ||
-            await dbContext.AccountStatementMappings
-                .IgnoreQueryFilters()
-                .AnyAsync(
-                    mapping =>
-                        mapping.CompanyId == companyId &&
-                        mapping.FiscalYearId == id,
-                    cancellationToken) ||
-            await dbContext.AccountMappings
-                .IgnoreQueryFilters()
-                .AnyAsync(
-                    mapping =>
-                        mapping.CompanyId == companyId &&
-                        mapping.FiscalYearId == id,
-                    cancellationToken))
-        {
-            return Result.Failure(HasAccountingSetup());
-        }
-
+        // Remove is a soft delete (the audit interceptor flips IsDeleted), so the year only
+        // disappears from lists and pickers. Its journals, statements, mappings and balances
+        // stay in the database untouched, and RestoreAsync brings the year back as it was.
         dbContext.FiscalYears.Remove(fiscalYear);
         await dbContext.SaveChangesAsync(cancellationToken);
 
         return Result.Success();
+    }
+
+    public async Task<Result<FiscalYearDeleteReviewResponse>> GetDeleteReviewAsync(
+        int id,
+        CancellationToken cancellationToken = default)
+    {
+        if (id <= 0)
+        {
+            return Result<FiscalYearDeleteReviewResponse>.Failure(InvalidId());
+        }
+
+        var fiscalYear = await dbContext.FiscalYears
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                entity => entity.CompanyId == companyId && entity.Id == id,
+                cancellationToken);
+        if (fiscalYear is null)
+        {
+            return Result<FiscalYearDeleteReviewResponse>.Failure(NotFound(id));
+        }
+
+        var journals = await dbContext.JournalEntries.CountAsync(
+            entry => entry.CompanyId == companyId && entry.FiscalYearId == id,
+            cancellationToken);
+        var invoices = await dbContext.Invoices.CountAsync(
+            invoice => invoice.CompanyId == companyId && invoice.FiscalYearId == id,
+            cancellationToken);
+        var vouchers = await dbContext.CashVouchers.CountAsync(
+            voucher => voucher.CompanyId == companyId && voucher.FiscalYearId == id,
+            cancellationToken);
+        var statementLines = await dbContext.FinancialStatementLines.CountAsync(
+            line => line.CompanyId == companyId && line.FiscalYearId == id,
+            cancellationToken);
+
+        var laterYearIds = dbContext.FiscalYears
+            .AsNoTracking()
+            .Where(other =>
+                other.CompanyId == companyId &&
+                other.StartDate > fiscalYear.EndDate)
+            .Select(other => other.Id);
+        var laterOpeningBalances =
+            await dbContext.PartnerOpeningBalances.AnyAsync(
+                balance => balance.CompanyId == companyId &&
+                           laterYearIds.Contains(balance.FiscalYearId),
+                cancellationToken) ||
+            await dbContext.StockOpeningBalances.AnyAsync(
+                balance => balance.CompanyId == companyId &&
+                           laterYearIds.Contains(balance.FiscalYearId),
+                cancellationToken) ||
+            await dbContext.EmployeeOpeningBalances.AnyAsync(
+                balance => balance.CompanyId == companyId &&
+                           laterYearIds.Contains(balance.FiscalYearId),
+                cancellationToken) ||
+            await dbContext.DriverOpeningBalances.AnyAsync(
+                balance => balance.CompanyId == companyId &&
+                           laterYearIds.Contains(balance.FiscalYearId),
+                cancellationToken);
+
+        var recentBackup = await dbContext.BackupRecords
+            .AnyAsync(
+                backup =>
+                    backup.OverallStatus == BackupOverallStatus.Succeeded &&
+                    backup.CompletedAtUtc != null &&
+                    backup.CompletedAtUtc >= timeProvider.GetUtcNow().UtcDateTime.AddDays(-7),
+                cancellationToken);
+
+        string? blockReason = fiscalYear.IsCurrent
+            ? "Current"
+            : fiscalYear.Status == FiscalYearStatus.Closed ? "Closed" : null;
+
+        return Result<FiscalYearDeleteReviewResponse>.Success(
+            new FiscalYearDeleteReviewResponse(
+                fiscalYear.Id,
+                fiscalYear.Name,
+                fiscalYear.IsCurrent,
+                fiscalYear.Status == FiscalYearStatus.Closed,
+                journals,
+                invoices,
+                vouchers,
+                statementLines,
+                journals + invoices + vouchers + statementLines > 0,
+                laterOpeningBalances,
+                recentBackup,
+                blockReason is null,
+                blockReason));
+    }
+
+    public async Task<Result<IReadOnlyList<FiscalYearResponse>>> GetDeletedAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var response = await dbContext.FiscalYears
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .Where(fiscalYear =>
+                fiscalYear.CompanyId == companyId &&
+                fiscalYear.IsDeleted)
+            .OrderByDescending(fiscalYear => fiscalYear.StartDate)
+            .ThenByDescending(fiscalYear => fiscalYear.Id)
+            .ProjectToType<FiscalYearResponse>()
+            .ToListAsync(cancellationToken);
+
+        return Result<IReadOnlyList<FiscalYearResponse>>.Success(response);
+    }
+
+    public async Task<Result<FiscalYearResponse>> RestoreAsync(
+        int id,
+        CancellationToken cancellationToken = default)
+    {
+        if (id <= 0)
+        {
+            return Result<FiscalYearResponse>.Failure(InvalidId());
+        }
+
+        var fiscalYear = await dbContext.FiscalYears
+            .IgnoreQueryFilters()
+            .FirstOrDefaultAsync(
+                entity =>
+                    entity.CompanyId == companyId &&
+                    entity.Id == id &&
+                    entity.IsDeleted,
+                cancellationToken);
+        if (fiscalYear is null)
+        {
+            return Result<FiscalYearResponse>.Failure(NotFound(id));
+        }
+
+        if (await NameExistsAsync(fiscalYear.Name, fiscalYear.Id, cancellationToken))
+        {
+            return Result<FiscalYearResponse>.Failure(NameExists(fiscalYear.Name));
+        }
+
+        fiscalYear.IsDeleted = false;
+        fiscalYear.DeletedOn = null;
+        fiscalYear.DeletedById = null;
+        fiscalYear.DeletedByPc = null;
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        var response = await ProjectResponseQuery(id: fiscalYear.Id)
+            .FirstAsync(cancellationToken);
+        return Result<FiscalYearResponse>.Success(response);
     }
 
     private async Task<Result<FiscalYearResponse>> ChangeStatusAsync(

@@ -12,6 +12,9 @@ import {
   LockOpen,
   AlertCircle,
   FileSearch,
+  Archive,
+  History,
+  ShieldCheck,
   Star,
   CalendarRange,
   Loader2,
@@ -22,6 +25,9 @@ import {
   useDeleteFiscalYearMutation,
   useCloseFiscalYearMutation,
   useReopenFiscalYearMutation,
+  useGetFiscalYearDeleteReviewQuery,
+  useGetDeletedFiscalYearsQuery,
+  useRestoreFiscalYearMutation,
 } from "../fiscalYearsApi";
 import {
   FISCAL_YEAR_STATUS_LABELS,
@@ -53,6 +59,36 @@ export default function FiscalYearsListPage() {
 
   const [reopenTarget, setReopenTarget] = useState(null);
   const [isReopening, setIsReopening] = useState(false);
+
+  const [isDeletedOpen, setIsDeletedOpen] = useState(false);
+  const [restoringId, setRestoringId] = useState(null);
+
+  const { data: deleteReview, isFetching: isReviewFetching } =
+    useGetFiscalYearDeleteReviewQuery(deleteTarget?.id, {
+      skip: !deleteTarget,
+    });
+
+  const { data: deletedYears, isFetching: isDeletedFetching } =
+    useGetDeletedFiscalYearsQuery(undefined, { skip: !isDeletedOpen });
+
+  const [restoreFiscalYear] = useRestoreFiscalYearMutation();
+
+  const confirmRestore = async (fy) => {
+    setRestoringId(fy.id);
+    try {
+      await restoreFiscalYear(fy.id).unwrap();
+      toast.success(t("تمت استعادة السنة المالية بنجاح"));
+      refetch();
+    } catch (error) {
+      toast.error(
+        error?.data?.detail ||
+          error?.data?.title ||
+          t("حدث خطأ أثناء استعادة السنة المالية"),
+      );
+    } finally {
+      setRestoringId(null);
+    }
+  };
 
   const queryParams = useMemo(
     () => ({
@@ -101,7 +137,9 @@ export default function FiscalYearsListPage() {
 
     try {
       await deleteFiscalYear(deleteTarget.id).unwrap();
-      toast.success(t("تم الحذف بنجاح"));
+      toast.success(
+        t("تم إخفاء السنة المالية بدون مسح أي بيانات، وتقدر تسترجعها من السنوات المحذوفة"),
+      );
       setDeleteTarget(null);
     } catch (error) {
       toast.error(
@@ -179,13 +217,23 @@ export default function FiscalYearsListPage() {
           </div>
         </div>
 
-        <Button
-          onClick={openCreateForm}
-          className="transition-transform active:scale-[0.98]"
-        >
-          <Plus size={15} />
-          {t("سنة مالية جديدة")}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={() => setIsDeletedOpen(true)}
+            className="transition-transform active:scale-[0.98]"
+          >
+            <Archive size={15} />
+            {t("السنوات المحذوفة")}
+          </Button>
+          <Button
+            onClick={openCreateForm}
+            className="transition-transform active:scale-[0.98]"
+          >
+            <Plus size={15} />
+            {t("سنة مالية جديدة")}
+          </Button>
+        </div>
       </div>
 
       <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card p-4 transition-shadow hover:shadow-md">
@@ -442,7 +490,7 @@ export default function FiscalYearsListPage() {
       <Modal
         isOpen={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
-        title={t("تأكيد الحذف")}
+        title={t("حذف السنة المالية")}
       >
         <div className="space-y-4">
           <div className="flex items-start gap-3 rounded-xl border border-negative/20 bg-negative/[0.03] px-4 py-3">
@@ -452,13 +500,82 @@ export default function FiscalYearsListPage() {
               strokeWidth={1.8}
             />
             <p className="text-sm leading-relaxed text-ink-700">
-              {t("هل أنت متأكد من حذف السنة المالية")}{" "}
+              {t("السنة المالية")}{" "}
               <span className="font-semibold text-ink-900">
                 "{deleteTarget?.name}"
-              </span>
-              {t("؟ هذا الإجراء لا يمكن التراجع عنه.")}
+              </span>{" "}
+              {t("هتختفي من القوائم والاختيارات، لكن كل بياناتها (القيود والفواتير والسندات والقوائم المالية) هتفضل محفوظة في قاعدة البيانات من غير ما يتمسح أي شيء، وتقدر تسترجعها في أي وقت من شاشة السنوات المحذوفة.")}
             </p>
           </div>
+
+          {isReviewFetching ? (
+            <div className="flex items-center justify-center gap-2 py-4 text-sm text-ink-400">
+              <Loader2 size={15} className="animate-spin" />
+              {t("جارِ مراجعة محتويات السنة...")}
+            </div>
+          ) : deleteReview ? (
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[
+                  { label: t("قيود يومية"), value: deleteReview.journalCount },
+                  { label: t("فواتير"), value: deleteReview.invoiceCount },
+                  { label: t("سندات نقدية"), value: deleteReview.voucherCount },
+                  {
+                    label: t("بنود قوائم مالية"),
+                    value: deleteReview.financialStatementLineCount,
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-xl border border-ink-400/10 bg-slate-50 px-3 py-2 text-center"
+                  >
+                    <div className="num text-lg font-bold text-ink-900">
+                      {item.value}
+                    </div>
+                    <div className="text-[0.6875rem] text-ink-400">
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-1.5 text-xs leading-relaxed text-ink-500">
+                {deleteReview.hasData && (
+                  <div className="flex items-center gap-1.5">
+                    <AlertCircle size={12} className="shrink-0 text-amber-600" />
+                    {t("السنة دي فيها بيانات. حذفها هيخفيها فقط، وكل الأرقام دي هتفضل كما هي في التقارير.")}
+                  </div>
+                )}
+                {deleteReview.laterYearOpeningBalancesExist && (
+                  <div className="flex items-center gap-1.5">
+                    <AlertCircle size={12} className="shrink-0 text-amber-600" />
+                    {t("يوجد أرصدة افتتاحية مسجلة في سنوات لاحقة (غالبًا مرحّلة من هذه السنة). إخفاء السنة لا يغيّر هذه الأرصدة.")}
+                  </div>
+                )}
+                <div className="flex items-center gap-1.5">
+                  {deleteReview.recentBackupExists ? (
+                    <>
+                      <ShieldCheck size={12} className="shrink-0 text-positive" />
+                      {t("يوجد نسخة احتياطية ناجحة خلال آخر 7 أيام.")}
+                    </>
+                  ) : (
+                    <>
+                      <AlertCircle size={12} className="shrink-0 text-negative" />
+                      {t("لا توجد نسخة احتياطية ناجحة خلال آخر 7 أيام. يُفضّل أخذ نسخة احتياطية قبل الحذف.")}
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {!deleteReview.canDelete && (
+                <div className="rounded-xl border border-negative/20 bg-negative/[0.03] px-4 py-3 text-sm text-negative">
+                  {deleteReview.blockReason === "Current"
+                    ? t("لا يمكن حذف السنة المالية الحالية. اجعل سنة أخرى هي الحالية أولًا.")
+                    : t("لا يمكن حذف سنة مالية مغلقة.")}
+                </div>
+              )}
+            </div>
+          ) : null}
 
           <div className="flex justify-end gap-2 pt-2 border-t border-ink-400/10">
             <Button
@@ -472,7 +589,9 @@ export default function FiscalYearsListPage() {
             <Button
               type="button"
               onClick={confirmDelete}
-              disabled={isDeleting}
+              disabled={
+                isDeleting || isReviewFetching || !deleteReview?.canDelete
+              }
               className="bg-negative hover:bg-negative/90"
             >
               {isDeleting ? (
@@ -481,10 +600,71 @@ export default function FiscalYearsListPage() {
                   {t("جارِ الحذف...")}
                 </span>
               ) : (
-                t("تأكيد الحذف")
+                t("إخفاء السنة (بدون مسح البيانات)")
               )}
             </Button>
           </div>
+        </div>
+      </Modal>
+
+      <Modal
+        isOpen={isDeletedOpen}
+        onClose={() => setIsDeletedOpen(false)}
+        title={t("السنوات المحذوفة")}
+      >
+        <div className="space-y-3">
+          <div className="flex items-start gap-3 rounded-xl border border-ink-400/10 bg-slate-50 px-4 py-3">
+            <History
+              size={16}
+              className="mt-0.5 shrink-0 text-ink-400"
+              strokeWidth={1.8}
+            />
+            <p className="text-xs leading-relaxed text-ink-500">
+              {t("هذه السنوات مخفية فقط. كل قيودها وفواتيرها وتقاريرها محفوظة، والاستعادة ترجع السنة كما كانت تمامًا.")}
+            </p>
+          </div>
+
+          {isDeletedFetching ? (
+            <div className="flex items-center justify-center gap-2 py-6 text-sm text-ink-400">
+              <Loader2 size={15} className="animate-spin" />
+              {t("جارِ التحميل...")}
+            </div>
+          ) : !deletedYears || deletedYears.length === 0 ? (
+            <p className="py-6 text-center text-sm text-ink-400">
+              {t("لا توجد سنوات محذوفة")}
+            </p>
+          ) : (
+            <div className="divide-y divide-ink-400/5 rounded-xl border border-ink-400/10">
+              {deletedYears.map((fy) => (
+                <div
+                  key={fy.id}
+                  className="flex items-center justify-between gap-3 px-4 py-3"
+                >
+                  <div>
+                    <div className="text-sm font-medium text-ink-900">
+                      {fy.name}
+                    </div>
+                    <div className="num text-xs text-ink-400">
+                      {formatDate(fy.startDate)} — {formatDate(fy.endDate)}
+                    </div>
+                  </div>
+                  <Button
+                    variant="outline"
+                    onClick={() => confirmRestore(fy)}
+                    disabled={restoringId === fy.id}
+                    className="h-8 px-3 text-xs"
+                  >
+                    {restoringId === fy.id ? (
+                      <Loader2 size={13} className="animate-spin" />
+                    ) : (
+                      <RotateCcw size={13} />
+                    )}
+                    {t("استعادة")}
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </Modal>
       <Modal

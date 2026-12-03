@@ -44,4 +44,18 @@ public interface IFiscalYearService
     Task<Result> DeleteAsync(
         int id,
         CancellationToken cancellationToken = default);
+
+    /// <summary>Pre-delete review: what the year holds and whether hiding it is allowed.</summary>
+    Task<Result<FiscalYearDeleteReviewResponse>> GetDeleteReviewAsync(
+        int id,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Years hidden by delete. Delete is soft: every journal and statement stays in the database.</summary>
+    Task<Result<IReadOnlyList<FiscalYearResponse>>> GetDeletedAsync(
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Brings back a soft-deleted year with all its data, exactly as it was.</summary>
+    Task<Result<FiscalYearResponse>> RestoreAsync(
+        int id,
+        CancellationToken cancellationToken = default);
 }

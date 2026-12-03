@@ -13,12 +13,11 @@ const visible = (el) => {
  * title) and returns a slot element placed inside it. When a page has no buttons next to its title, the slot is
  * placed at the end of the title row instead. Never creates a row of its own.
  */
-function mountSlot(root) {
+function findHeaderRow(root) {
   const heading = [...root.querySelectorAll("h1, h2")].find(
     (h) => !h.closest("table, [role='dialog'], [data-print-header]") && visible(h),
   );
-  if (!heading) return null;
-  const hTop = heading.getBoundingClientRect().top;
+  const hTop = heading ? heading.getBoundingClientRect().top : root.getBoundingClientRect().top;
   const controls = [...root.querySelectorAll("button, a[href]")].filter((el) => {
     if (el.closest("table, [role='tablist'], [role='dialog'], [data-print-header], nav, aside")) return false;
     if (el.hasAttribute("data-generic-print") || el.querySelector("[data-generic-print]")) return false;
@@ -34,17 +33,50 @@ function mountSlot(root) {
       row = row.parentElement;
     }
   }
+  return { heading, controls, row: row && row !== root ? row : null };
+}
+
+/** True when the row's visible children sit on more than one line, or the row is wider than its box. */
+function isWrapped(row) {
+  const kids = [...row.children].filter((c) => c.getBoundingClientRect().width > 0);
+  if (kids.length < 2) return row.scrollWidth > row.clientWidth + 1;
+  const tops = kids.map((c) => Math.round(c.getBoundingClientRect().top));
+  return Math.max(...tops) - Math.min(...tops) > 6 || row.scrollWidth > row.clientWidth + 1;
+}
+
+/**
+ * Phone rule: every header button stays on ONE line. When the row would wrap, the buttons shrink to icon-only
+ * (text hidden by CSS, label kept as aria-label/title) and the row stops wrapping.
+ */
+function fitHeaderRow(row) {
+  if (!row) return;
+  row.removeAttribute("data-compact-actions");
+  row.style.flexWrap = "";
+  if (window.innerWidth >= 640 || !isWrapped(row)) return;
+  row.style.flexWrap = "nowrap";
+  row.querySelectorAll("button, a[href]").forEach((el) => {
+    const label = (el.getAttribute("aria-label") || el.getAttribute("title") || el.textContent || "").trim();
+    if (label) {
+      el.setAttribute("aria-label", label);
+      if (!el.getAttribute("title")) el.setAttribute("title", label);
+    }
+  });
+  row.setAttribute("data-compact-actions", "");
+}
+
+function mountSlot(found) {
+  const { heading, row } = found;
   const slot = document.createElement("span");
   slot.setAttribute("data-print-slot", "");
   slot.className = "inline-flex shrink-0 items-center print:hidden";
-  if (row && row !== root) {
+  if (row) {
     row.appendChild(slot);
-    // On a narrow screen the row can be full and push the icon onto a line of its own: then it goes on the
-    // title line of the same header instead.
-    const first = controls[0].getBoundingClientRect().top;
-    if (slot.getBoundingClientRect().top <= first + 4) return slot;
+    // The print icon joins the row; the row then compacts itself to one line on phones.
+    fitHeaderRow(row);
+    if (!isWrapped(row)) return slot;
     slot.remove();
   }
+  if (!heading) return null;
   const host = heading.parentElement;
   if (!host) return null;
   slot.className += " float-end ms-2";
@@ -70,14 +102,21 @@ export default function PagePrintBar({ mainRef, pathname }) {
       setSlot(null);
     };
     const check = () => {
+      const found = findHeaderRow(root);
       if (root.querySelector("svg.lucide-printer:not([data-generic-print])")) {
         if (mounted) clear();
+        if (found?.row) fitHeaderRow(found.row);
         return;
       }
-      if (mounted && mounted.isConnected) return;
-      mounted = mountSlot(root);
+      if (mounted && mounted.isConnected) {
+        fitHeaderRow(found?.row);
+        return;
+      }
+      mounted = found ? mountSlot(found) : null;
       setSlot(mounted);
     };
+    const onResize = () => schedule();
+    window.addEventListener("resize", onResize);
     const schedule = () => {
       clearTimeout(timer);
       timer = setTimeout(check, 250);
@@ -89,6 +128,7 @@ export default function PagePrintBar({ mainRef, pathname }) {
     return () => {
       clearTimeout(timer);
       observer.disconnect();
+      window.removeEventListener("resize", onResize);
       clear();
     };
   }, [mainRef, pathname]);

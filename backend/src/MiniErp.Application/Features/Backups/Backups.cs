@@ -110,7 +110,11 @@ public sealed record RestoreBackupRequest(
     /// <summary>Must equal the phrase returned by the preview for this exact backup.</summary>
     string ConfirmationPhrase,
     /// <summary>Optional: restore from this destination's copy of the SAME backup id (a verified BackupCopy). Never substitutes another backup.</summary>
-    Guid? CopyDestinationId = null);
+    Guid? CopyDestinationId = null,
+    /// <summary>KeepCurrent (default): this environment's current passwords/lockout survive the restore. FromFile: take logins from the backup (cross-environment).</summary>
+    RestoreCredentialMode CredentialMode = RestoreCredentialMode.KeepCurrent);
+
+public enum RestoreCredentialMode { KeepCurrent = 0, FromFile = 1 }
 
 public sealed record RestoreResultResponse(
     Guid OperationId,

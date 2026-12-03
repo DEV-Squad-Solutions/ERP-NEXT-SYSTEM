@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using MiniErp.Application.Common.Models;
 using MiniErp.Application.Features.Backups;
 using MiniErp.Domain.Entities.Backups;
+using MiniErp.Infrastructure.Identity;
 using MiniErp.Infrastructure.Services.Backups;
 
 namespace MiniErp.Tests.Backups;
@@ -381,5 +382,73 @@ public sealed class BackupServiceTests
         await db.SaveChangesAsync();
         await svc.RunDueScheduledBackupAsync();
         Assert.Equal(BackupOverallStatus.Failed, (await db.BackupRecords.SingleAsync(x => x.FileName == "x")).OverallStatus);
+    }
+
+    private static async Task AddUser(BackupHarness h, string name, string hash, Guid? id = null)
+    {
+        await using var db = h.NewContext();
+        db.Set<ApplicationUser>().Add(new ApplicationUser { Id = id ?? Guid.NewGuid(), UserName = name, NormalizedUserName = name.ToUpperInvariant(), Email = name + "@x.test", PasswordHash = hash, SecurityStamp = "stamp-" + hash });
+        await db.SaveChangesAsync();
+    }
+
+    private static async Task<ApplicationUser?> UserByName(BackupHarness h, string name)
+    {
+        await using var db = h.NewContext();
+        return await db.Set<ApplicationUser>().AsNoTracking().FirstOrDefaultAsync(u => u.UserName == name);
+    }
+
+    private static async Task<(BackupHarness h, Guid backupId)> OldPasswordScenario()
+    {
+        var h = new BackupHarness();
+        await AddUser(h, "alice", "OLD-ALICE-HASH");
+        await AddUser(h, "bob", "OLD-BOB-HASH");
+        var b = await Create(h, "v1");
+        // after the backup: alice rotates her password, bob is removed, carol joins
+        await using (var db = h.NewContext())
+        {
+            await db.Set<ApplicationUser>().Where(u => u.UserName == "alice").ExecuteUpdateAsync(x => x.SetProperty(u => u.PasswordHash, "NEW-ALICE-HASH").SetProperty(u => u.SecurityStamp, "new-stamp"));
+            await db.Set<ApplicationUser>().Where(u => u.UserName == "bob").ExecuteDeleteAsync();
+        }
+        await AddUser(h, "carol", "CAROL-HASH");
+        return (h, b.Id);
+    }
+
+    [Fact]
+    public async Task Restore_KeepCurrent_OldPasswordsDoNotComeBack_BackupOnlyUsersLocked_LiveOnlyUsersReported()
+    {
+        var (h, id) = await OldPasswordScenario();
+        using var _ = h;
+        await using var db = h.NewContext();
+        var r = await h.NewService(db).RestoreAsync(id, Confirm(id));
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        Assert.Equal(BackupRestoreStatus.Succeeded, r.Value.Status);
+
+        var alice = await UserByName(h, "alice");
+        Assert.Equal("NEW-ALICE-HASH", alice!.PasswordHash);          // the old password hash did NOT return
+        Assert.NotEqual("new-stamp", alice.SecurityStamp);             // sessions are still revoked (stamp rotated after the merge)
+        var bob = await UserByName(h, "bob");
+        Assert.NotNull(bob);                                           // came back from the backup...
+        Assert.True(bob!.LockoutEnabled);
+        Assert.True(bob.LockoutEnd > DateTimeOffset.UtcNow.AddYears(50)); // ...but cannot sign in until an admin resets him
+        Assert.Null(await UserByName(h, "carol"));                     // removed by the restore, and reported:
+        await using var db2 = h.NewContext();
+        var op = await db2.BackupRestoreOperations.SingleAsync(o => o.BackupId == id && o.Status == BackupRestoreStatus.Succeeded);
+        Assert.Contains("carol", op.Details);
+        Assert.Contains("bob", op.Details);
+        Assert.DoesNotContain("HASH", op.Details);                     // never writes credential values to history
+    }
+
+    [Fact]
+    public async Task Restore_FromFile_TakesLoginsFromTheBackup_ButStillRevokesSessions()
+    {
+        var (h, id) = await OldPasswordScenario();
+        using var _ = h;
+        await using var db = h.NewContext();
+        var r = await h.NewService(db).RestoreAsync(id, Confirm(id) with { CredentialMode = RestoreCredentialMode.FromFile });
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        var alice = await UserByName(h, "alice");
+        Assert.Equal("OLD-ALICE-HASH", alice!.PasswordHash);
+        Assert.NotEqual("stamp-OLD-ALICE-HASH", alice.SecurityStamp);
+        Assert.False((await UserByName(h, "bob"))!.LockoutEnd.HasValue);
     }
 }

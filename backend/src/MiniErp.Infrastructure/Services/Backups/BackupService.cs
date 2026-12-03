@@ -725,6 +725,8 @@ public sealed class BackupService(
 
             // 6: restore, then health check. Roll back to the safety backup if either fails.
             string? failure = null;
+            string? credNote = null;
+            List<CredentialRow>? creds = request.CredentialMode == RestoreCredentialMode.KeepCurrent ? await CredentialPreserver.CaptureAsync(db, ct) : null;
             try
             {
                 await engine.RestoreAsync(target, plainSql, ct);
@@ -738,7 +740,11 @@ public sealed class BackupService(
             {
                 // A restored database brings back the credential hashes, security stamps and refresh tokens of its moment in time.
                 // Revoke every session now so nothing issued before or inside the backup keeps working after the restore.
-                try { await SessionInvalidator.InvalidateAllAsync(db, ct); }
+                try
+                {
+                    if (creds is not null) credNote = (await CredentialPreserver.ReapplyAsync(db, creds, ct)).Summary();
+                    await SessionInvalidator.InvalidateAllAsync(db, ct);
+                }
                 catch (Exception ex) { logger.LogError(ex, "Could not invalidate sessions after restore {BackupId}.", id); failure = "Sessions could not be invalidated after restore: " + ex.Message; }
             }
 
@@ -746,7 +752,7 @@ public sealed class BackupService(
             {
                 await ReinsertHistoryAsync(snap, ct);
                 oper = await db.BackupRestoreOperations.FirstAsync(x => x.Id == oper.Id, ct);
-                oper.Status = BackupRestoreStatus.Succeeded; oper.CompletedAtUtc = Now; oper.Details = "Restored and health check passed.";
+                oper.Status = BackupRestoreStatus.Succeeded; oper.CompletedAtUtc = Now; oper.Details = Trunc("Restored and health check passed. " + (credNote ?? "Logins were taken from the backup file; all sessions revoked."), 1900);
                 Audit("RestoreSucceeded", id, $"safetyBackup={safety.Id}");
                 await db.SaveChangesAsync(ct);
                 return Result<RestoreResultResponse>.Success(new RestoreResultResponse(oper.Id, id, BackupRestoreStatus.Succeeded, safety.Id, "تمت الاستعادة بنجاح."));

@@ -86,7 +86,8 @@ public sealed record BackupDashboardResponse(
     BackupFrequency Frequency,
     string RetentionSummary,
     bool RestoreEnabled,
-    bool IsRestoring);
+    bool IsRestoring,
+    bool AllowFromFileCredentials = false);
 
 /// <summary>A manual backup is heavy, so the caller must say so explicitly (Confirm = true).</summary>
 public sealed record CreateBackupRequest(string? Note, bool Confirm = false);
@@ -135,6 +136,7 @@ public static class BackupErrors
     public static Error InvalidSettings(string message, string? field = null) => Error.Validation("Backups.InvalidSettings", message, field);
     public static Error NoDestination() => Error.Validation("Backups.NoDestination", "يجب تفعيل وجهة تخزين واحدة على الأقل (محلي أو Google Drive).");
     public static Error Busy() => Error.Conflict("Backups.Busy", "توجد عملية نسخ احتياطي أو استعادة قيد التنفيذ الآن.");
+    public static Error FromFileDisabled() => Error.Forbidden("Backups.FromFileDisabled", "أخذ تسجيل الدخول من الملف غير مسموح على هذا الخادم (Backup:AllowFromFileCredentials). استخدم الاحتفاظ بالبيانات الحالية.");
     public static Error RestoreDisabled() => Error.Forbidden("Backups.RestoreDisabled", "الاستعادة غير مفعلة على هذا الخادم (Backup:RestoreEnabled).");
     public static Error ConfirmationMismatch() => Error.Validation("Backups.ConfirmationMismatch", "عبارة التأكيد غير مطابقة لهذه النسخة بالتحديد.", nameof(RestoreBackupRequest.ConfirmationPhrase));
     public static Error SourceUnavailable(BackupRestoreSource s) => Error.Conflict("Backups.SourceUnavailable", s == BackupRestoreSource.Local ? "النسخة غير متوفرة في التخزين المحلي." : "النسخة غير متوفرة على Google Drive.");

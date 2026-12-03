@@ -692,4 +692,62 @@ public sealed class BackupServiceTests
         var junk = Path.Combine(h.Dir, "j.bak"); File.WriteAllText(junk, "MSSQL");
         Assert.False(LogicalDump.LooksLikeLogicalDump(junk));
     }
+
+    private static async Task GrantAccess(BackupHarness h, string user, string role, int companyId)
+    {
+        await using var db = h.NewContext();
+        var u = await db.Set<ApplicationUser>().FirstAsync(x => x.UserName == user);
+        var r = await db.Roles.FirstOrDefaultAsync(x => x.NormalizedName == role.ToUpperInvariant());
+        if (r is null) { r = new Microsoft.AspNetCore.Identity.IdentityRole<Guid> { Id = Guid.NewGuid(), Name = role, NormalizedName = role.ToUpperInvariant() }; db.Roles.Add(r); }
+        db.Set<Microsoft.AspNetCore.Identity.IdentityUserRole<Guid>>().Add(new() { UserId = u.Id, RoleId = r.Id });
+        if (!await db.Companies.AnyAsync(c => c.Id == companyId))
+            await db.Database.ExecuteSqlRawAsync($"INSERT INTO Companies (Id, Name, Address, CommercialRegister, TaxNumber, ManagerName, IsActive, RowVersion, CreatedById, CreatedOn, CreatedByPc, IsDeleted) VALUES ({companyId}, 'C{companyId}', '', 'CR{companyId}', 'TX{companyId}', '', 1, x'00', 'test', '2026-01-01', 'pc', 0)");
+        db.UserCompanies.Add(new MiniErp.Infrastructure.Identity.UserCompany { UserId = u.Id, CompanyId = companyId });
+        await db.SaveChangesAsync();
+    }
+
+    [Fact]
+    public async Task Restore_KeepCurrent_DoesNotBringBackRemovedRolesOrCompanyAccess_AndDoesNotGrantNewOnes()
+    {
+        using var h = new BackupHarness(logical: true);
+        await AddUser(h, "dina", "H1");
+        await AddUser(h, "omar", "H2");
+        await GrantAccess(h, "dina", "Admin", 1);
+        await GrantAccess(h, "dina", "Accountant", 2);
+        var b = await Create(h, "x");
+        // after the backup: dina is demoted and loses company 2; omar gets a role and company he did not have in the backup
+        await using (var db = h.NewContext())
+        {
+            var dina = await db.Set<ApplicationUser>().FirstAsync(u => u.UserName == "dina");
+            await db.Set<Microsoft.AspNetCore.Identity.IdentityUserRole<Guid>>().Where(r => r.UserId == dina.Id).ExecuteDeleteAsync();
+            await db.UserCompanies.Where(c => c.UserId == dina.Id && c.CompanyId == 2).ExecuteDeleteAsync();
+        }
+        await GrantAccess(h, "omar", "Accountant", 1);
+        await using var db2 = h.NewContext();
+        var r = await h.NewService(db2).RestoreAsync(b.Id, Confirm(b.Id));
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        await using var chk = h.NewContext();
+        var d = await chk.Set<ApplicationUser>().AsNoTracking().FirstAsync(u => u.UserName == "dina");
+        var o = await chk.Set<ApplicationUser>().AsNoTracking().FirstAsync(u => u.UserName == "omar");
+        Assert.Empty(await chk.Set<Microsoft.AspNetCore.Identity.IdentityUserRole<Guid>>().Where(x => x.UserId == d.Id).ToListAsync()); // demotion stayed
+        Assert.Equal([1], await chk.UserCompanies.Where(c => c.UserId == d.Id).Select(c => c.CompanyId).ToListAsync());                // removed company stayed removed
+        Assert.Single(await chk.Set<Microsoft.AspNetCore.Identity.IdentityUserRole<Guid>>().Where(x => x.UserId == o.Id).ToListAsync()); // current access kept
+        Assert.Equal([1], await chk.UserCompanies.Where(c => c.UserId == o.Id).Select(c => c.CompanyId).ToListAsync());
+    }
+
+    [Fact]
+    public async Task Restore_FromFile_IsRefused_WhenNotAllowedOnThisServer_AndNothingChanges()
+    {
+        using var h = new BackupHarness(logical: true, allowFromFile: false);
+        await AddUser(h, "alice", "ALICE-HASH");
+        var b = await Create(h, "x");
+        await AddUser(h, "later", "L");
+        await using var db = h.NewContext();
+        var r = await h.NewService(db).RestoreAsync(b.Id, Confirm(b.Id) with { CredentialMode = RestoreCredentialMode.FromFile });
+        Assert.True(r.IsFailure);
+        Assert.Equal("Backups.FromFileDisabled", r.Error.Code);
+        Assert.NotNull(await UserByName(h, "later"));
+        var ok = await h.NewService(db).RestoreAsync(b.Id, Confirm(b.Id));   // KeepCurrent still works
+        Assert.True(ok.IsSuccess, ok.IsFailure ? ok.Error.Description : "");
+    }
 }

@@ -18,6 +18,9 @@ public sealed class BackupOptions
     /// <summary>Restore stays off until an operator enables it on purpose.</summary>
     public bool RestoreEnabled { get; set; }
 
+    /// <summary>Lets a restore take logins from the file (FromFile). OFF by default: older backups may hold exposed credentials. Turn on only for a trusted file from another environment.</summary>
+    public bool AllowFromFileCredentials { get; set; }
+
     /// <summary>Base64 of a 32-byte key. Prefer the environment variable Backup__EncryptionKeyBase64.</summary>
     public string? EncryptionKeyBase64 { get; set; }
 

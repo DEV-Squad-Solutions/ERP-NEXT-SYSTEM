@@ -203,14 +203,14 @@ public sealed class BackupHarness : IDisposable
     public BackupMaintenanceState Maintenance { get; } = new();
 
     public IDatabaseBackupEngine Active { get; }
-    public BackupHarness(bool restoreEnabled = true, bool logical = false)
+    public BackupHarness(bool restoreEnabled = true, bool logical = false, bool allowFromFile = true)
     {
         Directory.CreateDirectory(Dir);
         Engine = new SqliteFileBackupEngine(DbPath, "MiniErp_Test");
         Active = logical ? new SqliteLogicalEngine(DbPath, "MiniErp_Test") : Engine;
         Options = new BackupOptions
         {
-            LocalRoot = Path.Combine(Dir, "local"), SqlStagingDirectory = Path.Combine(Dir, "staging"), RestoreEnabled = restoreEnabled,
+            LocalRoot = Path.Combine(Dir, "local"), SqlStagingDirectory = Path.Combine(Dir, "staging"), RestoreEnabled = restoreEnabled, AllowFromFileCredentials = allowFromFile,
             EncryptionKeyBase64 = KeyBase64, TestRestoreEveryDays = 7,
         };
         using var db = NewContext();

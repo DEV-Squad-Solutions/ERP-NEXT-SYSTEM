@@ -523,6 +523,8 @@ function DeleteModal({ backup, onClose }) {
 
 /** Which logins survive a restore. 0 = this system's current logins (safe default), 1 = logins from the file. */
 function CredentialModePicker({ value, onChange, disabled }) {
+  const { data: dash } = useGetBackupDashboardQuery();
+  const allowFromFile = !!dash?.allowFromFileCredentials;
   const opt = (v, title, hint) => (
     <label className={`flex cursor-pointer items-start gap-2 rounded-xl border p-2 ${value === v ? "border-primary-500 bg-primary-500/10" : "border-ink-400/25"}`}>
       <input type="radio" className="mt-1" checked={value === v} onChange={() => onChange(v)} disabled={disabled} />
@@ -533,7 +535,7 @@ function CredentialModePicker({ value, onChange, disabled }) {
     <div className="space-y-2" data-testid="credential-mode">
       <div className="text-[0.75rem] font-semibold">{t("تسجيل الدخول بعد الاستعادة")}</div>
       {opt(0, t("الاحتفاظ بكلمات المرور الحالية (موصى به)"), t("كلمات المرور الحالية تفضل زي ما هي ومحدش من القديم يرجع. المستخدمين الموجودين في النسخة فقط يتقفلوا لحد ما المدير يعيّن لهم كلمة مرور."))}
-      {opt(1, t("أخذ تسجيل الدخول من الملف"), t("تحذير: كلمات المرور تبقى هي اللي في الملف (استخدمها فقط لملف من بيئة تانية). كل الجلسات بتتقفل في الحالتين."))}
+      {allowFromFile && opt(1, t("أخذ تسجيل الدخول من الملف"), t("تحذير: كلمات المرور تبقى هي اللي في الملف (استخدمها فقط لملف من بيئة تانية). كل الجلسات بتتقفل في الحالتين."))}
     </div>
   );
 }

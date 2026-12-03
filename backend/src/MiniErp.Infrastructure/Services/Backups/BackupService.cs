@@ -202,7 +202,7 @@ public sealed class BackupService(
         var drive = !s.GoogleDriveEnabled ? new BackupDestinationHealth(false, false, "Disabled")
             : await DriveHealth(ct);
         return Result<BackupDashboardResponse>.Success(new BackupDashboardResponse(lastOk, ToResponse(s).NextScheduledBackupUtc, total, failed, local, drive,
-            await engine.GetCurrentDatabaseNameAsync(ct), await CurrentFiscalYearAsync(ct), s.Frequency, Summary(s), _o.RestoreEnabled, maintenance.IsRestoring));
+            await engine.GetCurrentDatabaseNameAsync(ct), await CurrentFiscalYearAsync(ct), s.Frequency, Summary(s), _o.RestoreEnabled, maintenance.IsRestoring, _o.AllowFromFileCredentials));
     }
 
     private async Task<BackupDestinationHealth> DriveHealth(CancellationToken ct)
@@ -742,6 +742,12 @@ public sealed class BackupService(
     private async Task<Result<RestoreResultResponse>> RunRestoreCoreAsync(RestoreJob job, string target, BackupSettings settings, string user, CancellationToken ct)
     {
         var id = job.Id;
+        if (job.CredentialMode == RestoreCredentialMode.FromFile && !_o.AllowFromFileCredentials)
+        {
+            Audit("RestoreRejected", id, "FromFile credentials are not allowed on this server.");
+            await db.SaveChangesAsync(ct);
+            return Result<RestoreResultResponse>.Failure(BackupErrors.FromFileDisabled());
+        }
         using var op = maintenance.TryBeginOperation();
         if (op is null || maintenance.IsRestoring) return Result<RestoreResultResponse>.Failure(BackupErrors.Busy());
 
@@ -796,6 +802,7 @@ public sealed class BackupService(
             string? failure = null;
             string? credNote = null;
             List<CredentialRow>? creds = job.CredentialMode == RestoreCredentialMode.KeepCurrent ? await CredentialPreserver.CaptureAsync(db, ct) : null;
+            AccessSnapshot? access = job.CredentialMode == RestoreCredentialMode.KeepCurrent ? await CredentialPreserver.CaptureAccessAsync(db, ct) : null;
             try
             {
                 await engine.RestoreAsync(target, plainSql, ct);
@@ -812,6 +819,7 @@ public sealed class BackupService(
                 try
                 {
                     if (creds is not null) credNote = (await CredentialPreserver.ReapplyAsync(db, creds, ct)).Summary();
+                    if (access is not null) credNote += " " + (await CredentialPreserver.ReapplyAccessAsync(db, access, ct));
                     await SessionInvalidator.InvalidateAllAsync(db, ct);
                 }
                 catch (Exception ex) { logger.LogError(ex, "Could not invalidate sessions after restore {BackupId}.", id); failure = "Sessions could not be invalidated after restore: " + ex.Message; }

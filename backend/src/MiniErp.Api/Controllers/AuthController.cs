@@ -9,9 +9,26 @@ namespace MiniErp.Api.Controllers;
 
 [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting(MiniErp.Api.Extensions.RateLimitingExtensions.AuthPolicy)]
 public sealed class AuthController(
-    IAuthenticationService authenticationService)
+    IAuthenticationService authenticationService,
+    MiniErp.Application.Common.Abstractions.IStepUpConfirmationService stepUpConfirmationService)
     : ApiControllerBase
 {
+    [HttpPost("step-up-confirm")]
+    [ProducesResponseType<MiniErp.Application.Common.Abstractions.StepUpConfirmResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden)]
+    public async Task<IActionResult> StepUpConfirm(
+        MiniErp.Application.Common.Abstractions.StepUpConfirmRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await stepUpConfirmationService.ConfirmAsync(
+            request,
+            cancellationToken);
+
+        return this.ToActionResult(result);
+    }
+
     [AllowAnonymous]
     [HttpPost("login")]
     [ProducesResponseType<LoginResponse>(StatusCodes.Status200OK)]

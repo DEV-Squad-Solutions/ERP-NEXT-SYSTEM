@@ -39,7 +39,11 @@ export const fiscalYearsApi = baseApi.injectEndpoints({
     }),
 
     deleteFiscalYear: builder.mutation({
-      query: (id) => ({ url: `FiscalYears/${id}`, method: "DELETE" }),
+      query: ({ id, confirmationToken }) => ({
+        url: `FiscalYears/${id}`,
+        method: "DELETE",
+        headers: { "X-Step-Up-Confirmation": confirmationToken },
+      }),
       invalidatesTags: tagsFor("FiscalYear"),
     }),
 
@@ -63,8 +67,16 @@ export const fiscalYearsApi = baseApi.injectEndpoints({
     }),
 
     restoreFiscalYear: builder.mutation({
-      query: (id) => ({ url: `FiscalYears/${id}/restore`, method: "POST" }),
+      query: ({ id, confirmationToken }) => ({
+        url: `FiscalYears/${id}/restore`,
+        method: "POST",
+        headers: { "X-Step-Up-Confirmation": confirmationToken },
+      }),
       invalidatesTags: tagsFor("FiscalYear"),
+    }),
+
+    stepUpConfirm: builder.mutation({
+      query: (data) => ({ url: "Auth/step-up-confirm", method: "POST", body: data }),
     }),
   }),
 });
@@ -81,4 +93,5 @@ export const {
   useGetFiscalYearDeleteReviewQuery,
   useGetDeletedFiscalYearsQuery,
   useRestoreFiscalYearMutation,
+  useStepUpConfirmMutation,
 } = fiscalYearsApi;

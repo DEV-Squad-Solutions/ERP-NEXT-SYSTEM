@@ -28,6 +28,7 @@ import {
   useGetFiscalYearDeleteReviewQuery,
   useGetDeletedFiscalYearsQuery,
   useRestoreFiscalYearMutation,
+  useStepUpConfirmMutation,
 } from "../fiscalYearsApi";
 import {
   FISCAL_YEAR_STATUS_LABELS,
@@ -53,6 +54,12 @@ export default function FiscalYearsListPage() {
   const [editingFiscalYear, setEditingFiscalYear] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [adminUserName, setAdminUserName] = useState("");
+  const [adminPassword, setAdminPassword] = useState("");
+
+  const [restoreTarget, setRestoreTarget] = useState(null);
+  const [restoreUserName, setRestoreUserName] = useState("");
+  const [restorePassword, setRestorePassword] = useState("");
 
   const [closeTarget, setCloseTarget] = useState(null);
   const [isClosing, setIsClosing] = useState(false);
@@ -72,12 +79,30 @@ export default function FiscalYearsListPage() {
     useGetDeletedFiscalYearsQuery(undefined, { skip: !isDeletedOpen });
 
   const [restoreFiscalYear] = useRestoreFiscalYearMutation();
+  const [stepUpConfirm] = useStepUpConfirmMutation();
 
-  const confirmRestore = async (fy) => {
-    setRestoringId(fy.id);
+  const confirmRestore = (fy) => {
+    setRestoreTarget(fy);
+    setRestoreUserName("");
+    setRestorePassword("");
+  };
+
+  const executeRestore = async () => {
+    if (!restoreTarget) return;
+    setRestoringId(restoreTarget.id);
     try {
-      await restoreFiscalYear(fy.id).unwrap();
+      const { confirmationToken } = await stepUpConfirm({
+        userName: restoreUserName.trim(),
+        password: restorePassword,
+        action: "fiscal-years.restore",
+        targetId: restoreTarget.id,
+      }).unwrap();
+      await restoreFiscalYear({
+        id: restoreTarget.id,
+        confirmationToken,
+      }).unwrap();
       toast.success(t("تمت استعادة السنة المالية بنجاح"));
+      setRestoreTarget(null);
       refetch();
     } catch (error) {
       toast.error(
@@ -87,6 +112,7 @@ export default function FiscalYearsListPage() {
       );
     } finally {
       setRestoringId(null);
+      setRestorePassword("");
     }
   };
 
@@ -128,6 +154,8 @@ export default function FiscalYearsListPage() {
 
   const handleDelete = (fy) => {
     setDeleteTarget(fy);
+    setAdminUserName("");
+    setAdminPassword("");
   };
 
   const confirmDelete = async () => {
@@ -136,7 +164,16 @@ export default function FiscalYearsListPage() {
     setIsDeleting(true);
 
     try {
-      await deleteFiscalYear(deleteTarget.id).unwrap();
+      const { confirmationToken } = await stepUpConfirm({
+        userName: adminUserName.trim(),
+        password: adminPassword,
+        action: "fiscal-years.delete",
+        targetId: deleteTarget.id,
+      }).unwrap();
+      await deleteFiscalYear({
+        id: deleteTarget.id,
+        confirmationToken,
+      }).unwrap();
       toast.success(
         t("تم إخفاء السنة المالية بدون مسح أي بيانات، وتقدر تسترجعها من السنوات المحذوفة"),
       );
@@ -149,6 +186,7 @@ export default function FiscalYearsListPage() {
       );
     } finally {
       setIsDeleting(false);
+      setAdminPassword("");
     }
   };
 
@@ -577,6 +615,29 @@ export default function FiscalYearsListPage() {
             </div>
           ) : null}
 
+          <div className="space-y-2 rounded-xl border border-ink-400/10 bg-slate-50 px-4 py-3">
+            <p className="text-xs font-semibold text-ink-700">
+              {t("تأكيد هوية المدير (مطلوب لتنفيذ الحذف)")}
+            </p>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <input
+                value={adminUserName}
+                onChange={(e) => setAdminUserName(e.target.value)}
+                placeholder={t("اسم المستخدم")}
+                autoComplete="username"
+                className="h-9 rounded-lg border border-ink-400/15 bg-white px-3 text-sm outline-none transition-colors focus:border-primary-500"
+              />
+              <input
+                type="password"
+                value={adminPassword}
+                onChange={(e) => setAdminPassword(e.target.value)}
+                placeholder={t("كلمة المرور")}
+                autoComplete="current-password"
+                className="h-9 rounded-lg border border-ink-400/15 bg-white px-3 text-sm outline-none transition-colors focus:border-primary-500"
+              />
+            </div>
+          </div>
+
           <div className="flex justify-end gap-2 pt-2 border-t border-ink-400/10">
             <Button
               type="button"
@@ -590,7 +651,11 @@ export default function FiscalYearsListPage() {
               type="button"
               onClick={confirmDelete}
               disabled={
-                isDeleting || isReviewFetching || !deleteReview?.canDelete
+                isDeleting ||
+                isReviewFetching ||
+                !deleteReview?.canDelete ||
+                !adminUserName.trim() ||
+                !adminPassword
               }
               className="bg-negative hover:bg-negative/90"
             >
@@ -667,6 +732,81 @@ export default function FiscalYearsListPage() {
           )}
         </div>
       </Modal>
+      <Modal
+        isOpen={Boolean(restoreTarget)}
+        onClose={() => setRestoreTarget(null)}
+        title={t("تأكيد استعادة السنة المالية")}
+      >
+        <div className="space-y-4">
+          <div className="flex items-start gap-3 rounded-xl border border-positive/20 bg-positive/[0.04] px-4 py-3">
+            <RotateCcw
+              size={18}
+              className="mt-0.5 shrink-0 text-positive"
+              strokeWidth={1.8}
+            />
+            <p className="text-sm leading-relaxed text-ink-700">
+              {t("استعادة السنة المالية")}{" "}
+              <span className="font-semibold text-ink-900">
+                "{restoreTarget?.name}"
+              </span>{" "}
+              {t("هترجعها بكل بياناتها كما كانت. هذا إجراء حساس ويتطلب تأكيد هوية المدير.")}
+            </p>
+          </div>
+
+          <div className="space-y-2 rounded-xl border border-ink-400/10 bg-slate-50 px-4 py-3">
+            <p className="text-xs font-semibold text-ink-700">
+              {t("تأكيد هوية المدير (مطلوب لتنفيذ الاستعادة)")}
+            </p>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <input
+                value={restoreUserName}
+                onChange={(e) => setRestoreUserName(e.target.value)}
+                placeholder={t("اسم المستخدم")}
+                autoComplete="username"
+                className="h-9 rounded-lg border border-ink-400/15 bg-white px-3 text-sm outline-none transition-colors focus:border-primary-500"
+              />
+              <input
+                type="password"
+                value={restorePassword}
+                onChange={(e) => setRestorePassword(e.target.value)}
+                placeholder={t("كلمة المرور")}
+                autoComplete="current-password"
+                className="h-9 rounded-lg border border-ink-400/15 bg-white px-3 text-sm outline-none transition-colors focus:border-primary-500"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-2 pt-2 border-t border-ink-400/10">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setRestoreTarget(null)}
+              disabled={restoringId !== null}
+            >
+              {t("إلغاء")}
+            </Button>
+            <Button
+              type="button"
+              onClick={executeRestore}
+              disabled={
+                restoringId !== null ||
+                !restoreUserName.trim() ||
+                !restorePassword
+              }
+            >
+              {restoringId !== null ? (
+                <span className="flex items-center gap-2">
+                  <Loader2 size={14} className="animate-spin" />
+                  {t("جارِ الاستعادة...")}
+                </span>
+              ) : (
+                t("تأكيد الاستعادة")
+              )}
+            </Button>
+          </div>
+        </div>
+      </Modal>
+
       <Modal
         isOpen={Boolean(closeTarget)}
         onClose={() => setCloseTarget(null)}

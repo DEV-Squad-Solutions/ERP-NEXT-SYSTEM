@@ -675,6 +675,8 @@ function Sidebar({ isOpen, onClose, hideOnDesktop = false, onSwitchLayout, pinne
           "border-e border-white/[0.07]",
           "bg-ink-900",
           "shadow-2xl shadow-black/30",
+          // Closed drawer sits just off-screen: its shadow must not bleed onto the page edge on phones.
+          !isOpen && !railMode ? "max-lg:shadow-none" : "",
           "transition-transform duration-300",
           "ease-[cubic-bezier(0.22,1,0.36,1)]",
           railMode ? "translate-x-0" : isOpen ? "translate-x-0" : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full",

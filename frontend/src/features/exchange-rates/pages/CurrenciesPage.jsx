@@ -80,9 +80,9 @@ export default function CurrenciesPage() {
 
   return (
     <div className="animate-fadeUp space-y-5" dir={getDir()}>
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-ink-900">
+      <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+        <div className="min-w-0 flex-1 basis-60">
+          <h2 className="flex items-center gap-2 font-display text-xl sm:text-2xl font-bold text-ink-900">
             <Coins size={20} className="text-primary-500" />
             {t("العملات وأسعار الصرف")}
           </h2>
@@ -97,7 +97,7 @@ export default function CurrenciesPage() {
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {isAdmin && (
             <Button variant="outline" onClick={() => setImportOpen(true)}>
               <Download size={16} />

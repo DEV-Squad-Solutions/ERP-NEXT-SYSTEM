@@ -365,7 +365,6 @@ export default function Navbar({ onMenuClick, showMenuButton = false }) {
               <FiscalYearSwitcher />
             </div>
             <span aria-hidden="true" className="mx-0.5 hidden h-6 w-px bg-ink-200 dark:bg-white/10 sm:block" />
-            <span id="page-print-slot" className="flex items-center empty:hidden print:hidden" />
             <div className="flex items-center gap-1 max-sm:hidden">
               <LanguageSwitcher />
               <ThemePicker />

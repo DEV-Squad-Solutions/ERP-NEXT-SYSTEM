@@ -43,6 +43,8 @@ services:
       Backup__LocalRoot: /backups/local
       Backup__EncryptionKeyBase64: ${BACKUP_ENCRYPTION_KEY_BASE64:-}
       Backup__RestoreEnabled: ${BACKUP_RESTORE_ENABLED:-false}
+      # LOCAL TRIAL ONLY: lets a restore take logins from the file (needed to sign in with the passwords of a backup from another system)
+      Backup__AllowFromFileCredentials: ${BACKUP_ALLOW_FROMFILE:-false}
     depends_on:
       db:
         condition: service_healthy

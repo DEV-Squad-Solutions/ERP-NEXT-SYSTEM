@@ -3,6 +3,23 @@ import { createPortal } from "react-dom";
 
 import PrintButton from "../ui/PrintButton";
 
+/**
+ * Screens where the generic print icon is not shown: settings and system pages, entry/edit forms and tools.
+ * Documents, reports, ledgers, statements and lists of records keep it.
+ */
+const NO_PRINT = [
+  /^\/dashboard\/change-password/,
+  /^\/dashboard\/profile/,
+  /^\/dashboard\/(permissions|setup|backups|audit-log|ai-center|fiscal-years|account-mappings|accounting-readiness)(\/|$)/,
+  /^\/dashboard\/treasury\/(currencies|cash-movement-types)/,
+  /^\/dashboard\/(partners\/countries|inventory\/units|invoice-item-pricing)/,
+  /^\/dashboard\/(sales\/)?price-changes/,
+  /opening-balances/,
+  /\/(new|create|edit)(\/|$)/,
+  /^\/dashboard\/payroll\/attendance$/,
+];
+const hasGenericPrint = (pathname) => !NO_PRINT.some((re) => re.test(pathname || ""));
+
 const visible = (el) => {
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.height > 0;
@@ -118,6 +135,11 @@ export default function PagePrintBar({ mainRef, pathname }) {
     const check = () => {
       const found = findHeaderRow(root);
       if (root.querySelector("svg.lucide-printer:not([data-generic-print])")) {
+        if (mounted) clear();
+        if (found?.row) fitHeaderRow(found.row);
+        return;
+      }
+      if (!hasGenericPrint(pathname)) {
         if (mounted) clear();
         if (found?.row) fitHeaderRow(found.row);
         return;

@@ -3134,5 +3134,7 @@ export default {
  "الخصم لا يمكن أن يزيد عن إجمالي الفاتورة": "Discount cannot exceed the invoice total",
  "المدفوع لا يمكن أن يزيد عن صافي الفاتورة": "Paid amount cannot exceed the invoice net total",
  "وصف القيد يجب ألا يتجاوز {n} حرفًا": "Entry description must not exceed {n} characters",
- "وصف السطر يجب ألا يتجاوز {n} حرفًا": "Line description must not exceed {n} characters"
+ "وصف السطر يجب ألا يتجاوز {n} حرفًا": "Line description must not exceed {n} characters",
+ "أدخل قيمة صحيحة": "Enter a valid value",
+ "القيمة صغيرة جدًا": "The value is too small"
 };

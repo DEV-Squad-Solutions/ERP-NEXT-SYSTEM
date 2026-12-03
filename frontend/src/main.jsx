@@ -5,6 +5,7 @@ import { Toaster, toast } from "sonner";
 import TableCardsLabeler from "./shared/components/TableCardsLabeler";
 import FieldErrorHighlighter from "./shared/components/FieldErrorHighlighter";
 import { store } from "./app/store";
+import "./lib/zodLocale";
 import App from "./app/App";
 // Self-hosted fonts (files in src/assets/fonts, OFL licensed). No Google Fonts request: the company server has no internet.
 import "./assets/fonts/fonts.css";

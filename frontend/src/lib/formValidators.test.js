@@ -89,3 +89,19 @@ test("setup: admin user and company basics", () => {
   assert.ok(V.validateCompanyBasic({ ...c, commercialRegister: "1".repeat(51) }).commercialRegister);
   assert.ok(V.validateCompanyBasic({ ...c, address: "x".repeat(501) }).address);
 });
+
+test("user profile has no password rule; bulk payroll row amounts >= 0", () => {
+  const u = { firstName: "A", lastName: "B", userName: "u", email: "a@b.co", phoneNumber: "" };
+  assert.equal(clean(V.validateUserProfile(u)).length, 0);
+  assert.ok(V.validateUserProfile({ ...u, email: "bad" }).email);
+  assert.ok(V.validateUserProfile({ ...u, lastName: "" }).lastName);
+  assert.equal(clean(V.validateBulkPayrollRow({ bonus: "10", deduction: "", overtimeByDayUnit: "0" })).length, 0);
+  assert.ok(V.validateBulkPayrollRow({ bonus: "-1" }).bonus);
+  assert.ok(V.validateBulkPayrollRow({ deduction: "1.234" }).deduction);
+});
+
+test("attendance row: notes <= 500, work location <= 200", () => {
+  assert.equal(clean(V.validateAttendanceRow({ notes: "ok", workLocation: "HQ" })).length, 0);
+  assert.ok(V.validateAttendanceRow({ notes: "a".repeat(501) }).notes);
+  assert.ok(V.validateAttendanceRow({ workLocation: "a".repeat(201) }).workLocation);
+});

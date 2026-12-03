@@ -26,7 +26,7 @@ const lineSchema = z.object({
   reason: z.string().optional(),
   // مطلوب فقط لسطور الزيادة (بيتحقق منه في superRefine تحت لأنه بيعتمد
   // على direction المستند ككل، مش على السطر نفسه)
-  unitCost: z.union([z.coerce.number().min(0), z.literal("")]).optional(),
+  unitCost: z.union([z.coerce.number().min(0, t("القيمة لا يمكن أن تكون سالبة")), z.literal("")]).optional(),
 });
 
 import { t } from "../../../i18n";

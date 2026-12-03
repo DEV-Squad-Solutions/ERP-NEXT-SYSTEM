@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { validateAttendanceRow } from "../../../lib/formValidators";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { toast } from "sonner";
@@ -526,6 +527,14 @@ const AttendanceTakingPage = () => {
       return;
     }
 
+    const rowError = recordedRows
+      .map((row) => Object.values(validateAttendanceRow(row)).find(Boolean))
+      .find(Boolean);
+    if (rowError) {
+      toast.error(rowError);
+      return;
+    }
+
     const invalidPresentRows = recordedRows.filter(
       (row) => row.status === STATUS.PRESENT && (!row.checkIn || !row.checkOut),
     );
@@ -989,7 +998,7 @@ const AttendanceTakingPage = () => {
                         />
                       </label>
                       <label className="block min-w-0 text-[0.6875rem] font-medium text-ink-500 max-md:[&>div]:mt-1 max-md:[&>input]:mt-1">{lbl(t("ملاحظات"))}
-                        <input type="text" value={row.notes || ""}
+                        <input type="text" maxLength={500} value={row.notes || ""}
                           onChange={(event) => updateRow(employeeId, { notes: event.target.value })}
                           placeholder={t("ملاحظات...")}
                           className="h-9 max-md:h-[38px] w-full min-w-0 rounded-lg border border-ink-200 bg-white px-3 text-sm outline-none transition placeholder:text-ink-400 focus:border-primary-500" />

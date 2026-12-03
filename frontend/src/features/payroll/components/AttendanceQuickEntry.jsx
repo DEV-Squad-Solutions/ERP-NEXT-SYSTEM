@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux";
+import { validateAttendanceRow } from "../../../lib/formValidators";
 import { selectSelectedFiscalYear } from "../../fiscalYears/fiscalYearSlice";
 import { getFiscalYearDateWarning } from "../../../lib/fiscalYearDateRange";
 // features/payroll/components/AttendanceQuickEntry.jsx
@@ -432,6 +433,14 @@ export default function AttendanceQuickEntry({ onClose, onSaved }) {
 
     if (!entries.length) {
       toast.error(t("حدد حالة موظف واحد على الأقل"));
+      return;
+    }
+
+    const rowError = entries
+      .map(([, row]) => Object.values(validateAttendanceRow(row)).find(Boolean))
+      .find(Boolean);
+    if (rowError) {
+      toast.error(rowError);
       return;
     }
 

@@ -140,3 +140,12 @@ test("applyChecks inside a zod object schema (the pattern every form uses)", () 
   const paths = bad.error.issues.map((i) => i.path.join("."));
   assert.deepEqual(paths.sort(), ["amount", "lines.0.q", "notes", "rate"]);
 });
+
+test("zod locale: unwritten zod messages come from the app dictionary", async () => {
+  const { zodMessage } = await import("./zodLocale.js");
+  const s = z.object({ a: z.string().max(5), b: z.coerce.number().min(0), c: z.string().email() });
+  const res = s.safeParse({ a: "toolong", b: -1, c: "x" });
+  const msgs = res.error.issues.map((i) => zodMessage(i));
+  assert.ok(msgs.every(Boolean));
+  assert.ok(res.error.issues.map((i) => i.message).every((m) => !/expected|Too|Invalid/.test(m)));
+});

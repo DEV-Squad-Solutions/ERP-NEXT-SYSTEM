@@ -40,6 +40,7 @@ import ContainerLineRow from "../components/editComponents/ContainerLineRow";
 
 import { t, seededName } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { rules as formRules, LIMITS as FORM_LIMITS } from "../../../lib/formRules";
 const paymentTermOptions = [
   { value: "Cash", label: t("نقدي") },
   { value: "Credit", label: t("آجل") },
@@ -679,6 +680,37 @@ export default function InvoiceEditPage() {
       }
     }
 
+    {
+      const subtotal = displaySubtotal;
+      const discountValue = Number(form.discountAmount) || 0;
+      const paidValue = Number(form.paidAmount) || 0;
+      const editError =
+        formRules.text(form.notes, { max: FORM_LIMITS.notes }) ||
+        formRules.amount(form.discountAmount, { required: false, kind: "nonNegative" }) ||
+        formRules.amount(form.paidAmount, { required: false, kind: "nonNegative" }) ||
+        (discountValue > subtotal + 0.005 ? t("الخصم لا يمكن أن يزيد عن إجمالي الفاتورة") : null) ||
+        (!isContainersInvoice && paidValue > Math.max(subtotal - discountValue, 0) + 0.005
+          ? t("المدفوع لا يمكن أن يزيد عن صافي الفاتورة")
+          : null) ||
+        (!isContainersInvoice && lines.length > FORM_LIMITS.maxLines
+          ? formRules.M.maxLines(FORM_LIMITS.maxLines)
+          : null) ||
+        (!isContainersInvoice
+          ? lines
+              .map(
+                (line) =>
+                  formRules.quantity(line.quantity, { required: false, kind: "nonNegative" }) ||
+                  formRules.amount(line.price, { required: false, kind: "nonNegative" }),
+              )
+              .find(Boolean) || null
+          : null);
+
+      if (editError) {
+        toast.error(editError);
+        return;
+      }
+    }
+
     try {
       const body = buildInvoiceUpdateBody({
         form,
@@ -1036,6 +1068,7 @@ export default function InvoiceEditPage() {
           <Input
             label={t("ملاحظات عامة")}
             value={form.notes}
+            maxLength={FORM_LIMITS.notes}
             onChange={(e) => setField("notes", e.target.value)}
           />
         </div>

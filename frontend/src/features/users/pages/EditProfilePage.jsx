@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from "react";
+import { validateUserProfile } from "../../../lib/formValidators";
 import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -27,7 +28,7 @@ export default function EditProfilePage() {
 
   const [updateUser, { isLoading: isSaving }] = useUpdateUserMutation();
 
-  const { register, handleSubmit, reset } = useForm({
+  const { register, handleSubmit, reset, watch } = useForm({
     defaultValues: {
       userName: "",
       email: "",
@@ -36,6 +37,10 @@ export default function EditProfilePage() {
       phoneNumber: "",
     },
   });
+
+  const profileValues = watch();
+  const profileErrors = validateUserProfile(profileValues);
+  const profileInvalid = Object.values(profileErrors).some(Boolean);
 
   useEffect(() => {
     if (!user) return;
@@ -58,6 +63,12 @@ export default function EditProfilePage() {
 
   const onSubmit = async (values) => {
     if (!userId) return;
+
+    const profileError = Object.values(validateUserProfile(values)).find(Boolean);
+    if (profileError) {
+      toast.error(profileError);
+      return;
+    }
 
     if (!roles.length) {
       toast.error(t("يجب أن يمتلك المستخدم دورًا واحدًا على الأقل"));
@@ -165,6 +176,7 @@ export default function EditProfilePage() {
         <div className="grid gap-3 sm:grid-cols-2">
           <Field
             label={t("اسم المستخدم")}
+            maxLength={256}
             {...register("userName", {
               required: true,
             })}
@@ -173,6 +185,7 @@ export default function EditProfilePage() {
           <Field
             label={t("البريد الإلكتروني")}
             type="email"
+            maxLength={256}
             {...register("email", {
               required: true,
             })}
@@ -180,6 +193,7 @@ export default function EditProfilePage() {
 
           <Field
             label={t("الاسم الأول")}
+            maxLength={100}
             {...register("firstName", {
               required: true,
             })}
@@ -187,12 +201,14 @@ export default function EditProfilePage() {
 
           <Field
             label={t("اسم العائلة")}
+            maxLength={100}
             {...register("lastName", {
               required: true,
             })}
           />
 
-          <Field label={t("رقم الهاتف")} {...register("phoneNumber")} />
+          <Field label={t("رقم الهاتف")} maxLength={50}
+            {...register("phoneNumber")} />
         </div>
 
         <div className="mt-4 rounded-xl bg-ink-50 p-3 dark:bg-white/[0.03]">
@@ -240,7 +256,7 @@ export default function EditProfilePage() {
 
           <button
             type="submit"
-            disabled={isSaving}
+            disabled={isSaving || profileInvalid}
             className="flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-primary-600 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Save size={15} />

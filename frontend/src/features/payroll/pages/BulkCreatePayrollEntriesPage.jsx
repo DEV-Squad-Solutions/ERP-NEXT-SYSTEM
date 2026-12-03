@@ -1,4 +1,6 @@
 import { getFiscalYearDateWarning } from "../../../lib/fiscalYearDateRange";
+import { validateBulkPayrollRow } from "../../../lib/formValidators";
+import { LIMITS } from "../../../lib/formRules";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -334,6 +336,19 @@ export default function BulkCreatePayrollEntriesPage() {
     if (!selectedIds.length) {
       toast.error(t("حدد موظفًا واحدًا على الأقل لإنشاء المرتب"));
       return;
+    }
+
+    if (selectedRows.length > LIMITS.maxBulk) {
+      toast.error(t("لا يمكن إضافة أكثر من {n} سطر", { n: LIMITS.maxBulk }));
+      return;
+    }
+
+    for (const employee of selectedRows) {
+      const rowError = Object.values(validateBulkPayrollRow(employee)).find(Boolean);
+      if (rowError) {
+        toast.error(`${employee.name || employee.employeeName || employee.id}: ${rowError}`);
+        return;
+      }
     }
 
     const entries = selectedRows.map((employee) => {

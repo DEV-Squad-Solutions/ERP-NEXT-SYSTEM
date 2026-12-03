@@ -25,7 +25,7 @@ const currentYearDates = getDefaultDates();
 
 const schema = z
   .object({
-    name: z.string().min(1, t("اسم السنة المالية مطلوب")).max(200),
+    name: z.string().min(1, t("اسم السنة المالية مطلوب")).max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
     startDate: z.string().min(1, t("تاريخ البداية مطلوب")),
     endDate: z.string().min(1, t("تاريخ النهاية مطلوب")),
     isCurrent: z.boolean().default(true),

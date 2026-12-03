@@ -39,7 +39,7 @@ const editPartySchema = z.object({
 
   taxNumber: z.string().optional(),
 
-  creditLimit: z.union([z.coerce.number().min(0), z.literal("")]).optional(),
+  creditLimit: z.union([z.coerce.number().min(0, t("القيمة لا يمكن أن تكون سالبة")), z.literal("")]).optional(),
 
   isActive: z.boolean(),
 

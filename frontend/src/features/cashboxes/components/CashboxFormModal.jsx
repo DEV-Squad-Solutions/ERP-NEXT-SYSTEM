@@ -25,7 +25,7 @@ const schema = z.object({
     .number({
       invalid_type_error: t("أدخل رقم صحيح"),
     })
-    .min(0),
+    .min(0, t("القيمة لا يمكن أن تكون سالبة")),
 
   openingBalanceDate: z.string().min(1, t("التاريخ مطلوب")),
 
@@ -33,7 +33,7 @@ const schema = z.object({
     .number({
       invalid_type_error: t("أدخل رقم صحيح"),
     })
-    .min(0)
+    .min(0, t("القيمة لا يمكن أن تكون سالبة"))
     .optional(),
 
   isActive: z.boolean(),

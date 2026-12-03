@@ -225,3 +225,27 @@ export function validateCompanyBasic(f) {
     address: R.text(f.address, { required: true, max: LIMITS.address }),
   };
 }
+
+// Edit user profile (no password)
+export function validateUserProfile(f) {
+  const { password, ...rest } = validateAdminUser({ ...f, password: "x".repeat(LIMITS.passwordMin) });
+  return rest;
+}
+
+// One employee row of the bulk payroll page
+export function validateBulkPayrollRow(row) {
+  return {
+    bonus: R.amount(row.bonus, { required: false, kind: "nonNegative" }),
+    deduction: R.amount(row.deduction, { required: false, kind: "nonNegative" }),
+    deductionByDayUnit: R.amount(row.deductionByDayUnit, { required: false, kind: "nonNegative" }),
+    overtimeByDayUnit: R.amount(row.overtimeByDayUnit, { required: false, kind: "nonNegative" }),
+  };
+}
+
+// Attendance row: notes 500, work location 200
+export function validateAttendanceRow(row) {
+  return {
+    notes: R.text(row.notes, { max: LIMITS.shortNotes }),
+    workLocation: R.text(row.workLocation, { max: LIMITS.workLocation }),
+  };
+}

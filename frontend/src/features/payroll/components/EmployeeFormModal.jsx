@@ -41,7 +41,7 @@ const schema = z.object({
       .number({ invalid_type_error: t("أدخل رقماً صحيحاً") })
       .gt(0, t("أدخل قيمة أكبر من صفر")),
   ),
-  requiredWorkingDaysPerMonth: z.coerce.number().min(0).optional(),
+  requiredWorkingDaysPerMonth: z.coerce.number().min(0, t("القيمة لا يمكن أن تكون سالبة")).optional(),
   workPlaceStatus: z.string().min(1, t("مكان العمل مطلوب")),
   placeName: z.string().optional(),
   isActive: z.boolean().default(true),

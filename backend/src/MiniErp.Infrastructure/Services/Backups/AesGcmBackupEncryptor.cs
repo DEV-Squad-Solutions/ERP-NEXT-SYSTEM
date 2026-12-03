@@ -116,13 +116,24 @@ public sealed class AesGcmBackupEncryptor : IBackupEncryptor
         return header;
     }
 
-    public async Task<BackupEncryptionHeader> DecryptAsync(string encryptedPath, string plainPath, CancellationToken ct)
+    public Task<BackupEncryptionHeader> DecryptAsync(string encryptedPath, string plainPath, CancellationToken ct) =>
+        DecryptCoreAsync(encryptedPath, plainPath, null, ct);
+
+    public Task<BackupEncryptionHeader> DecryptWithKeyAsync(string encryptedPath, string plainPath, byte[] key, CancellationToken ct)
+    {
+        if (key.Length != 32) throw new CryptographicException("The key must be 32 bytes (base64).");
+        return DecryptCoreAsync(encryptedPath, plainPath, key, ct);
+    }
+
+    private async Task<BackupEncryptionHeader> DecryptCoreAsync(string encryptedPath, string plainPath, byte[]? suppliedKey, CancellationToken ct)
     {
         await using var input = new FileStream(encryptedPath, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, true);
         var (header, nonceBase, aadBase, _) = await ReadPrefixAsync(input, ct);
-        var key = FindKey(header.KeyId);
+        var key = suppliedKey ?? FindKey(header.KeyId);
         if (key is null)
             throw new CryptographicException($"The encryption key {header.KeyId} is not available on this server.");
+        if (suppliedKey is not null && KeyIdOf(suppliedKey) != header.KeyId)
+            throw new CryptographicException($"This is not the key of the file (the file needs key {header.KeyId}).");
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(plainPath))!);
         try

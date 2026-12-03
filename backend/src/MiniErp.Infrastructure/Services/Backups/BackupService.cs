@@ -673,38 +673,110 @@ public sealed class BackupService(
         else if (fromLocal ? !LocalFileExists(rec) : !(rec.GoogleDriveStatus == BackupDestinationStatus.Succeeded && rec.GoogleDriveFileId is not null))
             return Result<RestoreResultResponse>.Failure(BackupErrors.SourceUnavailable(request.Source));
 
+        return await RunRestoreCoreAsync(new RestoreJob(id, request.Source,
+            copyPath ?? (fromLocal ? SafeLocalPath(rec.LocalRelativePath!) : null), fromLocal ? null : rec.GoogleDriveFileId, rec.Sha256, !fromLocal && copyPath is null,
+            false, request.CredentialMode, (e, pl, c) => encryptor.DecryptAsync(e, pl, c)), target, settings, user, ct);
+    }
+
+    public static string UploadPhraseFor(string database) => $"RESTORE UPLOADED FILE INTO {database}";
+
+    public async Task<Result<UploadRestoreInfo>> GetUploadRestoreInfoAsync(CancellationToken ct = default)
+    {
+        var target = await engine.GetCurrentDatabaseNameAsync(ct);
+        var warnings = new List<string>
+        {
+            $"All current data in database '{target}' will be replaced with the data in the uploaded file. Everything entered after the file was made is lost unless you restore the safety backup.",
+            "A safety backup of the current data is taken first and kept. Users are blocked while the restore runs.",
+            "The file and its key are checked first (authenticated decryption and an engine integrity check). The key is used from memory only and is never stored.",
+            "Only backups made by the same or an older version of this application are guaranteed to work. A native SQL Server backup can only be restored on the same or a newer SQL Server version.",
+            "KeepCurrent keeps this environment's current passwords and lockout. FromFile takes every login from the file: only use it when restoring a file from another environment, and expect to sign in with that environment's passwords. All sessions are signed out in both modes.",
+        };
+        if (!_o.RestoreEnabled) warnings.Add("Restore is turned off on this server (Backup:RestoreEnabled).");
+        return Result<UploadRestoreInfo>.Success(new UploadRestoreInfo(target, UploadPhraseFor(target), _o.RestoreEnabled, warnings));
+    }
+
+    public async Task<Result<RestoreResultResponse>> RestoreFromUploadAsync(string uploadedEncPath, byte[] key, RestoreUploadRequest request, CancellationToken ct = default)
+    {
+        try
+        {
+            var user = CurrentUserName();
+            var target = await engine.GetCurrentDatabaseNameAsync(ct);
+            if (!currentUser.GetRoles().Contains("Admin", StringComparer.OrdinalIgnoreCase))
+            {
+                Audit("RestoreRejected", null, "Upload restore: caller is not an Admin.");
+                await db.SaveChangesAsync(ct);
+                return Result<RestoreResultResponse>.Failure(Error.Forbidden("Backups.RestoreForbidden", "الاستعادة متاحة للمدير فقط."));
+            }
+            if (!_o.RestoreEnabled)
+            {
+                Audit("RestoreRejected", null, "Upload restore: disabled by configuration.");
+                await db.SaveChangesAsync(ct);
+                return Result<RestoreResultResponse>.Failure(BackupErrors.RestoreDisabled());
+            }
+            if (!string.Equals(request.ConfirmationPhrase?.Trim(), UploadPhraseFor(target), StringComparison.Ordinal))
+            {
+                Audit("RestoreRejected", null, "Upload restore: confirmation phrase mismatch.");
+                await db.SaveChangesAsync(ct);
+                return Result<RestoreResultResponse>.Failure(BackupErrors.ConfirmationMismatch());
+            }
+            BackupEncryptionHeader header;
+            try { header = await encryptor.ReadHeaderAsync(uploadedEncPath, ct); }
+            catch (CryptographicException ex)
+            {
+                Audit("RestoreRejected", null, "Upload restore: not a backup file.");
+                await db.SaveChangesAsync(ct);
+                return Result<RestoreResultResponse>.Failure(BackupErrors.IntegrityFailed(ex.Message));
+            }
+            var settings = await LoadSettingsAsync(ct);
+            return await RunRestoreCoreAsync(new RestoreJob(header.BackupId, BackupRestoreSource.Upload, uploadedEncPath, null, null, true,
+                true, request.CredentialMode, (e, pl, c) => encryptor.DecryptWithKeyAsync(e, pl, key, c)), target, settings, user, ct);
+        }
+        finally
+        {
+            Array.Clear(key);
+            TryDelete(uploadedEncPath);
+        }
+    }
+
+    private sealed record RestoreJob(Guid Id, BackupRestoreSource Source, string? EncPath, string? DriveFileId, string? ExpectedSha256, bool DeleteEncAfter,
+        bool CrossEnvironment, RestoreCredentialMode CredentialMode,
+        Func<string, string, CancellationToken, Task<BackupEncryptionHeader>> Decrypt);
+
+    private async Task<Result<RestoreResultResponse>> RunRestoreCoreAsync(RestoreJob job, string target, BackupSettings settings, string user, CancellationToken ct)
+    {
+        var id = job.Id;
         using var op = maintenance.TryBeginOperation();
         if (op is null || maintenance.IsRestoring) return Result<RestoreResultResponse>.Failure(BackupErrors.Busy());
 
-        var oper = new BackupRestoreOperation { BackupId = id, Source = request.Source, TargetDatabase = target, Status = BackupRestoreStatus.Running, RequestedBy = user, StartedAtUtc = Now };
+        var oper = new BackupRestoreOperation { BackupId = id, Source = job.Source, TargetDatabase = target, Status = BackupRestoreStatus.Running, RequestedBy = user, StartedAtUtc = Now };
         db.BackupRestoreOperations.Add(oper);
-        Audit("RestoreStarted", id, $"source={request.Source}");
+        Audit("RestoreStarted", id, $"source={job.Source}");
         await db.SaveChangesAsync(ct);
 
         var work = Path.Combine(ApiStaging, $"restore-{oper.Id:N}");
         Directory.CreateDirectory(ApiStaging);
-        var encPath = copyPath ?? (fromLocal ? SafeLocalPath(rec.LocalRelativePath!) : work + ".enc");
+        var encPath = job.EncPath ?? work + ".enc";
         var plainApi = work + ".bak";
         var plainSql = Path.Combine(_o.SqlStagingDirectory, Path.GetFileName(plainApi));
         string? plainSafetyApi = null;
         try
         {
             // 1-4: exact retrieval and integrity checks. Nothing in the live database has changed yet.
-            if (!fromLocal)
+            if (job.DriveFileId is not null)
             {
-                await cloud.DownloadAsync(rec.GoogleDriveFileId!, encPath, ct);
+                await cloud.DownloadAsync(job.DriveFileId, encPath, ct);
                 Audit("DownloadedFromDrive", id, null);
             }
-            if (!string.Equals(await Sha256Async(encPath, ct), rec.Sha256, StringComparison.OrdinalIgnoreCase))
+            if (job.ExpectedSha256 is not null && !string.Equals(await Sha256Async(encPath, ct), job.ExpectedSha256, StringComparison.OrdinalIgnoreCase))
                 return await Reject(oper, id, BackupErrors.IntegrityFailed("SHA-256 does not match the recorded value."), ct);
             BackupEncryptionHeader header;
-            try { header = await encryptor.DecryptAsync(encPath, plainApi, ct); }
+            try { header = await job.Decrypt(encPath, plainApi, ct); }
             catch (CryptographicException ex) { return await Reject(oper, id, BackupErrors.IntegrityFailed("Decryption/authentication failed: " + ex.Message), ct); }
-            if (header.BackupId != id || header.InstanceId != settings.InstanceId || !string.Equals(header.DatabaseName, target, StringComparison.OrdinalIgnoreCase))
+            if (!job.CrossEnvironment && (header.BackupId != id || header.InstanceId != settings.InstanceId || !string.Equals(header.DatabaseName, target, StringComparison.OrdinalIgnoreCase)))
                 return await Reject(oper, id, BackupErrors.WrongDatabase("the file header does not match this backup record"), ct);
             var info = await engine.VerifyAsync(plainApi, ct);
             if (!info.Readable) return await Reject(oper, id, BackupErrors.IntegrityFailed(info.Detail ?? "engine verification failed"), ct);
-            if (!string.Equals(info.DatabaseName, target, StringComparison.OrdinalIgnoreCase))
+            if (!job.CrossEnvironment && !string.Equals(info.DatabaseName, target, StringComparison.OrdinalIgnoreCase))
                 return await Reject(oper, id, BackupErrors.WrongDatabase($"engine header says '{info.DatabaseName}'"), ct);
             Audit("RestoreVerified", id, "file checksum, authenticated decryption and engine verification passed");
             await db.SaveChangesAsync(ct);
@@ -726,7 +798,7 @@ public sealed class BackupService(
             // 6: restore, then health check. Roll back to the safety backup if either fails.
             string? failure = null;
             string? credNote = null;
-            List<CredentialRow>? creds = request.CredentialMode == RestoreCredentialMode.KeepCurrent ? await CredentialPreserver.CaptureAsync(db, ct) : null;
+            List<CredentialRow>? creds = job.CredentialMode == RestoreCredentialMode.KeepCurrent ? await CredentialPreserver.CaptureAsync(db, ct) : null;
             try
             {
                 await engine.RestoreAsync(target, plainSql, ct);
@@ -792,8 +864,18 @@ public sealed class BackupService(
         finally
         {
             TryDelete(plainApi); TryDelete(work + ".history.json");
-            if (!fromLocal) TryDelete(encPath);
+            if (job.DeleteEncAfter) TryDelete(encPath);
             if (plainSafetyApi is not null) TryDelete(plainSafetyApi);
+            // Sweep every staging file of THIS operation (decrypted copies and any engine side files such as -wal/-shm).
+            foreach (var dir in new[] { ApiStaging, _o.SqlStagingDirectory }.Distinct())
+            {
+                try
+                {
+                    if (!Directory.Exists(dir)) continue;
+                    foreach (var f in Directory.EnumerateFiles(dir, $"*{oper.Id:N}*")) TryDelete(f);
+                }
+                catch (Exception ex) { logger.LogWarning(ex, "Could not sweep restore staging files."); }
+            }
         }
     }
 

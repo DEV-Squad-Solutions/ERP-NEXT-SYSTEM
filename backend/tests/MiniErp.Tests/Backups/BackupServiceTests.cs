@@ -451,4 +451,113 @@ public sealed class BackupServiceTests
         Assert.NotEqual("stamp-OLD-ALICE-HASH", alice.SecurityStamp);
         Assert.False((await UserByName(h, "bob"))!.LockoutEnd.HasValue);
     }
+
+    private static async Task<string> CopyOfBackupFile(BackupHarness h, Guid id)
+    {
+        await using var db = h.NewContext();
+        var d = await h.NewService(db).GetDownloadAsync(id);
+        Assert.True(d.IsSuccess);
+        var p = Path.Combine(Path.GetTempPath(), "upload-test-" + Guid.NewGuid().ToString("N") + ".enc");
+        File.Copy(d.Value.AbsolutePath, p);
+        return p;
+    }
+
+    private static RestoreUploadRequest UploadReq(RestoreCredentialMode m = RestoreCredentialMode.KeepCurrent) =>
+        new(BackupService.UploadPhraseFor("MiniErp_Test"), m);
+
+    private static IEnumerable<string> Leftovers(BackupHarness h) =>
+        Directory.Exists(h.Dir) ? Directory.EnumerateFiles(h.Dir, "*", SearchOption.AllDirectories)
+            .Where(f => f.Contains("staging") || f.Contains("upload-") || f.EndsWith(".bak") || f.Contains("restore-") || f.Contains("rollback-")) : [];
+
+    [Fact]
+    public async Task UploadRestore_FromAnotherEnvironment_WithItsKey_RestoresIt_KeepsSafetyBackup_AndLeavesNoFilesBehind()
+    {
+        using var a = new BackupHarness();
+        using var b = new BackupHarness();
+        Assert.NotEqual(a.KeyBase64, b.KeyBase64);
+        await AddUser(a, "alice", "A-ALICE-HASH");
+        var rec = await Create(a, "ENV-A-DATA");
+        await AddUser(b, "alice-b", "B-HASH");
+        b.SetContent("ENV-B-LIVE");
+        var upload = await CopyOfBackupFile(a, rec.Id);
+
+        await using var db = b.NewContext();
+        var r = await b.NewService(db).RestoreFromUploadAsync(upload, Convert.FromBase64String(a.KeyBase64), UploadReq(RestoreCredentialMode.FromFile));
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        Assert.Equal(BackupRestoreStatus.Succeeded, r.Value.Status);
+        Assert.Equal("ENV-A-DATA", b.ReadContent());
+        Assert.Equal("A-ALICE-HASH", (await UserByName(b, "alice"))!.PasswordHash); // FromFile: logins come from the file
+        Assert.False(File.Exists(upload));                                           // uploaded file deleted
+        var left = Leftovers(b).Where(f => f.EndsWith(".bak") || f.Contains("upload-") || f.Contains("restore-") || f.Contains("rollback-")).ToList(); Assert.True(left.Count == 0, string.Join(" ; ", left));
+        Assert.NotNull(r.Value.SafetyBackupId);
+        // the safety backup (made with B's own key) brings B back
+        await using var db2 = b.NewContext();
+        var back = await b.NewService(db2).RestoreAsync(r.Value.SafetyBackupId!.Value, Confirm(r.Value.SafetyBackupId.Value));
+        Assert.True(back.IsSuccess, back.IsFailure ? back.Error.Description : "");
+        Assert.Equal("ENV-B-LIVE", b.ReadContent());
+    }
+
+    [Fact]
+    public async Task UploadRestore_KeepCurrent_KeepsThisEnvironmentsPasswords()
+    {
+        using var a = new BackupHarness();
+        using var b = new BackupHarness();
+        var idA = Guid.NewGuid();
+        await AddUser(a, "shared", "FILE-HASH", idA);
+        var rec = await Create(a, "ENV-A-DATA");
+        await AddUser(b, "shared", "LIVE-HASH", idA);
+        var upload = await CopyOfBackupFile(a, rec.Id);
+        await using var db = b.NewContext();
+        var r = await b.NewService(db).RestoreFromUploadAsync(upload, Convert.FromBase64String(a.KeyBase64), UploadReq());
+        Assert.True(r.IsSuccess, r.IsFailure ? r.Error.Description : "");
+        Assert.Equal("LIVE-HASH", (await UserByName(b, "shared"))!.PasswordHash);
+    }
+
+    [Fact]
+    public async Task UploadRestore_Refused_WrongKey_WrongPhrase_NotABackup_Disabled_NonAdmin_AndNothingChanges()
+    {
+        using var a = new BackupHarness();
+        using var b = new BackupHarness();
+        var rec = await Create(a, "ENV-A-DATA");
+        b.SetContent("ENV-B-LIVE");
+        var wrongKey = Convert.FromBase64String(b.KeyBase64);
+        var goodKey = () => Convert.FromBase64String(a.KeyBase64);
+
+        var up1 = await CopyOfBackupFile(a, rec.Id);
+        await using (var db = b.NewContext())
+        {
+            var r = await b.NewService(db).RestoreFromUploadAsync(up1, wrongKey, UploadReq());
+            Assert.True(r.IsFailure);
+            Assert.False(File.Exists(up1));
+        }
+        var up2 = await CopyOfBackupFile(a, rec.Id);
+        await using (var db = b.NewContext())
+            Assert.True((await b.NewService(db).RestoreFromUploadAsync(up2, goodKey(), new RestoreUploadRequest("nope"))).IsFailure);
+        Assert.False(File.Exists(up2));
+
+        var junk = Path.Combine(Path.GetTempPath(), "upload-test-" + Guid.NewGuid().ToString("N") + ".enc");
+        await File.WriteAllTextAsync(junk, "this is not a backup");
+        await using (var db = b.NewContext())
+            Assert.True((await b.NewService(db).RestoreFromUploadAsync(junk, goodKey(), UploadReq())).IsFailure);
+        Assert.False(File.Exists(junk));
+
+        var up3 = await CopyOfBackupFile(a, rec.Id);
+        await using (var db = b.NewContext())
+            Assert.True((await b.NewService(db, "User").RestoreFromUploadAsync(up3, goodKey(), UploadReq())).IsFailure);
+        Assert.False(File.Exists(up3));
+
+        // a tampered file fails authentication
+        var up4 = await CopyOfBackupFile(a, rec.Id);
+        var bytes = await File.ReadAllBytesAsync(up4); bytes[^20] ^= 0x55; await File.WriteAllBytesAsync(up4, bytes);
+        await using (var db = b.NewContext())
+            Assert.True((await b.NewService(db).RestoreFromUploadAsync(up4, goodKey(), UploadReq())).IsFailure);
+
+        Assert.Equal("ENV-B-LIVE", b.ReadContent());   // nothing ever changed
+        Assert.Empty(Leftovers(b).Where(f => f.EndsWith(".bak") || f.Contains("upload-")));
+
+        using var off = new BackupHarness(restoreEnabled: false);
+        var up5 = await CopyOfBackupFile(a, rec.Id);
+        await using var dbo = off.NewContext();
+        Assert.True((await off.NewService(dbo).RestoreFromUploadAsync(up5, goodKey(), UploadReq())).IsFailure);
+    }
 }

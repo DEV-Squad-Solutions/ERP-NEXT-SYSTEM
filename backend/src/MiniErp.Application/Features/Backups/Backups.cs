@@ -114,7 +114,11 @@ public sealed record RestoreBackupRequest(
     /// <summary>KeepCurrent (default): this environment's current passwords/lockout survive the restore. FromFile: take logins from the backup (cross-environment).</summary>
     RestoreCredentialMode CredentialMode = RestoreCredentialMode.KeepCurrent);
 
+public sealed record RestoreUploadRequest(string ConfirmationPhrase, RestoreCredentialMode CredentialMode = RestoreCredentialMode.KeepCurrent);
+
 public enum RestoreCredentialMode { KeepCurrent = 0, FromFile = 1 }
+
+public sealed record UploadRestoreInfo(string TargetDatabase, string ConfirmationPhrase, bool RestoreEnabled, IReadOnlyList<string> Warnings);
 
 public sealed record RestoreResultResponse(
     Guid OperationId,
@@ -152,6 +156,9 @@ public interface IBackupService : IScopedService
     Task<Result<BackupHistoryItem>> CreateManualBackupAsync(CreateBackupRequest request, CancellationToken ct = default);
     Task<Result<RestorePreviewResponse>> PreviewRestoreAsync(Guid id, BackupRestoreSource? source, CancellationToken ct = default);
     Task<Result<RestoreResultResponse>> RestoreAsync(Guid id, RestoreBackupRequest request, CancellationToken ct = default);
+    /// <summary>Restore from an uploaded encrypted backup file plus the key of the environment that made it. Same checks, safety backup and rollback as restore by id. The caller owns (and deletes) nothing: the file at <paramref name="uploadedEncPath"/> is deleted here on success and failure.</summary>
+    Task<Result<RestoreResultResponse>> RestoreFromUploadAsync(string uploadedEncPath, byte[] key, RestoreUploadRequest request, CancellationToken ct = default);
+    Task<Result<UploadRestoreInfo>> GetUploadRestoreInfoAsync(CancellationToken ct = default);
     Task<Result<PagedResponse<BackupAuditEntryResponse>>> GetAuditAsync(PaginationRequest pagination, Guid? backupId, CancellationToken ct = default);
     /// <summary>Called by the scheduler: runs the due occurrence once, applies retention, returns whether a backup ran.</summary>
     Task<bool> RunDueScheduledBackupAsync(CancellationToken ct = default);
@@ -222,6 +229,8 @@ public interface IBackupEncryptor
     /// <summary>Decrypts and authenticates. Throws <see cref="System.Security.Cryptography.CryptographicException"/> on any tampering or wrong key.</summary>
     Task<BackupEncryptionHeader> DecryptAsync(string encryptedPath, string plainPath, CancellationToken ct);
     Task<BackupEncryptionHeader> ReadHeaderAsync(string encryptedPath, CancellationToken ct);
+    /// <summary>Decrypts with a key supplied by the caller (a file from another environment). The key is only used from memory.</summary>
+    Task<BackupEncryptionHeader> DecryptWithKeyAsync(string encryptedPath, string plainPath, byte[] key, CancellationToken ct);
 }
 
 /// <summary>Switches the API into maintenance mode while a restore runs.</summary>

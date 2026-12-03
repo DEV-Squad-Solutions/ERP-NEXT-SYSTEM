@@ -78,6 +78,23 @@ export const backupsApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Backups"],
     }),
+    getUploadRestoreInfo: builder.query({ query: () => "/Backups/restore-upload/info" }),
+    restoreUpload: builder.mutation({
+      query: ({ file, keyFile, confirmationPhrase, credentialMode, confirmationToken }) => {
+        const body = new FormData();
+        body.append("file", file);
+        body.append("keyFile", keyFile);
+        body.append("confirmationPhrase", confirmationPhrase);
+        body.append("credentialMode", String(credentialMode));
+        return {
+          url: "/Backups/restore-upload",
+          method: "POST",
+          body,
+          headers: confirmationToken ? { "X-Step-Up-Confirmation": confirmationToken } : undefined,
+        };
+      },
+      invalidatesTags: ["Backups"],
+    }),
     deleteBackup: builder.mutation({
       query: ({ id, confirmationToken }) => ({
         url: `/Backups/${id}`,
@@ -102,6 +119,8 @@ export const {
   useCreateBackupMutation,
   useLazyGetRestorePreviewQuery,
   useRestoreBackupMutation,
+  useGetUploadRestoreInfoQuery,
+  useRestoreUploadMutation,
   useDeleteBackupMutation,
   useStepUpConfirmMutation,
   useGetGoogleStatusQuery,

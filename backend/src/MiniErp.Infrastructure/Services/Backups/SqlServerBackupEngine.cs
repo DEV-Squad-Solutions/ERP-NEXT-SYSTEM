@@ -76,11 +76,14 @@ public sealed class SqlServerBackupEngine(IConfiguration configuration, ILogger<
         await using var c = Open("master");
         await c.OpenAsync(ct);
         var singleUser = false;
+        // A file made on another server has other physical file paths. Map each file in the backup to the matching
+        // file (same type, same order) of the database being replaced. Done BEFORE anything changes; refuses on a mismatch.
+        var moves = await BuildMovesAsync(c, databaseName, plainFilePath, ct);
         try
         {
             await Exec(c, $"ALTER DATABASE {q} SET SINGLE_USER WITH ROLLBACK IMMEDIATE", null, ct);
             singleUser = true;
-            await Exec(c, $"RESTORE DATABASE {q} FROM DISK = @p WITH REPLACE, CHECKSUM, RECOVERY", plainFilePath, ct);
+            await Exec(c, $"RESTORE DATABASE {q} FROM DISK = @p WITH REPLACE, CHECKSUM, RECOVERY{moves}", plainFilePath, ct);
             singleUser = false;
             await Exec(c, $"ALTER DATABASE {q} SET MULTI_USER", null, ct);
         }
@@ -175,6 +178,39 @@ public sealed class SqlServerBackupEngine(IConfiguration configuration, ILogger<
         {
             SqlConnection.ClearAllPools();
         }
+    }
+
+    private static async Task<string> BuildMovesAsync(SqlConnection c, string databaseName, string plainFilePath, CancellationToken ct)
+    {
+        var target = new List<(string Type, string Path)>();
+        await using (var t = new SqlCommand("SELECT type, physical_name FROM sys.master_files WHERE database_id = DB_ID(@n) ORDER BY file_id", c))
+        {
+            t.Parameters.AddWithValue("@n", databaseName);
+            await using var r = await t.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct)) target.Add((Convert.ToInt32(r[0]) == 1 ? "L" : "D", r.GetString(1)));
+        }
+        var source = new List<(string Logical, string Type)>();
+        await using (var f = new SqlCommand("RESTORE FILELISTONLY FROM DISK = @p", c) { CommandTimeout = 300 })
+        {
+            f.Parameters.AddWithValue("@p", plainFilePath);
+            await using var r = await f.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct))
+            {
+                var type = (string)r["Type"];
+                if (type is "D" or "L") source.Add(((string)r["LogicalName"], type));
+            }
+        }
+        var moves = new List<string>();
+        foreach (var type in new[] { "D", "L" })
+        {
+            var s = source.Where(x => x.Type == type).ToList();
+            var d = target.Where(x => x.Type == type).ToList();
+            if (s.Count != d.Count)
+                throw new InvalidOperationException($"The backup has {s.Count} {(type == "D" ? "data" : "log")} file(s) but this database has {d.Count}. Nothing was changed.");
+            for (var i = 0; i < s.Count; i++)
+                moves.Add($"MOVE N'{s[i].Logical.Replace("'", "''")}' TO N'{d[i].Path.Replace("'", "''")}'");
+        }
+        return moves.Count == 0 ? "" : ", " + string.Join(", ", moves);
     }
 
     private static async Task Exec(SqlConnection c, string sql, string? path, CancellationToken ct)

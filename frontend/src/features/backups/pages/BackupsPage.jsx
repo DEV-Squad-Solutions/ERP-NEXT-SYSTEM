@@ -30,6 +30,8 @@ import {
   useRevealBackupKeyMutation,
   useLazyGetRestorePreviewQuery,
   useRestoreBackupMutation,
+  useGetUploadRestoreInfoQuery,
+  useRestoreUploadMutation,
   useDeleteBackupMutation,
   useStepUpConfirmMutation,
   useUpdateBackupSettingsMutation,
@@ -519,9 +521,27 @@ function DeleteModal({ backup, onClose }) {
   );
 }
 
+/** Which logins survive a restore. 0 = this system's current logins (safe default), 1 = logins from the file. */
+function CredentialModePicker({ value, onChange, disabled }) {
+  const opt = (v, title, hint) => (
+    <label className={`flex cursor-pointer items-start gap-2 rounded-xl border p-2 ${value === v ? "border-primary-500 bg-primary-500/10" : "border-ink-400/25"}`}>
+      <input type="radio" className="mt-1" checked={value === v} onChange={() => onChange(v)} disabled={disabled} />
+      <span><span className="block font-semibold">{title}</span><span className="block text-[0.75rem] text-ink-500 dark:text-white/60">{hint}</span></span>
+    </label>
+  );
+  return (
+    <div className="space-y-2" data-testid="credential-mode">
+      <div className="text-[0.75rem] font-semibold">{t("تسجيل الدخول بعد الاستعادة")}</div>
+      {opt(0, t("الاحتفاظ بكلمات المرور الحالية (موصى به)"), t("كلمات المرور الحالية تفضل زي ما هي ومحدش من القديم يرجع. المستخدمين الموجودين في النسخة فقط يتقفلوا لحد ما المدير يعيّن لهم كلمة مرور."))}
+      {opt(1, t("أخذ تسجيل الدخول من الملف"), t("تحذير: كلمات المرور تبقى هي اللي في الملف (استخدمها فقط لملف من بيئة تانية). كل الجلسات بتتقفل في الحالتين."))}
+    </div>
+  );
+}
+
 function RestoreModal({ backup, onClose }) {
   const [source, setSource] = useState(backup.localStatus === "Succeeded" ? 1 : 2);
   const [phrase, setPhrase] = useState("");
+  const [credentialMode, setCredentialMode] = useState(0);
   const [loadPreview, { data: preview, isFetching, isError, error }] = useLazyGetRestorePreviewQuery();
   const [restore, { isLoading, data: result }] = useRestoreBackupMutation();
   const [fail, setFail] = useState(null);
@@ -531,7 +551,7 @@ function RestoreModal({ backup, onClose }) {
   const run = async (confirmationToken) => {
     setFail(null);
     try {
-      await restore({ id: backup.id, source, confirmationPhrase: phrase, confirmationToken }).unwrap();
+      await restore({ id: backup.id, source, confirmationPhrase: phrase, credentialMode, confirmationToken }).unwrap();
       setStepUpOpen(false);
     } catch (e) {
       setFail(errMsg(e));
@@ -564,6 +584,7 @@ function RestoreModal({ backup, onClose }) {
             <div className="text-[0.75rem]">{t("اكتب العبارة التالية بالضبط للتأكيد:")}</div>
             <code dir="ltr" className="block select-all rounded-lg bg-ink-400/10 p-2 text-[0.75rem]">{preview.confirmationPhrase}</code>
             <input dir="ltr" className={selectCls} value={phrase} onChange={(e) => setPhrase(e.target.value)} placeholder="RESTORE ..." disabled={isLoading} />
+            <CredentialModePicker value={credentialMode} onChange={setCredentialMode} disabled={isLoading} />
             {isLoading && (
               <div className="space-y-1">
                 <div className="h-2 w-full overflow-hidden rounded bg-ink-400/15"><div className="h-full w-1/3 animate-pulse rounded bg-primary-500" /></div>
@@ -598,6 +619,74 @@ function RestoreModal({ backup, onClose }) {
   );
 }
 
+function UploadRestoreModal({ onClose }) {
+  const { data: info, isFetching, isError, error } = useGetUploadRestoreInfoQuery();
+  const [restoreUpload, { isLoading, data: result }] = useRestoreUploadMutation();
+  const [file, setFile] = useState(null);
+  const [keyFile, setKeyFile] = useState(null);
+  const [phrase, setPhrase] = useState("");
+  const [credentialMode, setCredentialMode] = useState(0);
+  const [fail, setFail] = useState(null);
+  const [stepUpOpen, setStepUpOpen] = useState(false);
+  const run = async (confirmationToken) => {
+    setFail(null);
+    try {
+      await restoreUpload({ file, keyFile, confirmationPhrase: phrase, credentialMode, confirmationToken }).unwrap();
+    } catch (e) {
+      setFail(errMsg(e));
+    }
+    setStepUpOpen(false);
+  };
+  const ready = !!file && !!keyFile && !!info && phrase.trim() === info.confirmationPhrase && info.restoreEnabled;
+  return (
+    <Modal isOpen onClose={isLoading ? () => {} : onClose} title={t("استعادة من ملف")} wide>
+      <div className="space-y-3 text-[0.8125rem] text-ink-800 dark:text-white">
+        <div className="rounded-lg bg-red-500/10 p-3 text-red-700 dark:text-red-300">
+          {t("تحذير: الاستعادة من ملف تستبدل كل بيانات النظام الحالية ببيانات الملف (تؤخذ نسخة احترازية أولاً).")}
+        </div>
+        {isFetching && <div className="text-ink-500">{t("جاري التحميل...")}</div>}
+        {isError && <div className="text-red-600">{errMsg(error)}</div>}
+        {info && !result && (
+          <>
+            <ul className="list-disc space-y-1 ps-5 text-[0.75rem]">{info.warnings.map((w, i) => <li key={i}>{/[\u0600-\u06FF]/.test(w) ? w : <Ltr>{w}</Ltr>}</li>)}</ul>
+            <label className="block text-[0.75rem] text-ink-500">{t("ملف النسخة الاحتياطية (.enc)")}
+              <input type="file" accept=".enc,application/octet-stream" className={`${selectCls} mt-1 w-full`} disabled={isLoading} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            </label>
+            <label className="block text-[0.75rem] text-ink-500">{t("ملف مفتاح التشفير من البيئة اللي عملت النسخة")}
+              <input type="file" accept=".txt,.key,text/plain" className={`${selectCls} mt-1 w-full`} disabled={isLoading} onChange={(e) => setKeyFile(e.target.files?.[0] ?? null)} />
+            </label>
+            <div className="text-[0.75rem]">{t("اكتب العبارة التالية بالضبط للتأكيد:")}</div>
+            <code dir="ltr" className="block select-all break-all rounded-lg bg-ink-400/10 p-2 text-[0.75rem]">{info.confirmationPhrase}</code>
+            <input dir="ltr" className={selectCls} value={phrase} onChange={(e) => setPhrase(e.target.value)} placeholder="RESTORE ..." disabled={isLoading} />
+            <CredentialModePicker value={credentialMode} onChange={setCredentialMode} disabled={isLoading} />
+            {isLoading && <div className="text-[0.75rem] text-ink-500">{t("جاري الرفع والاستعادة. لا تغلق الصفحة. النظام في وضع الصيانة.")}</div>}
+            {fail && <div className="text-red-600">{fail}</div>}
+            <Button variant="danger" className="w-full sm:w-auto" onClick={() => setStepUpOpen(true)} loading={isLoading} disabled={!ready}>
+              {t("تأكيد الاستعادة")}
+            </Button>
+            <StepUpDialog
+              isOpen={stepUpOpen}
+              onClose={() => setStepUpOpen(false)}
+              action="backups.restore"
+              title={t("تأكيد هوية المدير")}
+              description={t("الاستعادة تستبدل كل البيانات الحالية. أدخل اسم المستخدم وكلمة المرور لتنفيذ الاستعادة.")}
+              confirmLabel={t("تنفيذ الاستعادة")}
+              onConfirmed={run}
+            />
+          </>
+        )}
+        {result && (
+          <div className={`rounded-lg p-3 ${result.status === "Succeeded" ? "bg-emerald-500/10 text-emerald-700" : "bg-amber-500/10 text-amber-700"}`}>
+            <div className="font-bold">{result.message}</div>
+            <div className="text-[0.75rem]">{t("رقم العملية")}: <Ltr>{result.operationId}</Ltr><br />{t("النسخة الاحترازية")}: <Ltr>{result.safetyBackupId ?? "-"}</Ltr></div>
+            <button type="button" className={`${btnGhost} mt-2`} onClick={onClose}>{t("إغلاق")}</button>
+          </div>
+        )}
+      </div>
+    </Modal>
+  );
+}
+
 function BackupsContent() {
   const accessToken = useSelector((s) => s.auth?.accessToken);
   const [downloadingId, setDownloadingId] = useState(null);
@@ -605,6 +694,7 @@ function BackupsContent() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(15);
   const [restoring, setRestoring] = useState(null);
+  const [uploading, setUploading] = useState(false);
   const [deleting, setDeleting] = useState(null);
 
   // تنزيل الملف المشفر كما هو مخزن على الخادم (يفتح بمفتاح النسخ الاحتياطي)
@@ -655,9 +745,13 @@ function BackupsContent() {
           <h1 className="text-xl font-bold text-ink-900 dark:text-white">{t("النسخ الاحتياطي والاستعادة")}</h1>
           <p className="text-[0.8125rem] text-ink-500 dark:text-white/60">{t("جدولة، سجل النسخ، واستعادة نسخة محددة")}</p>
         </div>
-        <Button className="w-full sm:w-auto" onClick={onCreate} loading={creating} loadingText={t("جاري النسخ...")} disabled={dash?.isRestoring}>
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+        <button type="button" className={`${btnGhost} flex-1 sm:flex-none`} onClick={() => setUploading(true)} disabled={!dash?.restoreEnabled || dash?.isRestoring}
+          title={dash?.restoreEnabled ? t("استعادة من ملف") : t("الاستعادة غير مفعّلة على الخادم")}>{t("استعادة من ملف")}</button>
+        <Button className="flex-1 sm:flex-none" onClick={onCreate} loading={creating} loadingText={t("جاري النسخ...")} disabled={dash?.isRestoring}>
           {t("نسخة احتياطية الآن")}
         </Button>
+        </div>
       </div>
 
       <LastFailure item={failureToShow(items, dash?.lastSuccessfulBackupUtc)} />
@@ -758,6 +852,7 @@ function BackupsContent() {
       <Pagination page={page} pageSize={pageSize} totalCount={data?.totalCount ?? 0} onPageChange={setPage} onPageSizeChange={(s) => { setPageSize(s); setPage(1); }} />
 
       {restoring && <RestoreModal key={restoring.id} backup={restoring} onClose={() => setRestoring(null)} />}
+      {uploading && <UploadRestoreModal onClose={() => setUploading(false)} />}
       {deleting && <DeleteModal key={deleting.id} backup={deleting} onClose={() => setDeleting(null)} />}
     </div>
   );

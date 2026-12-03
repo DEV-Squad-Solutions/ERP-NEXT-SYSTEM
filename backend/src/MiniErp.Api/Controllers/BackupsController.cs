@@ -47,6 +47,41 @@ public sealed class BackupsController(IBackupService service) : ApiControllerBas
         return PhysicalFile(file.AbsolutePath, "application/octet-stream", file.FileName);
     }
 
+    [HttpGet("restore-upload/info")]
+    public async Task<IActionResult> RestoreUploadInfo(CancellationToken ct) =>
+        this.ToActionResult(await service.GetUploadRestoreInfoAsync(ct));
+
+    /// <summary>Restore from an uploaded backup file and the key file of the environment that made it. Multipart: file, keyFile, confirmationPhrase, credentialMode.</summary>
+    [MiniErp.Api.Extensions.RequireStepUp("backups.restore")]
+    [HttpPost("restore-upload")]
+    [RequestSizeLimit(4L * 1024 * 1024 * 1024)]
+    [RequestFormLimits(MultipartBodyLengthLimit = 4L * 1024 * 1024 * 1024)]
+    public async Task<IActionResult> RestoreUpload(IFormFile? file, IFormFile? keyFile, [FromForm] string? confirmationPhrase,
+        [FromForm] RestoreCredentialMode credentialMode, [FromServices] IWebHostEnvironment env, [FromServices] Microsoft.Extensions.Options.IOptions<MiniErp.Infrastructure.Services.Backups.BackupOptions> opts, CancellationToken ct)
+    {
+        if (file is null || file.Length == 0 || keyFile is null || keyFile.Length == 0 || keyFile.Length > 4096)
+            return BadRequest(new { error = "Both the backup file and its key file are required." });
+        byte[] key;
+        try
+        {
+            using var r = new StreamReader(keyFile.OpenReadStream());
+            key = Convert.FromBase64String((await r.ReadToEndAsync(ct)).Trim());
+            if (key.Length != 32) return BadRequest(new { error = "The key file must hold a 32-byte key in base64." });
+        }
+        catch (FormatException) { return BadRequest(new { error = "The key file must hold a 32-byte key in base64." }); }
+        var dir = opts.Value.StagingApiPath(env.ContentRootPath);
+        Directory.CreateDirectory(dir);
+        var path = Path.Combine(dir, $"upload-{Guid.NewGuid():N}.enc");
+        try
+        {
+            await using (var fs = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true))
+                await file.CopyToAsync(fs, ct);
+        }
+        catch { try { System.IO.File.Delete(path); } catch { } Array.Clear(key); throw; }
+        // The service deletes the uploaded file and clears the key on success and on failure.
+        return this.ToActionResult(await service.RestoreFromUploadAsync(path, key, new RestoreUploadRequest(confirmationPhrase ?? "", credentialMode), ct));
+    }
+
     [HttpGet("{id:guid}/restore-preview")]
     public async Task<IActionResult> RestorePreview(Guid id, [FromQuery] BackupRestoreSource? source, CancellationToken ct) =>
         this.ToActionResult(await service.PreviewRestoreAsync(id, source, ct));

@@ -63,6 +63,8 @@ public enum BackupRestoreSource
 {
     Local = 1,
     GoogleDrive = 2,
+    /// <summary>A file uploaded by the admin (for example from another environment).</summary>
+    Upload = 3,
 }
 
 /// <summary>How the backup content is produced. NativeSql uses the SQL Server BACKUP command (self-hosted or full-access hosting).

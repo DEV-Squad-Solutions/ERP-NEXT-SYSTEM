@@ -35,7 +35,7 @@ export default function InvoiceItemsTable({ items, currency }) {
       <div className="overflow-x-auto custom-scroll">
         <table className="cards-on-phone w-full text-start border-collapse text-sm min-w-[750px]">
           <thead>
-            <tr className="bg-ink-900/[0.03] text-ink-400 text-xs">
+            <tr className="bg-ink-400/5 text-xs text-ink-400">
               <th className="p-3 font-medium">{t("الكود")}</th>
               <th className="p-3 font-medium">{t("الصنف")}</th>
               <th className="p-3 font-medium">{t("الوحدة")}</th>

@@ -112,7 +112,7 @@ function ReturnSourceInvoiceRow({
           <div className="overflow-x-auto rounded-xl border border-ink-400/10 bg-white">
             <table className="w-full min-w-[600px] border-collapse text-start text-sm">
               <thead>
-                <tr className="bg-ink-900/[0.03] text-xs text-ink-400">
+                <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="p-2 font-medium">{t("الصنف")}</th>
                   <th className="p-2 font-medium">{t("الوحدة")}</th>
                   <th className="p-2 font-medium">{t("الكمية الأصلية")}</th>

@@ -400,7 +400,7 @@ export default function SalariesPage() {
           >
             <table className="cards-on-phone w-full text-start border-collapse min-w-[1200px]">
               <thead>
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
+                <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="p-2.5 border-e border-ink-400/5 w-8">
                     <input
                       type="checkbox"

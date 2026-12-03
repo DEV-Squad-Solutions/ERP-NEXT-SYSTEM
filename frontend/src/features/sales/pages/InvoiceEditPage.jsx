@@ -1134,7 +1134,7 @@ export default function InvoiceEditPage() {
         <div className="overflow-x-auto custom-scroll">
           <table className="w-full text-start border-collapse min-w-[1050px]">
             <thead>
-              <tr className="bg-ink-900/[0.03] text-ink-400 text-xs">
+              <tr className="bg-ink-400/5 text-xs text-ink-400">
                 <th className="p-2.5 font-medium">#</th>
 
                 <th className="p-2.5 font-medium">{t("الصنف")}</th>
@@ -1231,7 +1231,7 @@ export default function InvoiceEditPage() {
           <div className="overflow-x-auto custom-scroll">
             <table className="w-full text-start border-collapse min-w-[500px]">
               <thead>
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-xs">
+                <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="p-2.5 font-medium">#</th>
 
                   <th className="p-2.5 font-medium">{t("العبوة")}</th>

@@ -1052,7 +1052,7 @@ export default function CashboxLedgerTable({
             </colgroup>
 
             <thead>
-              <tr className="bg-ink-900/[0.03] text-xs text-ink-400">
+              <tr className="bg-ink-400/5 text-xs text-ink-400">
                 <th className="border-e border-ink-400/5 px-2 py-2 font-medium">
                   {t("الرصيد")}
                 </th>

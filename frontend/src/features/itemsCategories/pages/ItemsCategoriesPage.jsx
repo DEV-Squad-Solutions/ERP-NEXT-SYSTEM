@@ -197,7 +197,7 @@ export default function ItemsCategoriesPage() {
           >
             <table className="cards-on-phone w-full text-start border-collapse min-w-[700px]">
               <thead>
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-xs">
+                <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="p-2.5 font-medium border-e border-ink-400/5">
                     {t("الاسم")}
                   </th>

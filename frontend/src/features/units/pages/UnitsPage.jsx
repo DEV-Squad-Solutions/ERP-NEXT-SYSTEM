@@ -183,7 +183,7 @@ export default function UnitsPage() {
         >
           <div className="overflow-x-auto"><table className="w-full text-start">
             <thead>
-              <tr className="border-b border-ink-400/10 text-xs text-ink-400 bg-ink-400/5">
+              <tr className="border-b border-ink-400/10 bg-ink-400/5 text-xs text-ink-400">
                 <th className="py-3 px-4 font-medium">{t("الاسم")}</th>
                 <th className="py-3 px-4 font-medium">{t("الحالة")}</th>
                 <th className="py-3 px-4"></th>

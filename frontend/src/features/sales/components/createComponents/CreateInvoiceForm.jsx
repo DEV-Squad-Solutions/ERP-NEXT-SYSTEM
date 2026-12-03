@@ -1776,7 +1776,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
                   <div className="overflow-x-auto custom-scroll rounded-2xl border border-ink-400/10 bg-white shadow-card">
                     <table className="w-full min-w-[520px] border-collapse text-start">
                       <thead>
-                        <tr className="bg-ink-900/[0.03] text-xs text-ink-400">
+                        <tr className="bg-ink-400/5 text-xs text-ink-400">
                           <th className="p-2.5 font-medium">#</th>
                           <th className="p-2.5 font-medium">{t("العبوة")}</th>
                           <th className="p-2.5 font-medium">{t("صادر")}</th>
@@ -1875,7 +1875,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
                     >
                       <table className="w-full min-w-[1350px] border-collapse text-start">
                         <thead>
-                          <tr className="bg-ink-900/[0.03] text-xs text-ink-400">
+                          <tr className="bg-ink-400/5 text-xs text-ink-400">
                             <th className="p-2.5 font-medium">#</th>
                             <th className="p-2.5 font-medium">{t("الصنف")}</th>
                             <th className="p-2.5 font-medium">{t("العدد بالمخزن")}</th>

@@ -58,7 +58,7 @@ export default function StockLedgerTable({ filters }) {
       <table className="cards-on-phone w-full text-start border-collapse min-w-[1200px]">
         <thead>
           {/* الصف الأول: العناوين المجمعة (الكمية / الوزن) */}
-          <tr className="bg-ink-900/[0.03] text-ink-400 text-xs">
+          <tr className="bg-ink-400/5 text-xs text-ink-400">
             <th
               className="p-3 font-medium border-b border-ink-400/10"
               rowSpan={2}

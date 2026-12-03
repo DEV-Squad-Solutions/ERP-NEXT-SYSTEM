@@ -100,7 +100,7 @@ export default function StockTransferDetailsModal({
             <div className="overflow-x-auto custom-scroll rounded-2xl border border-ink-400/10">
               <table className="w-full min-w-[1100px] text-start border-collapse">
                 <thead>
-                  <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
+                  <tr className="bg-ink-400/5 text-xs text-ink-400">
                     <th className="p-2.5 font-medium border-e border-ink-400/5">
                       {t("الصنف")}
                     </th>

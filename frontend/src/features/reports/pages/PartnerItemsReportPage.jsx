@@ -60,7 +60,7 @@ export default function PartnerItemsReportPage() {
       <div className="overflow-x-auto rounded-2xl border border-ink-400/10 bg-white">
         <table className="cards-on-phone w-full min-w-[800px] border-collapse text-start text-sm">
           <thead>
-            <tr className="border-b border-ink-400/10 bg-ink-400/[0.03] text-xs text-ink-500">
+            <tr className="border-b border-ink-400/10 bg-ink-400/5 text-xs text-ink-400">
               <th className="px-3 py-2.5 text-start">{t("التاريخ")}</th>
               <th className="px-3 py-2.5 text-start">{t("الفاتورة")}</th>
               <th className="px-3 py-2.5 text-start">{t("النوع")}</th>

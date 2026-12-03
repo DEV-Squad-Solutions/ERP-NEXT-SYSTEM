@@ -100,7 +100,7 @@ export default function PackagingDrawer({
             <div className="overflow-x-auto rounded-2xl border border-ink-400/10">
               <table className="w-full text-start border-collapse min-w-[560px]">
                 <thead>
-                  <tr className="bg-ink-900/[0.03] text-ink-400 text-xs">
+                  <tr className="bg-ink-400/5 text-xs text-ink-400">
                     <th className="p-2.5 font-medium">{t("الكود")}</th>
                     <th className="p-2.5 font-medium">{t("اسم العبوة")}</th>
                     <th className="p-2.5 font-medium">{t("الحالة")}</th>

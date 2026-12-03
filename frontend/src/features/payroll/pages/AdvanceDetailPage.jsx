@@ -113,7 +113,7 @@ export default function AdvanceDetailPage() {
         <div className="overflow-x-auto custom-scroll rounded-xl border border-ink-400/10">
           <table className="w-full text-start border-collapse">
             <thead>
-              <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
+              <tr className="bg-ink-400/5 text-xs text-ink-400">
                 <th className="p-2.5 font-medium border-e border-ink-400/5">
                   {t("الشهر")}
                 </th>

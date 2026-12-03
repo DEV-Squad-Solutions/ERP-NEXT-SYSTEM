@@ -34,7 +34,7 @@ export default function InvoiceContainerLinesTable({ containerLines }) {
       <div className="overflow-x-auto custom-scroll">
         <table className="cards-on-phone w-full text-start border-collapse text-sm min-w-[500px]">
           <thead>
-            <tr className="bg-ink-900/[0.03] text-ink-400 text-xs">
+            <tr className="bg-ink-400/5 text-xs text-ink-400">
               <th className="p-3 font-medium">{t("الكود")}</th>
               <th className="p-3 font-medium">{t("العبوة")}</th>
               <th className="p-3 font-medium">{t("صادر")}</th>

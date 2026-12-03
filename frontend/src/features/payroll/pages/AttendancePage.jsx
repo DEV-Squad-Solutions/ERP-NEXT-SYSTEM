@@ -581,7 +581,7 @@ export default function AttendancePage() {
           >
             <table className="w-full min-w-[1120px] border-collapse text-start">
               <thead>
-                <tr className="border-b border-ink-400/10 bg-ink-900/[0.03] text-[0.6875rem] text-ink-400">
+                <tr className="border-b border-ink-400/10 bg-ink-400/5 text-xs text-ink-400">
                   <th className="w-10 border-e border-ink-400/5 p-2.5">
                     <input
                       type="checkbox"

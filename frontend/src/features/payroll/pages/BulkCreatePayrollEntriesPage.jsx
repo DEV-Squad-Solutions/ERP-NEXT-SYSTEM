@@ -884,7 +884,7 @@ export default function BulkCreatePayrollEntriesPage() {
           >
             <table className="w-full text-start border-collapse min-w-[1450px]">
               <thead className="sticky top-0 z-[1] bg-white">
-                <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.6875rem]">
+                <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="p-2.5 w-10">
                     <input
                       type="checkbox"

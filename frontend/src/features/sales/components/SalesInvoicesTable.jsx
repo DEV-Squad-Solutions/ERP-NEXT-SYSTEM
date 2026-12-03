@@ -585,7 +585,7 @@ export default function SalesInvoicesTable({
             {table.getHeaderGroups().map((headerGroup) => (
               <tr
                 key={headerGroup.id}
-                className="bg-ink-900/[0.03] text-[0.6875rem] text-ink-400"
+                className="bg-ink-400/5 text-xs text-ink-400"
               >
                 {headerGroup.headers.map((header) => {
                   const canSort = header.column.getCanSort();

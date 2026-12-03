@@ -41,7 +41,7 @@ export function SimpleTable({ cols, rows, empty, isError, isFetching }) {
     <div className="overflow-x-auto rounded-2xl border border-ink-400/10 bg-white">
       <table className="cards-on-phone w-full min-w-[640px] border-collapse text-start text-sm">
         <thead>
-          <tr className="border-b border-ink-400/10 bg-ink-400/[0.03] text-xs text-ink-500">
+          <tr className="border-b border-ink-400/10 bg-ink-400/5 text-xs text-ink-400">
             {cols.map((c) => (<th key={c.label} className="px-3 py-2.5 text-start">{c.label}</th>))}
           </tr>
         </thead>

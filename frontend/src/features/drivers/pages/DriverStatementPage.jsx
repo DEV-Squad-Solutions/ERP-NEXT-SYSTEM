@@ -657,7 +657,7 @@ export default function DriverStatementPage() {
               >
                 <table className="w-full text-start border-collapse min-w-[1180px] print:min-w-0">
                   <thead>
-                    <tr className="bg-ink-900/[0.03] text-ink-400 text-[0.625rem] print:bg-transparent print:text-ink-600">
+                    <tr className="bg-ink-400/5 text-xs text-ink-400 print:bg-transparent print:text-ink-600">
                       {/* الرصيد */}
                       <th className="px-2 py-2 font-medium border-e border-ink-400/5 whitespace-nowrap">
                         {t("الرصيد")}

@@ -237,7 +237,7 @@ export default function StockOpeningBalanceForm({
         <div className="overflow-x-auto custom-scroll rounded-2xl border border-ink-400/10 bg-white shadow-card">
           <table className="w-full text-start border-collapse min-w-[900px]">
             <thead>
-              <tr className="bg-ink-900/[0.03] text-ink-400 text-xs">
+              <tr className="bg-ink-400/5 text-xs text-ink-400">
                 <th className="p-2.5 font-medium">#</th>
                 <th className="p-2.5 font-medium">{t("الصنف")}</th>
                 <th className="p-2.5 font-medium">{t("الوحدة")}</th>

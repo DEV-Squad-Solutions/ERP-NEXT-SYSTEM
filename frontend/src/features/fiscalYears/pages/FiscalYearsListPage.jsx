@@ -95,7 +95,7 @@ export default function FiscalYearsListPage() {
         userName: restoreUserName.trim(),
         password: restorePassword,
         action: "fiscal-years.restore",
-        targetId: restoreTarget.id,
+        targetId: String(restoreTarget.id),
       }).unwrap();
       await restoreFiscalYear({
         id: restoreTarget.id,
@@ -168,7 +168,7 @@ export default function FiscalYearsListPage() {
         userName: adminUserName.trim(),
         password: adminPassword,
         action: "fiscal-years.delete",
-        targetId: deleteTarget.id,
+        targetId: String(deleteTarget.id),
       }).unwrap();
       await deleteFiscalYear({
         id: deleteTarget.id,

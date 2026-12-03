@@ -96,7 +96,7 @@ public sealed class StepUpConfirmationService(
                     CultureInfo.InvariantCulture),
                 ClaimValueTypes.Integer64),
             new(ActionClaim, request.Action),
-            new(TargetClaim, request.TargetId?.ToString(CultureInfo.InvariantCulture) ?? string.Empty),
+            new(TargetClaim, request.TargetId ?? string.Empty),
         };
 
         var key = new SymmetricSecurityKey(
@@ -117,7 +117,7 @@ public sealed class StepUpConfirmationService(
                 expires));
     }
 
-    public bool Validate(string? token, string action, int? targetId)
+    public bool Validate(string? token, string action, string? targetId)
     {
         if (string.IsNullOrWhiteSpace(token))
         {
@@ -151,11 +151,13 @@ public sealed class StepUpConfirmationService(
             var subject = principal.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
             var tokenAction = principal.FindFirst(ActionClaim)?.Value;
             var tokenTarget = principal.FindFirst(TargetClaim)?.Value ?? string.Empty;
-            var expectedTarget = targetId?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
 
             return subject == userIdResult.Value.ToString() &&
                    tokenAction == action &&
-                   tokenTarget == expectedTarget;
+                   string.Equals(
+                       tokenTarget,
+                       targetId ?? string.Empty,
+                       StringComparison.OrdinalIgnoreCase);
         }
         catch (Exception)
         {

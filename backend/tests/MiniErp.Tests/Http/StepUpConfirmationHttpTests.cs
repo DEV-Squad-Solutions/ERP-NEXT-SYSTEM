@@ -32,7 +32,7 @@ public sealed class StepUpConfirmationHttpTests(ITestOutputHelper output)
             userName = "manager1",
             password = ApiHost.Password,
             action,
-            targetId,
+            targetId = targetId.ToString(),
         });
         Assert.Equal(HttpStatusCode.OK, confirm.StatusCode);
         var body = await confirm.Content.ReadFromJsonAsync<JsonElement>();
@@ -61,12 +61,12 @@ public sealed class StepUpConfirmationHttpTests(ITestOutputHelper output)
         // Wrong password and somebody else's username are rejected.
         var wrongPassword = await admin.PostAsJsonAsync("/api/v1/auth/step-up-confirm", new
         {
-            userName = "manager1", password = "not-the-password", action = "fiscal-years.delete", targetId = yearId,
+            userName = "manager1", password = "not-the-password", action = "fiscal-years.delete", targetId = yearId.ToString(),
         });
         Assert.Equal(HttpStatusCode.Unauthorized, wrongPassword.StatusCode);
         var otherUser = await admin.PostAsJsonAsync("/api/v1/auth/step-up-confirm", new
         {
-            userName = "someoneelse", password = ApiHost.Password, action = "fiscal-years.delete", targetId = yearId,
+            userName = "someoneelse", password = ApiHost.Password, action = "fiscal-years.delete", targetId = yearId.ToString(),
         });
         Assert.Equal(HttpStatusCode.Unauthorized, otherUser.StatusCode);
 

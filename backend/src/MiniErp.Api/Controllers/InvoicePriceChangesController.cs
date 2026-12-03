@@ -24,6 +24,7 @@ public sealed class InvoicePriceChangesController(
         this.ToActionResult(await service.PreviewAsync(request, cancellationToken));
 
     /// <summary>Applies the change. Needs the eligible invoice count from the preview.</summary>
+    [MiniErp.Api.Extensions.RequireStepUp("invoice-price-changes.apply")]
     [HttpPost("apply")]
     [ProducesResponseType<InvoicePriceChangeApplyResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]

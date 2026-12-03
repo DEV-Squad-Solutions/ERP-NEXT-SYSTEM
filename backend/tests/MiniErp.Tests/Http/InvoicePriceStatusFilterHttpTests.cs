@@ -96,7 +96,23 @@ public sealed class InvoicePriceStatusFilterHttpTests(ITestOutputHelper output)
 
         // Only the fully unpriced invoice matches: the partially priced one is left alone.
         // Apply would reject a wrong expectedInvoiceCount, so a successful apply proves preview and apply agree on the filter.
-        var apply = await admin.PostAsJsonAsync("/api/v1/InvoicePriceChanges/apply", Req(1, "Unpriced"));
+        // Apply is a dangerous action: confirm with the admin credentials first (step-up), then send the token.
+        var stepUp = await admin.PostAsJsonAsync("/api/v1/auth/step-up-confirm", new
+        {
+            userName = "manager1",
+            password = ApiHost.Password,
+            action = "invoice-price-changes.apply",
+            targetId = (string?)null,
+        });
+        Assert.Equal(HttpStatusCode.OK, stepUp.StatusCode);
+        var stepUpToken = (await stepUp.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("confirmationToken").GetString();
+
+        var applyRequest = new HttpRequestMessage(HttpMethod.Post, "/api/v1/InvoicePriceChanges/apply")
+        {
+            Content = JsonContent.Create(Req(1, "Unpriced")),
+        };
+        applyRequest.Headers.Add("X-Step-Up-Confirmation", stepUpToken);
+        var apply = await admin.SendAsync(applyRequest);
         output.WriteLine("apply " + (int)apply.StatusCode + " " + await apply.Content.ReadAsStringAsync());
         Assert.Equal(HttpStatusCode.OK, apply.StatusCode);
 

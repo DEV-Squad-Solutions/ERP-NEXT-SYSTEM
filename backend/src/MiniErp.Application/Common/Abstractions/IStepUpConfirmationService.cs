@@ -14,14 +14,14 @@ public interface IStepUpConfirmationService
         CancellationToken cancellationToken = default);
 
     /// <summary>True when the token is valid, unexpired, belongs to the current user, and matches the action and target.</summary>
-    bool Validate(string? token, string action, int? targetId);
+    bool Validate(string? token, string action, string? targetId);
 }
 
 public sealed record StepUpConfirmRequest(
     string UserName,
     string Password,
     string Action,
-    int? TargetId = null);
+    string? TargetId = null);
 
 public sealed record StepUpConfirmResponse(
     string ConfirmationToken,

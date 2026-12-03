@@ -32,6 +32,7 @@ public sealed class BackupsController(IBackupService service) : ApiControllerBas
     public async Task<IActionResult> Create([FromBody] CreateBackupRequest request, CancellationToken ct) =>
         this.ToActionResult(await service.CreateManualBackupAsync(request, ct));
 
+    [MiniErp.Api.Extensions.RequireStepUp("backups.delete")]
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken ct) =>
         this.ToActionResult(await service.DeleteBackupAsync(id, ct));
@@ -40,6 +41,7 @@ public sealed class BackupsController(IBackupService service) : ApiControllerBas
     public async Task<IActionResult> RestorePreview(Guid id, [FromQuery] BackupRestoreSource? source, CancellationToken ct) =>
         this.ToActionResult(await service.PreviewRestoreAsync(id, source, ct));
 
+    [MiniErp.Api.Extensions.RequireStepUp("backups.restore")]
     [HttpPost("{id:guid}/restore")]
     public async Task<IActionResult> Restore(Guid id, [FromBody] RestoreBackupRequest request, CancellationToken ct) =>
         this.ToActionResult(await service.RestoreAsync(id, request, ct));

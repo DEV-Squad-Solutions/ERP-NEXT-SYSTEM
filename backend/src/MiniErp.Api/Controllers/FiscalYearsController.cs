@@ -13,20 +13,6 @@ namespace MiniErp.Api.Controllers;
 public sealed class FiscalYearsController(IFiscalYearService fiscalYearService)
     : ApiControllerBase
 {
-    public const string StepUpHeader = "X-Step-Up-Confirmation";
-
-    private IActionResult? RequireStepUp(string action, int targetId)
-    {
-        var stepUp = HttpContext.RequestServices
-            .GetRequiredService<MiniErp.Application.Common.Abstractions.IStepUpConfirmationService>();
-        var token = Request.Headers[StepUpHeader].FirstOrDefault();
-        return stepUp.Validate(token, action, targetId)
-            ? null
-            : this.ToActionResult(
-                MiniErp.Application.Common.Results.Result.Failure(
-                    MiniErp.Application.Features.Authentication.StepUpErrors.StepUpRequired()));
-    }
-
     [HttpGet]
     [ProducesResponseType<PagedResponse<FiscalYearResponse>>(
         StatusCodes.Status200OK)]
@@ -200,16 +186,11 @@ public sealed class FiscalYearsController(IFiscalYearService fiscalYearService)
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    [RequireStepUp("fiscal-years.delete")]
     public async Task<IActionResult> Delete(
         int id,
         CancellationToken cancellationToken)
     {
-        var stepUpFailure = RequireStepUp("fiscal-years.delete", id);
-        if (stepUpFailure is not null)
-        {
-            return stepUpFailure;
-        }
-
         var result = await fiscalYearService.DeleteAsync(
             id,
             cancellationToken);
@@ -253,16 +234,11 @@ public sealed class FiscalYearsController(IFiscalYearService fiscalYearService)
     [ProducesResponseType<FiscalYearResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    [RequireStepUp("fiscal-years.restore")]
     public async Task<IActionResult> Restore(
         int id,
         CancellationToken cancellationToken)
     {
-        var stepUpFailure = RequireStepUp("fiscal-years.restore", id);
-        if (stepUpFailure is not null)
-        {
-            return stepUpFailure;
-        }
-
         var result = await fiscalYearService.RestoreAsync(
             id,
             cancellationToken);

@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Xunit.Abstractions;
@@ -65,6 +65,7 @@ public sealed class StepUpUsersHttpTests(ITestOutputHelper output)
             () => admin.PutAsJsonAsync($"/api/v1/Users/{target}", userBody),
             () => admin.PutAsJsonAsync($"/api/v1/Users/{target}/companies", new { companyIds = new[] { 1 } }),
             () => admin.DeleteAsync($"/api/v1/Users/{target}"),
+            () => admin.PostAsync($"/api/v1/Users/{target}/send-reset-link", null),
             () => admin.PutAsJsonAsync($"/api/v1/UserPermissions/users/{target}", new { permissions = Array.Empty<string>() }),
             () => admin.PutAsJsonAsync($"/api/v1/ScreenAccess/users/{target}", new { hiddenScreens = Array.Empty<string>() }),
             () => admin.PutAsJsonAsync($"/api/v1/Users/{target}/cashbox-permissions", new

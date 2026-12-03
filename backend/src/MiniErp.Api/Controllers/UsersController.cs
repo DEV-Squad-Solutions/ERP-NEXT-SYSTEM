@@ -1,5 +1,6 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using MiniErp.Api.Extensions;
 using MiniErp.Api.Features.Users.Jobs;
 using MiniErp.Application.Common.Authentication;
@@ -12,7 +13,9 @@ namespace MiniErp.Api.Controllers;
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden)]
-public sealed class UsersController(IUserService userService) : ApiControllerBase
+public sealed class UsersController(
+    IUserService userService,
+    MiniErp.Application.Features.Authentication.IAuthenticationService authenticationService) : ApiControllerBase
 {
     [HttpGet]
     [ProducesResponseType<PagedResponse<UserResponse>>(StatusCodes.Status200OK)]
@@ -149,6 +152,22 @@ public sealed class UsersController(IUserService userService) : ApiControllerBas
             }
         }
         return this.ToActionResult(result);
+    }
+
+    [HttpPost("{id:guid}/send-reset-link")]
+    [MiniErp.Api.Extensions.RequireStepUp("users.reset-password")]
+    [EnableRateLimiting(MiniErp.Api.Extensions.RateLimitingExtensions.AuthPolicy)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> SendResetLink(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        var result = await authenticationService
+            .AdminSendPasswordResetLinkAsync(id, cancellationToken);
+        return result.IsFailure
+            ? this.ToProblem(result.Errors)
+            : NoContent();
     }
 
     [RequireStepUp("users.delete")]

@@ -76,15 +76,25 @@ export default function SearchableSelect({
 }
 
 const defaultStyles = {
+  /* Matches the shared Input: 40px, rounded-xl, Tajawal, 4px focus ring */
   control: (base, state) => ({
     ...base,
-    minHeight: "38px",
-    borderRadius: "0.5rem",
-    borderColor: state.isFocused ? "rgb(var(--c-primary-500))" : "#E2E7E4",
-    boxShadow: state.isFocused ? "0 0 0 1px rgb(var(--c-primary-500))" : "none",
-    "&:hover": { borderColor: "rgb(var(--c-primary-500))" },
-    fontFamily: "'Segoe UI', Tahoma, Arial, sans-serif",
+    minHeight: "40px",
+    borderRadius: "0.75rem",
+    borderColor: state.isFocused
+      ? "rgb(var(--c-primary-500))"
+      : "rgba(61, 78, 99, 0.15)",
+    boxShadow: state.isFocused
+      ? "0 0 0 4px rgb(var(--c-primary-500) / 0.1)"
+      : "none",
+    "&:hover": {
+      borderColor: state.isFocused
+        ? "rgb(var(--c-primary-500))"
+        : "rgba(61, 78, 99, 0.25)",
+    },
+    fontFamily: "'Tajawal', sans-serif",
     fontSize: "0.875rem",
+    transition: "border-color 0.2s ease-out, box-shadow 0.2s ease-out",
   }),
   valueContainer: (base) => ({ ...base, padding: "2px 10px" }),
   option: (base, state) => ({

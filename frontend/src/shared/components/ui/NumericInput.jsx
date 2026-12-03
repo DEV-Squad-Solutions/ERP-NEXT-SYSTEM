@@ -64,7 +64,8 @@ const NumericInput = forwardRef(
         className={`
           w-full
           min-w-0
-          rounded-lg
+          min-h-10
+          rounded-xl
           border
           border-ink-400/15
           bg-white
@@ -74,9 +75,12 @@ const NumericInput = forwardRef(
           text-center
           num
           outline-none
-          transition
+          transition-[border-color,box-shadow,background-color]
+          duration-200
+          ease-out
+          hover:border-ink-400/25
           focus:border-primary-500
-          focus:ring-2
+          focus:ring-4
           focus:ring-primary-500/10
           ${className}
         `}

@@ -219,6 +219,9 @@ public sealed class LoadTrialTests(ITestOutputHelper output)
         var invMv = mv.Where(m => m["InvoiceId"] is not null).GroupBy(m => L(m["InvoiceId"]));
         Check("Partner movements: each invoice posts its total to the partner", invMv.Count(), invMv.Count(g => !invTotals.TryGetValue(g.Key, out var tot) || Math.Abs(g.Max(m => Math.Max(D(m["Debit"]), D(m["Credit"]))) - tot) > tol));
 
+        // Where the journal lines sit, split the way the operational trial balance splits them (info only).
+        var split = Q(c, "SELECT e.CompanyId AS co, a.AccountType AS at, l.PartyType AS pt, a.Code AS code, a.Name AS aname, count(*) AS n, sum(l.Debit) AS d, sum(l.Credit) AS cr FROM JournalEntryLines l JOIN Accounts a ON a.Id = l.AccountId JOIN JournalEntries e ON e.Id = l.JournalEntryId GROUP BY e.CompanyId, a.AccountType, l.PartyType, a.Code, a.Name ORDER BY e.CompanyId, a.AccountType, l.PartyType, a.Code");
+        foreach (var g in split) sb.AppendLine($"| (diag) company={g["co"]} accountType={g["at"]} partyType={g["pt"]} {g["code"]} {g["aname"]} | {g["n"]} | D={D(g["d"]):F2} | C={D(g["cr"]):F2} |");
         var tb = await admin.GetAsync("/api/v1/Statements/operational-trial-balance?fromDate=2000-01-01&toDate=2099-12-31");
         var tbText = await tb.Content.ReadAsStringAsync();
         sb.AppendLine($"| (info) operational trial balance endpoint | HTTP {(int)tb.StatusCode} | - | {(tbText.Length > 200 ? tbText[^200..] : tbText).Replace("|", "/").Replace("\n", " ")} |");

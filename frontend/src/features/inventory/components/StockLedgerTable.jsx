@@ -128,7 +128,7 @@ export default function StockLedgerTable({ filters }) {
             </th>
           </tr>
           {/* الصف الثاني: وارد/صادر تحت كل مجموعة */}
-          <tr className="bg-ink-900/[0.02] text-ink-400 text-[0.6875rem]">
+          <tr className="bg-ink-400/5 text-xs text-ink-400">
             <th className="p-2 font-medium border-b border-x border-ink-400/10 text-positive">
               {t("وارد")}
             </th>

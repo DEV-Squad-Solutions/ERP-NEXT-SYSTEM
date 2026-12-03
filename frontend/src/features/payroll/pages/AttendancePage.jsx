@@ -471,7 +471,7 @@ export default function AttendancePage() {
 
       {isLoading ? (
         <div className="overflow-hidden rounded-2xl border border-ink-400/10 bg-white shadow-card">
-          <div className="h-10 border-b border-ink-400/10 bg-ink-900/[0.03]" />
+          <div className="h-10 border-b border-ink-400/10 bg-ink-400/5" />
 
           <div className="divide-y divide-ink-400/5">
             {Array.from({ length: 6 }).map((_, index) => (

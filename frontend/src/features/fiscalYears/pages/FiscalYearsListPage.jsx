@@ -910,7 +910,7 @@ export default function FiscalYearsListPage() {
 function FiscalYearsSkeleton() {
   return (
     <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card overflow-hidden animate-fadeUp">
-      <div className="h-11 bg-ink-900/[0.03] border-b border-ink-400/10" />
+      <div className="h-11 bg-ink-400/5 border-b border-ink-400/10" />
 
       <div className="divide-y divide-ink-400/5">
         {Array.from({ length: 5 }).map((_, index) => (

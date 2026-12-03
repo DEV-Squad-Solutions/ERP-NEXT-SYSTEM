@@ -492,7 +492,7 @@ export default function SalesInvoicesTable({
   if (isLoading) {
     return (
       <div className="overflow-hidden rounded-2xl border border-ink-400/10 bg-white shadow-card">
-        <div className="h-10 border-b border-ink-400/10 bg-ink-900/[0.03]" />
+        <div className="h-10 border-b border-ink-400/10 bg-ink-400/5" />
 
         <div className="divide-y divide-ink-400/5">
           {Array.from({ length: 8 }).map((_, i) => (

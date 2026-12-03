@@ -1288,7 +1288,7 @@ function SummaryCard({ icon: Icon, label, value, tone }) {
 function PayrollTableSkeleton() {
   return (
     <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card overflow-hidden">
-      <div className="h-11 bg-ink-900/[0.03] border-b border-ink-400/10" />
+      <div className="h-11 bg-ink-400/5 border-b border-ink-400/10" />
 
       <div className="divide-y divide-ink-400/5">
         {Array.from({ length: 8 }).map((_, index) => (

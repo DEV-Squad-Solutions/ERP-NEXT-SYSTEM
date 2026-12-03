@@ -664,7 +664,7 @@ function toastError(message) {
 function LoadingTable() {
   return (
     <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card overflow-hidden">
-      <div className="h-10 bg-ink-900/[0.03]" />
+      <div className="h-10 bg-ink-400/5" />
 
       <div className="divide-y divide-ink-400/5">
         {Array.from({ length: 7 }).map((_, index) => (

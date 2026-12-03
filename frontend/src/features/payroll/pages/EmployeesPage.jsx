@@ -247,7 +247,7 @@ export default function EmployeesPage() {
       {/* الجدول */}
       {isLoading ? (
         <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card overflow-hidden">
-          <div className="h-10 bg-ink-900/[0.03] border-b border-ink-400/10" />
+          <div className="h-10 bg-ink-400/5 border-b border-ink-400/10" />
           <div className="divide-y divide-ink-400/5">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="flex items-center gap-4 px-3 py-3">

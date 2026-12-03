@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { toast } from "sonner";
 
 import Button from "../../../shared/components/ui/Button";
@@ -598,11 +599,29 @@ function RestoreModal({ backup, onClose }) {
 }
 
 function BackupsContent() {
+  const accessToken = useSelector((s) => s.auth?.accessToken);
+  const [downloadingId, setDownloadingId] = useState(null);
   const [filters, setFilters] = useState({ sortBy: "createdAt", descending: true });
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(15);
   const [restoring, setRestoring] = useState(null);
   const [deleting, setDeleting] = useState(null);
+
+  // تنزيل الملف المشفر كما هو مخزن على الخادم (يفتح بمفتاح النسخ الاحتياطي)
+  const downloadBackup = async (r) => {
+    setDownloadingId(r.id);
+    try {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/Backups/${r.id}/download`, {
+        headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      saveBlob(r.fileName, await res.blob());
+    } catch {
+      toast.error(t("تعذر تنزيل النسخة الاحتياطية"));
+    } finally {
+      setDownloadingId(null);
+    }
+  };
 
   const params = { ...filters, pageNumber: page, pageSize };
   Object.keys(params).forEach((k) => (params[k] === "" || params[k] == null) && delete params[k]);
@@ -715,6 +734,12 @@ function BackupsContent() {
                     <button type="button" className={`${btnGhost} w-full sm:w-auto`} disabled={!r.canRestore || !dash?.restoreEnabled || dash?.isRestoring} onClick={() => setRestoring(r)}
                       title={restoreBlockedReason(r, dash)}>
                       {t("استعادة هذه النسخة")}
+                    </button>
+                    <button type="button" className={`${btnGhost} w-full sm:w-auto`}
+                      disabled={r.localStatus !== "Succeeded" || downloadingId === r.id}
+                      onClick={() => downloadBackup(r)}
+                      title={r.localStatus !== "Succeeded" ? t("التنزيل متاح للنسخ الموجودة على الخادم فقط") : t("تنزيل الملف المشفر كما هو")}>
+                      {downloadingId === r.id ? t("جاري التنزيل...") : t("تنزيل")}
                     </button>
                     <button type="button" className={`${btnGhost} w-full border-red-400/40 text-red-600 hover:bg-red-500/10 sm:w-auto dark:text-red-300`}
                       disabled={r.overallStatus === "Running"} onClick={() => setDeleting(r)}>

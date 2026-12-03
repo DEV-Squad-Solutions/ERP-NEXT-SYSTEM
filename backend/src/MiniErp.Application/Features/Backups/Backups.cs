@@ -143,6 +143,8 @@ public interface IBackupService : IScopedService
     Task<Result<BackupDashboardResponse>> GetDashboardAsync(CancellationToken ct = default);
     Task<Result<PagedResponse<BackupHistoryItem>>> GetHistoryAsync(PaginationRequest pagination, BackupHistoryFilter filter, CancellationToken ct = default);
     Task<Result<BackupHistoryItem>> GetByIdAsync(Guid id, CancellationToken ct = default);
+    /// <summary>Resolves the encrypted local file of a backup so the admin can download it. Drive-only copies are not downloadable yet.</summary>
+    Task<Result<BackupFileDownload>> GetDownloadAsync(Guid id, CancellationToken ct = default);
     Task<Result<BackupHistoryItem>> CreateManualBackupAsync(CreateBackupRequest request, CancellationToken ct = default);
     Task<Result<RestorePreviewResponse>> PreviewRestoreAsync(Guid id, BackupRestoreSource? source, CancellationToken ct = default);
     Task<Result<RestoreResultResponse>> RestoreAsync(Guid id, RestoreBackupRequest request, CancellationToken ct = default);
@@ -158,6 +160,9 @@ public interface IBackupService : IScopedService
 
 /// <summary>Result of reading a backup file header.</summary>
 public sealed record BackupFileInfo(string DatabaseName, bool Readable, string? Detail);
+
+/// <summary>An encrypted backup file ready for download: validated absolute path plus the stored file name.</summary>
+public sealed record BackupFileDownload(string AbsolutePath, string FileName, long SizeBytes);
 
 /// <summary>Talks to the database engine. SQL Server in production; tests use a file engine.</summary>
 public interface IDatabaseBackupEngine

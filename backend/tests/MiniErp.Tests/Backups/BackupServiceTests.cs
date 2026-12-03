@@ -22,6 +22,31 @@ public sealed class BackupServiceTests
         new(src, BackupService.PhraseFor("MiniErp_Test", id));
 
     [Fact]
+    public async Task Download_ReturnsTheEncryptedFile_ForLocalBackups_AndRefusesUnknownOrMissingCopies()
+    {
+        using var h = new BackupHarness();
+        var b = await Create(h, "v1");
+        await using var db = h.NewContext();
+        var svc = h.NewService(db);
+
+        var ok = await svc.GetDownloadAsync(b.Id);
+        Assert.True(ok.IsSuccess, ok.IsFailure ? ok.Error.Description : "");
+        Assert.Equal(b.FileName, ok.Value.FileName);
+        Assert.True(File.Exists(ok.Value.AbsolutePath));
+        Assert.Equal(new FileInfo(ok.Value.AbsolutePath).Length, ok.Value.SizeBytes);
+        Assert.StartsWith("MEBK", System.Text.Encoding.ASCII.GetString(await File.ReadAllBytesAsync(ok.Value.AbsolutePath), 0, 4));
+
+        var missing = await svc.GetDownloadAsync(Guid.NewGuid());
+        Assert.True(missing.IsFailure);
+
+        // Drive-only copy (local file gone): refused with the local-source message.
+        File.Delete(ok.Value.AbsolutePath);
+        var gone = await svc.GetDownloadAsync(b.Id);
+        Assert.True(gone.IsFailure);
+        Assert.Equal("Backups.SourceUnavailable", gone.Error.Code);
+    }
+
+    [Fact]
     public async Task ManualBackup_WritesEncryptedLocalAndDrive_WithChecksumAndStatuses()
     {
         using var h = new BackupHarness();

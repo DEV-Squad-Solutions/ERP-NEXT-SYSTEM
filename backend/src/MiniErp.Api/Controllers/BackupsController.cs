@@ -37,6 +37,16 @@ public sealed class BackupsController(IBackupService service) : ApiControllerBas
     public async Task<IActionResult> Delete(Guid id, CancellationToken ct) =>
         this.ToActionResult(await service.DeleteBackupAsync(id, ct));
 
+    /// <summary>Downloads the encrypted backup file as it is stored on the server (still AES-GCM encrypted).</summary>
+    [HttpGet("{id:guid}/download")]
+    public async Task<IActionResult> Download(Guid id, CancellationToken ct)
+    {
+        var result = await service.GetDownloadAsync(id, ct);
+        if (result.IsFailure) return this.ToActionResult(result);
+        var file = result.Value;
+        return PhysicalFile(file.AbsolutePath, "application/octet-stream", file.FileName);
+    }
+
     [HttpGet("{id:guid}/restore-preview")]
     public async Task<IActionResult> RestorePreview(Guid id, [FromQuery] BackupRestoreSource? source, CancellationToken ct) =>
         this.ToActionResult(await service.PreviewRestoreAsync(id, source, ct));

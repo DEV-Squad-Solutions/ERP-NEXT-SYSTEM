@@ -169,6 +169,17 @@ public sealed class BackupService(
         return r is null ? Result<BackupHistoryItem>.Failure(BackupErrors.NotFound(id)) : Result<BackupHistoryItem>.Success(ToItem(r));
     }
 
+    public async Task<Result<BackupFileDownload>> GetDownloadAsync(Guid id, CancellationToken ct = default)
+    {
+        var r = await db.BackupRecords.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (r is null) return Result<BackupFileDownload>.Failure(BackupErrors.NotFound(id));
+        if (!LocalFileExists(r))
+            return Result<BackupFileDownload>.Failure(BackupErrors.SourceUnavailable(BackupRestoreSource.Local));
+        var path = SafeLocalPath(r.LocalRelativePath!);
+        return Result<BackupFileDownload>.Success(
+            new BackupFileDownload(path, r.FileName, new FileInfo(path).Length));
+    }
+
     public async Task<Result<PagedResponse<BackupAuditEntryResponse>>> GetAuditAsync(PaginationRequest p, Guid? backupId, CancellationToken ct = default)
     {
         var q = db.BackupAuditEntries.AsNoTracking().AsQueryable();

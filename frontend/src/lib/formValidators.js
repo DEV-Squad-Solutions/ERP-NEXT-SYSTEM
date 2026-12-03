@@ -1,6 +1,6 @@
 // Validators for the controlled (useState) forms. Each returns { field: message } and mirrors the backend request rules.
 // Pure functions on purpose: they are unit-tested in formValidators.test.js.
-import { rules, LIMITS } from "./formRules.js";
+import { rules, LIMITS, parseDecimal } from "./formRules.js";
 import { t } from "../i18n/index.js";
 
 const R = rules;
@@ -247,5 +247,25 @@ export function validateAttendanceRow(row) {
   return {
     notes: R.text(row.notes, { max: LIMITS.shortNotes }),
     workLocation: R.text(row.workLocation, { max: LIMITS.workLocation }),
+  };
+}
+
+const intIn = (v, min, max, { required = true } = {}) => {
+  if (v === null || v === undefined || String(v).trim() === "") return required ? R.M.required() : null;
+  const p = parseDecimal(v);
+  if (!p.ok || p.scale > 0) return R.M.scale(0);
+  if (p.value < min) return min === 1 ? R.M.positive() : R.M.nonNegative();
+  if (p.value > max) return R.M.tooLarge();
+  return null;
+};
+
+// Backup schedule settings (same ranges as BackupService.UpdateSettings)
+export function validateBackupSettings(f, ctx = {}) {
+  const advanced = Boolean(ctx.advanced);
+  return {
+    monthlyDay: ctx.frequency === 5 ? intIn(f.monthlyDay, 1, 31) : null,
+    retentionCount: intIn(f.retentionCount, 1, 5000),
+    sixHourlyRetentionCount: advanced ? intIn(f.sixHourlyRetentionCount, 1, 20000) : null,
+    sixHourlyRetentionDays: advanced ? intIn(f.sixHourlyRetentionDays, 1, 3650, { required: false }) : null,
   };
 }

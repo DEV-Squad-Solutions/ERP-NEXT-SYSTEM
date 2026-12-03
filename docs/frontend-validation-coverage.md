@@ -18,11 +18,17 @@ Shared code: `frontend/src/lib/formRulesCore.js` (pure rules and LIMITS pinned t
 ## Real gaps found
 Missing max lengths nearly everywhere; whitespace-only names accepted; no scale limits on amounts, quantities and rates; opening exchange rate accepted 0; pricing expense amount accepted 0; driver license number optional in the UI but required by the API; cash movement type limits stricter than the API; no disabled submit while invalid.
 
-## Not audited yet (backend still enforces them)
-PartnerSetupWizard, AccountMappings, BackupsPage settings, company edit, DeleteCompany. ItemForm is unused. Payroll entry, bulk move salary, rate import, edit invoice, bulk payroll and attendance validate on submit (toast with the first error), not with a disabled button.
+## Remaining screens (slice 4)
+- Backup settings: monthly day 1 to 31, keep-count 1 to 5000, 6-hourly count 1 to 20000, 6-hourly days 1 to 3650 (same as the API), save disabled while invalid.
+- PartnerSetupWizard: name 200, address 500, container name 200, description 1000, with Arabic and English messages. It validates on submit and shows errors under the fields. The wizard still requires 2 characters for partner and store names while the API accepts 1; left as is (business rule).
+- DeleteCompanyPermanentlyModal: already disabled until the company name is typed, nothing to add.
+- AccountMappingsPage: only selects with a dirty-state save button, no free-text input.
+- CompanyDetailsModal: read-only.
+- ItemForm is unused.
+Payroll entry, bulk move salary, rate import, edit invoice, bulk payroll and attendance validate on submit (toast with the first error), not with a disabled button.
 
 ## Testing
-- Pure rules and validators: `npm test` (41 passing, includes English dictionary coverage).
+- Pure rules and validators: `npm test` (42 passing, includes English dictionary coverage).
 - `vite build` and `oxlint`: 0 errors.
 - Real browser (headless Chrome via a temporary harness, scripts in frontend/browser-tests): driver, store, change password, registration request, unit, quick add company and fiscal year forms. Confirmed: submit starts disabled, stays disabled for whitespace names, too-long values, short password, password mismatch and bad email, becomes enabled when valid, and messages show in Arabic. Setup page and currency modal only checked for initial state (they need API data).
 - Not run in a browser: the other forms. Forms that fill selects from API data (for example currency, cash voucher, expense) could not be filled without the backend.

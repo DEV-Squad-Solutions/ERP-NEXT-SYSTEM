@@ -105,3 +105,15 @@ test("attendance row: notes <= 500, work location <= 200", () => {
   assert.ok(V.validateAttendanceRow({ notes: "a".repeat(501) }).notes);
   assert.ok(V.validateAttendanceRow({ workLocation: "a".repeat(201) }).workLocation);
 });
+
+test("backup settings: ranges match the backend", () => {
+  const ok = { monthlyDay: 15, retentionCount: 14, sixHourlyRetentionCount: 28, sixHourlyRetentionDays: null };
+  assert.equal(clean(V.validateBackupSettings(ok, { frequency: 5, advanced: true })).length, 0);
+  assert.ok(V.validateBackupSettings({ ...ok, monthlyDay: 32 }, { frequency: 5 }).monthlyDay);
+  assert.equal(V.validateBackupSettings({ ...ok, monthlyDay: 99 }, { frequency: 2 }).monthlyDay, null);
+  assert.ok(V.validateBackupSettings({ ...ok, retentionCount: 0 }, {}).retentionCount);
+  assert.ok(V.validateBackupSettings({ ...ok, retentionCount: 5001 }, {}).retentionCount);
+  assert.ok(V.validateBackupSettings({ ...ok, retentionCount: 1.5 }, {}).retentionCount);
+  assert.ok(V.validateBackupSettings({ ...ok, sixHourlyRetentionDays: 4000 }, { advanced: true }).sixHourlyRetentionDays);
+  assert.equal(V.validateBackupSettings({ ...ok, sixHourlyRetentionDays: "" }, { advanced: true }).sixHourlyRetentionDays, null);
+});

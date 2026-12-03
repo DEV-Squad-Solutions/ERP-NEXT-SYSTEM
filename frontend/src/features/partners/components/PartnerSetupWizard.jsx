@@ -32,22 +32,22 @@ const CURRENCIES = [
 ];
 
 const partnerSchema = z.object({
-  name: z.string().trim().min(2, t("اسم الشريك مطلوب")),
+  name: z.string().trim().min(2, t("اسم الشريك مطلوب")).max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
   currency: z.enum(["EGP", "USD", "EUR", "GBP", "SAR", "AED", "KWD"]),
-  address: z.string().optional(),
+  address: z.string().trim().max(500, t("يجب ألا يتجاوز {max} حرفًا", { max: 500 })).optional(),
   usesReturnableContainers: z.boolean(),
   special: z.boolean(),
 });
 
 const storeSchema = z.object({
-  name: z.string().trim().min(2, t("اسم المخزن مطلوب")),
+  name: z.string().trim().min(2, t("اسم المخزن مطلوب")).max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
   isContainerStore: z.boolean(),
-  address: z.string().optional(),
+  address: z.string().trim().max(500, t("يجب ألا يتجاوز {max} حرفًا", { max: 500 })).optional(),
 });
 
 const newContainerSchema = z.object({
-  name: z.string().trim().min(1, t("الاسم مطلوب")),
-  description: z.string().optional(),
+  name: z.string().trim().min(1, t("الاسم مطلوب")).max(200, t("يجب ألا يتجاوز {max} حرفًا", { max: 200 })),
+  description: z.string().trim().max(1000, t("يجب ألا يتجاوز {max} حرفًا", { max: 1000 })).optional(),
 });
 
 const STEP = {

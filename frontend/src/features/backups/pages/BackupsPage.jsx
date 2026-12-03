@@ -9,6 +9,7 @@ import Pagination from "../../../shared/components/ui/Pagination";
 import Input from "../../../shared/components/ui/Input";
 import { t } from "../../../i18n";
 import { saveBlob } from "../../../lib/native";
+import { validateBackupSettings } from "../../../lib/formValidators";
 import { failureToShow, toastDetail } from "../lib/lastFailure";
 import {
   useCreateBackupMutation,
@@ -137,6 +138,7 @@ function SettingsForm({ settings, driveReady }) {
     setForm((f) => ({ ...f, [k]: num ? (v === "" ? null : Number(v)) : v }));
   };
   const onSave = async () => {
+    if (Object.values(validateBackupSettings(form, { frequency: Number(form.frequency), advanced: adv })).some(Boolean)) return;
     try {
       // Simple mode: one number drives both counts and clears the day limit.
       const keep = Math.max(1, Number(form.retentionCount) || 1);
@@ -154,6 +156,8 @@ function SettingsForm({ settings, driveReady }) {
     }
   };
   const freq = Number(form.frequency);
+  const backupErrors = validateBackupSettings(form, { frequency: freq, advanced: adv });
+  const backupInvalid = Object.values(backupErrors).some(Boolean);
   const [hh, mm] = String(form.timeOfDay || "01:00").slice(0, 5).split(":");
   const setTime = (h, m) => setForm((f) => ({ ...f, timeOfDay: `${h}:${m}` }));
   const minutes = MINUTES.includes(mm) ? MINUTES : [...MINUTES, mm].sort();
@@ -248,7 +252,8 @@ function SettingsForm({ settings, driveReady }) {
           {t("رفع Google Drive مفعّل لكنه غير مُعدّ على الخادم، فلن يتم الرفع. ألغِ التفعيل ثم احفظ، أو اطلب من المسؤول إعداده.")}
         </div>
       )}
-      <Button className="w-full sm:w-auto" onClick={onSave} loading={isLoading}>{t("حفظ الإعدادات")}</Button>
+      {backupInvalid && <p role="alert" className="text-[0.75rem] text-red-600">{Object.values(backupErrors).find(Boolean)}</p>}
+      <Button className="w-full sm:w-auto" onClick={onSave} loading={isLoading} disabled={backupInvalid}>{t("حفظ الإعدادات")}</Button>
     </div>
   );
 }

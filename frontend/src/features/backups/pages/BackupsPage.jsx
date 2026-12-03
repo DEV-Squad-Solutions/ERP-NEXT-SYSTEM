@@ -3,6 +3,7 @@ import { toast } from "sonner";
 
 import Button from "../../../shared/components/ui/Button";
 import Modal from "../../../shared/components/ui/Modal";
+import StepUpDialog from "../../../shared/components/StepUpDialog";
 import Pagination from "../../../shared/components/ui/Pagination";
 import Input from "../../../shared/components/ui/Input";
 import { t } from "../../../i18n";
@@ -524,12 +525,16 @@ function RestoreModal({ backup, onClose }) {
   const [restore, { isLoading, data: result }] = useRestoreBackupMutation();
   const [fail, setFail] = useState(null);
 
-  const run = async () => {
+  // الاستعادة إجراء خطير: تأكيد هوية المدير (step-up) بعد كتابة عبارة التأكيد
+  const [stepUpOpen, setStepUpOpen] = useState(false);
+  const run = async (confirmationToken) => {
     setFail(null);
     try {
-      await restore({ id: backup.id, source, confirmationPhrase: phrase }).unwrap();
+      await restore({ id: backup.id, source, confirmationPhrase: phrase, confirmationToken }).unwrap();
+      setStepUpOpen(false);
     } catch (e) {
       setFail(errMsg(e));
+      setStepUpOpen(false);
     }
   };
 
@@ -565,9 +570,19 @@ function RestoreModal({ backup, onClose }) {
               </div>
             )}
             {fail && <div className="text-red-600">{fail}</div>}
-            <Button variant="danger" className="w-full sm:w-auto" onClick={run} loading={isLoading} disabled={phrase.trim() !== preview.confirmationPhrase}>
+            <Button variant="danger" className="w-full sm:w-auto" onClick={() => setStepUpOpen(true)} loading={isLoading} disabled={phrase.trim() !== preview.confirmationPhrase}>
               {t("تأكيد الاستعادة")}
             </Button>
+            <StepUpDialog
+              isOpen={stepUpOpen}
+              onClose={() => setStepUpOpen(false)}
+              action="backups.restore"
+              targetId={backup.id}
+              title={t("تأكيد هوية المدير")}
+              description={t("الاستعادة تستبدل كل البيانات الحالية. أدخل اسم المستخدم وكلمة المرور لتنفيذ الاستعادة.")}
+              confirmLabel={t("تنفيذ الاستعادة")}
+              onConfirmed={run}
+            />
           </>
         )}
         {result && (

@@ -68,7 +68,14 @@ export const backupsApi = baseApi.injectEndpoints({
       query: (body) => ({ url: "/backups/key/reveal", method: "POST", body }),
     }),
     restoreBackup: builder.mutation({
-      query: ({ id, ...body }) => ({ url: `/Backups/${id}/restore`, method: "POST", body }),
+      query: ({ id, confirmationToken, ...body }) => ({
+        url: `/Backups/${id}/restore`,
+        method: "POST",
+        body,
+        headers: confirmationToken
+          ? { "X-Step-Up-Confirmation": confirmationToken }
+          : undefined,
+      }),
       invalidatesTags: ["Backups"],
     }),
     deleteBackup: builder.mutation({

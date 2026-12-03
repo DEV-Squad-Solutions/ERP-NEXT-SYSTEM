@@ -22,6 +22,7 @@ import Pagination from "../../../shared/components/ui/Pagination";
 import { useFiscalYearGuard } from "../../../lib/useFiscalYearGuard";
 import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFiscalYearBanner";
 import CurrencyFormModal from "../components/CurrencyFormModal";
+import QuickAddRate from "../components/QuickAddRate";
 import ImportExchangeRatesModal from "../components/ImportExchangeRatesModal";
 import { selectIsAdmin } from "../../auth/authSlice";
 import { formatDate } from "../../../lib/date.js";
@@ -119,6 +120,10 @@ export default function CurrenciesPage() {
 
       {isFiscalYearReadOnly && (
         <ReadOnlyFiscalYearBanner fiscalYear={fiscalYear} />
+      )}
+
+      {isAdmin && (
+        <QuickAddRate disabled={isFiscalYearReadOnly} onSaved={refetch} />
       )}
 
       {isLoading && (

@@ -45,7 +45,7 @@ export default function CurrenciesPage() {
 
   const isAdmin = useSelector(selectIsAdmin);
 
-  const { data, isLoading, isFetching, isError, refetch } =
+  const { data, isLoading, isFetching, isError, error, refetch } =
     useGetExchangeRatesQuery({ pageNumber: page, pageSize });
 
   const [deleteExchangeRate, { isLoading: isDeleting }] =
@@ -137,6 +137,13 @@ export default function CurrenciesPage() {
           <span className="flex items-center gap-2">
             <AlertCircle size={16} />
             {t("حدث خطأ أثناء تحميل العملات.")}
+            {error?.data?.detail || error?.data?.title ? (
+              <span className="text-xs opacity-80">
+                {" "}({error.data.detail || error.data.title})
+              </span>
+            ) : error?.status ? (
+              <span className="text-xs opacity-80"> ({String(error.status)})</span>
+            ) : null}
           </span>
           <button
             type="button"

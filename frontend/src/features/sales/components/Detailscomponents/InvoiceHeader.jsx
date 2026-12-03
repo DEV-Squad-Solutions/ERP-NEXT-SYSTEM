@@ -1,8 +1,8 @@
+import PrintButton from "../../../../shared/components/ui/PrintButton";
 import { useState } from "react";
 import {
   ArrowRight,
   Pencil,
-  Printer,
   FileDown,
   Boxes,
   Trash2,
@@ -85,13 +85,7 @@ export default function InvoiceHeader({ invoice, onAction, isFetching }) {
           >
             <Pencil size={16} />
           </button>
-          <button
-            onClick={() => printInvoice(invoice)}
-            className="p-2 rounded-lg text-ink-400 hover:bg-ink-400/5 transition-colors"
-            title={t("طباعة")}
-          >
-            <Printer size={16} />
-          </button>
+          <PrintButton onClick={() => printInvoice(invoice)} title={t("طباعة")} />
 
           <button
             onClick={() =>

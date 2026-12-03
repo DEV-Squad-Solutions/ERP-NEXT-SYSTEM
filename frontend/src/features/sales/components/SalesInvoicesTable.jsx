@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useState, useMemo, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
@@ -12,7 +13,6 @@ import {
 import {
   Eye,
   Pencil,
-  Printer,
   Trash2,
   MoreVertical,
   FileSearch,
@@ -420,13 +420,7 @@ export default function SalesInvoicesTable({
 
               {/* Print */}
 
-              <button
-                onClick={() => printInvoice(inv)}
-                className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-400/5"
-                title={t("طباعة")}
-              >
-                <Printer size={14} />
-              </button>
+              <PrintButton onClick={() => printInvoice(inv)} title={t("طباعة")} />
 
               {/* More */}
 

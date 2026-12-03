@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useMemo, useState } from "react";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import {
@@ -19,7 +20,6 @@ import {
   ArrowUpRight,
   ReceiptText,
   Banknote,
-  Printer,
   CoinsIcon,
 } from "lucide-react";
 
@@ -315,14 +315,7 @@ export default function PayrollDashboardPage() {
             {t("تحديث")}
           </Button>
 
-          <Button
-            variant="outline"
-            onClick={handlePrint}
-            disabled={isFetching || isError || !data}
-          >
-            <Printer size={15} />
-            {t("طباعة")}
-          </Button>
+          <PrintButton onClick={handlePrint} disabled={isFetching || isError || !data} title={t("طباعة")} />
         </div>
       </div>
 

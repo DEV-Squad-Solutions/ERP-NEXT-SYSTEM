@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useEffect, useMemo, useState } from "react";
 import DevSquadCard from "../../../shared/components/brand/DevSquadCard";
 import { useSelector } from "react-redux";
@@ -22,7 +23,6 @@ import {
   Clock,
   Landmark,
   Sparkles,
-  Printer,
   Receipt,
   Scale,
   Calculator,
@@ -467,13 +467,7 @@ export default function DashboardPage() {
                 {t("جاري التحديث...")}
               </motion.span>
             )}
-            <button
-              type="button"
-              onClick={printDashboard}
-              className="inline-flex items-center gap-2 rounded-lg bg-white/15 px-3 py-1.5 text-sm font-medium text-white backdrop-blur transition hover:bg-white/25"
-            >
-              <Printer size={16} /> {t("طباعة")}
-            </button>
+            <PrintButton onClick={printDashboard} title={t("طباعة")} />
           </div>
         </div>
       </motion.div>

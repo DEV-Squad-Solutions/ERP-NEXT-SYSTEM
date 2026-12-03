@@ -1,9 +1,9 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useState } from "react";
 import { useGetInvoicesQuery } from "../../invoices/invoicesApi";
 import SalesInvoicesTable from "../../sales/components/SalesInvoicesTable";
 import { useInvoiceListPrint } from "../../../shared/hooks/useInvoiceListPrint";
-import Button from "../../../shared/components/ui/Button";
-import { Printer } from "lucide-react";
+
 import InvoiceListPrintTemplate from "../../../shared/components/print/InvoiceListPrintTemplate";
 import SalesStatsCards from "../../sales/components/SalesStatsCards";
 
@@ -55,10 +55,7 @@ export default function PartnerInvoicesTab({ partnerId, filters }) {
           </p>
         </div>
 
-        <Button variant="outline" onClick={printList}>
-          <Printer size={16} />
-          {t("طباعة التقرير")}
-        </Button>
+        <PrintButton onClick={printList} title={t("طباعة التقرير")} />
       </div>
 
       {/* Summary */}

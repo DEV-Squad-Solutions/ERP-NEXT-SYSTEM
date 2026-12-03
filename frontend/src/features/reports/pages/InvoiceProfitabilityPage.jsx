@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { resetRangeIfOutside } from "../../../lib/fiscalYearDateRange";
 import { useMemo, useRef, useState } from "react";
@@ -16,7 +17,6 @@ import {
   X,
   SlidersHorizontal,
   ChevronDown,
-  Printer,
   CalendarDays,
 } from "lucide-react";
 import { useReactToPrint } from "react-to-print";
@@ -556,16 +556,7 @@ export default function InvoiceProfitabilityPage() {
               {t("تحديث")}
             </Button>
 
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handlePrint}
-              disabled={isLoading || invoices.length === 0}
-              className="gap-2"
-            >
-              <Printer size={16} />
-              {t("طباعة")}
-            </Button>
+            <PrintButton onClick={handlePrint} disabled={isLoading || invoices.length === 0} title={t("طباعة")} />
           </div>
         </motion.div>
 

@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { resetRangeIfOutside } from "../../../lib/fiscalYearDateRange";
 import { Fragment, useMemo, useState } from "react";
@@ -5,7 +6,6 @@ import {
   AlertTriangle,
   BarChart3,
   CheckCircle2,
-  Printer,
   RefreshCw,
   TrendingDown,
   TrendingUp,
@@ -140,15 +140,7 @@ export default function IncomeStatementPage({ companyName = "" }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => printReport()}
-            disabled={!data || items.length === 0}
-            className="inline-flex items-center gap-2 rounded-xl border border-ink-400/20 px-4 py-2.5 text-sm font-medium text-ink-600 transition hover:bg-ink-400/5 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Printer size={16} />
-            {t("طباعة")}
-          </button>
+          <PrintButton onClick={() => printReport()} disabled={!data || items.length === 0} title={t("طباعة")} />
           <button
             type="button"
             onClick={() => refetch()}

@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -12,7 +13,6 @@ import {
   Wallet,
   Percent,
   AlertCircle,
-  Printer,
   ArrowUpRight,
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -583,10 +583,7 @@ export default function InvoiceProfitabilityDetailsPage() {
               {t("تحديث")}
             </Button>
 
-            <Button type="button" onClick={handlePrint} className="gap-2">
-              <Printer size={16} />
-              {t("طباعة")}
-            </Button>
+            <PrintButton onClick={handlePrint} title={t("طباعة")} />
           </div>
         </motion.div>
 

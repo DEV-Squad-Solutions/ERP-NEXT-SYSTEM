@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { seededName } from "../../../i18n";
 import { isPhone } from "../../../utils/viewport";
@@ -8,7 +9,6 @@ import { useParams, useSearchParams } from "react-router-dom";
 
 import {
   RefreshCw,
-  Printer,
   Search,
   RotateCcw,
   Filter,
@@ -527,10 +527,7 @@ export default function CashboxDetailPage() {
                 {t("تسليم وردية")}
               </Button>
 
-              <Button variant="outline" onClick={printList} title={t("طباعة الكشف")}>
-                <Printer size={16} />
-                {t("طباعة")}
-              </Button>
+              <PrintButton onClick={printList} title={t("طباعة الكشف")} />
 
               <Button variant="outline" onClick={refetch} title={t("تحديث البيانات")}>
                 <RefreshCw

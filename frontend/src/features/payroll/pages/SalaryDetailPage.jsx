@@ -1,10 +1,10 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import {
   ArrowRight,
   Wallet,
-  Printer,
   CalendarDays,
   User,
   Clock3,
@@ -200,10 +200,7 @@ export default function SalaryDetailPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="outline" onClick={print}>
-              <Printer size={14} />
-              {t("طباعة")}
-            </Button>
+            <PrintButton onClick={print} title={t("طباعة")} />
 
             <Button
               onClick={() => setShowPayModal(true)}

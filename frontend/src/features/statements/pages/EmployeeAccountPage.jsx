@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 // features/statements/pages/EmployeeAccountPage.jsx
@@ -7,7 +8,7 @@ import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { selectSelectedFiscalYearId } from "../../fiscalYears/fiscalYearSlice";
-import { Printer, Wallet } from "lucide-react";
+import { Wallet } from "lucide-react";
 
 import { useGetEmployeeStatementQuery } from "../employeeStatementApi";
 
@@ -148,29 +149,7 @@ export default function EmployeeAccountPage() {
           </div>
 
           {employeeId && data && (
-            <button
-              type="button"
-              onClick={printStatement}
-              disabled={isLoading || isFetching}
-              className={[
-                "group inline-flex h-10 shrink-0 items-center gap-2",
-                "rounded-xl border px-4 text-sm font-semibold",
-                "transition-all duration-200",
-                "active:scale-95",
-                "border-primary-500/20 bg-primary-500/10",
-                "text-primary-600",
-                "hover:border-primary-500/30",
-                "hover:bg-primary-500 hover:text-white",
-                "disabled:pointer-events-none disabled:opacity-50",
-              ].join(" ")}
-            >
-              <Printer
-                size={17}
-                className="transition-transform duration-200 group-hover:scale-110"
-              />
-
-              <span>{t("طباعة")}</span>
-            </button>
+            <PrintButton onClick={printStatement} disabled={isLoading || isFetching} title={t("طباعة")} />
           )}
         </div>
       </div>

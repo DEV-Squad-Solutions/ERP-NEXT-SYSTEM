@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useState } from "react";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
@@ -6,7 +7,6 @@ import { toast } from "sonner";
 import {
   Search,
   RotateCcw,
-  Printer,
   Wallet,
   AlertCircle,
   RefreshCw,
@@ -277,20 +277,13 @@ export default function SalariesPage() {
             </>
           )}
 
-          <Button
-            variant="outline"
-            onClick={() => {
+          <PrintButton onClick={() => {
               if (!rows.length) {
                 toastError(t("لا توجد بيانات للطباعة"));
                 return;
               }
               printList();
-            }}
-            className="h-9"
-          >
-            <Printer size={14} />
-            {t("طباعة")}
-          </Button>
+            }} title={t("لا توجد بيانات للطباعة")} />
 
           <Button
             onClick={() => navigate("/dashboard/payroll/salaries/create")}

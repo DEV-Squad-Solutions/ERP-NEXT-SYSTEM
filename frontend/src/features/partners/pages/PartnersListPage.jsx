@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -5,7 +6,6 @@ import {
   Plus,
   SlidersHorizontal,
   RotateCcw,
-  Printer,
   Pencil,
   Star,
 } from "lucide-react";
@@ -258,10 +258,7 @@ export default function PartnersListPage() {
           </div>
 
           {/* Print */}
-          <Button variant="outline" onClick={printList}>
-            <Printer size={16} />
-            {t("طباعة القائمة")}
-          </Button>
+          <PrintButton onClick={printList} title={t("طباعة القائمة")} />
 
           {/* Create */}
           <Button onClick={openCreate}>

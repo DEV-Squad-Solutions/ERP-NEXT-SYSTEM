@@ -1,9 +1,10 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Plus, RefreshCw, FileSpreadsheet, Printer } from "lucide-react";
+import { Plus, RefreshCw, FileSpreadsheet } from "lucide-react";
 import {
   useGetInvoicesForSummaryQuery,
   useGetInvoicesQuery,
@@ -171,17 +172,7 @@ export default function SalesPage() {
           {isExporting ? t("جاري التصدير...") : t("تصدير Excel")}
         </Button>
 
-        <Button
-          variant="outline"
-          onClick={handlePrint}
-          disabled={isPreparingPrint}
-        >
-          <Printer
-            size={16}
-            className={isPreparingPrint ? "animate-pulse" : ""}
-          />
-          {isPreparingPrint ? t("جاري تجهيز الطباعة...") : t("طباعة")}
-        </Button>
+        <PrintButton onClick={handlePrint} disabled={isPreparingPrint} loading={isPreparingPrint} title={t("طباعة")} />
       </div>
 
       <SalesStatsCards summary={Summary} />

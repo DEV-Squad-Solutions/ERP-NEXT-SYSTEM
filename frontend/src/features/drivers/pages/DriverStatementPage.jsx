@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { seededName } from "../../../i18n";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
@@ -20,7 +21,6 @@ import {
   TrendingDown,
   Truck,
   UserPlus,
-  Printer,
 } from "lucide-react";
 
 import {
@@ -319,15 +319,7 @@ export default function DriverStatementPage() {
             {t("تحديث")}
           </Button>
 
-          <Button
-            variant="outline"
-            onClick={printStatement}
-            disabled={!driverId || rows.length === 0 || isLoading}
-            className="h-9 px-3"
-          >
-            <Printer size={14} />
-            {t("طباعة")}
-          </Button>
+          <PrintButton onClick={printStatement} disabled={!driverId || rows.length === 0 || isLoading} title={t("طباعة")} />
         </div>
       </div>
 

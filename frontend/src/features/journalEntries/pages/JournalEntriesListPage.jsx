@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 // src/features/journalEntries/pages/JournalEntriesListPage.jsx
@@ -13,7 +14,6 @@ import {
   FileText,
   Pencil,
   Plus,
-  Printer,
   RefreshCw,
   RotateCcw,
   Search,
@@ -589,12 +589,7 @@ export default function JournalEntriesListPage() {
               disabled={isFetching}
             />
 
-            <ActionButton
-              icon={Printer}
-              label={t("طباعة")}
-              onClick={printList}
-              disabled={isLoading || entries.length === 0}
-            />
+            <PrintButton onClick={printList} disabled={isLoading || entries.length === 0} title={t("طباعة")} />
 
             {!isFiscalYearReadOnly && (
               <ActionButton

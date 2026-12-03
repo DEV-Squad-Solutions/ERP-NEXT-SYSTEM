@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useMemo, useState } from "react";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import {
@@ -9,7 +10,6 @@ import { formatDate as formatDateDisplay } from "../../../lib/date";
 import { useNavigate } from "react-router-dom";
 import {
   RefreshCw,
-  Printer,
   CalendarDays,
   Users,
   Wallet,
@@ -263,14 +263,7 @@ export default function PayrollReportsPage() {
             {t("تحديث")}
           </Button>
 
-          <Button
-            variant="outline"
-            onClick={handlePrint}
-            disabled={isFetching || isError || !data}
-          >
-            <Printer size={15} />
-            {t("طباعة")}
-          </Button>
+          <PrintButton onClick={handlePrint} disabled={isFetching || isError || !data} title={t("طباعة")} />
         </div>
       </div>
 

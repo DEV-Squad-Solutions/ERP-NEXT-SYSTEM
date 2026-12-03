@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { resetRangeIfOutside } from "../../../lib/fiscalYearDateRange";
 import { Fragment, useMemo, useState } from "react";
@@ -11,7 +12,7 @@ import {
 } from "lucide-react";
 import { useGetFinancialPositionQuery } from "../../statements/statementsApi";
 import AccessDeniedState from "../../../shared/components/ui/AccessDeniedState";
-import { Printer } from "lucide-react";
+
 import { useFinancialPositionPrint } from "../../../shared/hooks/useFinancialPositionPrint";
 import FinancialPositionPrintTemplate from "../../../shared/components/print/FinancialPositionPrintTemplate";
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
@@ -155,15 +156,7 @@ export default function FinancialPositionPage({ companyName = "" }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => printReport()}
-            disabled={!data || items.length === 0}
-            className="inline-flex items-center gap-2 rounded-xl border border-ink-400/20 px-4 py-2.5 text-sm font-medium text-ink-600 transition hover:bg-ink-400/5 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Printer size={16} />
-            {t("طباعة")}
-          </button>
+          <PrintButton onClick={() => printReport()} disabled={!data || items.length === 0} title={t("طباعة")} />
           <button
             type="button"
             onClick={() => refetch()}

@@ -1,11 +1,11 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { memo, useCallback, useMemo, useState } from "react";
 import { Boxes, RefreshCw, UserPlus } from "lucide-react";
 import { Link } from "react-router-dom";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import { useGetPartiesSelectQuery } from "../../../features/partners/partiesApi";
 import PartnerSetupWizard from "../../../features/partners/components/PartnerSetupWizard";
-import { Printer } from "lucide-react";
-import Button from "../../../shared/components/ui/Button";
+
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
 const CURRENCY_LABELS = {
@@ -167,17 +167,7 @@ function PartnerSelectHeader({
                   searchPlaceholder={t("ابحث باسم العميل أو المورد...")}
                 />
               </div>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={onPrint}
-                disabled={printDisabled}
-                className="h-10 shrink-0"
-                title={t("طباعة كشف الحساب")}
-              >
-                <Printer size={16} />
-                <span className="hidden sm:inline">{t("طباعة")}</span>
-              </Button>
+              <PrintButton onClick={onPrint} disabled={printDisabled} title={t("طباعة كشف الحساب")} />
               <button
                 type="button"
                 onClick={() => setShowAdd(true)}

@@ -1,3 +1,4 @@
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { useState } from "react";
 import {
   Search,
@@ -6,7 +7,6 @@ import {
   ArrowUp,
   ArrowDown,
   Package,
-  Printer,
 } from "lucide-react";
 
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
@@ -229,14 +229,7 @@ export default function PartnerItemsTab({ partnerId }) {
               <Search size={14} />
               {t("بحث")}
             </Button>
-            <Button
-              variant="outline"
-              onClick={handlePrint}
-              disabled={!rows.length}
-            >
-              <Printer size={16} />
-              {t("طباعة")}
-            </Button>
+            <PrintButton onClick={handlePrint} disabled={!rows.length} title={t("طباعة")} />
             <Button variant="outline" onClick={handleReset} className="h-9">
               <RotateCcw size={14} />
             </Button>

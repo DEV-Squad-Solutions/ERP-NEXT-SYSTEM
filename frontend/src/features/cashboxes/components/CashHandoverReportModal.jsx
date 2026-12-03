@@ -1,8 +1,9 @@
 // CashHandoverReportModal.jsx
 
+import PrintButton from "../../../shared/components/ui/PrintButton";
 import { printPage } from "../../../lib/native";
 import { useState } from "react";
-import { Printer, AlertTriangle, Wallet, X } from "lucide-react";
+import { AlertTriangle, Wallet, X } from "lucide-react";
 import { useGetCashHandoverReportQuery } from "../cashVouchersApi";
 import Modal from "../../../shared/components/ui/Modal";
 import Button from "../../../shared/components/ui/Button";
@@ -241,10 +242,7 @@ export default function CashHandoverReportModal({
           </button>
         )}
 
-        <Button variant="outline" onClick={printList} className="me-auto">
-          <Printer size={16} />
-          {t("طباعة")}
-        </Button>
+        <PrintButton onClick={printList} title={t("طباعة")} />
       </div>
 
       <div className="mt-4">

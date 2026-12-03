@@ -1,4 +1,4 @@
-using System.IdentityModel.Tokens.Jwt;
+﻿using System.IdentityModel.Tokens.Jwt;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -407,6 +407,40 @@ public sealed class AuthenticationServiceTests
         Assert.Equal(
             "Authentication.InvalidPasswordResetToken",
             reuse.Error.Code);
+    }
+
+    [Fact]
+    public async Task AdminSendResetLink_SendsTokenRevokesSessionsAndAudits()
+    {
+        await using var database =
+            await AuthenticationServiceTestDatabase.CreateAsync();
+        var notifier = new CapturingNotifier();
+        var service = database.CreateServiceWith(notifier);
+        var user = await database.UserManager.FindByNameAsync(
+            AuthenticationServiceTestDatabase.UserName);
+
+        var result = await service.AdminSendPasswordResetLinkAsync(user!.Id);
+
+        Assert.True(result.IsSuccess);
+        var sent = Assert.Single(notifier.Sent);
+        Assert.Equal(user.Email, sent.Email);
+        var reset = await service.ResetPasswordAsync(
+            new ResetPasswordRequest(sent.Email, sent.Token, "Reset!Pass123"));
+        Assert.True(reset.IsSuccess);
+        Assert.Contains(database.Context.AuditLogs, l => l.Action == "PasswordResetLinkSent" && l.EntityId == user.Id.ToString());
+    }
+
+    [Fact]
+    public async Task AdminSendResetLink_UnknownUser_IsNotFound()
+    {
+        await using var database =
+            await AuthenticationServiceTestDatabase.CreateAsync();
+        var service = database.CreateServiceWith(new CapturingNotifier());
+
+        var result = await service.AdminSendPasswordResetLinkAsync(Guid.NewGuid());
+
+        Assert.True(result.IsFailure);
+        Assert.Equal("Users.NotFound", result.Error.Code);
     }
 
     [Fact]

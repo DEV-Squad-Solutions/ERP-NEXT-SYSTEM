@@ -1,4 +1,4 @@
-using MiniErp.Application.Common.Results;
+﻿using MiniErp.Application.Common.Results;
 
 namespace MiniErp.Application.Features.Authentication;
 
@@ -33,6 +33,11 @@ public interface IAuthenticationService
     Task<Result> ChangePasswordAsync(
         Guid userId,
         ChangePasswordRequest request,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Admin action: emails the user a password reset link. No password is ever shown to the admin.</summary>
+    Task<Result> AdminSendPasswordResetLinkAsync(
+        Guid targetUserId,
         CancellationToken cancellationToken = default);
 
     Task<Result> ForgotPasswordAsync(

@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using static MiniErp.Application.Features.Authentication.AuthenticationErrors;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -13,6 +13,7 @@ using MiniErp.Application.Common.Authentication;
 using MiniErp.Application.Common.Results;
 using MiniErp.Application.Features.Authentication;
 using MiniErp.Infrastructure.Persistence;
+using MiniErp.Infrastructure.Services.AuditLogs;
 
 namespace MiniErp.Infrastructure.Identity;
 
@@ -22,7 +23,8 @@ public sealed class AuthenticationService(
     ApplicationDbContext dbContext,
     IOptions<JwtOptions> jwtOptions,
     TimeProvider timeProvider,
-    IPasswordResetNotifier? passwordResetNotifier = null)
+    IPasswordResetNotifier? passwordResetNotifier = null,
+    Microsoft.AspNetCore.Http.IHttpContextAccessor? httpContextAccessor = null)
     : IAuthenticationService, IScopedService
 {
     private readonly JwtOptions options = jwtOptions.Value;
@@ -373,6 +375,50 @@ public sealed class AuthenticationService(
             // gets the same neutral answer.
         }
 
+        return Result.Success();
+    }
+
+    public async Task<Result> AdminSendPasswordResetLinkAsync(
+        Guid targetUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var user = await userManager.FindByIdAsync(targetUserId.ToString());
+        if (user is null)
+        {
+            return Result.Failure(Error.NotFound(
+                "Users.NotFound", "المستخدم غير موجود."));
+        }
+
+        if (string.IsNullOrWhiteSpace(user.Email) || passwordResetNotifier is null)
+        {
+            return Result.Failure(Error.Validation(
+                "Users.NoEmail",
+                "لا يوجد بريد إلكتروني لهذا المستخدم، أو خدمة البريد غير مفعلة."));
+        }
+
+        var token = await userManager.GeneratePasswordResetTokenAsync(user);
+        await passwordResetNotifier.SendAsync(
+            user.Email, user.UserName ?? string.Empty, token, cancellationToken);
+
+        // The old password and any open session stop working only once the user
+        // sets a new one, but existing sessions are closed now so a stolen session
+        // cannot outlive the reset request.
+        await RevokeActiveRefreshTokensAsync(user.Id, cancellationToken);
+
+        var (actorId, role, companyId, _) = AuditActor.ReadClaims(httpContextAccessor?.HttpContext);
+        dbContext.AuditLogs.Add(new MiniErp.Domain.Entities.Auditing.AuditLog
+        {
+            CompanyId = companyId,
+            OccurredOn = timeProvider.GetUtcNow().UtcDateTime,
+            UserId = actorId,
+            UserName = await AuditActor.ResolveNameAsync(dbContext, actorId, cancellationToken),
+            Role = role,
+            Action = "PasswordResetLinkSent",
+            EntityType = "User",
+            EntityId = user.Id.ToString(),
+            Summary = $"إرسال رابط إعادة تعيين كلمة المرور للمستخدم {user.UserName}",
+        });
+        await dbContext.SaveChangesAsync(cancellationToken);
         return Result.Success();
     }
 

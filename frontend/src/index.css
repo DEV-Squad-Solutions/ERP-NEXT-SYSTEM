@@ -381,92 +381,81 @@ html.dark .compact-select__option--is-selected { background-color: rgb(var(--c-p
 }
 
 /* =========================================================
-   TOASTS + INLINE ERRORS: one consistent, theme-driven look
+   FEEDBACK: field errors, banners, validation summary, toasts
+   One definition per rule. (This file previously carried three
+   generations of these rules that overrode each other; they are
+   merged here keeping the final effective values.)
    ========================================================= */
-.field-error { margin-top: .375rem; font-size: .75rem; line-height: 1.1rem; font-weight: 600; color: #b42318; }
-html.dark .field-error { color: #fda29b; }
+:root { --err: 190 52 70; }
+html.dark { --err: 251 113 133; }
+
+@keyframes err-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+
+/* Inline field validation message */
+.field-error { margin-top: .375rem; font-size: .75rem; line-height: 1.1rem; font-weight: 500; color: rgb(var(--err)); display: flex; align-items: center; gap: .3rem; animation: err-in .18s ease-out; }
+html.dark .field-error { color: rgb(var(--err)); }
+
+/* Page-level error banner */
+.error-banner { border: 1px solid rgb(var(--err) / .2); background: rgb(var(--err) / .06); color: rgb(27 42 64); border-radius: 1rem; box-shadow: none; }
+html.dark .error-banner { border-color: rgb(var(--err) / .25); background: rgb(var(--err) / .09); color: rgb(255 255 255 / .85); }
+.error-text { color: rgb(var(--err)); }
+html.dark .error-text { color: rgb(var(--err)); }
+
+/* Refined surfaces: hairline borders, calmer headings */
+@layer base { h1, h2, h3 { letter-spacing: -0.005em; } }
+
+/* Calm validation summary ("review N notes") */
+.review-card { border: 1px solid rgb(var(--err) / .2); background: rgb(var(--err) / .05); border-radius: 1rem; box-shadow: none; padding: .75rem .9rem; animation: err-in .2s ease-out; }
+.review-card__title { display: flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; color: rgb(var(--c-ink-800)); }
+.review-card__title svg { box-sizing: content-box; padding: .3rem; border-radius: 9999px; background: rgb(var(--err) / .14); color: rgb(var(--err)); }
+.review-card__list { margin-top: .5rem; display: grid; gap: .1rem; }
+.review-card__item { display: flex; width: 100%; align-items: center; gap: .5rem; border-radius: .5rem; padding: .3rem .4rem; text-align: start; font-size: .75rem; line-height: 1.25rem; color: rgb(27 42 64); transition: background-color .15s, color .15s; }
+.review-card__item:hover { background: rgb(61 78 99 / .1); color: rgb(var(--c-ink-900)); }
+.review-card__dot { width: .35rem; height: .35rem; flex: none; border-radius: 9999px; background: rgb(var(--err)); opacity: .6; }
+.review-card__more { padding: .2rem .4rem; font-size: .7rem; color: rgb(61 78 99); }
+html.dark .review-card { background: rgb(var(--err) / .08); border-color: rgb(var(--err) / .25); }
+html.dark .review-card__title { color: #f2f4f7; }
+html.dark .review-card__title svg { color: rgb(var(--err)); }
+html.dark .review-card__item { color: rgb(255 255 255 / .75); }
+html.dark .review-card__item:hover { background: rgb(255 255 255 / .07); color: #fff; }
+
+/* Toasts (sonner): one consistent, theme-driven look - soft tinted surface */
 [data-sonner-toaster] { font-family: "Tajawal", sans-serif; }
 html body [data-sonner-toaster] [data-sonner-toast].app-toast {
   --tc: 100 116 139;
   align-items: flex-start; gap: .625rem; padding: .75rem .9rem;
-  border: 1px solid rgb(var(--tc) / .28); border-inline-start: 4px solid rgb(var(--tc));
-  border-radius: .75rem; background: #fff; color: #1b2a40;
-  box-shadow: 0 8px 24px -8px rgb(15 23 42 / .22), 0 1px 3px rgb(15 23 42 / .08);
+  border: 1px solid rgb(var(--tc) / .22);
+  border-radius: 1rem; background: color-mix(in srgb, rgb(var(--tc)) 6%, #fff); color: #1b2a40;
+  box-shadow: 0 10px 30px -12px rgb(15 23 42 / .25);
   font-size: .8125rem; font-weight: 600; line-height: 1.35rem; max-width: 92vw;
 }
-html.dark body [data-sonner-toaster] [data-sonner-toast].app-toast { background: rgb(var(--c-dk-elevated)); color: #e5eaf1; border-color: rgb(var(--tc) / .4); }
-html body [data-sonner-toaster] [data-sonner-toast].app-toast[data-type="error"] { --tc: 217 45 32; }
+html.dark body [data-sonner-toaster] [data-sonner-toast].app-toast { background: color-mix(in srgb, rgb(var(--tc)) 10%, rgb(var(--c-dk-elevated))); color: #e5eaf1; border-color: rgb(var(--tc) / .3); }
+html body [data-sonner-toaster] [data-sonner-toast].app-toast[data-type="error"] { --tc: 190 52 70; }
+html.dark body [data-sonner-toaster] [data-sonner-toast].app-toast[data-type="error"] { --tc: 251 113 133; }
 html body [data-sonner-toaster] [data-sonner-toast].app-toast[data-type="success"] { --tc: 5 150 105; }
 html body [data-sonner-toaster] [data-sonner-toast].app-toast[data-type="warning"] { --tc: 217 119 6; }
 html body [data-sonner-toaster] [data-sonner-toast].app-toast[data-type="info"] { --tc: var(--c-primary-400); }
-html body [data-sonner-toaster] [data-sonner-toast].app-toast [data-icon] { color: rgb(var(--tc)); margin-inline: 0; }
+html body [data-sonner-toaster] [data-sonner-toast].app-toast [data-icon] { color: rgb(var(--tc)); margin-inline: 0; box-sizing: content-box; padding: .3rem; border-radius: 9999px; background: rgb(var(--tc) / .14); }
 html body [data-sonner-toaster] [data-sonner-toast].app-toast [data-close-button] {
   inset-inline-start: auto; inset-inline-end: -8px; left: auto; right: auto;
   background: #fff; color: #475569; border-color: rgb(var(--tc) / .3);
 }
 html.dark body [data-sonner-toaster] [data-sonner-toast].app-toast [data-close-button] { background: rgb(var(--c-dk-surface)); color: #cbd5e1; }
-
-/* Refined surfaces: hairline borders, calmer headings */
-@layer base { h1, h2, h3 { letter-spacing: -0.005em; } }
-.error-banner { border: 1px solid #fecdca; border-inline-start: 4px solid #d92d20; background: #fef3f2; color: #b42318; }
-.error-text { color: #b42318; }
-html.dark .error-banner { border-color: rgb(217 45 32 / .4); background: rgb(217 45 32 / .12); color: #fda29b; }
-html.dark .error-text { color: #fda29b; }
-
 html body [data-sonner-toaster] [data-sonner-toast].app-toast [data-description] { white-space: pre-line; margin-top: .15rem; font-weight: 500; color: inherit; opacity: .85; font-size: .78rem; }
 
 /* Dark mode: solid primary buttons use a lighter brand tone so they stay vivid (also in the Charcoal theme) */
 html.dark :where(button, a).bg-primary-500.text-white { background-color: rgb(var(--c-btn-dk)); }
 html.dark :where(button, a).bg-primary-500.text-white:hover { background-color: rgb(var(--c-btn-dk)); filter: brightness(1.14); }
 
-/* Dark mode: brand-coloured text (text-primary-*) used to keep its light-mode
-   shade, which is too dark on dark surfaces (about 2:1 for primary-600). Map it to
-   the light brand tones in every theme (about 6:1 or better). Low specificity, so a
-   component's own dark: variant still wins; the two dark:text-primary-400 uses are
-   lifted explicitly. */
+/* Dark mode: brand-coloured text (text-primary-*) kept its light-mode shade,
+   too dark on dark surfaces (about 2:1 for primary-600). Map it to the light
+   brand tones in every theme (about 6:1 or better). Low specificity, so a
+   component's own dark: variant still wins; dark:text-primary-400 is lifted explicitly. */
 html.dark :where(.text-primary, .text-primary-500, .text-primary-600, .text-primary-700, .text-primary-800, .text-primary-900) {
   color: rgb(var(--c-primary-300));
 }
 html.dark :where(.text-primary-400) { color: rgb(var(--c-primary-300)); }
 html.dark .dark\:text-primary-400 { color: rgb(var(--c-primary-300)); }
-
-/* Calm validation summary ("review N notes") */
-.review-card { border: 1px solid rgb(61 78 99 / .2); border-inline-start: 3px solid #d92d20; border-radius: 1rem; background: #fff; padding: .75rem .9rem; box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
-.review-card__title { display: flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; color: rgb(var(--c-ink-800)); }
-.review-card__title svg { color: #d92d20; }
-.review-card__list { margin-top: .5rem; display: grid; gap: .1rem; }
-.review-card__item { display: flex; width: 100%; align-items: center; gap: .5rem; border-radius: .5rem; padding: .3rem .4rem; text-align: start; font-size: .75rem; line-height: 1.25rem; color: rgb(27 42 64); transition: background-color .15s, color .15s; }
-.review-card__item:hover { background: rgb(61 78 99 / .1); color: rgb(var(--c-ink-900)); }
-.review-card__dot { width: .35rem; height: .35rem; flex: none; border-radius: 9999px; background: #d92d20; opacity: .7; }
-.review-card__more { padding: .2rem .4rem; font-size: .7rem; color: rgb(61 78 99); }
-html.dark .review-card { background: rgb(255 255 255 / .04); border-color: rgb(255 255 255 / .1); border-inline-start-color: #f04438; }
-html.dark .review-card__title { color: #f2f4f7; }
-html.dark .review-card__title svg { color: #f97066; }
-html.dark .review-card__item { color: rgb(255 255 255 / .75); }
-html.dark .review-card__item:hover { background: rgb(255 255 255 / .07); color: #fff; }
-
-/* ===== Unified, calm error presentation (overrides earlier definitions) ===== */
-:root { --err: 190 52 70; }
-html.dark { --err: 251 113 133; }
-.field-error { font-weight: 500; font-size: .75rem; color: rgb(var(--err)); display: flex; align-items: center; gap: .3rem; animation: err-in .18s ease-out; }
-html.dark .field-error { color: rgb(var(--err)); }
-@keyframes err-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
-.error-banner { border: 1px solid rgb(var(--err) / .2); border-inline-start: 1px solid rgb(var(--err) / .2); background: rgb(var(--err) / .06); color: rgb(27 42 64); border-radius: 1rem; box-shadow: none; }
-html.dark .error-banner { border-color: rgb(var(--err) / .25); background: rgb(var(--err) / .09); color: rgb(255 255 255 / .85); }
-.error-text { color: rgb(var(--err)); }
-html.dark .error-text { color: rgb(var(--err)); }
-.review-card { border: 1px solid rgb(var(--err) / .2); border-inline-start: 1px solid rgb(var(--err) / .2); background: rgb(var(--err) / .05); border-radius: 1rem; box-shadow: none; animation: err-in .2s ease-out; }
-.review-card__title { font-weight: 600; }
-.review-card__title svg { box-sizing: content-box; padding: .3rem; border-radius: 9999px; background: rgb(var(--err) / .14); color: rgb(var(--err)); }
-.review-card__dot { background: rgb(var(--err)); opacity: .6; }
-html.dark .review-card { background: rgb(var(--err) / .08); border-color: rgb(var(--err) / .25); border-inline-start-color: rgb(var(--err) / .25); }
-html.dark .review-card__title svg { color: rgb(var(--err)); }
-/* toasts: soft tinted surface, no heavy side bar */
-html body [data-sonner-toaster] [data-sonner-toast].app-toast { border: 1px solid rgb(var(--tc) / .22); border-inline-start-width: 1px; background: color-mix(in srgb, rgb(var(--tc)) 6%, #fff); border-radius: 1rem; box-shadow: 0 10px 30px -12px rgb(15 23 42 / .25); font-weight: 600; }
-html.dark body [data-sonner-toaster] [data-sonner-toast].app-toast { background: color-mix(in srgb, rgb(var(--tc)) 10%, rgb(var(--c-dk-elevated))); border-color: rgb(var(--tc) / .3); }
-html body [data-sonner-toaster] [data-sonner-toast].app-toast[data-type="error"] { --tc: 190 52 70; }
-html.dark body [data-sonner-toaster] [data-sonner-toast].app-toast[data-type="error"] { --tc: 251 113 133; }
-html body [data-sonner-toaster] [data-sonner-toast].app-toast [data-icon] { box-sizing: content-box; padding: .3rem; border-radius: 9999px; background: rgb(var(--tc) / .14); }
 
 /* Sidebar rail (unpinned): icons only until hovered or focused */
 aside.sidebar-rail { transition: width .22s cubic-bezier(.22,1,.36,1), transform .3s; }
@@ -497,15 +486,6 @@ aside.sidebar-rail { transition: width .22s cubic-bezier(.22,1,.36,1), transform
   }
 }
 
-/* Native date/time inputs have a wide intrinsic size on iOS and push past their card. */
-input[type="time"],
-input[type="date"],
-input[type="datetime-local"],
-input[type="month"] {
-  min-width: 0;
-  max-width: 100%;
-}
-
 /* Action button rows on phones: equal-width two-column grid. */
 @media (max-width: 639px) {
   .att-actions > button {
@@ -519,11 +499,14 @@ input[type="month"] {
   }
 }
 
-/* iOS Safari: native date/time controls ignore the container width unless forced. */
+/* Native date/time inputs on iOS: wide intrinsic size pushes past the card, and the
+   native control ignores the container width unless forced. One merged rule. */
 input[type="time"],
 input[type="date"],
 input[type="datetime-local"],
 input[type="month"] {
+  min-width: 0;
+  max-width: 100%;
   -webkit-appearance: none;
   appearance: none;
   display: block;

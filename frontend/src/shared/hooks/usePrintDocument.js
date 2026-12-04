@@ -38,7 +38,10 @@ export function usePrintDocument({
   const print = useReactToPrint({
     contentRef: printRef,
     documentTitle,
-    onBeforePrint: () => {
+    // react-to-print awaits this callback (its contract is `() => Promise<void>`),
+    // so it has to be async: a plain function made the print call throw
+    // "cannot read properties of undefined (reading 'then')" and nothing printed.
+    onBeforePrint: async () => {
       applyPageRule(buildPageRule({ paper, orientation, margin }), undefined, ruleId.current);
     },
     onAfterPrint: () => {

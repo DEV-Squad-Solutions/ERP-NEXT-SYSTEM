@@ -28,7 +28,8 @@ public sealed class SetupService(
     RoleManager<IdentityRole<Guid>> roleManager,
     IDefaultAccountingSetupService defaultAccountingSetupService,
     IConfiguration configuration,
-    TimeProvider timeProvider)
+    TimeProvider timeProvider,
+    MiniErp.Application.Features.Backups.IBackupService backupService)
     : ISetupService, IScopedService
 {
     public async Task<Result<SetupStatusResponse>> GetStatusAsync(
@@ -40,6 +41,51 @@ public sealed class SetupService(
                 requiresSetup,
                 !string.IsNullOrWhiteSpace(
                     SetupTokenPolicy.ExpectedToken(configuration))));
+    }
+
+    public async Task<Result<SetupImportResponse>> ImportFromBackupAsync(
+        string encryptedPath,
+        byte[] key,
+        CancellationToken cancellationToken = default)
+    {
+        // Never overwrite a database that is already in use: an admin existing
+        // means this installation has been set up (or imported) before.
+        if (await AdminExistsAsync(cancellationToken))
+        {
+            return Result<SetupImportResponse>.Failure(
+                Error.Conflict(
+                    "Setup.AlreadyInitialized",
+                    "قاعدة البيانات فيها بيانات بالفعل. الاستيراد من نسخة احتياطية متاح فقط على تنصيب جديد وفاضي."));
+        }
+
+        var restore = await backupService.RestoreFromUploadAsync(
+            encryptedPath,
+            key,
+            new MiniErp.Application.Features.Backups.RestoreUploadRequest(
+                ConfirmationPhrase: string.Empty,
+                CredentialMode: MiniErp.Application.Features.Backups.RestoreCredentialMode.KeepCurrent),
+            cancellationToken);
+
+        if (restore.IsFailure)
+        {
+            return Result<SetupImportResponse>.Failure(restore.Error);
+        }
+
+        // What went in, so the operator sees the data before continuing.
+        var tables = new List<SetupImportTable>
+        {
+            new("Companies", await dbContext.Companies.LongCountAsync(cancellationToken)),
+            new("BusinessPartners", await dbContext.BusinessPartners.LongCountAsync(cancellationToken)),
+            new("Items", await dbContext.Items.LongCountAsync(cancellationToken)),
+            new("Invoices", await dbContext.Invoices.LongCountAsync(cancellationToken)),
+            new("ItemMovements", await dbContext.ItemMovements.LongCountAsync(cancellationToken)),
+            new("JournalEntries", await dbContext.JournalEntries.LongCountAsync(cancellationToken)),
+            new("CashVouchers", await dbContext.CashVouchers.LongCountAsync(cancellationToken)),
+            new("Users", await dbContext.Users.LongCountAsync(cancellationToken)),
+        };
+
+        return Result<SetupImportResponse>.Success(
+            new SetupImportResponse(tables, tables.Sum(t => t.Rows)));
     }
 
     public async Task<Result<SetupInitializeResponse>> InitializeAsync(

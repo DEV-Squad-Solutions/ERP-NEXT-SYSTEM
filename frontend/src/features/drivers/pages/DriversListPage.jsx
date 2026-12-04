@@ -242,7 +242,7 @@ export default function DriversListPage() {
 
         {!isLoading && !isError && drivers.length > 0 && (
           <>
-            <div className="overflow-x-auto"><table className="w-full text-start">
+            <div className="overflow-x-auto"><table className="cards-on-phone w-full text-start">
               <thead>
                 <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="py-3 px-4 font-medium">{t("الكود")}</th>
@@ -265,19 +265,19 @@ export default function DriversListPage() {
                       }
                       className="border-t border-ink-400/10 hover:bg-ink-400/5 cursor-pointer transition-colors"
                     >
-                      <td className="py-3 px-4 font-mono text-xs text-ink-400 whitespace-nowrap">
+                      <td data-label={t("الكود")} className="py-3 px-4 font-mono text-xs text-ink-400 whitespace-nowrap">
                         {driver.code}
                       </td>
-                      <td className="py-3 px-4 font-semibold text-ink-900 max-w-[200px] truncate">
+                      <td data-label={t("الاسم")} className="py-3 px-4 font-semibold text-ink-900 max-w-[200px] truncate">
                         {driver.name}
                       </td>
-                      <td className="py-3 px-4 text-ink-700 whitespace-nowrap">
+                      <td data-label={t("التليفون")} className="py-3 px-4 text-ink-700 whitespace-nowrap">
                         {driver.phoneNumber || "—"}
                       </td>
-                      <td className="py-3 px-4 text-ink-700 font-mono text-xs whitespace-nowrap">
+                      <td data-label={t("رقم الرخصة")} className="py-3 px-4 text-ink-700 font-mono text-xs whitespace-nowrap">
                         {driver.licenseNumber || "—"}
                       </td>
-                      <td className="py-3 px-4 whitespace-nowrap">
+                      <td data-label={t("انتهاء الرخصة")} className="py-3 px-4 whitespace-nowrap">
                         <span
                           className={
                             expired
@@ -289,7 +289,7 @@ export default function DriversListPage() {
                           {expired && t(" (منتهية)")}
                         </span>
                       </td>
-                      <td className="py-3 px-4 whitespace-nowrap">
+                      <td data-label={t("الحالة")} className="py-3 px-4 whitespace-nowrap">
                         <span
                           className={
                             driver.isActive
@@ -300,7 +300,7 @@ export default function DriversListPage() {
                           {driver.isActive ? t("نشط") : t("غير نشط")}
                         </span>
                       </td>
-                      <td className="py-3 px-4">
+                      <td data-wide className="py-3 px-4">
                         <div className="flex items-center gap-1">
                           <button
                             onClick={(e) => {

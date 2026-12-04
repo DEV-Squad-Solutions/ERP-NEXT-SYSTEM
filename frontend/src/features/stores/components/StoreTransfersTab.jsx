@@ -111,7 +111,7 @@ export default function StoreTransfersTab({ storeId }) {
         <>
           {transfers.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="cards-on-phone w-full text-sm">
                 <thead>
                   <tr className="bg-ink-50/70 border-b border-ink-100 text-xs text-ink-500">
                     <th className="px-5 py-3.5 text-start font-semibold">
@@ -161,7 +161,7 @@ export default function StoreTransfersTab({ storeId }) {
                         key={transfer.id}
                         className="group hover:bg-ink-50/40 transition-colors"
                       >
-                        <td className="px-5 py-4">
+                        <td data-label={t("رقم التحويل")} className="px-5 py-4">
                           <button
                             type="button"
                             className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-semibold transition-colors"
@@ -172,7 +172,7 @@ export default function StoreTransfersTab({ storeId }) {
                           </button>
                         </td>
 
-                        <td className="px-5 py-4">
+                        <td data-label={t("التاريخ")} className="px-5 py-4">
                           <div className="flex items-center gap-2 text-ink-600">
                             <CalendarDays size={15} className="text-ink-400" />
 
@@ -180,7 +180,7 @@ export default function StoreTransfersTab({ storeId }) {
                           </div>
                         </td>
 
-                        <td className="px-5 py-4">
+                        <td data-label={t("من مخزن")} className="px-5 py-4">
                           <div className="flex items-center gap-2">
                             <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                               <Warehouse size={15} />
@@ -200,7 +200,7 @@ export default function StoreTransfersTab({ storeId }) {
                           </div>
                         </td>
 
-                        <td className="px-5 py-4">
+                        <td data-label={t("إلى مخزن")} className="px-5 py-4">
                           <div className="flex items-center gap-2">
                             <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-500 flex items-center justify-center shrink-0">
                               <Warehouse size={15} />
@@ -220,19 +220,19 @@ export default function StoreTransfersTab({ storeId }) {
                           </div>
                         </td>
 
-                        <td className="px-5 py-4 text-center">
+                        <td data-label={t("الأصناف")} className="px-5 py-4 text-center">
                           <span className="inline-flex items-center justify-center min-w-8 h-8 px-2 rounded-lg bg-ink-50 text-ink-700 font-semibold">
                             {formatNumber(transfer.lineCount)}
                           </span>
                         </td>
 
-                        <td className="px-5 py-4 text-center">
+                        <td data-label={t("الكمية")} className="px-5 py-4 text-center">
                           <span className="font-semibold text-ink-800">
                             {formatNumber(transfer.totalQuantity?.parsedValue)}
                           </span>
                         </td>
 
-                        <td className="px-5 py-4 text-center">
+                        <td data-label={t("الاتجاه")} className="px-5 py-4 text-center">
                           {isOut ? (
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold">
                               <ArrowUpRight size={14} />
@@ -250,7 +250,7 @@ export default function StoreTransfersTab({ storeId }) {
                           )}
                         </td>
 
-                        <td className="px-5 py-4 text-center">
+                        <td data-wide className="px-5 py-4 text-center">
                           <button
                             type="button"
                             className="inline-flex items-center justify-center w-9 h-9 rounded-xl text-ink-400 hover:text-primary-600 hover:bg-primary-50 transition-all"

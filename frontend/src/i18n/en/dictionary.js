@@ -1,5 +1,8 @@
 // Auto-assembled English dictionary: Arabic source text -> English.
 export default {
+ "لا توجد بيانات للتصدير": "There is no data to export",
+ "تصدير CSV": "Export CSV",
+ "جاري تجهيز الملف...": "Preparing the file...",
  "طباعة السجلات المحددة ({0})": "Printing the selected records ({0})",
  "طباعة كل السجلات ({0})": "Printing all records ({0})",
  "اتجاه الورق": "Orientation",

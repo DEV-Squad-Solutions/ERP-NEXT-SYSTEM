@@ -1,5 +1,5 @@
 import { t } from "../../i18n";
-import { exportRowsToExcel } from "../export/exportService";
+import { exportRowsToCsv, exportRowsToExcel } from "../export/exportService";
 
 const typeLabels = {
   Sales: t("بيع"),
@@ -13,7 +13,7 @@ const paymentLabels = {
   Credit: t("آجل"),
 };
 
-const columns = [
+export const invoiceExportColumns = [
   { key: "index", label: "#", width: 5 },
   { key: "invoiceNumber", label: "رقم الفاتورة", width: 14 },
   { key: "invoiceDate", label: "التاريخ", width: 12 },
@@ -35,10 +35,9 @@ const columns = [
  * @param {Array} invoices
  * @param {string} fileName
  */
-export function exportInvoicesToExcel(invoices, fileName = t("فواتير")) {
-  if (!invoices?.length) return;
-
-  const rows = invoices.map((inv, i) => ({
+/** الصفوف اللي بتتصدّر للفاتورة الواحدة — نفسها لـ Excel ولـ CSV */
+export function buildInvoiceExportRows(invoices) {
+  return (invoices || []).map((inv, i) => ({
     index: i + 1,
     invoiceNumber: inv.invoiceNumber,
     invoiceDate: inv.invoiceDate,
@@ -54,11 +53,25 @@ export function exportInvoicesToExcel(invoices, fileName = t("فواتير")) {
     paymentStatus: inv.paymentStatus === "Unpaid" ? t("غير مدفوعة") : t("مدفوعة"),
     currency: inv.currency || "EGP",
   }));
+}
+
+export function exportInvoicesToExcel(invoices, fileName = t("فواتير")) {
+  if (!invoices?.length) return;
 
   return exportRowsToExcel({
-    rows,
-    columns,
+    rows: buildInvoiceExportRows(invoices),
+    columns: invoiceExportColumns,
     fileName,
     sheetName: t("الفواتير"),
+  });
+}
+
+export function exportInvoicesToCsv(invoices, fileName = t("فواتير")) {
+  if (!invoices?.length) return;
+
+  return exportRowsToCsv({
+    rows: buildInvoiceExportRows(invoices),
+    columns: invoiceExportColumns,
+    fileName,
   });
 }

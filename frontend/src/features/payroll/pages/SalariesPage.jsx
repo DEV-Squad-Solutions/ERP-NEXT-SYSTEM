@@ -13,6 +13,7 @@ import {
   Send,
   RotateCw,
   Plus,
+  FileSpreadsheet,
   Trash2,
   Loader2,
 } from "lucide-react";
@@ -46,6 +47,10 @@ import BulkMoveSalaryModal from "../components/BulkMoveSalaryModal";
 import { usePayrollListPrint } from "../../../shared/hooks/usePayrollListPrint";
 import PayrollListPrintTemplate from "../../../shared/components/print/PayrollListPrintTemplate";
 import PrintPreviewDialog from "../../../shared/print/PrintPreviewDialog";
+import {
+  exportRowsToCsv,
+  exportRowsToExcel,
+} from "../../../shared/export/exportService";
 import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
@@ -260,6 +265,40 @@ export default function SalariesPage() {
   const printRows = selectedIds.size
     ? rows.filter((row) => selectedIds.has(row.id))
     : rows;
+
+  // نفس الأعمدة اللي في القالب، عشان الملف والورق يقولوا نفس الكلام
+  const exportColumns = [
+    { key: "employeeName", label: t("الموظف"), width: 22 },
+    { key: "employeeCode", label: t("الكود"), width: 12 },
+    { key: "employeeType", label: t("النوع"), width: 10 },
+    { key: "workLocationName", label: t("مكان العمل"), width: 18 },
+    { key: "period", label: t("الفترة"), width: 12 },
+    { key: "bonus", label: t("الإضافات"), width: 12 },
+    { key: "deduction", label: t("الخصومات"), width: 12 },
+    { key: "grossSalary", label: t("الإجمالي"), width: 12 },
+    { key: "netSalary", label: t("الصافي"), width: 12 },
+  ];
+
+  const handleExport = (format) => {
+    if (!printRows.length) {
+      toastError(t("لا توجد بيانات للتصدير"));
+      return;
+    }
+
+    const exportRows = printRows.map((row) => ({
+      ...row,
+      period: row.month && row.year ? `${row.month}/${row.year}` : "—",
+    }));
+
+    const args = {
+      rows: exportRows,
+      columns: exportColumns,
+      fileName: t("تقرير-المرتبات"),
+    };
+
+    if (format === "csv") exportRowsToCsv(args);
+    else exportRowsToExcel({ ...args, sheetName: t("المرتبات") });
+  };
   return (
     <div className="animate-fadeUp space-y-5" dir={getDir()}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -309,6 +348,16 @@ export default function SalariesPage() {
               }
               setPreviewOpen(true);
             }} title={t("لا توجد بيانات للطباعة")} />
+
+          <Button variant="outline" className="h-9" onClick={() => handleExport("xlsx")}>
+            <FileSpreadsheet size={14} />
+            {t("تصدير Excel")}
+          </Button>
+
+          <Button variant="outline" className="h-9" onClick={() => handleExport("csv")}>
+            <FileSpreadsheet size={14} />
+            {t("تصدير CSV")}
+          </Button>
 
           <Button
             onClick={() => navigate("/dashboard/payroll/salaries/create")}

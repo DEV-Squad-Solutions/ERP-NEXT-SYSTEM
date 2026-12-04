@@ -48,7 +48,7 @@ export default function SalesPage() {
     setPage(1);
   });
   const [pageSize, setPageSize] = useState(25);
-  const [triggerExport, setTriggerExport] = useState(false);
+  const [triggerExport, setTriggerExport] = useState(null); // "xlsx" | "csv"
 
   // بيانات الفواتير التفصيلية (بأصنافها) — بتتجهز وقت الطباعة بس
   const [printInvoices, setPrintInvoices] = useState(null);
@@ -65,11 +65,15 @@ export default function SalesPage() {
           ? t("فواتير-المشتريات")
           : t("فواتير-المبيعات");
 
+      const format = triggerExport;
+
       import("../../../shared/hooks/exportInvoicesToExcel").then((m) =>
-        m.exportInvoicesToExcel(exportData.items, fileName),
+        format === "csv"
+          ? m.exportInvoicesToCsv(exportData.items, fileName)
+          : m.exportInvoicesToExcel(exportData.items, fileName),
       );
 
-      setTriggerExport(false);
+      setTriggerExport(null);
 
       if (exportData.items?.length) {
         toast.success(t("تم تصدير {0} فاتورة", { 0: exportData.items.length }));
@@ -79,9 +83,9 @@ export default function SalesPage() {
     }
   }, [triggerExport, exportData, appliedFilters.movementType]);
 
-  const handleExport = () => {
-    toast.info(t("جاري تجهيز ملف Excel..."));
-    setTriggerExport(true);
+  const handleExport = (format) => {
+    toast.info(t("جاري تجهيز الملف..."));
+    setTriggerExport(format);
   };
 
   const queryParams = {
@@ -173,9 +177,14 @@ export default function SalesPage() {
           {t("تحديث")}
         </Button>
 
-        <Button variant="outline" onClick={handleExport} disabled={isExporting}>
+        <Button variant="outline" onClick={() => handleExport("xlsx")} disabled={isExporting}>
           <FileSpreadsheet size={16} />
           {isExporting ? t("جاري التصدير...") : t("تصدير Excel")}
+        </Button>
+
+        <Button variant="outline" onClick={() => handleExport("csv")} disabled={isExporting}>
+          <FileSpreadsheet size={16} />
+          {isExporting ? t("جاري التصدير...") : t("تصدير CSV")}
         </Button>
 
         <PrintButton onClick={handlePrint} disabled={isPreparingPrint} loading={isPreparingPrint} title={t("طباعة")} />

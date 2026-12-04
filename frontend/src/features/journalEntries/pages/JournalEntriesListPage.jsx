@@ -1158,11 +1158,12 @@ export default function JournalEntriesListPage() {
           "
         >
           <div className="w-full overflow-x-auto">
-            <div className="min-w-[1250px]">
+            <div className="je-cards min-w-[1250px]">
               {/* Table Header */}
 
               <div
                 className="
+                  je-head
                   grid
                   grid-cols-[100px_105px_minmax(250px,1fr)_95px_100px_125px_125px_95px_105px]
                   gap-2
@@ -1270,12 +1271,14 @@ export default function JournalEntriesListPage() {
                           last:border-b-0
                           hover:bg-emerald-50/30
                           sm:px-6
+                          je-row
                           ${isFetching ? "opacity-60" : ""}
                         `}
                       >
                         {/* Entry Number */}
 
                         <button
+                          data-label={t("رقم القيد")}
                           type="button"
                           onClick={() =>
                             navigate(`/dashboard/journal-entries/${entry.id}`)
@@ -1299,13 +1302,14 @@ export default function JournalEntriesListPage() {
 
                         {/* Date */}
 
-                        <span className="truncate text-xs tabular-nums text-ink-400">
+                        <span data-label={t("التاريخ")} className="truncate text-xs tabular-nums text-ink-400">
                           {formatDate(entry.entryDate)}
                         </span>
 
                         {/* Description / Source */}
 
                         <button
+                          data-label={t("البيان / المصدر")}
                           type="button"
                           onClick={() =>
                             navigate(`/dashboard/journal-entries/${entry.id}`)
@@ -1385,6 +1389,7 @@ export default function JournalEntriesListPage() {
 
                         {/* Type */}
 
+                        <div data-label={t("النوع")}>
                         <span
                           className={`
                             w-fit
@@ -1403,10 +1408,11 @@ export default function JournalEntriesListPage() {
                         >
                           {getEntryTypeLabel(entry.entryType)}
                         </span>
+                        </div>
 
                         {/* Currency */}
 
-                        <div className="flex items-center">
+                        <div data-label={t("العملة")} className="flex items-center">
                           <CurrencyBadge
                             currency={primaryCurrency}
                             multi={isMultiCurrency}
@@ -1415,7 +1421,7 @@ export default function JournalEntriesListPage() {
 
                         {/* Debit */}
 
-                        <div className="flex min-w-0 items-center justify-end gap-1.5">
+                        <div data-label={t("مدين")} className="flex min-w-0 items-center justify-end gap-1.5">
                           <span
                             className="
                               truncate
@@ -1438,7 +1444,7 @@ export default function JournalEntriesListPage() {
 
                         {/* Credit */}
 
-                        <div className="flex min-w-0 items-center justify-end gap-1.5">
+                        <div data-label={t("دائن")} className="flex min-w-0 items-center justify-end gap-1.5">
                           <span
                             className="
                               truncate
@@ -1461,6 +1467,7 @@ export default function JournalEntriesListPage() {
 
                         {/* Status */}
 
+                        <div data-label={t("الحالة")}>
                         <span
                           className={`
                             w-fit
@@ -1479,10 +1486,11 @@ export default function JournalEntriesListPage() {
                         >
                           {getStatusLabel(entry.status)}
                         </span>
+                        </div>
 
                         {/* Actions */}
 
-                        <div className="flex justify-end gap-1">
+                        <div data-label={t("الإجراءات")} className="flex justify-end gap-1">
                           {canModify ? (
                             <>
                               <motion.button

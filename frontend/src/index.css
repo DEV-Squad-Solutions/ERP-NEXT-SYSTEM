@@ -612,6 +612,36 @@ body,
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08) !important;
 }
 
+/* Grid-based list rows (journal entries): add "je-cards" to the wrapper, "je-head" to the
+   header row and "je-row" to each row; give every row cell a data-label. */
+@media (max-width: 639px) {
+  .je-cards { min-width: 0 !important; }
+  .je-cards .je-head { display: none !important; }
+  .je-cards .je-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.4rem !important;
+    margin: 0.5rem 0;
+    padding: 0.75rem !important;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+  .je-cards .je-row > * { width: 100%; min-width: 0; }
+  .je-cards .je-row > *[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: #64748b;
+  }
+  .je-cards .je-row > *[data-label] { display: block; text-align: start; }
+  .je-cards .je-row > span[data-label] { width: fit-content; max-width: 100%; }
+  html.dark .je-cards .je-row { background: rgb(var(--c-dk-surface)); border-color: rgba(255, 255, 255, 0.12); }
+  html.dark .je-cards .je-row > *[data-label]::before { color: #9fb1c7; }
+}
+
 /* Generic phone card layout for read-only tables: add class "cards-on-phone". */
 @media (max-width: 639px) {
   table.cards-on-phone { min-width: 0 !important; display: block; width: 100%; }

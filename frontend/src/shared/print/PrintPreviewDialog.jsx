@@ -27,6 +27,7 @@ export default function PrintPreviewDialog({
   margin,
   onMarginChange,
   printRef,
+  scopeNote,
   children,
 }) {
   const [zoom, setZoom] = useState(0.75);
@@ -146,6 +147,11 @@ export default function PrintPreviewDialog({
         {/* ACTIONS */}
 
         <div className="flex items-center justify-end gap-2">
+          {scopeNote ? (
+            <p className="me-auto text-xs font-medium text-ink-500 dark:text-ink-400">
+              {scopeNote}
+            </p>
+          ) : null}
           <Button variant="ghost" onClick={onClose}>
             {t("إلغاء")}
           </Button>

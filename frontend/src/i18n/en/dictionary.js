@@ -1,5 +1,7 @@
 // Auto-assembled English dictionary: Arabic source text -> English.
 export default {
+ "طباعة السجلات المحددة ({0})": "Printing the selected records ({0})",
+ "طباعة كل السجلات ({0})": "Printing all records ({0})",
  "اتجاه الورق": "Orientation",
  "معاينة الطباعة": "Print preview",
  "حجم الورق": "Paper size",

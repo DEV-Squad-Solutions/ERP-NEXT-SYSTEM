@@ -254,6 +254,12 @@ export default function SalariesPage() {
     title: t("تقرير-المرتبات"),
   });
   const [previewOpen, setPreviewOpen] = useState(false);
+
+  // الطباعة بتحترم التحديد: لو في سجلات محددة بنطبعها هي بس،
+  // وإلا بنطبع نفس الصفوف المفلترة اللي على الشاشة.
+  const printRows = selectedIds.size
+    ? rows.filter((row) => selectedIds.has(row.id))
+    : rows;
   return (
     <div className="animate-fadeUp space-y-5" dir={getDir()}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -683,8 +689,13 @@ export default function SalariesPage() {
         margin={margin}
         onMarginChange={setMargin}
         printRef={printRef}
+        scopeNote={
+          selectedIds.size
+            ? t("طباعة السجلات المحددة ({0})", { 0: printRows.length })
+            : t("طباعة كل السجلات ({0})", { 0: printRows.length })
+        }
       >
-        <PayrollListPrintTemplate rows={rows} filters={applied} />
+        <PayrollListPrintTemplate rows={printRows} filters={applied} />
       </PrintPreviewDialog>
     </div>
   );

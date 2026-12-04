@@ -34,6 +34,7 @@ public sealed class SetupController(ISetupService setupService)
     public async Task<IActionResult> RestoreBackup(
         IFormFile? file,
         IFormFile? keyFile,
+        [FromHeader(Name = "X-Setup-Token")] string? setupToken,
         [FromServices] IWebHostEnvironment environment,
         [FromServices] IOptions<BackupOptions> backupOptions,
         CancellationToken cancellationToken)
@@ -71,7 +72,7 @@ public sealed class SetupController(ISetupService setupService)
             throw;
         }
 
-        var result = await setupService.ImportFromBackupAsync(path, key, cancellationToken);
+        var result = await setupService.ImportFromBackupAsync(path, key, setupToken, cancellationToken);
         return this.ToActionResult(result);
     }
 

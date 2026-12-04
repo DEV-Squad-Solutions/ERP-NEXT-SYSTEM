@@ -14,11 +14,15 @@ public interface ISetupService : IScopedService
 
     /// <summary>
     /// First-run import: takes the data from a backup file into an empty
-    /// installation. Refuses when an admin already exists, so it can never
-    /// overwrite a database that is in use.
+    /// installation.
+    ///
+    /// Refused unless the installation allows it (Setup:AllowFirstRunImport),
+    /// it is not a hosted/live deployment, the target database holds no
+    /// business rows at all, and the setup token matches. See ISetupImportGuard.
     /// </summary>
     Task<Result<SetupImportResponse>> ImportFromBackupAsync(
         string encryptedPath,
         byte[] key,
+        string? setupToken = null,
         CancellationToken cancellationToken = default);
 }

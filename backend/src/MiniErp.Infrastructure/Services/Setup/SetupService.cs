@@ -29,7 +29,8 @@ public sealed class SetupService(
     IDefaultAccountingSetupService defaultAccountingSetupService,
     IConfiguration configuration,
     TimeProvider timeProvider,
-    MiniErp.Application.Features.Backups.IBackupService backupService)
+    MiniErp.Application.Features.Backups.IBackupService backupService,
+    ISetupImportGuard importGuard)
     : ISetupService, IScopedService
 {
     public async Task<Result<SetupStatusResponse>> GetStatusAsync(
@@ -46,16 +47,24 @@ public sealed class SetupService(
     public async Task<Result<SetupImportResponse>> ImportFromBackupAsync(
         string encryptedPath,
         byte[] key,
+        string? setupToken = null,
         CancellationToken cancellationToken = default)
     {
-        // Never overwrite a database that is already in use: an admin existing
-        // means this installation has been set up (or imported) before.
-        if (await AdminExistsAsync(cancellationToken))
+        // The setup token guards the route itself, before anything is read.
+        var expectedToken = SetupTokenPolicy.ExpectedToken(configuration);
+        if (!string.IsNullOrWhiteSpace(expectedToken) &&
+            !TokenMatches(expectedToken, setupToken))
         {
-            return Result<SetupImportResponse>.Failure(
-                Error.Conflict(
-                    "Setup.AlreadyInitialized",
-                    "قاعدة البيانات فيها بيانات بالفعل. الاستيراد من نسخة احتياطية متاح فقط على تنصيب جديد وفاضي."));
+            return Result<SetupImportResponse>.Failure(SetupImportErrors.InvalidToken());
+        }
+
+        // The gate: allowed by configuration, not a hosted deployment, and a
+        // database with no business rows at all - checked now, at the point of
+        // the import, not at startup.
+        var allowed = await importGuard.EnsureAllowedAsync(cancellationToken);
+        if (allowed.IsFailure)
+        {
+            return Result<SetupImportResponse>.Failure(allowed.Error);
         }
 
         var restore = await backupService.RestoreFromUploadAsync(

@@ -35,6 +35,7 @@ import { useGetCashMovementTypesQuery } from "../../cashboxes/cashMovementTypesA
 import Input from "../../../shared/components/ui/Input";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import Button from "../../../shared/components/ui/Button";
+import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 import { useFiscalYearGuard } from "../../../lib/useFiscalYearGuard";
 import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFiscalYearBanner";
 import Pagination from "../../../shared/components/ui/Pagination";
@@ -186,7 +187,9 @@ export default function SalariesPage() {
     }
   }
 
-  async function handleBulkDelete() {
+  const [pendingBulkDelete, setPendingBulkDelete] = useState(null);
+
+  function requestBulkDelete() {
     const ids = [...selectedIds];
 
     if (!ids.length) {
@@ -198,13 +201,17 @@ export default function SalariesPage() {
       (row) => selectedIds.has(row.id) && isRowMoved(row),
     ).length;
 
-    const confirmMessage = selectedMovedCount
+    const message = selectedMovedCount
       ? t("تنبيه: من بين السجلات المحددة {0} سجل تم ترحيله بالفعل لحساب الموظف. هل أنت متأكد من حذف {1} سجل مرتب؟", { 0: selectedMovedCount, 1: ids.length })
       : t("هل أنت متأكد من حذف {0} سجل مرتب؟", { 0: ids.length });
 
-    if (!window.confirm(confirmMessage)) {
-      return;
-    }
+    setPendingBulkDelete({ ids, message });
+  }
+
+  async function handleBulkDelete() {
+    if (!pendingBulkDelete) return;
+
+    const ids = pendingBulkDelete.ids;
 
     try {
       await bulkDelete({
@@ -260,7 +267,7 @@ export default function SalariesPage() {
 
               <Button
                 variant="outline"
-                onClick={handleBulkDelete}
+                onClick={requestBulkDelete}
                 disabled={isDeleting || isFiscalYearReadOnly}
                 className="h-9 text-negative hover:text-negative"
               >
@@ -644,6 +651,15 @@ export default function SalariesPage() {
           refetch();
         }}
       />
+      <ConfirmModal
+        isOpen={!!pendingBulkDelete}
+        onClose={() => setPendingBulkDelete(null)}
+        onConfirm={handleBulkDelete}
+        message={pendingBulkDelete?.message ?? ""}
+        confirmLabel={t("تأكيد الحذف")}
+        isBusy={isDeleting}
+      />
+
       <div style={{ display: "none" }}>
         <div ref={printRef}>
           <PayrollListPrintTemplate rows={rows} filters={applied} />

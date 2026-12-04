@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { toast } from "sonner";
@@ -17,6 +18,7 @@ import {
   useDeleteStockAdjustmentMutation,
 } from "../stockAdjustmentsApi";
 import { formatDate } from "../../../lib/date.js";
+import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
@@ -44,22 +46,20 @@ export default function StockAdjustmentDetailPage() {
 
   const [deleteStockAdjustment, { isLoading: isDeleting }] =
     useDeleteStockAdjustmentMutation();
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const isLocked = Boolean(adjustment?.sourceInventoryCountId);
   const isIncrease = adjustment?.direction === "Increase";
 
-  const handleDelete = async () => {
+  const handleDelete = () => {
     if (isLocked) {
       toast.error(t("التسوية دي ناتجة عن جرد ومش قابلة للحذف يدويًا"));
       return;
     }
-    if (
-      !window.confirm(
-        t("هل أنت متأكد من حذف التسوية \"{0}\"؟ هيتم عكس تأثيرها على رصيد المخزن.", { 0: adjustment.documentNumber }),
-      )
-    )
-      return;
+    setConfirmingDelete(true);
+  };
 
+  const confirmDelete = async () => {
     try {
       await deleteStockAdjustment(adjustmentId).unwrap();
       toast.success(t("تم حذف التسوية بنجاح"));
@@ -243,6 +243,19 @@ export default function StockAdjustmentDetailPage() {
           </table>
         </div>
       </div>
+
+      <ConfirmModal
+        isOpen={confirmingDelete}
+        onClose={() => setConfirmingDelete(false)}
+        onConfirm={confirmDelete}
+        message={
+          adjustment
+            ? t("هل أنت متأكد من حذف التسوية \"{0}\"؟ هيتم عكس تأثيرها على رصيد المخزن.", { 0: adjustment.documentNumber })
+            : ""
+        }
+        confirmLabel={t("تأكيد الحذف")}
+        isBusy={isDeleting}
+      />
     </div>
   );
 }

@@ -17,6 +17,7 @@ import {
 } from "../companiesApi";
 import QuickAddCompanyModal from "../components/QuickAddCompanyModal";
 import DeleteCompanyPermanentlyModal from "../components/DeleteCompanyPermanentlyModal";
+import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 
 import { t } from "../../../i18n";
 const currencyLabels = {
@@ -43,17 +44,29 @@ export default function CompaniesTab() {
   const [setCompanyActive] = useSetCompanyActiveMutation();
   const [togglingId, setTogglingId] = useState(null);
   const [permanentlyDeleting, setPermanentlyDeleting] = useState(null);
+  const [pendingToggle, setPendingToggle] = useState(null);
+  const [pendingDelete, setPendingDelete] = useState(null);
 
-  const handleToggleActive = async (company) => {
-    const next = !company.isActive;
-    const question = next
+  const toggleQuestion = (company, next) =>
+    next
       ? t("تفعيل شركة \"{0}\"؟ ستظهر في اختيار الشركة عند الدخول.", { 0: company.name })
       : t("إيقاف شركة \"{0}\"؟ لن تظهر في اختيار الشركة عند الدخول، وبياناتها تبقى كما هي.", { 0: company.name });
-    if (!confirm(question)) return;
+
+  const handleToggleActive = (company) => {
+    setPendingToggle({ company, next: !company.isActive });
+  };
+
+  const confirmToggleActive = async () => {
+    if (!pendingToggle) return;
+
+    const { company, next } = pendingToggle;
+
     setTogglingId(company.id);
+
     try {
       await setCompanyActive({ id: company.id, isActive: next }).unwrap();
       toast.success(next ? t("تم تفعيل الشركة") : t("تم إيقاف الشركة"));
+      setPendingToggle(null);
     } catch (err) {
       toast.error(err?.data?.detail || t("تعذر تغيير حالة الشركة"));
     } finally {
@@ -73,12 +86,19 @@ export default function CompaniesTab() {
     setShowModal(true);
   };
 
-  const handleDelete = async (company) => {
-    if (!confirm(t("متأكد من حذف شركة \"{0}\"؟", { 0: company.name }))) return;
-    setDeletingId(company.id);
+  const handleDelete = (company) => {
+    setPendingDelete(company);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+
+    setDeletingId(pendingDelete.id);
+
     try {
-      await deleteCompany(company.id).unwrap();
+      await deleteCompany(pendingDelete.id).unwrap();
       toast.success(t("تم حذف الشركة"));
+      setPendingDelete(null);
     } catch (err) {
       toast.error(err?.data?.detail || t("تعذر حذف الشركة"));
     } finally {
@@ -256,6 +276,32 @@ export default function CompaniesTab() {
           onClose={() => setPermanentlyDeleting(null)}
         />
       )}
+
+      <ConfirmModal
+        isOpen={!!pendingToggle}
+        onClose={() => setPendingToggle(null)}
+        onConfirm={confirmToggleActive}
+        message={
+          pendingToggle
+            ? toggleQuestion(pendingToggle.company, pendingToggle.next)
+            : ""
+        }
+        tone={pendingToggle?.next ? "primary" : "danger"}
+        isBusy={!!togglingId}
+      />
+
+      <ConfirmModal
+        isOpen={!!pendingDelete}
+        onClose={() => setPendingDelete(null)}
+        onConfirm={confirmDelete}
+        message={
+          pendingDelete
+            ? t("متأكد من حذف شركة \"{0}\"؟", { 0: pendingDelete.name })
+            : ""
+        }
+        confirmLabel={t("تأكيد الحذف")}
+        isBusy={!!deletingId}
+      />
 
       <QuickAddCompanyModal
         isOpen={showModal}

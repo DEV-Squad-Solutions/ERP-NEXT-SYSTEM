@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import {
@@ -15,6 +16,7 @@ import StoreMovementsTab from "../components/StoreMovementsTab";
 import StoreTransfersTab from "../components/StoreTransfersTab";
 import { useStorePrint } from "../../../shared/hooks/useStorePrint";
 import StorePrintTemplate from "../../../shared/components/print/StorePrintTemplate";
+import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
@@ -39,6 +41,7 @@ export default function StoreDetailPage() {
   } = useGetStoreByIdQuery(storeId, { skip: !storeId });
 
   const [deleteStore, { isLoading: isDeleting }] = useDeleteStoreMutation();
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const { printStore, printRef, storeToPrint } = useStorePrint();
 
   const { data: stockReport } = useGetStoreStockReportQuery(
@@ -56,8 +59,11 @@ export default function StoreDetailPage() {
     navigate(`/dashboard/stores/${storeId}/edit`);
   };
 
-  const handleDelete = async () => {
-    if (!window.confirm(t("هل أنت متأكد من حذف هذا المخزن؟"))) return;
+  const handleDelete = () => {
+    setConfirmingDelete(true);
+  };
+
+  const confirmDelete = async () => {
     try {
       await deleteStore(storeId).unwrap();
       toast.success(t("تم حذف المخزن بنجاح"));
@@ -127,6 +133,15 @@ export default function StoreDetailPage() {
           <StorePrintTemplate store={storeToPrint} stats={stats} />
         </div>
       </div>
+
+      <ConfirmModal
+        isOpen={confirmingDelete}
+        onClose={() => setConfirmingDelete(false)}
+        onConfirm={confirmDelete}
+        message={t("هل أنت متأكد من حذف هذا المخزن؟")}
+        confirmLabel={t("تأكيد الحذف")}
+        isBusy={isDeleting}
+      />
     </div>
   );
 }

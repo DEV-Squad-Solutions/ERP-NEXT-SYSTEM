@@ -23,6 +23,7 @@ import { useGetStoresSelectQuery } from "../../stores/storesApi";
 import Pagination from "../../../shared/components/ui/Pagination";
 import { useFiscalYearGuard } from "../../../lib/useFiscalYearGuard";
 import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFiscalYearBanner";
+import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 import { formatDate } from "../../../lib/date";
 
 import { t } from "../../../i18n";
@@ -50,24 +51,25 @@ export default function StockAdjustmentsListPage() {
     });
 
   const [deleteStockAdjustment] = useDeleteStockAdjustmentMutation();
+  const [pendingDelete, setPendingDelete] = useState(null);
 
   const adjustments = data?.items ?? [];
 
-  const handleDelete = async (adj) => {
+  const handleDelete = (adj) => {
     if (adj.sourceInventoryCountId) {
       toast.error(t("التسوية دي ناتجة عن جرد ومش قابلة للحذف يدويًا"));
       return;
     }
-    if (
-      !window.confirm(
-        t("هل أنت متأكد من حذف التسوية \"{0}\"؟ هيتم عكس تأثيرها على رصيد المخزن.", { 0: adj.documentNumber }),
-      )
-    )
-      return;
+    setPendingDelete(adj);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
 
     try {
-      await deleteStockAdjustment(adj.id).unwrap();
+      await deleteStockAdjustment(pendingDelete.id).unwrap();
       toast.success(t("تم حذف التسوية بنجاح"));
+      setPendingDelete(null);
     } catch (err) {
       toast.error(err?.data?.title || t("فشل حذف التسوية"));
     }
@@ -333,6 +335,18 @@ export default function StockAdjustmentsListPage() {
           )}
         </>
       )}
+
+      <ConfirmModal
+        isOpen={!!pendingDelete}
+        onClose={() => setPendingDelete(null)}
+        onConfirm={confirmDelete}
+        message={
+          pendingDelete
+            ? t("هل أنت متأكد من حذف التسوية \"{0}\"؟ هيتم عكس تأثيرها على رصيد المخزن.", { 0: pendingDelete.documentNumber })
+            : ""
+        }
+        confirmLabel={t("تأكيد الحذف")}
+      />
     </div>
   );
 }

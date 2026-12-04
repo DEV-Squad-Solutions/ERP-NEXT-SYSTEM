@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import Button from "../../../shared/components/ui/Button";
+import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 import { useGetStoresSelectQuery } from "../storesApi";
 import {
   useGetStockOpeningBalancesQuery,
@@ -44,6 +45,7 @@ export default function StockOpeningBalancesPage() {
   const [view, setView] = useState("list"); // "list" | "form"
   const [editingItem, setEditingItem] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
+  const [pendingDelete, setPendingDelete] = useState(null);
 
   const { data: stores } = useGetStoresSelectQuery();
   const [deleteBalance] = useDeleteStockOpeningBalanceMutation();
@@ -87,12 +89,19 @@ export default function StockOpeningBalancesPage() {
     setEditingItem(null);
   };
 
-  const handleDelete = async (item) => {
-    if (!window.confirm(t("متأكد من حذف السند \"{0}\"؟", { 0: item.documentNumber }))) return;
-    setDeletingId(item.id);
+  const handleDelete = (item) => {
+    setPendingDelete(item);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+
+    setDeletingId(pendingDelete.id);
+
     try {
-      await deleteBalance(item.id).unwrap();
+      await deleteBalance(pendingDelete.id).unwrap();
       toast.success(t("تم حذف الرصيد الافتتاحي المخزني"));
+      setPendingDelete(null);
     } catch {
       toast.error(t("تعذر حذف الرصيد الافتتاحي"));
     } finally {
@@ -230,6 +239,19 @@ export default function StockOpeningBalancesPage() {
         onEdit={openEditForm}
         onDelete={handleDelete}
         deletingId={deletingId}
+      />
+
+      <ConfirmModal
+        isOpen={!!pendingDelete}
+        onClose={() => setPendingDelete(null)}
+        onConfirm={confirmDelete}
+        message={
+          pendingDelete
+            ? t("متأكد من حذف السند \"{0}\"؟", { 0: pendingDelete.documentNumber })
+            : ""
+        }
+        confirmLabel={t("تأكيد الحذف")}
+        isBusy={!!deletingId}
       />
     </div>
   );

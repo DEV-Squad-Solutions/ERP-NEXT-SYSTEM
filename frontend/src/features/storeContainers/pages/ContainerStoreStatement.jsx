@@ -43,6 +43,7 @@ import ManualMovementModal from "../components/ManualMovementModal";
 import Modal from "../../../shared/components/ui/Modal";
 import Input from "../../../shared/components/ui/Input";
 import Button from "../../../shared/components/ui/Button";
+import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 import Pagination from "../../../shared/components/ui/Pagination";
 import { formatDate } from "../../../lib/date.js";
 
@@ -602,6 +603,7 @@ export default function ContainerStoreStatementPage() {
   const [containersModal, setContainersModal] = useState(false);
   const [movementModal, setMovementModal] = useState(false);
   const [editingMovement, setEditingMovement] = useState(null);
+  const [pendingMovement, setPendingMovement] = useState(null);
 
   const [deleteMovement, { isLoading: deletingMovement }] =
     useDeleteContainerMovementMutation();
@@ -794,22 +796,21 @@ export default function ContainerStoreStatementPage() {
     setEditingMovement(null);
   };
 
-  const handleDeleteMovement = async (item) => {
-    if (
-      !window.confirm(
-        t("متأكد من حذف الحركة اليدوية للعبوة \"{0}\" بتاريخ {1}؟", { 0: item.containerName ?? "", 1: fmtDate(item.movementDate) }),
-      )
-    ) {
-      return;
-    }
+  const handleDeleteMovement = (item) => {
+    setPendingMovement(item);
+  };
+
+  const confirmDeleteMovement = async () => {
+    if (!pendingMovement) return;
 
     try {
       await deleteMovement({
-        id: item.movementId,
-        rowVersion: item.rowVersion,
+        id: pendingMovement.movementId,
+        rowVersion: pendingMovement.rowVersion,
       }).unwrap();
 
       toast.success(t("تم حذف الحركة اليدوية بنجاح"));
+      setPendingMovement(null);
     } catch (error) {
       toast.error(
         error?.data?.message ||
@@ -1594,6 +1595,21 @@ export default function ContainerStoreStatementPage() {
           movement={editingMovement}
         />
       )}
+
+      <ConfirmModal
+        isOpen={!!pendingMovement}
+        onClose={() => setPendingMovement(null)}
+        onConfirm={confirmDeleteMovement}
+        message={
+          pendingMovement
+            ? t("متأكد من حذف الحركة اليدوية للعبوة \"{0}\" بتاريخ {1}؟", {
+                0: pendingMovement.containerName ?? "",
+                1: fmtDate(pendingMovement.movementDate),
+              })
+            : ""
+        }
+        confirmLabel={t("تأكيد الحذف")}
+      />
     </div>
   );
 }

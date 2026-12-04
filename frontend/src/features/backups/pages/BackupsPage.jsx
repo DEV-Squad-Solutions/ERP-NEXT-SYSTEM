@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import Button from "../../../shared/components/ui/Button";
 import Modal from "../../../shared/components/ui/Modal";
+import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 import StepUpDialog from "../../../shared/components/StepUpDialog";
 import Pagination from "../../../shared/components/ui/Pagination";
 import Input from "../../../shared/components/ui/Input";
@@ -273,6 +274,7 @@ function GoogleDriveCard() {
   const [cid, setCid] = useState("");
   const [secret, setSecret] = useState("");
   const [editing, setEditing] = useState(false);
+  const [confirmDisconnect, setConfirmDisconnect] = useState(false);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -297,9 +299,9 @@ function GoogleDriveCard() {
       window.location.assign(r.authUrl);
     } catch (e) { toast.error(errMsg(e)); }
   };
-  const onDisconnect = async () => {
-    if (!window.confirm(t("فصل حساب Google؟ الملفات الموجودة على Drive تفضل كما هي، لكن النسخ الجديدة لن تُرفع."))) return;
-    try { await disconnect().unwrap(); toast.success(t("تم فصل الحساب")); } catch (e) { toast.error(errMsg(e)); }
+  const onDisconnect = () => setConfirmDisconnect(true);
+  const doDisconnect = async () => {
+    try { await disconnect().unwrap(); toast.success(t("تم فصل الحساب")); setConfirmDisconnect(false); } catch (e) { toast.error(errMsg(e)); }
   };
 
   return (
@@ -348,6 +350,14 @@ function GoogleDriveCard() {
           )}
         </>
       )}
+
+      <ConfirmModal
+        isOpen={confirmDisconnect}
+        onClose={() => setConfirmDisconnect(false)}
+        onConfirm={doDisconnect}
+        message={t("فصل حساب Google؟ الملفات الموجودة على Drive تفضل كما هي، لكن النسخ الجديدة لن تُرفع.")}
+        isBusy={disconnecting}
+      />
     </div>
   );
 }
@@ -359,6 +369,7 @@ function KeyCard() {
   const [reveal, { isLoading: revealing }] = useRevealBackupKeyMutation();
   const [password, setPassword] = useState("");
   const [shown, setShown] = useState(null);
+  const [confirmRotate, setConfirmRotate] = useState(false);
   if (isLoading || unavailable(error) || !k) return null;
   const run = (fn, okMsg) => async () => {
     try { const r = await fn().unwrap(); if (okMsg) toast.success(t(okMsg)); return r; } catch (e) { toast.error(errMsg(e)); return null; }
@@ -370,11 +381,13 @@ function KeyCard() {
     setPassword("");
     if (r) setShown(r);
   };
-  const onRotate = async () => {
+  const onRotate = () => {
     if (!needPw()) return;
-    if (!window.confirm(t("إنشاء مفتاح جديد؟ النسخ الجديدة تستخدمه، والمفتاح القديم يفضل محفوظ عشان النسخ القديمة تتفتح. احتفظ بنسخة من المفتاح الجديد."))) return;
+    setConfirmRotate(true);
+  };
+  const doRotate = async () => {
     await run(() => rotate({ password }), "تم إنشاء مفتاح جديد")();
-    setPassword(""); setShown(null);
+    setPassword(""); setShown(null); setConfirmRotate(false);
   };
   const download = () => saveBlob(shown.fileName, new Blob([`${shown.keyBase64}\n`], { type: "text/plain" }));
   const SOURCE = { config: "المفتاح محدد من إعدادات الخادم", app: "المفتاح اتولد تلقائيا ومحفوظ مشفر", none: "لسه مفيش مفتاح. هيتولد تلقائيا مع أول نسخة" };
@@ -405,6 +418,14 @@ function KeyCard() {
           )}
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={confirmRotate}
+        onClose={() => setConfirmRotate(false)}
+        onConfirm={doRotate}
+        message={t("إنشاء مفتاح جديد؟ النسخ الجديدة تستخدمه، والمفتاح القديم يفضل محفوظ عشان النسخ القديمة تتفتح. احتفظ بنسخة من المفتاح الجديد.")}
+        isBusy={rotating}
+      />
     </div>
   );
 }
@@ -417,6 +438,7 @@ function FoldersCard() {
   const [remove] = useRemoveBackupFolderMutation();
   const [name, setName] = useState("");
   const [path, setPath] = useState("");
+  const [pendingRemove, setPendingRemove] = useState(null);
   if (isLoading || unavailable(error)) return null;
   const list = Array.isArray(data) ? data : data?.items ?? [];
   const run = (fn, okMsg) => async (...a) => {
@@ -449,7 +471,7 @@ function FoldersCard() {
           <div className="mt-2 flex flex-wrap gap-2">
             <button type="button" className={btnGhost} onClick={() => run(test, "تم فحص المجلد")(d.id)}>{t("فحص")}</button>
             <button type="button" className={btnGhost} onClick={() => run(toggle)({ id: d.id, enable: !d.enabled })}>{d.enabled ? t("إيقاف") : t("تشغيل")}</button>
-            <button type="button" className={btnGhost} onClick={() => window.confirm(t("حذف إعداد المجلد؟ الملفات الموجودة فيه لا تُحذف.")) && run(remove, "تم حذف إعداد المجلد")(d.id)}>{t("حذف")}</button>
+            <button type="button" className={btnGhost} onClick={() => setPendingRemove(d.id)}>{t("حذف")}</button>
           </div>
         </div>
       ))}
@@ -458,6 +480,17 @@ function FoldersCard() {
         <Input dir="ltr" label={t("المسار الكامل")} value={path} onChange={(e) => setPath(e.target.value)} placeholder={"D:\\Backups"} />
       </div>
       <Button className="w-full sm:w-auto" onClick={onAdd} loading={adding} disabled={!name.trim() || !path.trim()}>{t("إضافة مجلد")}</Button>
+
+      <ConfirmModal
+        isOpen={pendingRemove !== null}
+        onClose={() => setPendingRemove(null)}
+        onConfirm={async () => {
+          await run(remove, "تم حذف إعداد المجلد")(pendingRemove);
+          setPendingRemove(null);
+        }}
+        message={t("حذف إعداد المجلد؟ الملفات الموجودة فيه لا تُحذف.")}
+        confirmLabel={t("تأكيد الحذف")}
+      />
     </div>
   );
 }

@@ -8,20 +8,22 @@ const escapeHtml = (v) =>
   String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 /**
- * Builds a standalone, print-ready copy of the current screen (the content area only, with the page's own
- * styles) and prints it from a separate window. Printing the live page depends on the app shell (fixed height,
- * inner scrolling area) and is blank or clipped in iPhone Safari; a plain document prints the same everywhere.
+ * Builds a standalone, print-ready copy of the current screen and returns its HTML.
+ *
+ * Only the document is printed: the app header, navigation, tabs and anything
+ * marked data-no-print are removed from the copy, so no screen can leak the app
+ * shell into a printed page. There is no company/user/date strip either - the
+ * document carries its own title, its data and its footer.
  */
-function printScreenCopy(title) {
-  const main = document.querySelector("main");
-  if (!main) return false;
-  // Must be opened synchronously inside the click, otherwise the browser blocks the window.
-  const win = window.open("", "_blank");
-  if (!win) return false;
+export function buildPrintDocumentHtml(main, title) {
   const copy = main.cloneNode(true);
   copy.removeAttribute("class");
   copy.removeAttribute("style");
-  copy.querySelectorAll("[aria-hidden='true'].pointer-events-none, [data-print-slot]").forEach((n) => n.remove());
+  copy
+    .querySelectorAll(
+      "header, nav, [role='tablist'], [data-print-header], [data-no-print], [aria-hidden='true'].pointer-events-none, [data-print-slot]"
+    )
+    .forEach((n) => n.remove());
   // Inputs lose their typed value when cloned: write the values into the copy.
   const live = main.querySelectorAll("input, textarea, select");
   copy.querySelectorAll("input, textarea, select").forEach((n, i) => {
@@ -35,26 +37,29 @@ function printScreenCopy(title) {
       else n.removeAttribute("checked");
     } else n.setAttribute("value", src.value);
   });
-  const heading = main.querySelector("h1, h2");
+  const heading = copy.querySelector("h1, h2");
   const pageTitle = (title || heading?.textContent || document.title || "").trim();
-  const header = copy.querySelector("[data-print-header]");
-  const titleEl = header?.querySelectorAll("p")[1];
-  if (titleEl) titleEl.textContent = pageTitle;
-  const stampEl = header?.querySelector(".text-end p");
-  if (stampEl) stampEl.textContent = new Date().toLocaleString(document.documentElement.lang || undefined, { dateStyle: "medium", timeStyle: "short" });
   const styles = [...document.querySelectorAll("link[rel='stylesheet'], style")].map((n) => n.outerHTML).join("\n");
-  const html = `<!doctype html><html lang="${escapeHtml(document.documentElement.lang)}" dir="${escapeHtml(
+  return `<!doctype html><html lang="${escapeHtml(document.documentElement.lang)}" dir="${escapeHtml(
     document.documentElement.dir || "ltr",
   )}" class="${escapeHtml(document.documentElement.className.replace(/\bdark\b/, ""))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="${escapeHtml(
     document.baseURI,
   )}"><title>${escapeHtml(pageTitle || "ERP")}</title>${styles}<style>
 html,body{height:auto!important;overflow:visible!important;position:static!important;background:#fff!important;color:#000!important;margin:0}
 body{padding:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-[data-print-header]{display:block!important;margin-bottom:12px}
-[role=tablist],[data-no-print]{display:none!important}
+header,nav,[role=tablist],[data-print-header],[data-no-print]{display:none!important}
 *{animation:none!important;transition:none!important}
 @page{margin:12mm}
 </style></head><body class="${escapeHtml(document.body.className.replace(/\bdark\b/, ""))}">${copy.outerHTML}</body></html>`;
+}
+
+function printScreenCopy(title) {
+  const main = document.querySelector("main");
+  if (!main) return false;
+  // Must be opened synchronously inside the click, otherwise the browser blocks the window.
+  const win = window.open("", "_blank");
+  if (!win) return false;
+  const html = buildPrintDocumentHtml(main, title);
   win.document.open();
   win.document.write(html);
   win.document.close();

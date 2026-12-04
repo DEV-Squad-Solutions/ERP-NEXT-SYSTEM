@@ -366,7 +366,7 @@ export default function CashboxTransfersPage() {
           }`}
         >
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="cards-on-phone w-full text-sm">
               <thead>
                 <tr className="bg-ink-900/[0.025] text-ink-500">
                   <th className="px-4 py-3 text-start font-medium">
@@ -394,6 +394,7 @@ export default function CashboxTransfersPage() {
                   <tr>
                     <td
                       colSpan={7}
+                      data-wide
                       className="px-4 py-14 text-center text-ink-400"
                     >
                       {hasFilters
@@ -408,7 +409,7 @@ export default function CashboxTransfersPage() {
                       className="border-t border-ink-400/10 hover:bg-ink-900/[0.015] transition-colors"
                     >
                       {/* Number */}
-                      <td className="px-4 py-3">
+                      <td data-label={t("رقم التحويل")} className="px-4 py-3">
                         <button
                           onClick={() => navigate(`${transfer.id}`)}
                           className="font-medium text-primary-600 hover:underline"
@@ -418,34 +419,34 @@ export default function CashboxTransfersPage() {
                       </td>
 
                       {/* Date */}
-                      <td className="whitespace-nowrap px-4 py-3 text-ink-600">
+                      <td data-label={t("التاريخ")} className="whitespace-nowrap px-4 py-3 text-ink-600">
                         {fmtDate(transfer.transferDate)}
                       </td>
 
                       {/* Source */}
-                      <td className="px-4 py-3 font-medium text-ink-800">
+                      <td data-label={t("من خزينة")} className="px-4 py-3 font-medium text-ink-800">
                         {transfer.sourceCashboxName}
                       </td>
 
                       {/* Destination */}
-                      <td className="px-4 py-3 font-medium text-ink-800">
+                      <td data-label={t("إلى خزينة")} className="px-4 py-3 font-medium text-ink-800">
                         {transfer.destinationCashboxName}
                       </td>
 
                       {/* Amount */}
-                      <td className="px-4 py-3 font-bold text-ink-900">
+                      <td data-label={t("المبلغ")} className="px-4 py-3 font-bold text-ink-900">
                         {fmtAmount(transfer.amount, transfer.currency)}
                       </td>
 
                       {/* Description */}
-                      <td className="max-w-56 px-4 py-3 text-ink-400">
+                      <td data-label={t("الوصف")} className="max-w-56 px-4 py-3 text-ink-400">
                         <span className="block truncate">
                           {transfer.description || "—"}
                         </span>
                       </td>
 
                       {/* Actions */}
-                      <td className="px-4 py-3">
+                      <td data-wide className="px-4 py-3">
                         <div className="flex gap-1">
                           {/* View */}
                           <button

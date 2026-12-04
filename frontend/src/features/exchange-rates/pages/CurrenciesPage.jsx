@@ -163,7 +163,7 @@ export default function CurrenciesPage() {
           }`}
         >
           <div className="overflow-x-auto">
-            <table className="w-full text-sm" dir={getDir()}>
+            <table className="cards-on-phone w-full text-sm" dir={getDir()}>
               <thead>
                 <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="px-3 py-2.5 text-start font-medium">{t("العملة")}</th>
@@ -187,6 +187,7 @@ export default function CurrenciesPage() {
                   <tr>
                     <td
                       colSpan={5}
+                      data-wide
                       className="px-3 py-14 text-center text-ink-400"
                     >
                       {t("لا توجد عملات مسجلة")}
@@ -198,19 +199,19 @@ export default function CurrenciesPage() {
                       key={r.id}
                       className="border-t border-ink-400/10 transition-colors hover:bg-ink-900/[0.015]"
                     >
-                      <td className="px-3 py-2.5 font-semibold text-ink-800">
+                      <td data-label={t("العملة")} className="px-3 py-2.5 font-semibold text-ink-800">
                         {r.currency}
                       </td>
-                      <td className="whitespace-nowrap px-3 py-2.5 font-medium text-ink-700">
+                      <td data-label={t("السعر")} className="whitespace-nowrap px-3 py-2.5 font-medium text-ink-700">
                         {r.rate}
                       </td>
-                      <td className="whitespace-nowrap px-3 py-2.5 text-ink-600">
+                      <td data-label={t("تاريخ السعر")} className="whitespace-nowrap px-3 py-2.5 text-ink-600">
                         {fmtDate(r.rateDate)}
                       </td>
-                      <td className="whitespace-nowrap px-3 py-2.5 text-[0.6875rem] text-ink-400">
+                      <td data-label={t("آخر تحديث")} className="whitespace-nowrap px-3 py-2.5 text-[0.6875rem] text-ink-400">
                         {r.updatedOn ? fmtDate(r.updatedOn) : "—"}
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td data-wide className="px-3 py-2.5">
                         <div className="flex items-center gap-1">
                           {isAdmin && !isFiscalYearReadOnly && (
                             <>

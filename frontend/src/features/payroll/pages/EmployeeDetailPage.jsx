@@ -120,9 +120,9 @@ export default function EmployeeDetailPage() {
             <span className="font-mono text-xs text-ink-400">
               {employee.code}
             </span>
-            <h2 className="text-xl font-bold text-ink-900 mt-1">
+            <h1 className="text-xl font-bold text-ink-900 mt-1">
               {employee.name}
-            </h2>
+            </h1>
             <span
               className={
                 employee.isActive

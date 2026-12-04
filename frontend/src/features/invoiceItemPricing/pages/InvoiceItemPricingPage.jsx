@@ -78,9 +78,9 @@ export default function InvoiceItemPricingPage() {
   return (
     <div className="animate-fadeUp space-y-4">
       <div>
-        <h2 className="font-display text-2xl font-bold text-ink-900">
+        <h1 className="font-display text-2xl font-bold text-ink-900">
           {t("تكلفة أصناف الفواتير")}
-        </h2>
+        </h1>
 
         <p className="text-sm text-ink-400 mt-1">
           {t("عرض وإدارة المصروفات المحمّلة على متوسط تكلفة الصنف في كل فاتورة")}

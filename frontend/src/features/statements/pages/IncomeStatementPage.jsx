@@ -130,10 +130,10 @@ export default function IncomeStatementPage({ companyName = "" }) {
     <div className="animate-fadeUp" dir={getDir()}>
       <div className="mb-5 flex items-start justify-between gap-4">
         <div>
-          <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-ink-900">
+          <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-ink-900">
             <BarChart3 size={20} className="text-primary-500" />
             {t("قائمة الدخل")}
-          </h2>
+          </h1>
           <p className="mt-1 text-sm text-ink-400">
             {t("الإيرادات والمصروفات وصافي نتيجة الفترة من القيود المرحلة")}
           </p>

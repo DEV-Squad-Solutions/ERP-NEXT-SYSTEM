@@ -159,9 +159,9 @@ export default function AccountingReadinessPage() {
             <ShieldCheck size={20} />
           </div>
           <div>
-            <h2 className="font-display text-2xl font-bold text-ink-900">
+            <h1 className="font-display text-2xl font-bold text-ink-900">
               {t("مراقبة الجاهزية المحاسبية")}
-            </h2>
+            </h1>
             <p className="text-sm text-ink-400 mt-0.5">
               {t("يفحص السنة المالية ويعرض مؤشرات اكتمال دفتر الأستاذ الموحد بدون تعديل البيانات")}
             </p>

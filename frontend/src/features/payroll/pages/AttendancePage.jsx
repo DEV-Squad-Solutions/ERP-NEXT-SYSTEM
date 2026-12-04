@@ -332,9 +332,9 @@ export default function AttendancePage() {
     <div className="animate-fadeUp space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-display text-2xl font-bold text-ink-900">
+          <h1 className="font-display text-2xl font-bold text-ink-900">
             {t("الحضور والانصراف")}
-          </h2>
+          </h1>
 
           <p className="mt-1 text-sm text-ink-400">
             {t("متابعة حضور وانصراف الموظفين")}

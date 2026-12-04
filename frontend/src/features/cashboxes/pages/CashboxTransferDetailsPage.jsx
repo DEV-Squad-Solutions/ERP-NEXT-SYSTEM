@@ -48,10 +48,10 @@ export default function CashboxTransferDetailsPage() {
           <ArrowRight size={16} />
         </button>
         <div>
-          <h2 className="flex items-center gap-2 text-2xl font-bold">
+          <h1 className="flex items-center gap-2 text-2xl font-bold">
             <ArrowLeftRight size={20} className="text-primary-500" />
             {t("تفاصيل التحويل")} {t?.transferNumber ?? ""}
-          </h2>
+          </h1>
         </div>
       </div>
 

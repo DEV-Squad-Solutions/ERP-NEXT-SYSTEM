@@ -261,9 +261,9 @@ export default function DriverStatementPage() {
           </div>
 
           <div className="min-w-0">
-            <h2 className="font-display text-xl font-bold text-ink-900 leading-6">
+            <h1 className="font-display text-xl font-bold text-ink-900 leading-6">
               {t("كشف حساب السائقين")}
-            </h2>
+            </h1>
 
             <p className="text-[0.6875rem] text-ink-400 mt-0.5 truncate">
               {t("المدفوع والمستلم وتكاليف الرحلات")}

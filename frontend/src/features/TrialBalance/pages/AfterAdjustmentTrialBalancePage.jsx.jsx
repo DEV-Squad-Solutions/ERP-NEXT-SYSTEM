@@ -80,11 +80,11 @@ export default function AfterAdjustmentTrialBalancePage() {
         {" "}
         <div>
           {" "}
-          <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-ink-900">
+          <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-ink-900">
             {" "}
             <Scale size={20} className="text-primary-500" />
             {t("ميزان المراجعة بعد التسوية")}{" "}
-          </h2>
+          </h1>
           <p className="mt-1 text-sm text-ink-400">
             {t("أرصدة وحركات الخزائن والعملاء والموردين والسائقين والموظفين والإيرادات والمصروفات بعملة الشركة الأساسية بعد قيود التسوية")}
           </p>

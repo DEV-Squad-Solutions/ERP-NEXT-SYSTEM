@@ -59,9 +59,9 @@ export default function DriverDetailPage() {
             <span className="font-mono text-xs text-ink-400">
               {driver.code}
             </span>
-            <h2 className="text-xl font-bold text-ink-900 mt-1">
+            <h1 className="text-xl font-bold text-ink-900 mt-1">
               {driver.name}
-            </h2>
+            </h1>
             <span
               className={
                 driver.isActive

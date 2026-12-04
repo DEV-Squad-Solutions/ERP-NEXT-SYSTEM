@@ -214,10 +214,10 @@ export default function CashboxTransfersPage() {
       ========================== */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-2xl font-bold text-ink-900">
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-ink-900">
             <ArrowLeftRight size={20} className="text-primary-500" />
             {t("التحويلات بين الخزائن")}
-          </h2>
+          </h1>
 
           <p className="mt-1 text-sm text-ink-400">
             {t("سجل التحويلات المالية بين خزائن الشركة")}

@@ -232,9 +232,9 @@ export default function DriverTripCostEntryPage() {
     <div className="animate-fadeUp space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-bold text-ink-900">
+          <h1 className="font-display text-2xl font-bold text-ink-900">
             {t("تكلفة رحلات السائقين")}
-          </h2>
+          </h1>
           <p className="text-sm text-ink-400 mt-1">
             {t("أضف رحلات مستقلة بدون فواتير، أو عدّل تكلفة أكتر من رحلة واحفظهم مرة واحدة")}
           </p>

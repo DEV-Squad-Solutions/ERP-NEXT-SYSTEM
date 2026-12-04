@@ -125,9 +125,9 @@ export default function EmployeeMovementsPage() {
     <div className="animate-fadeUp space-y-4">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-bold text-ink-900">
+          <h1 className="font-display text-2xl font-bold text-ink-900">
             {t("حركات الموظفين")}
-          </h2>
+          </h1>
           <p className="text-sm text-ink-400 mt-1">
             {t("سلف، خصومات، مكافآت، وسحوبات الموظفين")}
           </p>

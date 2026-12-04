@@ -131,9 +131,9 @@ export default function EmployeeAccountPage() {
       {/* Header */}
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <h2 className="font-display text-xl font-bold text-ink-900 sm:text-2xl">
+          <h1 className="font-display text-xl font-bold text-ink-900 sm:text-2xl">
             {t("كشف حساب موظف")}
-          </h2>
+          </h1>
 
           <p className="mt-0.5 text-xs text-ink-400 sm:text-sm">
             {t("كشف حساب متكامل بالسلف والخصومات والمكافآت وتحويلات الراتب")}

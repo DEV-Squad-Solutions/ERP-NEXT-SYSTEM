@@ -75,9 +75,9 @@ export default function AdvanceDetailPage() {
       </div>
 
       <div className="rounded-xl border border-ink-400/20 bg-white p-6 shadow-sm">
-        <h2 className="text-xl font-bold text-ink-900 mb-1">
+        <h1 className="text-xl font-bold text-ink-900 mb-1">
           {advance.employeeName}
-        </h2>
+        </h1>
         <p className="text-sm text-ink-400 mb-6">{cleanNotes || t("سلفة")}</p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">

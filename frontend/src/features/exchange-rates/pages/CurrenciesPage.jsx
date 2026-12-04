@@ -83,10 +83,10 @@ export default function CurrenciesPage() {
     <div className="animate-fadeUp space-y-5" dir={getDir()}>
       <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
         <div className="min-w-0 flex-1 basis-60">
-          <h2 className="flex items-center gap-2 font-display text-xl sm:text-2xl font-bold text-ink-900">
+          <h1 className="flex items-center gap-2 font-display text-xl sm:text-2xl font-bold text-ink-900">
             <Coins size={20} className="text-primary-500" />
             {t("العملات وأسعار الصرف")}
-          </h2>
+          </h1>
           <p className="mt-1 text-sm text-ink-400">
             {t("إدارة أسعار صرف العملات المستخدمة في السندات والفواتير")}
           </p>

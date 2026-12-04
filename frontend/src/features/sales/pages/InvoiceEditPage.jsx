@@ -791,9 +791,9 @@ export default function InvoiceEditPage() {
           </button>
 
           <div>
-            <h2 className="font-display text-2xl font-bold text-ink-900">
+            <h1 className="font-display text-2xl font-bold text-ink-900">
               {t("تعديل الفاتورة #")}{invoice.invoiceNumber}
-            </h2>
+            </h1>
 
             {invoice.paymentStatus && (
               <span className="inline-flex items-center text-[0.6875rem] font-medium text-ink-400 bg-ink-400/10 rounded-full px-2 py-0.5 mt-1">

@@ -108,7 +108,7 @@ export default function PartnerDetailPage() {
           <div>
             <span className="font-mono text-xs text-ink-400">{party.code}</span>
 
-            <h2 className="flex items-center gap-2 text-xl font-bold text-ink-900 mt-1">
+            <h1 className="flex items-center gap-2 text-xl font-bold text-ink-900 mt-1">
               {party.special && (
                 <Star
                   size={18}
@@ -116,7 +116,7 @@ export default function PartnerDetailPage() {
                 />
               )}
               {party.name}
-            </h2>
+            </h1>
 
             <div className="flex items-center gap-2 mt-2">
               <span

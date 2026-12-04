@@ -78,9 +78,9 @@ export default function UnitsPage() {
     <div className="animate-fadeUp">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="font-display text-2xl font-bold text-ink-900">
+          <h1 className="font-display text-2xl font-bold text-ink-900">
             {t("وحدات القياس")}
-          </h2>
+          </h1>
           <p className="text-sm text-ink-400 mt-1">
             {t("إدارة وحدات القياس المستخدمة في الأصناف")}
           </p>

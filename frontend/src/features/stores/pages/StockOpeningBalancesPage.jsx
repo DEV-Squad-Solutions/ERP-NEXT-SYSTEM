@@ -139,9 +139,9 @@ export default function StockOpeningBalancesPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-ink-900">
+          <h1 className="text-xl font-bold text-ink-900">
             {t("الأرصدة الافتتاحية المخزنية")}
-          </h2>
+          </h1>
           <p className="mt-1 text-sm text-ink-400">
             {t("تسجيل الأرصدة الافتتاحية للأصناف بكل مخزن")}
           </p>

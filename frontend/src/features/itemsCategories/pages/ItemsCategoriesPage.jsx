@@ -22,6 +22,7 @@ import {
 } from "../itemsCategoriesApi";
 import Input from "../../../shared/components/ui/Input";
 import Button from "../../../shared/components/ui/Button";
+import { ErrorState } from "../../../shared/components/ui/StateBlock";
 import Pagination from "../../../shared/components/ui/Pagination";
 
 import { t } from "../../../i18n";
@@ -173,23 +174,7 @@ export default function ItemsCategoriesPage() {
           ))}
         </div>
       ) : isError ? (
-        <div className="text-center py-14 border border-dashed border-negative/25 bg-negative/[0.02] rounded-2xl">
-          <AlertCircle
-            size={32}
-            className="mx-auto text-negative/70 mb-3"
-            strokeWidth={1.6}
-          />
-          <p className="text-ink-900 font-medium text-sm mb-1">
-            {t("تعذر تحميل التصنيفات")}
-          </p>
-          <button
-            onClick={refetch}
-            className="inline-flex items-center gap-2 text-xs font-medium text-primary-500 hover:text-primary-600 bg-primary-50 hover:bg-primary-100 px-4 py-2 rounded-lg transition-colors mt-2"
-          >
-            <RefreshCw size={13} />
-            {t("إعادة المحاولة")}
-          </button>
-        </div>
+        <ErrorState title={t("تعذر تحميل التصنيفات")} onRetry={refetch} />
       ) : (
         <>
           <div

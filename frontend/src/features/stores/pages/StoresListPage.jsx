@@ -9,6 +9,7 @@ import StoreCard from "../components/StoreCard";
 import StoreFormModal from "../components/StoreFormModal";
 
 import Button from "../../../shared/components/ui/Button";
+import { EmptyState, ErrorState } from "../../../shared/components/ui/StateBlock";
 import DeleteConfirmModal from "../../../shared/components/ui/DeleteConfirmModal";
 
 import { t } from "../../../i18n";
@@ -257,13 +258,11 @@ export default function StoresListPage() {
       ====================================================== */}
 
       {isError && (
-        <div className="text-center py-20 border border-dashed border-red-200 rounded-2xl">
-          <p className="error-text mb-3">{t("حدث خطأ أثناء تحميل المخازن")}</p>
-
-          <Button variant="outline" onClick={refetch}>
-            {t("إعادة المحاولة")}
-          </Button>
-        </div>
+        <ErrorState
+          title={t("حدث خطأ أثناء تحميل المخازن")}
+          onRetry={refetch}
+          size="lg"
+        />
       )}
 
       {/* =====================================================
@@ -271,14 +270,12 @@ export default function StoresListPage() {
       ====================================================== */}
 
       {!isLoading && !isError && stores.length === 0 && (
-        <div className="text-center py-20 border border-dashed border-ink-400/20 rounded-2xl">
-          <p className="text-ink-400 mb-3">{t("لا توجد مخازن مطابقة")}</p>
-
+        <EmptyState title={t("لا توجد مخازن مطابقة")} size="lg">
           <Button onClick={openCreate}>
             <Plus size={16} />
             {t("إضافة أول مخزن")}
           </Button>
-        </div>
+        </EmptyState>
       )}
 
       {/* =====================================================

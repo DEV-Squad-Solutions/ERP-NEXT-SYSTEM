@@ -15,6 +15,7 @@ import {
 import UnitFormModal from "../components/UnitFormModal";
 import Modal from "../../../shared/components/ui/Modal";
 import Button from "../../../shared/components/ui/Button";
+import { EmptyState, ErrorState } from "../../../shared/components/ui/StateBlock";
 import Pagination from "../../../shared/components/ui/Pagination";
 
 import { t } from "../../../i18n";
@@ -157,22 +158,20 @@ export default function UnitsPage() {
       )}
 
       {isError && (
-        <div className="text-center py-20 border border-dashed border-red-200 rounded-2xl">
-          <p className="error-text mb-3">{t("حدث خطأ أثناء تحميل الوحدات")}</p>
-          <Button variant="outline" onClick={refetch}>
-            {t("إعادة المحاولة")}
-          </Button>
-        </div>
+        <ErrorState
+          title={t("حدث خطأ أثناء تحميل الوحدات")}
+          onRetry={refetch}
+          size="lg"
+        />
       )}
 
       {!isLoading && !isError && units.length === 0 && (
-        <div className="text-center py-20 border border-dashed border-ink-400/20 rounded-2xl">
-          <p className="text-ink-400 mb-3">{t("لا توجد وحدات مطابقة")}</p>
+        <EmptyState title={t("لا توجد وحدات مطابقة")} size="lg">
           <Button onClick={openCreate}>
             <Plus size={16} />
             {t("إضافة أول وحدة")}
           </Button>
-        </div>
+        </EmptyState>
       )}
 
       {!isLoading && !isError && units.length > 0 && (

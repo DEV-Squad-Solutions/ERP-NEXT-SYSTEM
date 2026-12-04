@@ -11,7 +11,6 @@ import {
   Lock,
   LockOpen,
   AlertCircle,
-  FileSearch,
   Archive,
   History,
   ShieldCheck,
@@ -40,6 +39,7 @@ import FiscalYearFormModal from "../components/FiscalYearFormModal";
 
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import Button from "../../../shared/components/ui/Button";
+import { EmptyState, ErrorState } from "../../../shared/components/ui/StateBlock";
 import Modal from "../../../shared/components/ui/Modal";
 import Pagination from "../../../shared/components/ui/Pagination";
 import { formatDate } from "../../../lib/date.js";
@@ -347,21 +347,11 @@ export default function FiscalYearsListPage() {
           </button>
         </div>
       ) : !isFetching && items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-ink-400/20 py-16 text-center animate-fadeUp">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-ink-400/5">
-            <FileSearch
-              size={26}
-              className="text-ink-400/50"
-              strokeWidth={1.6}
-            />
-          </div>
-          <p className="font-medium text-ink-900">{t("لا توجد سنوات مالية مطابقة")}</p>
-          {hasActiveFilters && (
-            <p className="text-xs text-ink-400 mt-1">
-              {t("جرّب تغيير البحث أو الفلتر")}
-            </p>
-          )}
-        </div>
+        <EmptyState
+          title={t("لا توجد سنوات مالية مطابقة")}
+          description={hasActiveFilters ? t("جرّب تغيير البحث أو الفلتر") : undefined}
+          size="md"
+        />
       ) : (
         <div
           className={`overflow-hidden rounded-2xl border border-ink-400/10 bg-white shadow-card transition-opacity duration-200 ${

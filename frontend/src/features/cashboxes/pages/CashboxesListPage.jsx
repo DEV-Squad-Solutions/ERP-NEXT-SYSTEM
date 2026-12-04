@@ -18,6 +18,7 @@ import CashboxTransferModal from "../components/CashboxTransferFormModal";
 import { useCashboxScope } from "../hooks/useCashboxScope";
 import Pagination from "../../../shared/components/ui/Pagination";
 import Button from "../../../shared/components/ui/Button";
+import { EmptyState, ErrorState } from "../../../shared/components/ui/StateBlock";
 import DeleteConfirmModal from "../../../shared/components/ui/DeleteConfirmModal";
 
 import { t } from "../../../i18n";
@@ -327,41 +328,34 @@ export default function CashboxesListPage() {
       )}
 
       {isError && !isLoading && (
-        <div className="rounded-2xl border border-dashed border-red-200 bg-white py-20 text-center">
-          <p className="mb-3 error-text">{t("حدث خطأ أثناء تحميل الخزائن")}</p>
-
-          <Button variant="outline" onClick={refetch}>
-            {t("إعادة المحاولة")}
-          </Button>
-        </div>
+        <ErrorState
+          title={t("حدث خطأ أثناء تحميل الخزائن")}
+          onRetry={refetch}
+          size="lg"
+        />
       )}
 
       {!isLoading && !isError && items.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-ink-400/20 bg-white py-20 text-center">
-          <p className="mb-3 text-ink-400">
-            {hasActiveFilters ? t("مفيش خزائن مطابقة للفلاتر") : t("مفيش خزائن لسه")}
-          </p>
-
+        <EmptyState
+          title={
+            hasActiveFilters
+              ? t("مفيش خزائن مطابقة للفلاتر")
+              : t("مفيش خزائن لسه")
+          }
+          size="lg"
+        >
           {hasActiveFilters ? (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-gold/30 px-4 py-2 text-sm text-ink transition-colors hover:bg-ink/5"
-            >
+            <Button variant="outline" onClick={resetFilters}>
               <RotateCcw className="h-4 w-4" />
               {t("إعادة تعيين الفلاتر")}
-            </button>
+            </Button>
           ) : canManageCashboxes ? (
-            <button
-              type="button"
-              onClick={openCreate}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-800"
-            >
+            <Button onClick={openCreate}>
               <Plus className="h-4 w-4" />
               {t("إضافة خزنة جديدة")}
-            </button>
+            </Button>
           ) : null}
-        </div>
+        </EmptyState>
       )}
 
       {!isLoading && !isError && items.length > 0 && (

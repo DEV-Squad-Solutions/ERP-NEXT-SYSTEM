@@ -27,6 +27,7 @@ import StockTransferDetailsModal from "../components/StockTransferDetailsModal";
 import Input from "../../../shared/components/ui/Input";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import Button from "../../../shared/components/ui/Button";
+import TableSkeleton from "../../../shared/components/ui/TableSkeleton";
 import { EmptyState, ErrorState } from "../../../shared/components/ui/StateBlock";
 import Pagination from "../../../shared/components/ui/Pagination";
 
@@ -525,21 +526,5 @@ function ActionButton({ children, onClick, title, danger }) {
 }
 
 function TransfersSkeleton() {
-  return (
-    <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card overflow-hidden animate-pulse">
-      <div className="h-10 bg-ink-400/5 border-b border-ink-400/10" />
-
-      <div className="divide-y divide-ink-400/5">
-        {Array.from({ length: 7 }).map((_, index) => (
-          <div key={index} className="flex items-center gap-5 px-3 py-3">
-            <div className="h-3.5 w-24 rounded bg-ink-400/10" />
-            <div className="h-3.5 w-20 rounded bg-ink-400/10" />
-            <div className="h-3.5 w-32 rounded bg-ink-400/10" />
-            <div className="h-3.5 w-32 rounded bg-ink-400/10" />
-            <div className="h-3.5 w-12 rounded bg-ink-400/10" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  return <TableSkeleton rows={7} columns={5} />;
 }

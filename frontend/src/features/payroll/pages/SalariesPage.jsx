@@ -35,6 +35,7 @@ import { useGetCashMovementTypesQuery } from "../../cashboxes/cashMovementTypesA
 import Input from "../../../shared/components/ui/Input";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import Button from "../../../shared/components/ui/Button";
+import TableSkeleton from "../../../shared/components/ui/TableSkeleton";
 import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 import { useFiscalYearGuard } from "../../../lib/useFiscalYearGuard";
 import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFiscalYearBanner";
@@ -678,22 +679,7 @@ function toastError(message) {
 }
 
 function LoadingTable() {
-  return (
-    <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card overflow-hidden">
-      <div className="h-10 bg-ink-400/5" />
-
-      <div className="divide-y divide-ink-400/5">
-        {Array.from({ length: 7 }).map((_, index) => (
-          <div key={index} className="flex items-center gap-6 px-4 py-4">
-            <div className="h-3.5 w-32 rounded bg-ink-400/10 animate-pulse" />
-            <div className="h-3.5 w-20 rounded bg-ink-400/10 animate-pulse" />
-            <div className="h-3.5 w-28 rounded bg-ink-400/10 animate-pulse" />
-            <div className="h-3.5 w-16 rounded bg-ink-400/10 animate-pulse" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  return <TableSkeleton rows={7} columns={4} />;
 }
 
 function ErrorState({ refetch }) {

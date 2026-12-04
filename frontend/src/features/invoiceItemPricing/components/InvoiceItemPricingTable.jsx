@@ -2,6 +2,7 @@
 import { Wallet, RefreshCw, AlertCircle, PackageSearch } from "lucide-react";
 
 import Pagination from "../../../shared/components/ui/Pagination";
+import TableSkeleton from "../../../shared/components/ui/TableSkeleton";
 import InvoiceNumberLink from "../../../shared/components/InvoiceNumberLink";
 import { formatDate } from "../../../lib/date.js";
 
@@ -34,20 +35,7 @@ export default function InvoiceItemPricingTable({
   onManageExpenses,
 }) {
   if (isLoading) {
-    return (
-      <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card overflow-hidden">
-        <div className="h-10 bg-ink-400/5 border-b border-ink-400/10" />
-        <div className="divide-y divide-ink-400/5">
-          {Array.from({ length: 6 }).map((_, index) => (
-            <div key={index} className="flex items-center gap-4 px-3 py-3">
-              <div className="h-3.5 w-28 rounded bg-ink-400/10 animate-pulse" />
-              <div className="h-3.5 w-20 rounded bg-ink-400/10 animate-pulse" />
-              <div className="h-3.5 w-16 rounded bg-ink-400/10 animate-pulse" />
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+    return <TableSkeleton rows={6} columns={3} />;
   }
 
   if (isError) {

@@ -33,6 +33,7 @@ import EmployeeOpeningBalanceFormModal from "../components/EmployeeOpeningBalanc
 import Input from "../../../shared/components/ui/Input";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import Button from "../../../shared/components/ui/Button";
+import TableSkeleton from "../../../shared/components/ui/TableSkeleton";
 import Pagination from "../../../shared/components/ui/Pagination";
 import { useFiscalYearGuard } from "../../../lib/useFiscalYearGuard";
 import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFiscalYearBanner";
@@ -388,19 +389,7 @@ export default function EmployeeOpeningBalancesPage() {
       ====================================================== */}
 
       {isLoading ? (
-        <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card overflow-hidden">
-          <div className="h-10 bg-ink-400/5 border-b border-ink-400/10" />
-
-          <div className="divide-y divide-ink-400/5">
-            {Array.from({ length: 6 }).map((_, index) => (
-              <div key={index} className="flex items-center gap-4 px-3 py-3">
-                <div className="h-3.5 w-28 rounded bg-ink-400/10 animate-pulse" />
-                <div className="h-3.5 w-20 rounded bg-ink-400/10 animate-pulse" />
-                <div className="h-3.5 w-16 rounded bg-ink-400/10 animate-pulse" />
-              </div>
-            ))}
-          </div>
-        </div>
+        <TableSkeleton rows={6} columns={3} />
       ) : isError ? (
         /* =====================================================
             Error

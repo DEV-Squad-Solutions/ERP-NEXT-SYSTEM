@@ -199,7 +199,7 @@ export default function PackagingUnitsPage() {
             isFetching ? "opacity-60" : ""
           }`}
         >
-          <div className="overflow-x-auto"><table className="w-full text-start">
+          <div className="overflow-x-auto"><table className="cards-on-phone w-full text-start">
             <thead>
               <tr className="border-b border-ink-400/10 bg-ink-400/5 text-xs text-ink-400">
                 <th className="py-3 px-4 font-medium">{t("اسم العبوة")}</th>
@@ -215,16 +215,16 @@ export default function PackagingUnitsPage() {
                   key={container.id}
                   className="border-b border-ink-400/5 last:border-0"
                 >
-                  <td className="py-3 px-4 text-sm text-ink-900">
+                  <td data-label={t("اسم العبوة")} className="py-3 px-4 text-sm text-ink-900">
                     {container.name}
                   </td>
-                  <td className="py-3 px-4 text-sm text-ink-400">
+                  <td data-label={t("الكود")} className="py-3 px-4 text-sm text-ink-400">
                     {container.code}
                   </td>
-                  <td className="py-3 px-4 text-sm text-ink-400">
+                  <td data-label={t("الوصف")} className="py-3 px-4 text-sm text-ink-400">
                     {container.description || "-"}
                   </td>
-                  <td className="py-3 px-4 text-sm">
+                  <td data-label={t("الحالة")} className="py-3 px-4 text-sm">
                     <span
                       className={`px-2 py-0.5 rounded-full text-xs ${
                         container.isActive
@@ -235,7 +235,7 @@ export default function PackagingUnitsPage() {
                       {container.isActive ? t("نشطة") : t("غير نشطة")}
                     </span>
                   </td>
-                  <td className="py-3 px-4">
+                  <td data-wide className="py-3 px-4">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => openEdit(container)}

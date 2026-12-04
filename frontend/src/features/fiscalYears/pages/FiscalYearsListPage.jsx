@@ -359,7 +359,7 @@ export default function FiscalYearsListPage() {
           }`}
         >
           <div className="overflow-x-auto custom-scroll">
-            <table className="min-w-full border-collapse text-sm">
+            <table className="cards-on-phone min-w-full border-collapse text-sm">
               <thead className="bg-ink-50">
                 <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
                   <th className="px-4 py-3 text-start">{t("الاسم")}</th>
@@ -384,7 +384,7 @@ export default function FiscalYearsListPage() {
                         animationDelay: `${Math.min(index, 12) * 25}ms`,
                       }}
                     >
-                      <td className="px-4 py-3 text-start">
+                      <td data-label={t("الاسم")} className="px-4 py-3 text-start">
                         <div className="flex items-center gap-2">
                           <span
                             className={`h-1.5 w-1.5 rounded-full shrink-0 ${
@@ -397,15 +397,15 @@ export default function FiscalYearsListPage() {
                         </div>
                       </td>
 
-                      <td className="num whitespace-nowrap px-4 py-3 text-center text-ink-600">
+                      <td data-label={t("تاريخ البداية")} className="num whitespace-nowrap px-4 py-3 text-center text-ink-600">
                         {formatDate(fy.startDate)}
                       </td>
 
-                      <td className="num whitespace-nowrap px-4 py-3 text-center text-ink-600">
+                      <td data-label={t("تاريخ النهاية")} className="num whitespace-nowrap px-4 py-3 text-center text-ink-600">
                         {formatDate(fy.endDate)}
                       </td>
 
-                      <td className="px-4 py-3 text-center">
+                      <td data-label={t("الحالة")} className="px-4 py-3 text-center">
                         <span
                           className={`inline-flex rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold transition-colors ${
                             fiscalYearStatusBadge[fy.status] ||
@@ -416,7 +416,7 @@ export default function FiscalYearsListPage() {
                         </span>
                       </td>
 
-                      <td className="px-4 py-3 text-center">
+                      <td data-label={t("الحالية")} className="px-4 py-3 text-center">
                         {fy.isCurrent && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-[0.6875rem] font-semibold text-primary-600">
                             <Star
@@ -428,13 +428,13 @@ export default function FiscalYearsListPage() {
                         )}
                       </td>
 
-                      <td className="num whitespace-nowrap px-4 py-3 text-center text-ink-500">
+                      <td data-label={t("تاريخ الإغلاق")} className="num whitespace-nowrap px-4 py-3 text-center text-ink-500">
                         {fy.closedOn
                           ? formatDate(new Date(fy.closedOn))
                           : "—"}
                       </td>
 
-                      <td className="px-4 py-3">
+                      <td data-wide className="px-4 py-3">
                         <div className="flex items-center justify-center gap-1">
                           <button
                             onClick={() => openEditForm(fy)}

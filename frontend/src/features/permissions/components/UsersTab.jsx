@@ -130,7 +130,7 @@ export default function UsersTab() {
           }`}
         >
           <div className="overflow-x-auto custom-scroll">
-            <table className="min-w-full border-collapse text-sm">
+            <table className="cards-on-phone min-w-full border-collapse text-sm">
               <thead className="bg-ink-900/[0.03]">
                 <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-400">
                   <th className="min-w-[160px] px-4 py-3 text-start">{t("الاسم")}</th>
@@ -156,16 +156,16 @@ export default function UsersTab() {
                     key={u.id}
                     className="border-b border-ink-400/5 transition-colors last:border-0 hover:bg-ink-900/[0.012]"
                   >
-                    <td className="px-4 py-3 text-sm font-medium text-ink-900">
+                    <td data-label={t("الاسم")} className="px-4 py-3 text-sm font-medium text-ink-900">
                       {u.firstName} {u.lastName}
                     </td>
-                    <td className="px-4 py-3 text-sm text-ink-600">
+                    <td data-label={t("اسم المستخدم")} className="px-4 py-3 text-sm text-ink-600">
                       {u.userName}
                     </td>
-                    <td className="px-4 py-3 text-sm text-ink-600">
+                    <td data-label={t("الإيميل")} className="px-4 py-3 text-sm text-ink-600">
                       {u.email}
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-label={t("الأدوار")} className="px-4 py-3">
                       <div className="flex flex-wrap gap-1">
                         {u.roles?.map((r) => (
                           <span
@@ -177,10 +177,10 @@ export default function UsersTab() {
                         ))}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-sm text-ink-500">
+                    <td data-label={t("الشركات")} className="px-4 py-3 text-sm text-ink-500">
                       {u.companies?.map((c) => c.name).join("، ") || "—"}
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-wide className="px-4 py-3">
                       <div className="flex items-center justify-center gap-1">
                         {isAdmin && (
                           <button

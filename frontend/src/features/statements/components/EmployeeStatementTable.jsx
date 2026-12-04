@@ -145,7 +145,7 @@ export default function EmployeeStatementTable({
       ].join(" ")}
     >
       <div className="overflow-x-auto custom-scroll">
-        <table className="min-w-[1050px] border-collapse text-sm">
+        <table className="cards-on-phone min-w-[1050px] border-collapse text-sm">
           <thead className="bg-ink-50">
             <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
               <th className="w-48 px-4 py-3 text-center">
@@ -199,7 +199,7 @@ export default function EmployeeStatementTable({
                     item.isOpeningBalance ? "bg-ink-50/60" : ""
                   }`}
                 >
-                  <td className="px-4 py-3 text-center">
+                  <td data-label={t("الرصيد")} className="px-4 py-3 text-center">
                     <BalanceBadge
                       amount={item.balanceAmount}
                       description={item.balanceDescription}
@@ -208,14 +208,14 @@ export default function EmployeeStatementTable({
                     {renderBaseValue(item.baseBalanceAmount)}
                   </td>
 
-                  <td className="num px-4 py-3 text-center font-medium text-positive">
+                  <td data-label={t("مدين")} className="num px-4 py-3 text-center font-medium text-positive">
                     {item.debitAmount > 0 ? formatMoney(item.debitAmount) : "—"}
 
                     {item.debitAmount > 0 &&
                       renderBaseValue(item.baseDebitAmount)}
                   </td>
 
-                  <td className="num px-4 py-3 text-center font-medium text-negative">
+                  <td data-label={t("دائن")} className="num px-4 py-3 text-center font-medium text-negative">
                     {item.creditAmount > 0
                       ? formatMoney(item.creditAmount)
                       : "—"}
@@ -224,7 +224,7 @@ export default function EmployeeStatementTable({
                       renderBaseValue(item.baseCreditAmount)}
                   </td>
 
-                  <td className="px-4 py-3 text-start">
+                  <td data-label={t("البيان")} className="px-4 py-3 text-start">
                     <div className="font-medium text-ink-900">
                       {sourceLabel}
                     </div>
@@ -240,24 +240,24 @@ export default function EmployeeStatementTable({
                     )}
                   </td>
 
-                  <td className="num whitespace-nowrap px-4 py-3 text-center text-ink-600">
+                  <td data-label={t("التاريخ")} className="num whitespace-nowrap px-4 py-3 text-center text-ink-600">
                     {item.date ? formatDate(item.date) : "—"}
                   </td>
 
-                  <td className="px-4 py-3 text-start">
+                  <td data-label={t("رقم المستند")} className="px-4 py-3 text-start">
                     <span className="font-medium text-ink-600">
                       {item.documentNumber || "—"}
                     </span>
                   </td>
 
-                  <td className="px-4 py-3 text-start">
+                  <td data-label={t("رقم المرجع")} className="px-4 py-3 text-start">
                     <span className="text-ink-500">
                       {item.referenceNumber || "—"}
                     </span>
                   </td>
 
                   {isForeignCurrency && (
-                    <td className="num px-4 py-3 text-center">
+                    <td data-label={t("سعر الصرف")} className="num px-4 py-3 text-center">
                       <span className="font-medium text-ink-700">
                         {fmtRate(item.exchangeRate)}
                       </span>

@@ -106,7 +106,7 @@ export default function StatementTable({
       )}
 
       <div className="overflow-x-auto custom-scroll">
-        <table className="min-w-full border-collapse text-sm">
+        <table className="cards-on-phone min-w-full border-collapse text-sm">
           <thead className="bg-ink-50">
             <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
               <th className="w-48 px-4 py-3 text-center">{t("الرصيد")}</th>
@@ -144,7 +144,7 @@ export default function StatementTable({
                 }`}
               >
                 {/* الرصيد */}
-                <td className="px-4 py-3 text-center">
+                <td data-label={t("الرصيد")} className="px-4 py-3 text-center">
                   <BalanceBadge
                     amount={item.balanceAmount}
                     description={item.balanceDescription}
@@ -158,7 +158,7 @@ export default function StatementTable({
                 </td>
 
                 {/* مدين */}
-                <td className="num px-4 py-3 text-center font-medium text-positive">
+                <td data-label={t("مدين")} className="num px-4 py-3 text-center font-medium text-positive">
                   {item.debitAmount > 0 ? fmt(item.debitAmount) : "—"}
 
                   {isForeign && item.debitAmount > 0 && (
@@ -169,7 +169,7 @@ export default function StatementTable({
                 </td>
 
                 {/* دائن */}
-                <td className="num px-4 py-3 text-center font-medium text-negative">
+                <td data-label={t("دائن")} className="num px-4 py-3 text-center font-medium text-negative">
                   {item.creditAmount > 0 ? fmt(item.creditAmount) : "—"}
 
                   {isForeign && item.creditAmount > 0 && (
@@ -180,7 +180,7 @@ export default function StatementTable({
                 </td>
 
                 {/* البيان */}
-                <td className="px-4 py-3 text-start">
+                <td data-label={t("البيان")} className="px-4 py-3 text-start">
                   <div className="flex items-center justify-end gap-2">
                     {item.isOpeningBalance && (
                       <span className="rounded-md bg-ink-400/10 px-1.5 py-0.5 text-[0.625rem] font-medium text-ink-500">
@@ -195,12 +195,12 @@ export default function StatementTable({
                 </td>
 
                 {/* التاريخ */}
-                <td className="num whitespace-nowrap px-4 py-3 text-center text-ink-600">
+                <td data-label={t("التاريخ")} className="num whitespace-nowrap px-4 py-3 text-center text-ink-600">
                   {formatDate(item.date)}
                 </td>
 
                 {/* رقم المستند + لينك سند الخزنة (لو مسموح) */}
-                <td className="px-4 py-3 text-start">
+                <td data-label={t("رقم المستند")} className="px-4 py-3 text-start">
                   <CashVoucherNumberLink
                     cashVoucherId={item.cashVoucherId}
                     cashboxId={item.cashboxId}
@@ -213,7 +213,7 @@ export default function StatementTable({
                 </td>
 
                 {/* الملاحظات */}
-                <td className="px-4 py-3 text-start text-ink-500">
+                <td data-label={t("الملاحظات")} className="px-4 py-3 text-start text-ink-500">
                   {item.notes || "—"}
                 </td>
               </tr>

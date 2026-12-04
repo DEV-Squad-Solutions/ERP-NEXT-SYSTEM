@@ -6,7 +6,6 @@ import {
   PackageX,
   Plus,
   Eye,
-  X,
   Loader2,
   ReceiptText,
   Pencil,
@@ -179,7 +178,7 @@ export default function StoreInventoryTab({
       {!isFetching && !isError && (
         <>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="cards-on-phone w-full text-sm">
               <thead>
                 <tr className="text-ink-500 text-xs border-b border-ink-100">
                   <th className="py-2.5 px-3 text-start font-medium">
@@ -217,11 +216,11 @@ export default function StoreInventoryTab({
                       key={row.itemId}
                       className="border-b border-ink-50 hover:bg-ink-50/50 transition-colors"
                     >
-                      <td className="py-2.5 px-3 font-mono text-ink-600">
+                      <td data-label={t("كود الصنف")} className="py-2.5 px-3 font-mono text-ink-600">
                         {row.itemCode || "—"}
                       </td>
 
-                      <td className="py-2.5 px-3">
+                      <td data-label={t("اسم الصنف")} className="py-2.5 px-3">
                         <button
                           type="button"
                           onClick={() =>
@@ -235,23 +234,23 @@ export default function StoreInventoryTab({
                         </button>
                       </td>
 
-                      <td className="py-2.5 px-3 text-ink-600">
+                      <td data-label={t("الوحدة")} className="py-2.5 px-3 text-ink-600">
                         {row.itemUnitName || "—"}
                       </td>
 
-                      <td className="py-2.5 px-3 text-ink-900 font-medium">
+                      <td data-label={t("الكمية الحالية")} className="py-2.5 px-3 text-ink-900 font-medium">
                         {fmt(row.balance)}
                       </td>
 
-                      <td className="py-2.5 px-3 text-ink-700">
+                      <td data-label={t("متوسط التكلفة")} className="py-2.5 px-3 text-ink-700">
                         {fmt(row.averageCost)}
                       </td>
 
-                      <td className="py-2.5 px-3 text-ink-900 font-medium">
+                      <td data-label={t("قيمة المخزون")} className="py-2.5 px-3 text-ink-900 font-medium">
                         {fmt(row.inventoryValue)}
                       </td>
 
-                      <td className="py-2.5 px-3">
+                      <td data-wide className="py-2.5 px-3">
                         <div className="flex justify-center">
                           <button
                             type="button"
@@ -267,7 +266,7 @@ export default function StoreInventoryTab({
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={7} className="py-14">
+                    <td colSpan={7} data-wide className="py-14">
                       <div className="flex flex-col items-center text-center">
                         <PackageX className="w-8 h-8 text-ink-300 mb-2" />
 

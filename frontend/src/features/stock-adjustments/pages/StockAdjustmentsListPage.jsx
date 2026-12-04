@@ -188,7 +188,7 @@ export default function StockAdjustmentsListPage() {
                 <p className="text-xs text-ink-400">{t("جرّب تعديل الفلاتر")}</p>
               </div>
             ) : (
-              <div className="overflow-x-auto"><table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="cards-on-phone w-full text-sm">
                 <thead>
                   <tr className="text-ink-500 text-xs bg-ink-50/60">
                     <th className="py-2.5 px-3 text-start font-medium">
@@ -225,7 +225,7 @@ export default function StockAdjustmentsListPage() {
                         key={adj.id}
                         className="border-b border-ink-50 last:border-0 hover:bg-ink-50/40 transition-colors"
                       >
-                        <td className="py-2.5 px-3">
+                        <td data-label={t("رقم المستند")} className="py-2.5 px-3">
                           <button
                             onClick={() =>
                               navigate(
@@ -237,13 +237,13 @@ export default function StockAdjustmentsListPage() {
                             {adj.documentNumber}
                           </button>
                         </td>
-                        <td className="py-2.5 px-3 text-ink-600">
+                        <td data-label={t("التاريخ")} className="py-2.5 px-3 text-ink-600">
                           {formatDate(adj.documentDate)}
                         </td>
-                        <td className="py-2.5 px-3 text-ink-600">
+                        <td data-label={t("المخزن")} className="py-2.5 px-3 text-ink-600">
                           {adj.storeName}
                         </td>
-                        <td className="py-2.5 px-3">
+                        <td data-label={t("الاتجاه")} className="py-2.5 px-3">
                           <span
                             className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${
                               isIncrease
@@ -259,13 +259,13 @@ export default function StockAdjustmentsListPage() {
                             {isIncrease ? t("زيادة") : t("نقص")}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-ink-600 max-w-[180px] truncate">
+                        <td data-label={t("السبب")} className="py-2.5 px-3 text-ink-600 max-w-[180px] truncate">
                           {adj.reason || "—"}
                         </td>
-                        <td className="py-2.5 px-3 text-ink-700">
+                        <td data-label={t("عدد السطور")} className="py-2.5 px-3 text-ink-700">
                           {adj.lineCount}
                         </td>
-                        <td className="py-2.5 px-3">
+                        <td data-wide className="py-2.5 px-3">
                           <div className="flex items-center gap-0.5">
                             <button
                               onClick={() =>

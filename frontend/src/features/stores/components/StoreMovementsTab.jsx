@@ -138,7 +138,7 @@ export default function StoreMovementsTab({ storeId }) {
           )}
 
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="cards-on-phone w-full text-sm">
               <thead>
                 <tr className="text-ink-500 text-xs border-b border-ink-100">
                   <th className="py-2.5 px-3 text-start font-medium">
@@ -167,14 +167,14 @@ export default function StoreMovementsTab({ storeId }) {
                       key={row.movementId}
                       className="border-b border-ink-50 hover:bg-ink-50/50 transition-colors"
                     >
-                      <td className="py-2.5 px-3 text-ink-700">
+                      <td data-label={t("التاريخ")} className="py-2.5 px-3 text-ink-700">
                         {row.movementDate ? formatDate(row.movementDate) : "—"}
                       </td>
-                      <td className="py-2.5 px-3 text-ink-700">
+                      <td data-label={t("نوع الحركة")} className="py-2.5 px-3 text-ink-700">
                         {MOVEMENT_TYPE_LABELS[row.movementType] ??
                           row.movementType}
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td data-label={t("رقم المستند")} className="py-2.5 px-3">
                         {row.referenceNumber ? (
                           <button className="text-ink-600 font-medium hover:underline">
                             {row.referenceNumber}
@@ -185,16 +185,16 @@ export default function StoreMovementsTab({ storeId }) {
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 px-3 text-emerald-600 font-medium">
+                      <td data-label={t("وارد")} className="py-2.5 px-3 text-emerald-600 font-medium">
                         {row.quantityIn || "—"}
                       </td>
-                      <td className="py-2.5 px-3 error-text font-medium">
+                      <td data-label={t("صادر")} className="py-2.5 px-3 error-text font-medium">
                         {row.quantityOut || "—"}
                       </td>
-                      <td className="py-2.5 px-3 text-ink-900 font-medium">
+                      <td data-label={t("الرصيد بعد الحركة")} className="py-2.5 px-3 text-ink-900 font-medium">
                         {row.quantityAfter}
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td data-label={t("حالة التكلفة")} className="py-2.5 px-3">
                         <span className="text-xs px-2 py-1 rounded-full bg-ink-50 text-ink-600">
                           {COST_STATUS_LABELS[row.costStatus] ?? row.costStatus}
                         </span>
@@ -209,7 +209,7 @@ export default function StoreMovementsTab({ storeId }) {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={7} className="py-10 text-center text-ink-400">
+                    <td colSpan={7} data-wide className="py-10 text-center text-ink-400">
                       {t("لا توجد حركات لهذا الصنف داخل هذا المخزن.")}
                     </td>
                   </tr>

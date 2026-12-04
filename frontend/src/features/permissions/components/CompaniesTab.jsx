@@ -163,7 +163,7 @@ export default function CompaniesTab() {
           }`}
         >
           <div className="overflow-x-auto custom-scroll">
-            <table className="min-w-full border-collapse text-sm">
+            <table className="cards-on-phone min-w-full border-collapse text-sm">
               <thead className="bg-ink-900/[0.03]">
                 <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-400">
                   <th className="px-4 py-3 text-start">{t("الاسم")}</th>
@@ -187,7 +187,7 @@ export default function CompaniesTab() {
                     key={c.id}
                     className="border-b border-ink-400/5 transition-colors last:border-0 hover:bg-ink-900/[0.012]"
                   >
-                    <td className="px-4 py-3 text-sm font-medium text-ink-900">
+                    <td data-label={t("الاسم")} className="px-4 py-3 text-sm font-medium text-ink-900">
                       {c.name}
                       {c.isActive === false && (
                         <span className="ms-2 rounded-full bg-ink-400/10 px-2 py-0.5 text-[0.6875rem] font-medium text-ink-500">
@@ -195,19 +195,19 @@ export default function CompaniesTab() {
                         </span>
                       )}
                     </td>
-                    <td className="num px-4 py-3 text-sm text-ink-600">
+                    <td data-label={t("السجل التجاري")} className="num px-4 py-3 text-sm text-ink-600">
                       {c.commercialRegister}
                     </td>
-                    <td className="num px-4 py-3 text-sm text-ink-600">
+                    <td data-label={t("الرقم الضريبي")} className="num px-4 py-3 text-sm text-ink-600">
                       {c.taxNumber}
                     </td>
-                    <td className="px-4 py-3 text-sm text-ink-600">
+                    <td data-label={t("المدير المسؤول")} className="px-4 py-3 text-sm text-ink-600">
                       {c.managerName}
                     </td>
-                    <td className="px-4 py-3 text-center text-sm text-ink-600">
+                    <td data-label={t("العملة")} className="px-4 py-3 text-center text-sm text-ink-600">
                       {currencyLabels[c.baseCurrency] || c.baseCurrency}
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-wide className="px-4 py-3">
                       <div className="flex items-center justify-center gap-1">
                         <button
                           type="button"

@@ -444,7 +444,7 @@ export default function EmployeeOpeningBalancesPage() {
               ${isFetching ? "opacity-60" : ""}
             `}
           >
-            <table className="w-full text-start border-collapse min-w-[950px]">
+            <table className="cards-on-phone w-full text-start border-collapse min-w-[950px]">
               <thead>
                 <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="p-2.5 font-medium border-e border-ink-400/5">
@@ -490,7 +490,7 @@ export default function EmployeeOpeningBalancesPage() {
                   >
                     {/* Employee */}
 
-                    <td className="p-2.5 border-e border-ink-400/5">
+                    <td data-label={t("الموظف")} className="p-2.5 border-e border-ink-400/5">
                       <p className="text-sm font-medium text-ink-900">
                         {row.employeeName}
                       </p>
@@ -503,19 +503,19 @@ export default function EmployeeOpeningBalancesPage() {
 
                     {/* Document Number */}
 
-                    <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
+                    <td data-label={t("رقم المستند")} className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                       {row.documentNumber || "—"}
                     </td>
 
                     {/* Date */}
 
-                    <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
+                    <td data-label={t("التاريخ")} className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                       {formatDate(row.documentDate)}
                     </td>
 
                     {/* Balance Type */}
 
-                    <td className="p-2.5 border-e border-ink-400/5">
+                    <td data-label={t("نوع الرصيد")} className="p-2.5 border-e border-ink-400/5">
                       <span
                         className={`
                           inline-block
@@ -543,7 +543,7 @@ export default function EmployeeOpeningBalancesPage() {
 
                     {/* Amount */}
 
-                    <td className="p-2.5 num text-[0.8125rem] font-semibold border-e border-ink-400/5">
+                    <td data-label={t("القيمة")} className="p-2.5 num text-[0.8125rem] font-semibold border-e border-ink-400/5">
                       {fmt(row.amount)}
                       {row.currency !== row.baseCurrency && (
                         <span className="block text-[0.625rem] text-ink-400 font-normal">
@@ -554,19 +554,19 @@ export default function EmployeeOpeningBalancesPage() {
 
                     {/* Currency */}
 
-                    <td className="p-2.5 text-[0.8125rem] border-e border-ink-400/5">
+                    <td data-label={t("العملة")} className="p-2.5 text-[0.8125rem] border-e border-ink-400/5">
                       {row.currency}
                     </td>
 
                     {/* Notes */}
 
-                    <td className="p-2.5 text-xs text-ink-600 max-w-[160px] truncate border-e border-ink-400/5">
+                    <td data-label={t("ملاحظات")} className="p-2.5 text-xs text-ink-600 max-w-[160px] truncate border-e border-ink-400/5">
                       {row.notes || "—"}
                     </td>
 
                     {/* Actions */}
 
-                    <td className="p-2.5">
+                    <td data-wide className="p-2.5">
                       <div className="flex items-center gap-1">
                         {row.journalEntryId && (
                           <button

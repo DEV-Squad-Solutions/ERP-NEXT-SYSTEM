@@ -111,7 +111,7 @@ export default function AdvanceDetailPage() {
           {t("جدول الأقساط")}
         </h3>
         <div className="overflow-x-auto custom-scroll rounded-xl border border-ink-400/10">
-          <table className="w-full text-start border-collapse">
+          <table className="cards-on-phone w-full text-start border-collapse">
             <thead>
               <tr className="bg-ink-400/5 text-xs text-ink-400">
                 <th className="p-2.5 font-medium border-e border-ink-400/5">
@@ -132,16 +132,16 @@ export default function AdvanceDetailPage() {
                   key={idx}
                   className="border-b border-ink-400/5 last:border-0"
                 >
-                  <td className="p-2.5 text-sm text-ink-900 border-e border-ink-400/5">
+                  <td data-label={t("الشهر")} className="p-2.5 text-sm text-ink-900 border-e border-ink-400/5">
                     {i.month}
                   </td>
-                  <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
+                  <td data-label={t("قيمة القسط")} className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                     {fmtMoney(i.amount)}
                   </td>
-                  <td className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
+                  <td data-label={t("تاريخ الاستحقاق")} className="p-2.5 num text-[0.8125rem] border-e border-ink-400/5">
                     {formatDate(i.dueDate)}
                   </td>
-                  <td className="p-2.5">
+                  <td data-label={t("الحالة")} className="p-2.5">
                     <span
                       className={
                         i.status === "مدفوع"

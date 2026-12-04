@@ -28,6 +28,7 @@ export default function PrintPreviewDialog({
   onMarginChange,
   printRef,
   scopeNote,
+  extraControls,
   children,
 }) {
   const [zoom, setZoom] = useState(0.75);
@@ -110,6 +111,8 @@ export default function PrintPreviewDialog({
               ))}
             </select>
           </Field>
+
+          {extraControls}
 
           <p className="ms-auto max-w-[16rem] text-xs text-ink-500 dark:text-ink-400">
             {t("المعاينة تقريبية، وعدد الصفحات النهائي يظهر في نافذة الطباعة")}

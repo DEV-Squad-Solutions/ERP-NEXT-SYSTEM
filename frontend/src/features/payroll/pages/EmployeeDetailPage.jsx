@@ -8,7 +8,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
-import { ArrowRight, Pencil, Trash2 } from "lucide-react";
+import { ArrowRight, Pencil, Printer, Trash2 } from "lucide-react";
 import {
   useGetEmployeeByIdQuery,
   useDeleteEmployeeMutation,
@@ -23,6 +23,9 @@ import {
 } from "../payroll.constants";
 import Button from "../../../shared/components/ui/Button";
 import EmployeeFormModal from "../components/EmployeeFormModal";
+import EmployeeProfilePrintTemplate from "../../../shared/components/print/EmployeeProfilePrintTemplate";
+import PrintPreviewDialog from "../../../shared/print/PrintPreviewDialog";
+import { usePrintPreview } from "../../../shared/hooks/usePrintPreview";
 import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
@@ -38,6 +41,12 @@ export default function EmployeeDetailPage() {
   const navigate = useNavigate();
   const [showFormModal, setShowFormModal] = useState(false);
   const [activeTab, setActiveTab] = useState("basic");
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [printSections, setPrintSections] = useState({
+    basic: true,
+    attendance: true,
+    movements: true,
+  });
 
   const {
     data: employee,
@@ -45,6 +54,30 @@ export default function EmployeeDetailPage() {
     isError,
   } = useGetEmployeeByIdQuery(employeeId);
   const [deleteEmployee] = useDeleteEmployeeMutation();
+
+  // Print document data: fetched only while the preview is open, so the page
+  // does not carry two extra list queries the rest of the time.
+  const { data: printAttendance } = useGetEmployeeAttendancesQuery(
+    { EmployeeId: employeeId, PageSize: 200 },
+    { skip: !previewOpen }
+  );
+  const { data: printMovements } = useGetEmployeeMovementsQuery(
+    { EmployeeId: employeeId, PageSize: 200 },
+    { skip: !previewOpen }
+  );
+
+  const {
+    printRef,
+    print: printProfile,
+    paper,
+    setPaper,
+    orientation,
+    setOrientation,
+    margin,
+    setMargin,
+  } = usePrintPreview({
+    documentTitle: `${t("ملف موظف")} - ${employee?.name || ""}`,
+  });
 
   const handleDelete = () => {
     if (!employee) return;
@@ -101,6 +134,10 @@ export default function EmployeeDetailPage() {
             </span>
           </div>
           <div className="flex items-center gap-2">
+            <Button variant="outline" onClick={() => setPreviewOpen(true)}>
+              <Printer size={14} />
+              {t("طباعة")}
+            </Button>
             <Button variant="outline" onClick={() => setShowFormModal(true)}>
               <Pencil size={14} />
               {t("تعديل")}
@@ -138,6 +175,61 @@ export default function EmployeeDetailPage() {
           <PayrollHistoryTab employeeId={employee.id} />
         )}
       </div>
+
+      <PrintPreviewDialog
+        isOpen={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        onPrint={printProfile}
+        paper={paper}
+        onPaperChange={setPaper}
+        orientation={orientation}
+        onOrientationChange={setOrientation}
+        margin={margin}
+        onMarginChange={setMargin}
+        printRef={printRef}
+        scopeNote={t("طباعة الأقسام المحددة ({0})", {
+          0: Object.values(printSections).filter(Boolean).length,
+        })}
+        extraControls={
+          <div className="flex flex-col gap-1">
+            <span className="text-[0.6875rem] font-medium text-ink-500 dark:text-ink-400">
+              {t("الأقسام")}
+            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              {[
+                { key: "basic", label: t("البيانات الأساسية") },
+                { key: "attendance", label: t("الحضور") },
+                { key: "movements", label: t("الحركات") },
+              ].map((section) => (
+                <label
+                  key={section.key}
+                  className="flex items-center gap-1.5 text-sm text-ink-700 dark:text-ink-200"
+                >
+                  <input
+                    type="checkbox"
+                    checked={printSections[section.key]}
+                    onChange={(event) =>
+                      setPrintSections((current) => ({
+                        ...current,
+                        [section.key]: event.target.checked,
+                      }))
+                    }
+                    className="h-4 w-4 rounded border-ink-400/40"
+                  />
+                  {section.label}
+                </label>
+              ))}
+            </div>
+          </div>
+        }
+      >
+        <EmployeeProfilePrintTemplate
+          employee={employee}
+          attendanceRows={printAttendance?.items || []}
+          movementRows={printMovements?.items || []}
+          sections={printSections}
+        />
+      </PrintPreviewDialog>
 
       <EmployeeFormModal
         isOpen={showFormModal}

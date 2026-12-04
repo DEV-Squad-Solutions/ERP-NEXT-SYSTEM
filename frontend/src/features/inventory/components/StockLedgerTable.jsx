@@ -197,17 +197,30 @@ export default function StockLedgerTable({ filters }) {
               </td>
               <td className="p-3.5">
                 <div className="flex gap-1">
-                  <button className="p-1.5 rounded-lg text-primary-500 hover:bg-primary-50 transition-colors">
-                    <Pencil size={15} />
-                  </button>
-                  <button className="p-1.5 rounded-lg text-ink-400 hover:bg-ink-400/5 transition-colors">
-                    <Printer size={15} />
+                  <button
+                    type="button"
+                    aria-label={t("تعديل")}
+                    title={t("تعديل")}
+                    className="p-1.5 rounded-lg text-primary-500 hover:bg-primary-50 transition-colors"
+                  >
+                    <Pencil size={15} aria-hidden="true" />
                   </button>
                   <button
+                    type="button"
+                    aria-label={t("طباعة")}
+                    title={t("طباعة")}
+                    className="p-1.5 rounded-lg text-ink-400 hover:bg-ink-400/5 transition-colors"
+                  >
+                    <Printer size={15} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={t("حذف")}
+                    title={t("حذف")}
                     onClick={() => deleteEntry(row.id)}
                     className="p-1.5 rounded-lg text-negative hover:bg-negative/5 transition-colors"
                   >
-                    <Trash2 size={15} />
+                    <Trash2 size={15} aria-hidden="true" />
                   </button>
                 </div>
               </td>

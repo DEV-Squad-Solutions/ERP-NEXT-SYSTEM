@@ -325,7 +325,7 @@ export default function InvoicePriceChangesPage() {
           )}
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[520px]">
+            <table className="cards-on-phone w-full min-w-[520px]">
               <thead><tr>
                 <th className={head}>{t("الصنف")}</th>
                 <th className={head}>{t("السعر الجديد")}</th>
@@ -336,11 +336,11 @@ export default function InvoicePriceChangesPage() {
               <tbody>
                 {preview.items.map((it) => (
                   <tr key={it.itemId} className="border-t border-ink-400/10">
-                    <td className={`${cell} break-words`}>{it.itemName}</td>
-                    <td className={cell} dir="ltr">{fmt(it.newPrice)}</td>
-                    <td className={cell}>{it.invoicesAffected}</td>
-                    <td className={cell}>{it.linesAffected}</td>
-                    <td className={cell} dir="ltr">{fmt(it.totalDelta)}</td>
+                    <td data-label={t("الصنف")} className={`${cell} break-words`}>{it.itemName}</td>
+                    <td data-label={t("السعر الجديد")} className={cell} dir="ltr">{fmt(it.newPrice)}</td>
+                    <td data-label={t("فواتير")} className={cell}>{it.invoicesAffected}</td>
+                    <td data-label={t("سطور")} className={cell}>{it.linesAffected}</td>
+                    <td data-label={t("الفرق")} className={cell} dir="ltr">{fmt(it.totalDelta)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -352,7 +352,7 @@ export default function InvoicePriceChangesPage() {
               {t("الفواتير")} ({preview.invoices.length})
             </summary>
             <div className="mt-2 overflow-x-auto">
-              <table className="w-full min-w-[560px]">
+              <table className="cards-on-phone w-full min-w-[560px]">
                 <thead><tr>
                   <th className={head}>{t("الرقم")}</th>
                   <th className={head}>{t("التاريخ")}</th>
@@ -363,11 +363,11 @@ export default function InvoicePriceChangesPage() {
                 <tbody>
                   {preview.invoices.map((r) => (
                     <tr key={r.invoiceId} className="border-t border-ink-400/10">
-                      <td className={`${cell} break-all`}>{r.invoiceNumber}{r.hasPayments ? " *" : ""}</td>
-                      <td className={cell} dir="ltr">{r.invoiceDate}</td>
-                      <td className={cell} dir="ltr">{fmt(r.oldTotal)}</td>
-                      <td className={cell} dir="ltr">{fmt(r.newTotal)}</td>
-                      <td className={cell} dir="ltr">{fmt(r.totalDelta)}</td>
+                      <td data-label={t("الرقم")} className={`${cell} break-all`}>{r.invoiceNumber}{r.hasPayments ? " *" : ""}</td>
+                      <td data-label={t("التاريخ")} className={cell} dir="ltr">{r.invoiceDate}</td>
+                      <td data-label={t("قبل")} className={cell} dir="ltr">{fmt(r.oldTotal)}</td>
+                      <td data-label={t("بعد")} className={cell} dir="ltr">{fmt(r.newTotal)}</td>
+                      <td data-label={t("الفرق")} className={cell} dir="ltr">{fmt(r.totalDelta)}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -258,7 +258,7 @@ export default function PartnerDetailPage() {
             </Button>
           </div>
 
-          <div className="overflow-x-auto"><table className="w-full text-start">
+          <div className="overflow-x-auto"><table className="cards-on-phone w-full text-start">
             <thead>
               <tr className="bg-ink-400/5 text-xs text-ink-400">
                 <th className="py-2 px-4 font-medium">{t("الكود")}</th>
@@ -272,13 +272,13 @@ export default function PartnerDetailPage() {
             <tbody>
               {party.containers.map((container) => (
                 <tr key={container.id} className="border-t border-ink-400/10">
-                  <td className="py-2 px-4 font-mono text-xs text-ink-400">
+                  <td data-label={t("الكود")} className="py-2 px-4 font-mono text-xs text-ink-400">
                     {container.code}
                   </td>
 
-                  <td className="py-2 px-4 text-ink-700">{container.name}</td>
+                  <td data-label={t("الاسم")} className="py-2 px-4 text-ink-700">{container.name}</td>
 
-                  <td className="py-2 px-4">
+                  <td data-label={t("الحالة")} className="py-2 px-4">
                     <span
                       className={
                         container.isActive

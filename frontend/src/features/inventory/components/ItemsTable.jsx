@@ -37,7 +37,7 @@ export default function ItemsTable() {
 
   return (
     <div className="overflow-x-auto custom-scroll rounded-2xl border border-ink-400/10 bg-white shadow-card">
-      <table className="w-full text-start border-collapse">
+      <table className="cards-on-phone w-full text-start border-collapse">
         <thead>
           <tr className="bg-ink-900/[0.02] border-b border-ink-400/10 text-ink-400 text-xs">
             <th className="p-3.5 font-medium">{t("الصنف")}</th>
@@ -55,9 +55,9 @@ export default function ItemsTable() {
                 key={item.id}
                 className="border-b border-ink-400/5 last:border-0 hover:bg-ink-900/[0.015] transition-colors"
               >
-                <td className="p-3.5 font-medium text-ink-900">{item.name}</td>
-                <td className="p-3.5 text-ink-400 num">{item.code}</td>
-                <td className="p-3.5">
+                <td data-label={t("الصنف")} className="p-3.5 font-medium text-ink-900">{item.name}</td>
+                <td data-label={t("الكود")} className="p-3.5 text-ink-400 num">{item.code}</td>
+                <td data-label={t("الرصيد")} className="p-3.5">
                   <div className="flex items-center gap-2">
                     <span
                       className={`num font-medium ${isLow ? "text-negative" : "text-ink-900"}`}
@@ -71,10 +71,10 @@ export default function ItemsTable() {
                     )}
                   </div>
                 </td>
-                <td className="p-3.5 num text-ink-600">
+                <td data-label={t("سعر البيع")} className="p-3.5 num text-ink-600">
                   {item.salePrice?.toLocaleString(getLocale(), { maximumFractionDigits: 2 })} {t("ج.م")}
                 </td>
-                <td className="p-3.5">
+                <td data-wide className="p-3.5">
                   <button
                     onClick={() => deleteItem(item.id)}
                     className="p-1.5 rounded-lg text-negative hover:bg-negative/5 transition-colors"

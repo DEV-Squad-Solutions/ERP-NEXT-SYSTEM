@@ -177,7 +177,7 @@ export default function StockAdjustmentDetailPage() {
           {t("الأصناف (")}{adjustment.lines?.length ?? 0})
         </h3>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="cards-on-phone w-full text-sm">
             <thead>
               <tr className="text-ink-500 text-xs border-b border-ink-100">
                 <th className="py-2.5 px-3 text-start font-medium">{t("الصنف")}</th>
@@ -205,28 +205,28 @@ export default function StockAdjustmentDetailPage() {
                   key={line.id}
                   className="border-b border-ink-50 last:border-0 hover:bg-ink-50/40 transition-colors"
                 >
-                  <td className="py-2.5 px-3">
+                  <td data-label={t("الصنف")} className="py-2.5 px-3">
                     <p className="font-medium text-ink-900">{line.itemName}</p>
                     <p className="text-xs text-ink-400 font-mono">
                       {line.itemCode} • {line.itemUnitName}
                     </p>
                   </td>
-                  <td className="py-2.5 px-3 text-ink-900 font-medium">
+                  <td data-label={t("الكمية")} className="py-2.5 px-3 text-ink-900 font-medium">
                     {fmt(line.quantity)}
                   </td>
-                  <td className="py-2.5 px-3 text-ink-700">
+                  <td data-label={t("تكلفة الوحدة")} className="py-2.5 px-3 text-ink-700">
                     {isIncrease ? fmt(line.unitCost) : "—"}
                   </td>
-                  <td className="py-2.5 px-3 text-ink-900 font-medium">
+                  <td data-label={t("إجمالي التكلفة")} className="py-2.5 px-3 text-ink-900 font-medium">
                     {fmt(line.inventoryTotalCost)}
                   </td>
-                  <td className="py-2.5 px-3 text-ink-700">
+                  <td data-label={t("الرصيد بعدها")} className="py-2.5 px-3 text-ink-700">
                     {fmt(line.quantityAfter)}
                   </td>
-                  <td className="py-2.5 px-3 text-ink-700">
+                  <td data-label={t("متوسط التكلفة بعدها")} className="py-2.5 px-3 text-ink-700">
                     {fmt(line.averageCostAfter)}
                   </td>
-                  <td className="py-2.5 px-3">
+                  <td data-label={t("حالة التكلفة")} className="py-2.5 px-3">
                     <span className="text-xs px-2 py-1 rounded-full bg-ink-50 text-ink-600">
                       {COST_STATUS_LABELS[line.costStatus] ?? line.costStatus}
                     </span>

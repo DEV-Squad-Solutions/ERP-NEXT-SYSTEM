@@ -87,12 +87,13 @@ function fitHeaderRow(row) {
   row.querySelectorAll("[data-compact-btn]").forEach((el) => el.removeAttribute("data-compact-btn"));
   row.style.flexWrap = "";
   if (window.innerWidth >= 640 || !isWrapped(row)) return;
-  row.style.flexWrap = "nowrap";
   const controls = [...row.querySelectorAll("button, a[href]")];
   // 1) secondary buttons (refresh, export, filter, print...) shrink to icons; the main action keeps its text.
   controls.filter((el) => !isPrimaryControl(el)).forEach(compact);
   // 2) only if the row still does not fit, the main action shrinks too.
   if (isWrapped(row)) controls.forEach(compact);
+  // Lock to one line only when it now fits; otherwise let the row wrap instead of overflowing.
+  if (!isWrapped(row)) row.style.flexWrap = "nowrap";
 }
 
 function mountSlot(found) {
@@ -102,10 +103,10 @@ function mountSlot(found) {
   slot.className = "inline-flex shrink-0 items-center print:hidden";
   if (row) {
     row.appendChild(slot);
-    // The print icon joins the row; the row then compacts itself to one line on phones.
+    // The print icon belongs with the page's own buttons, next to the Add action - never beside the title.
+    // The row compacts itself to one line on phones, and wraps as a block when it still cannot fit.
     fitHeaderRow(row);
-    if (!isWrapped(row)) return slot;
-    slot.remove();
+    return slot;
   }
   if (!heading) return null;
   const host = heading.parentElement;

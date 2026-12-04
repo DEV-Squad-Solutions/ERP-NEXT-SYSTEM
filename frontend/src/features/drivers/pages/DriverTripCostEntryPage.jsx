@@ -36,6 +36,7 @@ import DriverTripModal from "../components/DriverTripModal";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { EmptyState } from "../../../shared/components/ui/StateBlock";
 const hasCostOptions = [
   { value: "", label: t("الكل") },
   { value: "true", label: t("بها تكلفة") },
@@ -375,12 +376,10 @@ export default function DriverTripCostEntryPage() {
           </button>
         </div>
       ) : rows.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-ink-400/20 rounded-2xl">
-          <p className="text-ink-900 font-medium text-sm mb-1">
-            {t("لا توجد رحلات مطابقة")}
-          </p>
-          <p className="text-xs text-ink-400">{t("جرّب تعديل الفلاتر")}</p>
-        </div>
+        <EmptyState
+          title={t("لا توجد رحلات مطابقة")}
+          description={t("جرّب تعديل الفلاتر")}
+        />
       ) : (
         <>
           <div

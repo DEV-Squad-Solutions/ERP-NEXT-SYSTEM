@@ -40,6 +40,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { EmptyState } from "../../../shared/components/ui/StateBlock";
 function getToday() {
   const date = new Date();
   const year = date.getFullYear();
@@ -869,13 +870,11 @@ export default function BulkCreatePayrollEntriesPage() {
       {employeesLoading ? (
         <PayrollTableSkeleton />
       ) : !filteredRows.length ? (
-        <div className="text-center py-16 border border-dashed border-ink-400/20 rounded-2xl">
-          <Users size={30} className="mx-auto text-ink-400/50 mb-3" />
-
-          <p className="text-ink-900 font-medium text-sm">{t("لا توجد نتائج")}</p>
-
-          <p className="text-xs text-ink-400 mt-1">{t("جرّب تغيير كلمة البحث")}</p>
-        </div>
+        <EmptyState
+          icon={Users}
+          title={t("لا توجد نتائج")}
+          description={t("جرّب تغيير كلمة البحث")}
+        />
       ) : (
         <>
           <div

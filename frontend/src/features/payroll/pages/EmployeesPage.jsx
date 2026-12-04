@@ -33,6 +33,7 @@ import TableSkeleton from "../../../shared/components/ui/TableSkeleton";
 import Pagination from "../../../shared/components/ui/Pagination";
 
 import { t } from "../../../i18n";
+import { EmptyState } from "../../../shared/components/ui/StateBlock";
 const emptyFilters = {
   search: "",
   employeeType: "",
@@ -267,21 +268,16 @@ export default function EmployeesPage() {
           </button>
         </div>
       ) : employees.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-ink-400/20 rounded-2xl">
-          <div className="w-14 h-14 rounded-full bg-ink-400/5 flex items-center justify-center mx-auto mb-3">
-            <Users size={24} className="text-ink-400/50" strokeWidth={1.6} />
-          </div>
-          <p className="text-ink-900 font-medium text-sm mb-1">
-            {t("لا يوجد موظفين")}
-          </p>
-          <p className="text-xs text-ink-400 mb-4">
-            {t("جرّب تعديل الفلاتر أو أضف موظف جديد")}
-          </p>
+        <EmptyState
+          icon={Users}
+          title={t("لا يوجد موظفين")}
+          description={t("جرّب تعديل الفلاتر أو أضف موظف جديد")}
+        >
           <Button onClick={openAddModal} variant="outline">
             <Plus size={14} />
             {t("إضافة موظف")}
           </Button>
-        </div>
+        </EmptyState>
       ) : (
         <>
           <div

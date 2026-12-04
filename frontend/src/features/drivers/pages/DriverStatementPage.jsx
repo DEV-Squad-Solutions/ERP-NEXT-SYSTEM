@@ -41,6 +41,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { EmptyState } from "../../../shared/components/ui/StateBlock";
 const directionOptions = [
   { value: "Receipt", label: t("وارد") },
   { value: "Payment", label: t("صادر") },
@@ -335,13 +336,12 @@ export default function DriverStatementPage() {
       )}
 
       {!driverId ? (
-        <div className="text-center py-14 border border-dashed border-ink-400/20 rounded-2xl animate-fadeUp">
-          <div className="w-12 h-12 rounded-full bg-ink-400/5 flex items-center justify-center mx-auto mb-2.5">
-            <Truck size={21} className="text-ink-400/50" strokeWidth={1.6} />
-          </div>
-
-          <p className="text-sm text-ink-400">{t("اختر سائق لعرض كشف حسابه")}</p>
-        </div>
+        <EmptyState
+          icon={Truck}
+          title={t("اختر سائق لعرض كشف حسابه")}
+          size="sm"
+          className="animate-fadeUp"
+        />
       ) : (
         <>
           {/* ================= PRINT HEADER ================= */}

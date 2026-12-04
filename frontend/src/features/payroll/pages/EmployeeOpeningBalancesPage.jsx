@@ -41,6 +41,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { EmptyState } from "../../../shared/components/ui/StateBlock";
 const emptyFilters = {
   employeeId: "",
   search: "",
@@ -419,19 +420,11 @@ export default function EmployeeOpeningBalancesPage() {
             Empty
         ====================================================== */
 
-        <div className="text-center py-16 border border-dashed border-ink-400/20 rounded-2xl">
-          <div className="w-14 h-14 rounded-full bg-ink-400/5 flex items-center justify-center mx-auto mb-3">
-            <History size={24} className="text-ink-400/50" strokeWidth={1.6} />
-          </div>
-
-          <p className="text-ink-900 font-medium text-sm mb-1">
-            {t("لا توجد أرصدة افتتاحية")}
-          </p>
-
-          <p className="text-xs text-ink-400">
-            {t("جرّب تعديل الفلاتر أو أضف رصيد افتتاحي جديد")}
-          </p>
-        </div>
+        <EmptyState
+          icon={History}
+          title={t("لا توجد أرصدة افتتاحية")}
+          description={t("جرّب تعديل الفلاتر أو أضف رصيد افتتاحي جديد")}
+        />
       ) : (
         <>
           {/* =================================================

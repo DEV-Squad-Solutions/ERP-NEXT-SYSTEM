@@ -3,6 +3,7 @@ import { Trash2, Boxes, AlertTriangle } from "lucide-react";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { EmptyState } from "../../../shared/components/ui/StateBlock";
 export default function ItemsTable() {
   const { data: items, isLoading, isError } = useGetItemsQuery();
   const [deleteItem] = useDeleteItemMutation();
@@ -26,10 +27,11 @@ export default function ItemsTable() {
 
   if (items?.length === 0) {
     return (
-      <div className="text-center py-14 border border-dashed border-ink-400/20 rounded-2xl">
-        <Boxes size={32} className="mx-auto text-ink-400/40 mb-2" />
-        <p className="text-ink-400 text-sm">{t("لا توجد أصناف مسجلة بعد")}</p>
-      </div>
+      <EmptyState
+        icon={Boxes}
+        title={t("لا توجد أصناف مسجلة بعد")}
+        size="sm"
+      />
     );
   }
 

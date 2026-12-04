@@ -320,10 +320,10 @@ export default function EmployeesPage() {
                     className="border-b border-ink-400/5 last:border-0 hover:bg-primary-50/30 transition-colors animate-fadeUp"
                     style={{ animationDelay: `${Math.min(idx, 12) * 25}ms` }}
                   >
-                    <td className="p-2.5 num text-ink-600 text-[0.8125rem] border-e border-ink-400/5">
+                    <td data-label={t("رقم الموظف")} className="p-2.5 num text-ink-600 text-[0.8125rem] border-e border-ink-400/5">
                       {emp.code}
                     </td>
-                    <td className="p-2.5 border-e border-ink-400/5">
+                    <td data-label={t("الموظف")} className="p-2.5 border-e border-ink-400/5">
                       <button
                         onClick={() =>
                           navigate(`/dashboard/payroll/employees/${emp.id}`)
@@ -333,10 +333,10 @@ export default function EmployeesPage() {
                         {emp.name}
                       </button>
                     </td>
-                    <td className="p-2.5 text-ink-700 text-xs border-e border-ink-400/5">
+                    <td data-label={t("الوظيفة")} className="p-2.5 text-ink-700 text-xs border-e border-ink-400/5">
                       {emp.jobTitle}
                     </td>
-                    <td className="p-2.5 border-e border-ink-400/5">
+                    <td data-label={t("التواصل")} className="p-2.5 border-e border-ink-400/5">
                       <div className="flex flex-col gap-0.5 text-[0.6875rem] text-ink-400">
                         {emp.phoneNumber && (
                           <span className="flex items-center gap-1 num">
@@ -348,7 +348,7 @@ export default function EmployeesPage() {
                         {!emp.phoneNumber && !emp.email && "—"}
                       </div>
                     </td>
-                    <td className="p-2.5 border-e border-ink-400/5">
+                    <td data-label={t("مكان العمل")} className="p-2.5 border-e border-ink-400/5">
                       <div className="flex flex-col gap-0.5">
                         <span className="text-xs text-ink-700">
                           {emp.workPlaceStatus === "OutCompany"
@@ -363,7 +363,7 @@ export default function EmployeesPage() {
                         )}
                       </div>
                     </td>
-                    <td className="p-2.5 border-e border-ink-400/5">
+                    <td data-label={t("نوع الأجر")} className="p-2.5 border-e border-ink-400/5">
                       <div className="flex flex-col gap-0.5">
                         <span className="text-xs text-ink-700">
                           {emp.employeeType === "Daily" ? t("يومي") : t("شهري")}
@@ -376,10 +376,10 @@ export default function EmployeesPage() {
                           )}
                       </div>
                     </td>
-                    <td className="p-2.5 num text-ink-900 text-[0.8125rem] border-e border-ink-400/5">
+                    <td data-label={t("الراتب الأساسي")} className="p-2.5 num text-ink-900 text-[0.8125rem] border-e border-ink-400/5">
                       {fmtMoney(emp.salary)}
                     </td>
-                    <td className="p-2.5 border-e border-ink-400/5">
+                    <td data-label={t("الحالة")} className="p-2.5 border-e border-ink-400/5">
                       <span
                         className={
                           emp.isActive
@@ -390,7 +390,7 @@ export default function EmployeesPage() {
                         {emp.isActive ? t("نشط") : t("غير نشط")}
                       </span>
                     </td>
-                    <td className="p-2.5">
+                    <td data-wide className="p-2.5">
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() =>

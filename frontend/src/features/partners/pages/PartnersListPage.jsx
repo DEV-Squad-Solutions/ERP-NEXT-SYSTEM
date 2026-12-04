@@ -305,7 +305,7 @@ export default function PartnersListPage() {
         {!isLoading && !isError && parties.length > 0 && (
           <>
             <div className="overflow-x-auto">
-              <table className="w-full text-start">
+              <table className="cards-on-phone w-full text-start">
                 <thead>
                   <tr className="bg-ink-400/5 text-xs text-ink-400">
                     <th className="px-4 py-3 font-medium">{t("الكود")}</th>
@@ -335,11 +335,11 @@ export default function PartnersListPage() {
                       }
                       className="cursor-pointer border-t border-ink-400/10 transition-colors hover:bg-ink-400/5"
                     >
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-ink-400">
+                      <td data-label={t("الكود")} className="whitespace-nowrap px-4 py-3 font-mono text-xs text-ink-400">
                         {party.code}
                       </td>
 
-                      <td className="max-w-[220px] px-4 py-3 font-semibold text-ink-900">
+                      <td data-label={t("الاسم")} className="max-w-[220px] px-4 py-3 font-semibold text-ink-900">
                         <div className="flex items-center gap-1.5 truncate">
                           {party.special && (
                             <Star
@@ -351,21 +351,21 @@ export default function PartnersListPage() {
                         </div>
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-ink-700">
+                      <td data-label={t("التليفون")} className="whitespace-nowrap px-4 py-3 text-ink-700">
                         {party.phoneNumber || "—"}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-ink-700">
+                      <td data-label={t("العملة")} className="whitespace-nowrap px-4 py-3 font-mono text-xs text-ink-700">
                         {party.currency}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 font-semibold text-ink-900">
+                      <td data-label={t("حد الائتمان")} className="whitespace-nowrap px-4 py-3 font-semibold text-ink-900">
                         {party.creditLimit != null
                           ? party.creditLimit.toLocaleString(getLocale(), { maximumFractionDigits: 2 })
                           : "—"}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3">
+                      <td data-label={t("النوع")} className="whitespace-nowrap px-4 py-3">
                         <span
                           className={
                             party.special
@@ -377,7 +377,7 @@ export default function PartnersListPage() {
                         </span>
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3">
+                      <td data-label={t("الحالة")} className="whitespace-nowrap px-4 py-3">
                         <span
                           className={
                             party.isActive
@@ -389,7 +389,7 @@ export default function PartnersListPage() {
                         </span>
                       </td>
 
-                      <td
+                      <td data-wide
                         className="px-4 py-3"
                         onClick={(event) => event.stopPropagation()}
                       >

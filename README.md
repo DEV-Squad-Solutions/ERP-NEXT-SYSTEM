@@ -53,6 +53,17 @@ There are three supported ways. Pick one.
 Backups and restore: [deploy/BACKUP-RESTORE.md](deploy/BACKUP-RESTORE.md), [docs/BACKUP-RESTORE-SYSTEM.md](docs/BACKUP-RESTORE-SYSTEM.md).
 Restore is off by default (`Backup:RestoreEnabled`). HTTPS is not set up by the installer: do not expose the system to the internet without it.
 
+## Android and Windows apps
+
+- **Android** (`android/`): Capacitor shell that opens the hosted site. Build a debug APK with
+  `cd android && npm install && cd android && ./gradlew assembleDebug`, copy the APK to the phone and
+  install it (allow install from unknown apps). Steps and limits: `android/README.md`.
+- **Windows desktop** (`desktop/`): thin Electron window on the same site, defaults to the hosted ERP.
+  `npm install && npm start` runs it; `desktop/README.md` has the portable (no-installer, unsigned) build.
+
+Both are unsigned and outside Google Play and the Microsoft Store, so Windows shows a SmartScreen prompt and
+Android asks to allow installs from unknown apps. See `ARCHITECTURE.md` for how the clients share one web UI.
+
 ## Tests
 
 ```bash

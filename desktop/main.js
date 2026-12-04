@@ -6,6 +6,12 @@ const fs = require("fs");
 const path = require("path");
 
 const CONFIG = () => path.join(app.getPath("userData"), "config.json");
+
+// The hosted ERP. Used when the user has not picked a server yet (and as the default in the picker).
+const DEFAULT_SERVER = "https://erp-next-system.vercel.app";
+
+// Effective server address: the user's choice, else the hosted ERP.
+const serverUrl = () => readConfig().serverUrl || DEFAULT_SERVER;
 let win = null;
 
 function readConfig() {
@@ -47,12 +53,12 @@ function sameOrigin(a, b) {
 function showServerPage(message) {
   if (!win) return;
   win.loadFile(path.join(__dirname, "server.html"), {
-    query: { current: readConfig().serverUrl || "", message: message || "" },
+    query: { current: serverUrl(), message: message || "" },
   });
 }
 
 function openServer() {
-  const url = readConfig().serverUrl;
+  const url = serverUrl();
   if (!url) return showServerPage();
   win.loadURL(url).catch(() => {});
 }
@@ -98,13 +104,13 @@ function createWindow() {
 
   // Links to other sites open in the normal browser, never inside the ERP window.
   win.webContents.setWindowOpenHandler(({ url }) => {
-    const server = readConfig().serverUrl;
+    const server = serverUrl();
     if (server && sameOrigin(url, server)) return { action: "allow" };
     if (/^https?:\/\//i.test(url)) shell.openExternal(url);
     return { action: "deny" };
   });
   win.webContents.on("will-navigate", (event, url) => {
-    const server = readConfig().serverUrl;
+    const server = serverUrl();
     const local = url.startsWith("file://");
     if (!local && !(server && sameOrigin(url, server))) {
       event.preventDefault();

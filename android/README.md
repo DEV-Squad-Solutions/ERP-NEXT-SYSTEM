@@ -1,27 +1,47 @@
 # ERP Android app (Capacitor)
 
-Packages the existing React frontend (`../frontend`) as an Android app. No business logic lives here.
+Packages the ERP web app as an Android app. No business logic and no UI live here.
 
-- App id: `com.devsquad.erp`
-- Web build is created with `VITE_API_URL` pointing at the live API (default `https://ai-job-hunter.runasp.net/api/v1`), because the app has no Vercel proxy.
-- The app loads from `https://localhost` inside the WebView, so if you restrict CORS on the backend (`Cors:AllowedOrigins`), add `https://localhost` next to the website origin.
+- App id `com.devsquad.erp`, version 1.0 (versionCode 1), minSdk 23 (Android 6+), targetSdk 35.
+- The app opens the hosted ERP: `server.url` in `capacitor.config.json` is `https://erp-next-system.vercel.app`,
+  so the app always matches the deployed site and a frontend deploy needs no rebuild.
+- API calls stay same-origin: the page requests `/api/v1/...` on the site origin and `vercel.json` proxies it
+  to the API host, so nothing depends on CORS.
+- `MainActivity` exposes `window.ErpNative` to the page so printing and file saving work inside the WebView.
 
-## Build a debug APK (installable for testing)
+## Build a debug APK (clean clone)
 
-Needs JDK 21 and the Android SDK (platform 35, build-tools 35).
+Needs JDK 21 and Android SDK platform 35 with build-tools 35 (`ANDROID_HOME` set).
 
 ```
 cd android
 npm install
-npm run apk:debug
-# result: android/app/build/outputs/apk/debug/app-debug.apk
+cd android && ./gradlew assembleDebug
+# result: android/android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## What you do by hand (release)
+`android/android/capacitor-cordova-android-plugins/` is committed (it is empty: this app has no Cordova
+plugins), so Gradle builds on a clean clone without running `cap sync` first.
 
-1. Create a keystore once (keep it and its password safe, losing it means you can never update the app):
-   `keytool -genkey -v -keystore erp-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias erp`
-2. Sign: `npm run aab:release`, then sign the bundle/APK with that keystore (Android Studio: Build > Generate Signed Bundle / APK).
-3. Install the APK on a phone (enable "install unknown apps"), or upload the `.aab` to Google Play (one-time $25 developer fee, set by Google, not by us).
+Optional: to package the web build inside the APK instead of loading the live site, run `npm run sync`
+(builds `../frontend` and copies it into the app) and remove `server.url` from `capacitor.config.json`.
+Then set `VITE_API_URL` to the absolute API URL, because the app no longer has the Vercel proxy.
 
-Update the app after frontend changes: `npm run sync`, then rebuild.
+## Install on a phone without a computer
+
+1. Copy `app-debug.apk` to the phone (USB cable, Telegram to yourself, Google Drive).
+2. Open it from the phone's Files app; allow "Install unknown apps" for the app you opened it from.
+3. Play Protect may ask; choose Install anyway.
+4. The app needs internet: it loads the live ERP.
+
+The APK is signed with the local debug key. A build signed with a different key cannot install over it;
+uninstall the old app first. For a stable update path, sign release builds with one keystore you keep.
+
+## Release (when you have a keystore)
+
+```
+keytool -genkey -v -keystore erp-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias erp
+npm run aab:release   # then sign with that keystore
+```
+
+Publishing to Google Play needs a paid developer account; installing the APK directly does not.

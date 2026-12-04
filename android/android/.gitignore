@@ -89,8 +89,8 @@ lint/tmp/
 # Android Profiling
 *.hprof
 
-# Cordova plugins for Capacitor
-capacitor-cordova-android-plugins
+# Cordova plugins for Capacitor. The (empty) module is committed so a clean clone
+# builds without running `cap sync` first; this app has no Cordova plugins.
 
 # Copied web assets
 app/src/main/assets/public

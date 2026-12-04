@@ -3,6 +3,10 @@
   "appName": "ERP",
   "webDir": "../frontend/dist",
   "backgroundColor": "#ffffff",
-  "server": { "androidScheme": "https" },
+  "server": {
+    "androidScheme": "https",
+    "url": "https://erp-next-system.vercel.app",
+    "cleartext": false
+  },
   "plugins": { "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#ffffff" } }
 }

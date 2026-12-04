@@ -35,8 +35,8 @@ export default function CashboxLedgerPrintTemplate({
     <div
       dir={getDir()}
       style={{
-        width: "297mm",
-        padding: "12mm",
+        width: "100%",
+        padding: 0,
         boxSizing: "border-box",
         fontFamily: "Cairo, Tajawal, sans-serif",
         color: "#0A2540",

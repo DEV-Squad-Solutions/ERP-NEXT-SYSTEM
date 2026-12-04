@@ -45,11 +45,6 @@ export default function PayrollDashboardPrintTemplate({
     <div dir={getDir()} style={styles.page}>
       <style>
         {`
-          @page {
-            size: A4;
-            margin: 12mm;
-          }
-
           * {
             box-sizing: border-box;
           }

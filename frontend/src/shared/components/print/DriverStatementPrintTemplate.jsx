@@ -42,8 +42,8 @@ export default function DriverStatementPrintTemplate({
     <div
       dir={getDir()}
       style={{
-        width: "297mm",
-        padding: "12mm",
+        width: "100%",
+        padding: 0,
         fontFamily: "'Cairo', 'Tajawal', sans-serif",
         color: "#0A2540",
         fontSize: "11px",

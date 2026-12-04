@@ -78,11 +78,6 @@ export default function JournalEntriesListPrintTemplate({
     <>
       <style>
         {`
-          @page {
-            size: A4 landscape;
-            margin: 8mm;
-          }
-
           @media print {
             html,
             body {

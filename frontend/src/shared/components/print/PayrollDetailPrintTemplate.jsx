@@ -31,8 +31,8 @@ export default function PayrollDetailPrintTemplate({ entry }) {
     <div
       dir={getDir()}
       style={{
-        width: "100%", maxWidth: "210mm",
-        padding: "16mm",
+        width: "100%",
+        padding: 0,
         fontFamily: "'Cairo', 'Tajawal', sans-serif",
         color: "#0A2540",
         fontSize: "12px",

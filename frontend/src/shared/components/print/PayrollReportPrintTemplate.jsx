@@ -31,11 +31,6 @@ export default function PayrollReportPrintTemplate({
     <div dir={getDir()} style={styles.page}>
       <style>
         {`
-          @page {
-            size: A4 landscape;
-            margin: 10mm;
-          }
-
           * {
             box-sizing: border-box;
           }

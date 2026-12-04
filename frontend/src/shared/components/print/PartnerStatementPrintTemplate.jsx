@@ -239,11 +239,6 @@ export default function PartnerStatementPrintTemplate({
 
       <style>
         {`
-          @page {
-            size: A4 landscape;
-            margin: 0;
-          }
-
           @media print {
             html,
             body {
@@ -253,9 +248,9 @@ export default function PartnerStatementPrintTemplate({
             }
 
             .partner-statement-print-page {
-              width: 297mm !important;
+              width: 100% !important;
               margin: 0 !important;
-              padding: 12mm !important;
+              padding: 0 !important;
               box-sizing: border-box !important;
             }
 
@@ -291,8 +286,8 @@ export default function PartnerStatementPrintTemplate({
         className="partner-statement-print-page"
         dir={getDir()}
         style={{
-          width: "297mm",
-          padding: "12mm",
+          width: "100%",
+          padding: 0,
           fontFamily: "'Cairo', 'Tajawal', sans-serif",
           color: "#0A2540",
           fontSize: "11px",

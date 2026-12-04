@@ -1,24 +1,26 @@
-import { useRef } from "react";
-import { useReactToPrint } from "react-to-print";
+import { usePrintDocument } from "../../shared/hooks/usePrintDocument";
 
 import { t } from "../../i18n";
+
 /**
  * Hook لطباعة كشف حساب موظف
  */
 export default function useEmployeeStatementPrint({
   title = t("كشف حساب موظف"),
+  paper,
+  orientation,
+  margin,
 } = {}) {
-  const printRef = useRef(null);
-
-  const printStatement = useReactToPrint({
-    contentRef: printRef,
+  // الصفحة والورق والاتجاه والهوامش بتيجي من خدمة الطباعة المركزية،
+  // وأي شاشة تقدر تعدّلها لما تستدعي الهوك.
+  const { printRef, print } = usePrintDocument({
     documentTitle: title,
-    // 297mm-wide template with its own 12mm padding: A4 landscape, no extra page margin
-    pageStyle: `@page { size: A4 landscape; margin: 0; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    paper: paper ?? "a4",
+    orientation: orientation ?? "landscape",
+    margin: margin ?? "12mm",
   });
 
-  return {
-    printStatement,
-    printRef,
-  };
+  return { printStatement: print, printRef };
 }
+
+export { useEmployeeStatementPrint };

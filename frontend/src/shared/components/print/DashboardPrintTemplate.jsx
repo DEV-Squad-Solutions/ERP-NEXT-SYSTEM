@@ -48,7 +48,7 @@ export default function DashboardPrintTemplate({ data }) {
       dir={getDir()}
       className="bg-white p-8 font-sans text-slate-900"
       style={{
-        width: "277mm",
+        width: "100%",
       }}
     >
       {/* Header */}

@@ -1,19 +1,24 @@
-import { useRef } from "react";
-import { useReactToPrint } from "react-to-print";
+import { usePrintDocument } from "../../shared/hooks/usePrintDocument";
 
 import { t } from "../../i18n";
+
 /**
  * Hook لطباعة قائمة فواتير (تقرير) - مختلف عن طباعة فاتورة واحدة
  */
-export function useInvoiceListPrint({ title = t("تقرير الفواتير") } = {}) {
-  const printRef = useRef(null);
-
-  const printList = useReactToPrint({
-    contentRef: printRef,
+export function useInvoiceListPrint({
+  title = t("تقرير الفواتير"),
+  paper,
+  orientation,
+  margin,
+} = {}) {
+  // الصفحة والورق والاتجاه والهوامش بتيجي من خدمة الطباعة المركزية،
+  // وأي شاشة تقدر تعدّلها لما تستدعي الهوك.
+  const { printRef, print } = usePrintDocument({
     documentTitle: title,
-    // the template is 297mm wide with its own padding: print it on A4 landscape, no extra page margin
-    pageStyle: `@page { size: A4 landscape; margin: 0; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    paper: paper ?? "a4",
+    orientation: orientation ?? "landscape",
+    margin: margin ?? "12mm",
   });
 
-  return { printList, printRef };
+  return { printList: print, printRef };
 }

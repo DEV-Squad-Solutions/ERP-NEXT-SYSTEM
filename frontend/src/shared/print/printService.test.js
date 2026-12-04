@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 
 import {
   DEFAULT_PAGE,
+  MARGIN_PRESETS,
   PAPER_SIZES,
+  previewSheet,
   buildPageRule,
   isRollPaper,
   pageSizeValue,
@@ -45,4 +47,34 @@ test("margin defaults to 12mm and can be overridden, blank is ignored", () => {
 
 test("thermal rule keeps a real margin value and a single dimension", () => {
   assert.equal(buildPageRule({ paper: "thermal58", margin: "2mm" }), "@page { size: 58mm; margin: 2mm; }");
+});
+
+test("preview sheet matches the printed page box", () => {
+  assert.deepEqual(previewSheet({ paper: "a4", orientation: "portrait" }), {
+    width: "210mm",
+    height: "297mm",
+    roll: false,
+  });
+  assert.deepEqual(previewSheet({ paper: "a4", orientation: "landscape" }), {
+    width: "297mm",
+    height: "210mm",
+    roll: false,
+  });
+});
+
+test("preview sheet gives roll paper a tall strip", () => {
+  const sheet = previewSheet({ paper: "thermal80" });
+  assert.equal(sheet.roll, true);
+  assert.equal(sheet.width, "80mm");
+  assert.ok(sheet.height);
+});
+
+test("preview sheet falls back to the default paper", () => {
+  const sheet = previewSheet({ paper: "nope" });
+  assert.equal(sheet.width, "210mm");
+  assert.equal(sheet.height, "297mm");
+});
+
+test("the default margin is one of the preview presets", () => {
+  assert.ok(MARGIN_PRESETS.includes(DEFAULT_PAGE.margin));
 });

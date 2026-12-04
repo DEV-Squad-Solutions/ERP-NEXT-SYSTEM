@@ -9,9 +9,16 @@ import { t } from "../../../i18n";
  *   onClose: () => void,
  *   title: string,
  *   children: any,
- *   wide?: boolean
+ *   wide?: boolean,
+ *   size?: "md" | "lg" | "xl"
  * }} props
  */
+
+const MODAL_WIDTHS = {
+  md: "max-w-md",
+  lg: "max-w-3xl",
+  xl: "max-w-5xl",
+};
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -22,6 +29,7 @@ export default function Modal({
   title,
   children,
   wide = false,
+  size = "md",
 }) {
   const panelRef = useRef(null);
 
@@ -146,7 +154,7 @@ export default function Modal({
           "relative z-10",
           "my-auto",
           "flex w-full flex-col",
-          wide ? "max-w-3xl" : "max-w-md",
+          MODAL_WIDTHS[size] ?? (wide ? "max-w-3xl" : "max-w-md"),
           "max-h-[88vh]",
           "overflow-hidden",
           "rounded-2xl",

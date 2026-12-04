@@ -83,3 +83,24 @@ export function clearPageRule(doc, id = PAGE_RULE_STYLE_ID) {
   const element = target?.getElementById(id);
   if (element) element.remove();
 }
+
+/**
+ * The sheet the preview shows, in millimetres: the same box the printer will
+ * use, so what the user sees is the page they are about to print.
+ * Roll paper (thermal) has no fixed height, so the preview gets a tall strip.
+ */
+export function previewSheet({ paper, orientation } = {}) {
+  const size = resolvePaper(paper);
+  const landscape = orientation === "landscape";
+
+  if (!size.height) {
+    return { width: size.width, height: "160mm", roll: true };
+  }
+
+  return landscape
+    ? { width: size.height, height: size.width, roll: false }
+    : { width: size.width, height: size.height, roll: false };
+}
+
+/** Margin presets offered in the preview. */
+export const MARGIN_PRESETS = ["8mm", "12mm", "20mm"];

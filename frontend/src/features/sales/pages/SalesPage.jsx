@@ -16,6 +16,7 @@ import SalesInvoicesTable from "../components/SalesInvoicesTable";
 import Button from "../../../shared/components/ui/Button";
 import { useInvoiceListPrint } from "../../../shared/hooks/useInvoiceListPrint";
 import InvoiceListPrintTemplate from "../../../shared/components/print/InvoiceListPrintTemplate";
+import PrintPreviewDialog from "../../../shared/print/PrintPreviewDialog";
 
 import { t } from "../../../i18n";
 const emptyFilters = {
@@ -103,19 +104,24 @@ export default function SalesPage() {
     setPage(1);
   };
 
-  const { printList, printRef } = useInvoiceListPrint({
+  const {
+    printList,
+    printRef,
+    paper,
+    setPaper,
+    orientation,
+    setOrientation,
+    margin,
+    setMargin,
+  } = useInvoiceListPrint({
     title: t("فواتير-{0}", { 0: appliedFilters.movementType === "purchase" ? "المشتريات" : "المبيعات" }),
   });
 
   const [fetchInvoiceById] = useLazyGetInvoiceByIdQuery();
 
-  // بيتنفذ لما printInvoices تتجهز، بعد ما الـ DOM يتحدث بالتفاصيل الجديدة
-  useEffect(() => {
-    if (printInvoices) {
-      printList();
-      setPrintInvoices(null);
-    }
-  }, [printInvoices, printList]);
+  // لما printInvoices تتجهز بنفتح المعاينة، والطباعة بتبدأ من زر الطباعة
+  // جوه المعاينة بعد ما الصفحة تتأكد.
+  const closePreview = () => setPrintInvoices(null);
 
   const handlePrint = async () => {
     const items = data?.items || [];
@@ -199,15 +205,24 @@ export default function SalesPage() {
         }}
       />
 
-      <div style={{ display: "none" }}>
-        <div ref={printRef}>
-          <InvoiceListPrintTemplate
-            invoices={printInvoices || []}
-            filters={appliedFilters}
-            summary={Summary}
-          />
-        </div>
-      </div>
+      <PrintPreviewDialog
+        isOpen={Boolean(printInvoices)}
+        onClose={closePreview}
+        onPrint={printList}
+        paper={paper}
+        onPaperChange={setPaper}
+        orientation={orientation}
+        onOrientationChange={setOrientation}
+        margin={margin}
+        onMarginChange={setMargin}
+        printRef={printRef}
+      >
+        <InvoiceListPrintTemplate
+          invoices={printInvoices || []}
+          filters={appliedFilters}
+          summary={Summary}
+        />
+      </PrintPreviewDialog>
     </div>
   );
 }

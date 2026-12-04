@@ -1,5 +1,13 @@
 // Auto-assembled English dictionary: Arabic source text -> English.
 export default {
+ "اتجاه الورق": "Orientation",
+ "معاينة الطباعة": "Print preview",
+ "حجم الورق": "Paper size",
+ "طولي": "Portrait",
+ "عرضي": "Landscape",
+ "الهوامش": "Margins",
+ "تكبير": "Zoom",
+ "المعاينة تقريبية، وعدد الصفحات النهائي يظهر في نافذة الطباعة": "The preview is approximate; the final page count appears in the print dialog",
  "طلب حساب جديد": "Request an account",
  "ليس لديك حساب؟ اطلب حساباً": "No account? Request one",
  "سيراجع المسؤول طلبك ويحدد الشركة والصلاحية قبل تفعيل الحساب": "An admin will review your request and set your company and role before the account is activated",

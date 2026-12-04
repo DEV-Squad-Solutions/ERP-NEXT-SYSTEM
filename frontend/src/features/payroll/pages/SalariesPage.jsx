@@ -45,6 +45,7 @@ import MoveSalaryModal from "../components/MoveSalaryModal";
 import BulkMoveSalaryModal from "../components/BulkMoveSalaryModal";
 import { usePayrollListPrint } from "../../../shared/hooks/usePayrollListPrint";
 import PayrollListPrintTemplate from "../../../shared/components/print/PayrollListPrintTemplate";
+import PrintPreviewDialog from "../../../shared/print/PrintPreviewDialog";
 import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
@@ -240,9 +241,19 @@ export default function SalariesPage() {
   const allSelectableSelected =
     selectableRows.length > 0 &&
     selectableRows.every((row) => selectedIds.has(row.id));
-  const { printList, printRef } = usePayrollListPrint({
+  const {
+    printList,
+    printRef,
+    paper,
+    setPaper,
+    orientation,
+    setOrientation,
+    margin,
+    setMargin,
+  } = usePayrollListPrint({
     title: t("تقرير-المرتبات"),
   });
+  const [previewOpen, setPreviewOpen] = useState(false);
   return (
     <div className="animate-fadeUp space-y-5" dir={getDir()}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -290,7 +301,7 @@ export default function SalariesPage() {
                 toastError(t("لا توجد بيانات للطباعة"));
                 return;
               }
-              printList();
+              setPreviewOpen(true);
             }} title={t("لا توجد بيانات للطباعة")} />
 
           <Button
@@ -661,11 +672,20 @@ export default function SalariesPage() {
         isBusy={isDeleting}
       />
 
-      <div style={{ display: "none" }}>
-        <div ref={printRef}>
-          <PayrollListPrintTemplate rows={rows} filters={applied} />
-        </div>
-      </div>
+      <PrintPreviewDialog
+        isOpen={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        onPrint={printList}
+        paper={paper}
+        onPaperChange={setPaper}
+        orientation={orientation}
+        onOrientationChange={setOrientation}
+        margin={margin}
+        onMarginChange={setMargin}
+        printRef={printRef}
+      >
+        <PayrollListPrintTemplate rows={rows} filters={applied} />
+      </PrintPreviewDialog>
     </div>
   );
 }

@@ -140,3 +140,63 @@ public sealed class SetupImportGuardTests
         }
     }
 }
+
+/// <summary>
+/// The cheap half of the gate: refused before the upload is accepted.
+/// </summary>
+public sealed class SetupImportGateAttributeTests
+{
+    [Fact]
+    public void Refuses_before_the_body_when_the_installation_does_not_allow_it()
+    {
+        var error = MiniErp.Api.Security.SetupImportGateAttribute.Decide(
+            Configuration(allowImport: false), "token");
+
+        Assert.NotNull(error);
+        Assert.Equal("Setup.ImportDisabled", error!.Code);
+    }
+
+    [Fact]
+    public void Refuses_on_production_before_the_body()
+    {
+        var error = MiniErp.Api.Security.SetupImportGateAttribute.Decide(
+            Configuration(allowImport: true, environment: "Production"), "token");
+
+        Assert.NotNull(error);
+        Assert.Equal("Setup.ImportDisabledOnHosted", error!.Code);
+    }
+
+    [Fact]
+    public void Refuses_a_missing_or_wrong_setup_token_before_the_body()
+    {
+        Assert.Equal(
+            "Setup.InvalidToken",
+            MiniErp.Api.Security.SetupImportGateAttribute.Decide(Configuration(allowImport: true, token: "expected"), null)!.Code);
+        Assert.Equal(
+            "Setup.InvalidToken",
+            MiniErp.Api.Security.SetupImportGateAttribute.Decide(Configuration(allowImport: true, token: "expected"), "wrong")!.Code);
+    }
+
+    [Fact]
+    public void Lets_the_request_through_when_every_cheap_condition_holds()
+    {
+        var error = MiniErp.Api.Security.SetupImportGateAttribute.Decide(
+            Configuration(allowImport: true, token: "expected"), "expected");
+
+        Assert.Null(error);
+    }
+
+    private static IConfiguration Configuration(
+        bool allowImport,
+        string? environment = null,
+        string? token = null)
+    {
+        var settings = new Dictionary<string, string?>
+        {
+            ["Setup:AllowFirstRunImport"] = allowImport ? "true" : "false",
+        };
+        if (environment is not null) settings["ASPNETCORE_ENVIRONMENT"] = environment;
+        if (token is not null) settings["Setup:Token"] = token;
+        return new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
+    }
+}

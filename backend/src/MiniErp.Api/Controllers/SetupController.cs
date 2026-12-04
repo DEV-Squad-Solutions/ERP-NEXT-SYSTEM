@@ -26,6 +26,7 @@ public sealed class SetupController(ISetupService setupService)
     /// the environment that made it). Refuses when the database is not empty.
     /// </summary>
     [HttpPost("restore-backup")]
+    [MiniErp.Api.Security.SetupImportGate]
     [RequestSizeLimit(4L * 1024 * 1024 * 1024)]
     [RequestFormLimits(MultipartBodyLengthLimit = 4L * 1024 * 1024 * 1024)]
     [ProducesResponseType<SetupImportResponse>(StatusCodes.Status200OK)]

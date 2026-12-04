@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "test": "node --test src/lib/routeNotFound.test.js src/shared/constants/navigationFilter.test.js src/features/backups/lib/lastFailure.test.js src/lib/native.test.js src/lib/formRules.test.js src/lib/formValidators.test.js src/shared/print/printService.test.js",
+    "test": "node --test src/lib/routeNotFound.test.js src/shared/constants/navigationFilter.test.js src/features/backups/lib/lastFailure.test.js src/lib/native.test.js src/lib/formRules.test.js src/lib/formValidators.test.js src/shared/print/printService.test.js src/shared/export/csv.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

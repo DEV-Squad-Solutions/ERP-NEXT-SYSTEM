@@ -45,6 +45,7 @@ import {
 import { useGetDashboardSummaryQuery } from "../dashboardApi";
 import DashboardInsights from "./DashboardInsights";
 import useDashboardPrint from "../../../shared/hooks/useDashboardPrint";
+import useChartTokens from "../../../shared/theme/useChartTokens";
 import { selectSelectedFiscalYearId } from "../../fiscalYears/fiscalYearSlice";
 import DashboardPrintTemplate from "../../../shared/components/print/DashboardPrintTemplate";
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
@@ -56,15 +57,6 @@ import { getDir, getLang, getLocale } from "../../../i18n";
 /* توكنز التصميم — هوية "دفتر أستاذ" (Ledger): تيل داكن كأساس ماليّ    */
 /* موثوق + لمسة نحاسية/ذهبية للقيم المالية، بعيدًا عن كليشيه الإندجو  */
 /* ------------------------------------------------------------------ */
-const TOKENS = {
-  primary: "#0C4A3E", // هوية "دفتر أستاذ": أخضر داكن ماليّ موثوق
-  gold: "#8A6114", // نحاسي/ذهبي — كل ما يخص المال والقيمة
-  goldSoft: "#C9962C",
-  success: "#059669",
-  danger: "#C0392B",
-  info: "#1B2A40",
-  muted: "#9AA6A0",
-};
 
 const MONTH_NAMES = [
   t("يناير"),
@@ -327,6 +319,7 @@ function ChartTooltip({ active, payload, label, currency }) {
 }
 
 export default function DashboardPage() {
+  const chart = useChartTokens();
   const [range, setRange] = useState({ fromDate: "", toDate: "" });
 
   const selectedFiscalYearId = useSelector(selectSelectedFiscalYearId);
@@ -366,16 +359,16 @@ export default function DashboardPage() {
     if (!data?.invoiceStatus) return [];
     const s = data.invoiceStatus;
     return [
-      { name: t("مدفوعة"), value: s.paidCount, color: TOKENS.success },
+      { name: t("مدفوعة"), value: s.paidCount, color: chart.success },
       {
         name: t("مدفوعة جزئيًا"),
         value: s.partiallyPaidCount,
-        color: TOKENS.goldSoft,
+        color: chart.goldSoft,
       },
-      { name: t("غير مدفوعة"), value: s.unpaidCount, color: TOKENS.muted },
-      { name: t("متأخرة"), value: s.overdueCount, color: TOKENS.danger },
+      { name: t("غير مدفوعة"), value: s.unpaidCount, color: chart.muted },
+      { name: t("متأخرة"), value: s.overdueCount, color: chart.danger },
     ].filter((d) => d.value > 0);
-  }, [data]);
+  }, [data, chart]);
 
   if (isLoading || !selectedFiscalYearId) {
     return (
@@ -636,29 +629,29 @@ export default function DashboardPage() {
                 <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
                   <stop
                     offset="0%"
-                    stopColor={TOKENS.primary}
+                    stopColor={chart.primary}
                     stopOpacity={0.35}
                   />
                   <stop
                     offset="100%"
-                    stopColor={TOKENS.primary}
+                    stopColor={chart.primary}
                     stopOpacity={0.02}
                   />
                 </linearGradient>
               </defs>
               <CartesianGrid
                 strokeDasharray="3 6"
-                stroke="#E2E7E4"
+                stroke={chart.grid}
                 vertical={false}
               />
               <XAxis
                 dataKey="name"
-                tick={{ fontSize: 12, fill: "#6F7C75" }}
+                tick={{ fontSize: 12, fill: chart.axis }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fontSize: 12, fill: "#6F7C75" }}
+                tick={{ fontSize: 12, fill: chart.axis }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -669,7 +662,7 @@ export default function DashboardPage() {
               <Area
                 type="monotone"
                 dataKey={t("المبيعات")}
-                stroke={TOKENS.primary}
+                stroke={chart.primary}
                 strokeWidth={2.5}
                 fill="url(#salesFill)"
                 activeDot={{ r: 5 }}
@@ -677,9 +670,9 @@ export default function DashboardPage() {
               <Line
                 type="monotone"
                 dataKey={t("المشتريات")}
-                stroke={TOKENS.gold}
+                stroke={chart.gold}
                 strokeWidth={2.5}
-                dot={{ r: 3, fill: TOKENS.gold, strokeWidth: 0 }}
+                dot={{ r: 3, fill: chart.gold, strokeWidth: 0 }}
                 activeDot={{ r: 5 }}
               />
             </AreaChart>
@@ -708,7 +701,11 @@ export default function DashboardPage() {
                   direction: "rtl",
                   borderRadius: 10,
                   fontSize: 12,
+                  background: chart.surface,
+                  border: `1px solid ${chart.border}`,
+                  color: chart.text,
                 }}
+                itemStyle={{ color: chart.text }}
               />
               <Legend wrapperStyle={{ fontSize: 12 }} />
             </PieChart>

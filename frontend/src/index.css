@@ -769,6 +769,32 @@ html:not(.dark) :where(.text-slate-500, .text-gray-500) {
   tr, .break-inside-avoid { break-inside: avoid; }
   .dark, [data-theme] { color-scheme: light; }
   @page { margin: 12mm; }
+
+  /* Paper is paper: a dark-mode screen must still print light. The dark
+     palette is driven by these tokens and by a few literal light-on-dark text
+     colours, so reset both here instead of letting the print sheet inherit
+     them. */
+  html.dark {
+    --c-dk-bg: 255 255 255;
+    --c-dk-surface: 255 255 255;
+    --c-dk-elevated: 255 255 255;
+    --c-dk-field: 255 255 255;
+    --c-canvas: 255 255 255;
+  }
+  html.dark body,
+  html.dark :where(.bg-white, .bg-gray-50, .bg-slate-50, .bg-ink-50, .bg-paper,
+    .bg-gray-100, .bg-slate-100, .bg-ink-100) {
+    background-color: #fff !important;
+  }
+  html.dark :where(
+    .text-ink-900, .text-ink-800, .text-ink-700, .text-ink-600, .text-ink-500, .text-ink-400,
+    .text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600, .text-gray-500,
+    .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600, .text-slate-500,
+    .text-ink
+  ) {
+    color: #111 !important;
+  }
+  html.dark :where(input, select, textarea) { background-color: #fff !important; color: #111 !important; }
 }
 
 /* Mobile browsers: 100vh is taller than the visible area, so the whole page could scroll a little

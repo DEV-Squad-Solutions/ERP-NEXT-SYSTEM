@@ -13,8 +13,8 @@ import {
 import { Users, Truck, Package, Clock } from "lucide-react";
 import { useGetDashboardAnalyticsQuery } from "../dashboardApi";
 import { t, getLocale } from "../../../i18n";
+import useChartTokens from "../../../shared/theme/useChartTokens";
 
-const COLORS = { receivables: "#0C4A3E", payables: "#C9962C" };
 
 function Panel({ title, icon: Icon, children, className = "" }) {
   return (
@@ -85,6 +85,7 @@ function RankedList({ rows, currency, valueOf, subOf, linkOf, fmt }) {
  * كلها من /Analytics/overview (بيانات الشركة الفعلية، من غير أي أرقام مفترضة).
  */
 export default function DashboardInsights({ fromDate, toDate, currency, fmtMoney }) {
+  const chart = useChartTokens();
   const fmt = fmtMoney;
   const { data, isLoading, isError } = useGetDashboardAnalyticsQuery(
     { fromDate, toDate, top: 5 },
@@ -124,16 +125,23 @@ export default function DashboardInsights({ fromDate, toDate, currency, fmtMoney
           {hasAging ? (
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={agingData} margin={{ top: 6, right: 6, left: -14, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 6" stroke="#E2E7E4" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#6F7C75" }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 12, fill: "#6F7C75" }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 6" stroke={chart.grid} vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: chart.axis }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: chart.axis }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(v) => fmt(v, currency)}
-                  contentStyle={{ borderRadius: 10, fontSize: 12 }}
+                  contentStyle={{
+                    borderRadius: 10,
+                    fontSize: 12,
+                    background: chart.surface,
+                    border: `1px solid ${chart.border}`,
+                    color: chart.text,
+                  }}
+                  itemStyle={{ color: chart.text }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey={t("مستحق لنا (عملاء)")} fill={COLORS.receivables} radius={[6, 6, 0, 0]} />
-                <Bar dataKey={t("مستحق علينا (موردين)")} fill={COLORS.payables} radius={[6, 6, 0, 0]} />
+                <Bar dataKey={t("مستحق لنا (عملاء)")} fill={chart.primary} radius={[6, 6, 0, 0]} />
+                <Bar dataKey={t("مستحق علينا (موردين)")} fill={chart.accent} radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           ) : (

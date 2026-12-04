@@ -9,6 +9,7 @@ import { t, getDir } from "../../../i18n";
 export default function PrintDevFooter() {
   return (
     <div
+      data-print-dev-footer=""
       dir={getDir()}
       style={{
         marginTop: "14px",

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useReactToPrint } from "react-to-print";
 
+import { getDir, t } from "../../i18n";
 import {
   DEFAULT_PAGE,
   applyPageRule,
@@ -25,6 +26,28 @@ import {
  *   onAfterPrint?: () => void,
  * }} options
  */
+/**
+ * The developer line every printed document ends with. The preview dialog
+ * renders it as part of the sheet; documents printed without the preview get
+ * it appended to the print target just before printing and removed after, so
+ * it is on the paper and never in the live page.
+ */
+function addDevFooter(target) {
+  if (!target || target.querySelector("[data-print-dev-footer]")) return;
+  const footer = document.createElement("div");
+  footer.setAttribute("data-print-dev-footer", "");
+  footer.setAttribute("dir", getDir());
+  footer.style.cssText =
+    "margin-top:14px;padding-top:6px;border-top:1px solid #C9D3CD;display:flex;justify-content:space-between;font-size:9px;color:#6F7C75;font-family:'Cairo','Tajawal',sans-serif";
+  footer.innerHTML = `<span>${t("تم التطوير بواسطة DevSquad Solutions")}</span><span>devsquad.solutions</span>`;
+  target.appendChild(footer);
+}
+
+function removeDevFooter(target) {
+  if (!target) return;
+  target.querySelectorAll("[data-print-dev-footer]").forEach((node) => node.remove());
+}
+
 export function usePrintDocument({
   documentTitle,
   paper = DEFAULT_PAGE.paper,
@@ -43,8 +66,10 @@ export function usePrintDocument({
     // "cannot read properties of undefined (reading 'then')" and nothing printed.
     onBeforePrint: async () => {
       applyPageRule(buildPageRule({ paper, orientation, margin }), undefined, ruleId.current);
+      addDevFooter(printRef.current);
     },
     onAfterPrint: () => {
+      removeDevFooter(printRef.current);
       clearPageRule(undefined, ruleId.current);
       onAfterPrint?.();
     },

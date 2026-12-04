@@ -52,8 +52,8 @@ export default function AccountsPage() {
     <div dir={getDir()} className="mx-auto max-w-4xl p-6">
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900">{t("دليل الحسابات")}</h1>
-          <p className="text-sm text-gray-500">
+          <h1 className="text-xl font-semibold text-ink-900">{t("دليل الحسابات")}</h1>
+          <p className="text-sm text-ink-400">
             {t("إدارة الشجرة المحاسبية للشركة الحالية")}
           </p>
         </div>
@@ -67,11 +67,11 @@ export default function AccountsPage() {
         </button>
       </div>
 
-      <div className="rounded-xl border border-gray-200 bg-white p-2">
+      <div className="rounded-xl border border-ink-400/20 bg-white p-2">
         {isLoading ? (
           <div className="space-y-2 p-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-6 animate-pulse rounded bg-gray-100" />
+              <div key={i} className="h-6 animate-pulse rounded bg-ink-100" />
             ))}
           </div>
         ) : tree?.length ? (
@@ -88,7 +88,7 @@ export default function AccountsPage() {
             ))}
           </div>
         ) : (
-          <p className="p-6 text-center text-sm text-gray-400">
+          <p className="p-6 text-center text-sm text-ink-400">
             {t("لا توجد حسابات بعد. ابدأ بإضافة حساب رئيسي.")}
           </p>
         )}
@@ -110,7 +110,7 @@ export default function AccountsPage() {
           onClose={closeDeleteModal}
           title={t("حذف الحساب \"{0}\"؟", { 0: pendingDelete.name })}
         >
-          <p className="mb-4 text-sm text-gray-500">
+          <p className="mb-4 text-sm text-ink-400">
             {t("الإجراء ده نهائي ولا يمكن التراجع عنه.")}
           </p>
           {deleteError && (
@@ -122,7 +122,7 @@ export default function AccountsPage() {
             <button
               type="button"
               onClick={closeDeleteModal}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+              className="rounded-lg border border-ink-400/20 px-4 py-2 text-sm text-ink-700 hover:bg-ink-50"
             >
               {t("إلغاء")}
             </button>

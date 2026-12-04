@@ -21,7 +21,7 @@ export default function PageLoader() {
         aria-hidden="true"
       />
 
-      <span className="text-sm text-gray-400 dark:text-gray-500">
+      <span className="text-sm text-ink-400 dark:text-ink-400">
         {t("جاري تحميل الصفحة...")}
       </span>
     </div>

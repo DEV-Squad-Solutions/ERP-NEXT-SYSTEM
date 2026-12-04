@@ -313,7 +313,7 @@ export default function EmployeeMovementsPage() {
         >
           <div className="overflow-x-auto custom-scroll">
             <table className="min-w-full border-collapse text-sm">
-              <thead className="bg-slate-50">
+              <thead className="bg-ink-50">
                 <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
                   <th className="px-4 py-3 text-start">{t("الموظف")}</th>
                   <th className="px-4 py-3 text-center">{t("النوع")}</th>
@@ -336,7 +336,7 @@ export default function EmployeeMovementsPage() {
                 {items.map((item) => (
                   <tr
                     key={item.id}
-                    className="border-b border-ink-400/5 transition-colors hover:bg-slate-50 last:border-0"
+                    className="border-b border-ink-400/5 transition-colors hover:bg-ink-50 last:border-0"
                   >
                     <td className="px-4 py-3 text-start">
                       <div className="font-medium text-ink-900">

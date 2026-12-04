@@ -249,6 +249,33 @@ html.dark
   ) {
   border-color: rgba(255, 255, 255, 0.1);
 }
+/* The ink-400/opacity border, divide and ring recipe is the design system's
+   default hairline. Navy at 10-30% is invisible on a dark surface, so lift it
+   to the same translucent white the other borders use. */
+html.dark
+  :where(
+    [class~="border-ink-400/5"], [class~="border-ink-400/10"],
+    [class~="border-ink-400/15"], [class~="border-ink-400/20"],
+    [class~="border-ink-400/25"], [class~="border-ink-400/30"],
+    [class~="border-ink-400/40"], [class~="border-ink-400/50"]
+  ) {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html.dark
+  :where(
+    [class~="divide-ink-400/5"], [class~="divide-ink-400/10"],
+    [class~="divide-ink-400/15"], [class~="divide-ink-400/20"],
+    [class~="divide-ink-400/25"], [class~="divide-ink-400/30"]
+  ) {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html.dark
+  :where(
+    [class~="ring-ink-400/10"], [class~="ring-ink-400/20"],
+    [class~="ring-ink-400/30"]
+  ) {
+  --tw-ring-color: rgba(255, 255, 255, 0.14);
+}
 /* Plain text-ink (and its opacity variants) are navy: unreadable on dark
    surfaces. Exact class-token matches, so hover:/focus: variants are untouched. */
 html.dark :where(.text-ink) {

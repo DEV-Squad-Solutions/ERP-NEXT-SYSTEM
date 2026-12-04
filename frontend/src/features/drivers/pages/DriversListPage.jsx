@@ -105,10 +105,10 @@ export default function DriversListPage() {
 
   return (
     <div className="animate-fadeUp space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ink-400/20 bg-white p-5 shadow-sm">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">{t("السائقين")}</h2>
-          <p className="mt-1 text-sm text-gray-500">
+          <h2 className="text-lg font-bold text-ink-900">{t("السائقين")}</h2>
+          <p className="mt-1 text-sm text-ink-400">
             {t("إجمالي السائقين:")} {data?.totalCount ?? 0}
           </p>
         </div>
@@ -209,7 +209,7 @@ export default function DriversListPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-ink-400/20 bg-white shadow-sm">
         {isLoading && (
           <div className="p-4 space-y-2">
             {[...Array(6)].map((_, i) => (

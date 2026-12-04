@@ -2,7 +2,7 @@ import React from "react";
 
 const variants = {
   default:
-    "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300",
+    "bg-white text-ink-700 border-ink-400/20 hover:bg-ink-50 hover:border-ink-400/20",
   primary: "bg-primary-500 text-white border-[#0C4A3E] hover:bg-primary-600",
   danger:
     "bg-white text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300",

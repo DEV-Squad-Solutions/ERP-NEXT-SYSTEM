@@ -252,19 +252,19 @@ function ActionButton({
             `
             : danger
               ? `
-                text-gray-400
+                text-ink-400
                 hover:bg-red-50
                 hover:text-red-600
               `
               : `
                 border
-                border-gray-200
+                border-ink-400/20
                 bg-white
-                text-gray-600
+                text-ink-600
                 shadow-sm
-                hover:border-gray-300
-                hover:bg-gray-50
-                hover:text-gray-800
+                hover:border-ink-400/20
+                hover:bg-ink-50
+                hover:text-ink-900
               `
         }
       `}
@@ -282,7 +282,7 @@ function ActionButton({
 function CurrencyBadge({ currency, multi = false }) {
   if (!currency && !multi) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-lg bg-gray-50 px-2.5 py-1.5 text-[0.625rem] font-bold text-gray-400">
+      <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink-50 px-2.5 py-1.5 text-[0.625rem] font-bold text-ink-400">
         <Coins size={12} />-
       </span>
     );
@@ -518,7 +518,7 @@ export default function JournalEntriesListPage() {
           min-h-screen
           w-full
           overflow-x-hidden
-          bg-gray-50
+          bg-ink-50
           px-3
           py-4
           sm:px-5
@@ -552,7 +552,7 @@ export default function JournalEntriesListPage() {
 
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="truncate text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
+                <h1 className="truncate text-xl font-bold tracking-tight text-ink-900 sm:text-2xl">
                   {t("قيود اليومية")}
                 </h1>
 
@@ -561,12 +561,12 @@ export default function JournalEntriesListPage() {
                     className="
                       hidden
                       rounded-full
-                      bg-gray-100
+                      bg-ink-100
                       px-2.5
                       py-1
                       text-[0.6875rem]
                       font-semibold
-                      text-gray-500
+                      text-ink-400
                       sm:inline-flex
                     "
                   >
@@ -575,7 +575,7 @@ export default function JournalEntriesListPage() {
                 )}
               </div>
 
-              <p className="mt-0.5 text-xs text-gray-400 sm:text-sm">
+              <p className="mt-0.5 text-xs text-ink-400 sm:text-sm">
                 {t("إدارة ومراجعة القيود المحاسبية اليومية")}
               </p>
             </div>
@@ -617,7 +617,7 @@ export default function JournalEntriesListPage() {
             className="
               rounded-2xl
               border
-              border-gray-200
+              border-ink-400/20
               bg-white
               px-4
               py-3.5
@@ -626,11 +626,11 @@ export default function JournalEntriesListPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[0.6875rem] font-medium text-gray-400">
+                <p className="text-[0.6875rem] font-medium text-ink-400">
                   {t("إجمالي المدين")}
                 </p>
 
-                <p className="mt-1 text-lg font-bold tabular-nums text-gray-800">
+                <p className="mt-1 text-lg font-bold tabular-nums text-ink-900">
                   {money(summary.totalDebit)}
                 </p>
               </div>
@@ -647,7 +647,7 @@ export default function JournalEntriesListPage() {
             className="
               rounded-2xl
               border
-              border-gray-200
+              border-ink-400/20
               bg-white
               px-4
               py-3.5
@@ -656,11 +656,11 @@ export default function JournalEntriesListPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[0.6875rem] font-medium text-gray-400">
+                <p className="text-[0.6875rem] font-medium text-ink-400">
                   {t("إجمالي الدائن")}
                 </p>
 
-                <p className="mt-1 text-lg font-bold tabular-nums text-gray-800">
+                <p className="mt-1 text-lg font-bold tabular-nums text-ink-900">
                   {money(summary.totalCredit)}
                 </p>
               </div>
@@ -677,7 +677,7 @@ export default function JournalEntriesListPage() {
             className="
               rounded-2xl
               border
-              border-gray-200
+              border-ink-400/20
               bg-white
               px-4
               py-3.5
@@ -686,7 +686,7 @@ export default function JournalEntriesListPage() {
           >
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[0.6875rem] font-medium text-gray-400">
+                <p className="text-[0.6875rem] font-medium text-ink-400">
                   {t("العملات المستخدمة")}
                 </p>
 
@@ -709,7 +709,7 @@ export default function JournalEntriesListPage() {
                       </span>
                     ))
                   ) : (
-                    <span className="text-sm font-semibold text-gray-400">
+                    <span className="text-sm font-semibold text-ink-400">
                       -
                     </span>
                   )}
@@ -728,7 +728,7 @@ export default function JournalEntriesListPage() {
             className="
               rounded-2xl
               border
-              border-gray-200
+              border-ink-400/20
               bg-white
               px-4
               py-3.5
@@ -737,7 +737,7 @@ export default function JournalEntriesListPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[0.6875rem] font-medium text-gray-400">{t("الفرق")}</p>
+                <p className="text-[0.6875rem] font-medium text-ink-400">{t("الفرق")}</p>
 
                 <p
                   className={`
@@ -787,7 +787,7 @@ export default function JournalEntriesListPage() {
             overflow-hidden
             rounded-2xl
             border
-            border-gray-200
+            border-ink-400/20
             bg-white
             shadow-sm
           "
@@ -798,7 +798,7 @@ export default function JournalEntriesListPage() {
               flex-col
               gap-3
               border-b
-              border-gray-100
+              border-ink-400/10
               px-4
               py-3.5
               sm:flex-row
@@ -824,11 +824,11 @@ export default function JournalEntriesListPage() {
               </div>
 
               <div>
-                <h2 className="text-sm font-semibold text-gray-800">
+                <h2 className="text-sm font-semibold text-ink-900">
                   {t("تصفية القيود")}
                 </h2>
 
-                <p className="text-[0.6875rem] text-gray-400">
+                <p className="text-[0.6875rem] text-ink-400">
                   {t("البحث والتصفية حسب بيانات القيد")}
                 </p>
               </div>
@@ -850,7 +850,7 @@ export default function JournalEntriesListPage() {
                   py-1.5
                   text-xs
                   font-medium
-                  text-gray-500
+                  text-ink-400
                   transition
                   hover:bg-red-50
                   hover:text-red-600
@@ -877,7 +877,7 @@ export default function JournalEntriesListPage() {
               {/* Search */}
 
               <div className="min-w-0 xl:col-span-2">
-                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                <label className="mb-1.5 block text-xs font-medium text-ink-400">
                   {t("البحث")}
                 </label>
 
@@ -890,7 +890,7 @@ export default function JournalEntriesListPage() {
                       right-3
                       top-1/2
                       -translate-y-1/2
-                      text-gray-400
+                      text-ink-400
                     "
                   />
 
@@ -906,17 +906,17 @@ export default function JournalEntriesListPage() {
                       w-full
                       rounded-xl
                       border
-                      border-gray-200
-                      bg-gray-50/60
+                      border-ink-400/20
+                      bg-ink-50/60
                       py-2.5
                       pl-9
                       pr-9
                       text-sm
-                      text-gray-800
+                      text-ink-900
                       outline-none
                       transition-all
-                      placeholder:text-gray-400
-                      hover:border-gray-300
+                      placeholder:text-ink-400
+                      hover:border-ink-400/20
                       focus:border-emerald-500
                       focus:bg-white
                       focus:ring-4
@@ -939,10 +939,10 @@ export default function JournalEntriesListPage() {
                         items-center
                         justify-center
                         rounded-md
-                        text-gray-400
+                        text-ink-400
                         transition
-                        hover:bg-gray-100
-                        hover:text-gray-700
+                        hover:bg-ink-100
+                        hover:text-ink-700
                       "
                     >
                       <X size={14} />
@@ -954,7 +954,7 @@ export default function JournalEntriesListPage() {
               {/* Fiscal Year */}
 
               <div className="min-w-0">
-                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                <label className="mb-1.5 block text-xs font-medium text-ink-400">
                   {t("السنة المالية")}
                 </label>
 
@@ -969,7 +969,7 @@ export default function JournalEntriesListPage() {
               {/* Entry Type */}
 
               <div className="min-w-0">
-                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                <label className="mb-1.5 block text-xs font-medium text-ink-400">
                   {t("نوع القيد")}
                 </label>
 
@@ -984,7 +984,7 @@ export default function JournalEntriesListPage() {
               {/* Status */}
 
               <div className="min-w-0">
-                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                <label className="mb-1.5 block text-xs font-medium text-ink-400">
                   {t("الحالة")}
                 </label>
 
@@ -999,7 +999,7 @@ export default function JournalEntriesListPage() {
               {/* From */}
 
               <div className="min-w-0">
-                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                <label className="mb-1.5 block text-xs font-medium text-ink-400">
                   {t("من تاريخ")}
                 </label>
 
@@ -1012,7 +1012,7 @@ export default function JournalEntriesListPage() {
                       right-3
                       top-1/2
                       -translate-y-1/2
-                      text-gray-400
+                      text-ink-400
                     "
                   />
 
@@ -1027,16 +1027,16 @@ export default function JournalEntriesListPage() {
                       w-full
                       rounded-xl
                       border
-                      border-gray-200
-                      bg-gray-50/60
+                      border-ink-400/20
+                      bg-ink-50/60
                       px-3
                       py-2.5
                       pr-9
                       text-sm
-                      text-gray-700
+                      text-ink-700
                       outline-none
                       transition
-                      hover:border-gray-300
+                      hover:border-ink-400/20
                       focus:border-emerald-500
                       focus:bg-white
                       focus:ring-4
@@ -1049,7 +1049,7 @@ export default function JournalEntriesListPage() {
               {/* To */}
 
               <div className="min-w-0">
-                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                <label className="mb-1.5 block text-xs font-medium text-ink-400">
                   {t("إلى تاريخ")}
                 </label>
 
@@ -1062,7 +1062,7 @@ export default function JournalEntriesListPage() {
                       right-3
                       top-1/2
                       -translate-y-1/2
-                      text-gray-400
+                      text-ink-400
                     "
                   />
 
@@ -1077,16 +1077,16 @@ export default function JournalEntriesListPage() {
                       w-full
                       rounded-xl
                       border
-                      border-gray-200
-                      bg-gray-50/60
+                      border-ink-400/20
+                      bg-ink-50/60
                       px-3
                       py-2.5
                       pr-9
                       text-sm
-                      text-gray-700
+                      text-ink-700
                       outline-none
                       transition
-                      hover:border-gray-300
+                      hover:border-ink-400/20
                       focus:border-emerald-500
                       focus:bg-white
                       focus:ring-4
@@ -1105,13 +1105,13 @@ export default function JournalEntriesListPage() {
 
         <div className="mb-3 flex items-center justify-between px-1">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 text-gray-500">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink-100 text-ink-400">
               <FileText size={15} />
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-gray-700">
+                <span className="text-sm font-semibold text-ink-700">
                   {t("القيود اليومية")}
                 </span>
 
@@ -1135,7 +1135,7 @@ export default function JournalEntriesListPage() {
           </div>
 
           {isFetching && !isLoading && (
-            <div className="flex items-center gap-1.5 text-[0.6875rem] text-gray-400">
+            <div className="flex items-center gap-1.5 text-[0.6875rem] text-ink-400">
               <RefreshCw size={12} className="animate-spin" />
               {t("جاري التحديث...")}
             </div>
@@ -1152,7 +1152,7 @@ export default function JournalEntriesListPage() {
             overflow-hidden
             rounded-2xl
             border
-            border-gray-200
+            border-ink-400/20
             bg-white
             shadow-sm
           "
@@ -1167,15 +1167,15 @@ export default function JournalEntriesListPage() {
                   grid-cols-[100px_105px_minmax(250px,1fr)_95px_100px_125px_125px_95px_105px]
                   gap-2
                   border-b
-                  border-gray-100
-                  bg-gray-50
+                  border-ink-400/10
+                  bg-ink-50
                   px-4
                   py-3
                   text-[0.625rem]
                   font-bold
                   uppercase
                   tracking-wide
-                  text-gray-400
+                  text-ink-400
                   sm:px-6
                 "
               >
@@ -1193,7 +1193,7 @@ export default function JournalEntriesListPage() {
               {/* Loading */}
 
               {isLoading && (
-                <div className="divide-y divide-gray-50">
+                <div className="divide-y divide-ink-400/10">
                   {Array.from({ length: 7 }).map((_, index) => (
                     <div
                       key={index}
@@ -1207,15 +1207,15 @@ export default function JournalEntriesListPage() {
                         sm:px-6
                       "
                     >
-                      <div className="h-4 w-20 animate-pulse rounded-md bg-gray-100" />
-                      <div className="h-3.5 w-20 animate-pulse rounded-md bg-gray-100" />
-                      <div className="h-4 w-52 animate-pulse rounded-md bg-gray-100" />
-                      <div className="h-6 w-16 animate-pulse rounded-full bg-gray-100" />
-                      <div className="h-6 w-14 animate-pulse rounded-lg bg-gray-100" />
-                      <div className="ms-auto h-4 w-20 animate-pulse rounded-md bg-gray-100" />
-                      <div className="ms-auto h-4 w-20 animate-pulse rounded-md bg-gray-100" />
-                      <div className="h-6 w-16 animate-pulse rounded-full bg-gray-100" />
-                      <div className="ms-auto h-8 w-16 animate-pulse rounded-lg bg-gray-100" />
+                      <div className="h-4 w-20 animate-pulse rounded-md bg-ink-100" />
+                      <div className="h-3.5 w-20 animate-pulse rounded-md bg-ink-100" />
+                      <div className="h-4 w-52 animate-pulse rounded-md bg-ink-100" />
+                      <div className="h-6 w-16 animate-pulse rounded-full bg-ink-100" />
+                      <div className="h-6 w-14 animate-pulse rounded-lg bg-ink-100" />
+                      <div className="ms-auto h-4 w-20 animate-pulse rounded-md bg-ink-100" />
+                      <div className="ms-auto h-4 w-20 animate-pulse rounded-md bg-ink-100" />
+                      <div className="h-6 w-16 animate-pulse rounded-full bg-ink-100" />
+                      <div className="ms-auto h-8 w-16 animate-pulse rounded-lg bg-ink-100" />
                     </div>
                   ))}
                 </div>
@@ -1261,7 +1261,7 @@ export default function JournalEntriesListPage() {
                           items-center
                           gap-2
                           border-b
-                          border-gray-50
+                          border-ink-400/10
                           px-4
                           py-3
                           text-sm
@@ -1299,7 +1299,7 @@ export default function JournalEntriesListPage() {
 
                         {/* Date */}
 
-                        <span className="truncate text-xs tabular-nums text-gray-400">
+                        <span className="truncate text-xs tabular-nums text-ink-400">
                           {formatDate(entry.entryDate)}
                         </span>
 
@@ -1334,7 +1334,7 @@ export default function JournalEntriesListPage() {
                                 min-w-0
                                 truncate
                                 font-medium
-                                text-gray-800
+                                text-ink-900
                                 transition
                                 group-hover:text-emerald-700
                               "
@@ -1346,7 +1346,7 @@ export default function JournalEntriesListPage() {
                               size={13}
                               className="
                                 shrink-0
-                                text-gray-300
+                                text-ink-200
                                 opacity-0
                                 transition
                                 group-hover:opacity-100
@@ -1362,12 +1362,12 @@ export default function JournalEntriesListPage() {
                                 items-center
                                 gap-1.5
                                 rounded-md
-                                bg-gray-50
+                                bg-ink-50
                                 px-2
                                 py-0.5
                                 text-[0.5625rem]
                                 font-medium
-                                text-gray-400
+                                text-ink-400
                               "
                             >
                               <FileText size={10} />
@@ -1375,7 +1375,7 @@ export default function JournalEntriesListPage() {
                               {sourceLabel}
 
                               {entry.sourceNumber && (
-                                <span className="font-bold text-gray-500">
+                                <span className="font-bold text-ink-400">
                                   {entry.sourceNumber}
                                 </span>
                               )}
@@ -1397,7 +1397,7 @@ export default function JournalEntriesListPage() {
                             ${
                               automatic
                                 ? "bg-blue-50 text-blue-700"
-                                : "bg-gray-100 text-gray-600"
+                                : "bg-ink-100 text-ink-600"
                             }
                           `}
                         >
@@ -1423,14 +1423,14 @@ export default function JournalEntriesListPage() {
                               text-sm
                               font-semibold
                               tabular-nums
-                              text-gray-800
+                              text-ink-900
                             "
                           >
                             {money(entry.totalDebit)}
                           </span>
 
                           {primaryCurrency && !isMultiCurrency && (
-                            <span className="text-[0.5625rem] font-semibold text-gray-400">
+                            <span className="text-[0.5625rem] font-semibold text-ink-400">
                               {primaryCurrency}
                             </span>
                           )}
@@ -1446,14 +1446,14 @@ export default function JournalEntriesListPage() {
                               text-sm
                               font-semibold
                               tabular-nums
-                              text-gray-800
+                              text-ink-900
                             "
                           >
                             {money(entry.totalCredit)}
                           </span>
 
                           {primaryCurrency && !isMultiCurrency && (
-                            <span className="text-[0.5625rem] font-semibold text-gray-400">
+                            <span className="text-[0.5625rem] font-semibold text-ink-400">
                               {primaryCurrency}
                             </span>
                           )}
@@ -1503,7 +1503,7 @@ export default function JournalEntriesListPage() {
                                   items-center
                                   justify-center
                                   rounded-lg
-                                  text-gray-400
+                                  text-ink-400
                                   transition-all
                                   hover:bg-emerald-50
                                   hover:text-emerald-700
@@ -1527,7 +1527,7 @@ export default function JournalEntriesListPage() {
                                   items-center
                                   justify-center
                                   rounded-lg
-                                  text-gray-400
+                                  text-ink-400
                                   transition-all
                                   hover:bg-red-50
                                   hover:text-red-600
@@ -1563,10 +1563,10 @@ export default function JournalEntriesListPage() {
                                 items-center
                                 justify-center
                                 rounded-lg
-                                text-gray-400
+                                text-ink-400
                                 transition-all
-                                hover:bg-gray-100
-                                hover:text-gray-800
+                                hover:bg-ink-100
+                                hover:text-ink-900
                               "
                             >
                               <Eye size={16} />
@@ -1611,18 +1611,18 @@ export default function JournalEntriesListPage() {
                       items-center
                       justify-center
                       rounded-2xl
-                      bg-gray-100
-                      text-gray-400
+                      bg-ink-100
+                      text-ink-400
                     "
                   >
                     <FileText size={26} />
                   </div>
 
-                  <h3 className="mb-1 text-sm font-semibold text-gray-700">
+                  <h3 className="mb-1 text-sm font-semibold text-ink-700">
                     {t("لا توجد قيود مطابقة")}
                   </h3>
 
-                  <p className="max-w-sm text-xs leading-5 text-gray-400">
+                  <p className="max-w-sm text-xs leading-5 text-ink-400">
                     {t("لم يتم العثور على قيود تطابق معايير البحث والتصفية الحالية.")}
                   </p>
 
@@ -1638,16 +1638,16 @@ export default function JournalEntriesListPage() {
                         gap-1.5
                         rounded-xl
                         border
-                        border-gray-200
+                        border-ink-400/20
                         bg-white
                         px-3.5
                         py-2
                         text-xs
                         font-medium
-                        text-gray-600
+                        text-ink-600
                         shadow-sm
                         transition
-                        hover:bg-gray-50
+                        hover:bg-ink-50
                       "
                     >
                       <RotateCcw size={13} />

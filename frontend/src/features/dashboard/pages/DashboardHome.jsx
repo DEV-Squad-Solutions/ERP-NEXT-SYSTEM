@@ -209,7 +209,7 @@ function QuickActions() {
             whileHover={{ y: -4, scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: "spring", stiffness: 350, damping: 18 }}
-            className={`flex flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm transition-shadow duration-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 ${TONE_GLOW[a.tone]}`}
+            className={`flex flex-col items-center gap-2 rounded-2xl border border-ink-400/20 bg-white p-3 text-center shadow-sm transition-shadow duration-300 hover:shadow-lg dark:border-ink-900 dark:bg-ink-900 ${TONE_GLOW[a.tone]}`}
           >
             <motion.span
               whileHover={{ rotate: -8 }}
@@ -217,7 +217,7 @@ function QuickActions() {
             >
               <a.icon size={19} />
             </motion.span>
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span className="text-xs font-medium text-ink-600 dark:text-ink-200">
               {a.label}
             </span>
           </motion.div>
@@ -250,15 +250,15 @@ function StatCard({ icon: Icon, label, value, format, sub, tone = "primary" }) {
       variants={itemVariants}
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+      className="group relative overflow-hidden rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-lg dark:border-ink-900 dark:bg-ink-900"
     >
       <span
         className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${topBar[tone]}`}
       />
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p>
-          <p className="mt-1 text-xl font-bold text-slate-800 dark:text-slate-100">
+          <p className="text-sm text-ink-400 dark:text-ink-400">{label}</p>
+          <p className="mt-1 text-xl font-bold text-ink-900 dark:text-ink-100">
             {isNumeric ? (
               <AnimatedNumber value={value} format={format} />
             ) : (
@@ -266,7 +266,7 @@ function StatCard({ icon: Icon, label, value, format, sub, tone = "primary" }) {
             )}
           </p>
           {sub && (
-            <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+            <p className="mt-1 text-xs text-ink-400 dark:text-ink-400">
               {sub}
             </p>
           )}
@@ -286,9 +286,9 @@ function SectionCard({ title, children, className = "", icon: Icon }) {
   return (
     <motion.div
       variants={itemVariants}
-      className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${className}`}
+      className={`rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md dark:border-ink-900 dark:bg-ink-900 ${className}`}
     >
-      <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+      <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink-700 dark:text-ink-200">
         {Icon && (
           <Icon size={15} className="text-teal-600 dark:text-teal-400" />
         )}
@@ -305,9 +305,9 @@ function ChartTooltip({ active, payload, label, currency }) {
   return (
     <div
       dir={getDir()}
-      className="rounded-xl border border-slate-200 bg-white/95 px-3 py-2 text-xs shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/95"
+      className="rounded-xl border border-ink-400/20 bg-white/95 px-3 py-2 text-xs shadow-lg backdrop-blur dark:border-ink-900 dark:bg-ink-900/95"
     >
-      <p className="mb-1 font-semibold text-slate-700 dark:text-slate-200">
+      <p className="mb-1 font-semibold text-ink-700 dark:text-ink-200">
         {label}
       </p>
       {payload.map((p, i) => (
@@ -316,8 +316,8 @@ function ChartTooltip({ active, payload, label, currency }) {
             className="h-2 w-2 rounded-full"
             style={{ backgroundColor: p.color || p.stroke }}
           />
-          <span className="text-slate-500 dark:text-slate-400">{p.name}:</span>
-          <span className="font-medium text-slate-700 dark:text-slate-200">
+          <span className="text-ink-400 dark:text-ink-400">{p.name}:</span>
+          <span className="font-medium text-ink-700 dark:text-ink-200">
             {fmtMoney(p.value, currency)}
           </span>
         </div>
@@ -379,7 +379,7 @@ export default function DashboardPage() {
 
   if (isLoading || !selectedFiscalYearId) {
     return (
-      <div className="flex h-64 flex-col items-center justify-center gap-3 text-slate-400">
+      <div className="flex h-64 flex-col items-center justify-center gap-3 text-ink-400">
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
@@ -762,10 +762,10 @@ export default function DashboardPage() {
               key={i}
               whileHover={{ y: -3, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="relative overflow-hidden rounded-xl border border-slate-200 p-3 dark:border-slate-800"
+              className="relative overflow-hidden rounded-xl border border-ink-400/20 p-3 dark:border-ink-900"
             >
               <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 to-amber-400" />
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-400">
                 {getCurrencyLabel(c.currency)}
               </p>
               <p className="mt-1 text-lg font-bold text-teal-700 dark:text-teal-400">
@@ -774,7 +774,7 @@ export default function DashboardPage() {
                   format={(v) => fmtMoney(v, c.currency)}
                 />
               </p>
-              <p className="text-xs text-slate-400">{c.cashboxCount} {t("خزينة")}</p>
+              <p className="text-xs text-ink-400">{c.cashboxCount} {t("خزينة")}</p>
             </motion.div>
           ))}
         </div>

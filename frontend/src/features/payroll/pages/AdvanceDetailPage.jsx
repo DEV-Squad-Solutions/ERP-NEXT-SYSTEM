@@ -74,7 +74,7 @@ export default function AdvanceDetailPage() {
         </p>
       </div>
 
-      <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="rounded-xl border border-ink-400/20 bg-white p-6 shadow-sm">
         <h2 className="text-xl font-bold text-ink-900 mb-1">
           {advance.employeeName}
         </h2>

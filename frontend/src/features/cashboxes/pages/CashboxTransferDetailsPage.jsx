@@ -18,8 +18,8 @@ function fmtDate(d) {
 function Row({ label, value }) {
   return (
     <div className="flex items-center justify-between border-b py-2 text-sm last:border-b-0">
-      <span className="text-gray-500">{label}</span>
-      <span className="font-medium text-gray-900">{value ?? "—"}</span>
+      <span className="text-ink-400">{label}</span>
+      <span className="font-medium text-ink-900">{value ?? "—"}</span>
     </div>
   );
 }
@@ -42,7 +42,7 @@ export default function CashboxTransferDetailsPage() {
       <div className="mb-6 flex items-center gap-3">
         <button
           onClick={() => navigate(-1)}
-          className="flex h-9 w-9 items-center justify-center rounded-xl border text-gray-400 hover:text-gray-900"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border text-ink-400 hover:text-ink-900"
           title={t("رجوع")}
         >
           <ArrowRight size={16} />
@@ -56,7 +56,7 @@ export default function CashboxTransferDetailsPage() {
       </div>
 
       {isLoading && (
-        <div className="rounded-2xl border border-dashed py-16 text-center text-gray-400">
+        <div className="rounded-2xl border border-dashed py-16 text-center text-ink-400">
           {t("جاري تحميل بيانات التحويل...")}
         </div>
       )}
@@ -76,7 +76,7 @@ export default function CashboxTransferDetailsPage() {
       {transfer && (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="rounded-2xl border bg-white p-4 shadow-sm">
-            <h3 className="mb-2 text-sm font-bold text-gray-900">
+            <h3 className="mb-2 text-sm font-bold text-ink-900">
               {t("بيانات التحويل")}
             </h3>
             <Row label={t("رقم التحويل")} value={transfer.transferNumber} />
@@ -98,7 +98,7 @@ export default function CashboxTransferDetailsPage() {
           </div>
 
           <div className="rounded-2xl border bg-white p-4 shadow-sm">
-            <h3 className="mb-2 flex items-center gap-1.5 text-sm font-bold text-gray-900">
+            <h3 className="mb-2 flex items-center gap-1.5 text-sm font-bold text-ink-900">
               <Receipt size={14} className="text-primary-500" />
               {t("السندات المرتبطة")}
             </h3>
@@ -110,7 +110,7 @@ export default function CashboxTransferDetailsPage() {
               label={t("سند القبض (لخزينة الوجهة)")}
               value={transfer.receiptVoucherNumber}
             />
-            <p className="mt-3 text-xs text-gray-400">
+            <p className="mt-3 text-xs text-ink-400">
               {t("السندات دي بتتولد تلقائيًا مع التحويل ومش قابلة للتعديل بشكل مستقل.")}
             </p>
           </div>

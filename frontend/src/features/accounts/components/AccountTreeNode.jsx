@@ -50,8 +50,8 @@ const AccountTreeNode = memo(function AccountTreeNode({
   const hasChildren = Array.isArray(node.children) && node.children.length > 0;
 
   const typeStyle = TYPE_STYLES[node.accountType] || {
-    dot: "bg-gray-400",
-    badge: "border-gray-100 bg-gray-50 text-gray-600",
+    dot: "bg-ink-300",
+    badge: "border-ink-400/10 bg-ink-50 text-ink-600",
   };
 
   const typeLabel =
@@ -84,7 +84,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
             style={{ width: INDENT_WIDTH }}
           >
             {showLine && (
-              <span className="absolute bottom-0 right-1/2 top-0 border-s border-slate-200" />
+              <span className="absolute bottom-0 right-1/2 top-0 border-s border-ink-400/20" />
             )}
           </div>
         ))}
@@ -94,12 +94,12 @@ const AccountTreeNode = memo(function AccountTreeNode({
             className="relative h-[46px] shrink-0"
             style={{ width: INDENT_WIDTH }}
           >
-            <span className="absolute right-1/2 top-0 h-1/2 border-s border-slate-200" />
+            <span className="absolute right-1/2 top-0 h-1/2 border-s border-ink-400/20" />
 
-            <span className="absolute right-1/2 top-1/2 w-1/2 border-t border-slate-200" />
+            <span className="absolute right-1/2 top-1/2 w-1/2 border-t border-ink-400/20" />
 
             {!isLast && (
-              <span className="absolute bottom-0 right-1/2 top-1/2 border-s border-slate-200" />
+              <span className="absolute bottom-0 right-1/2 top-1/2 border-s border-ink-400/20" />
             )}
           </div>
         )}
@@ -111,8 +111,8 @@ const AccountTreeNode = memo(function AccountTreeNode({
           transition={{ duration: 0.14 }}
           className={`group relative flex min-w-0 flex-1 items-center gap-2 rounded-xl border px-2 py-1.5 transition-colors duration-150 ${
             depth === 0
-              ? "border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
-              : "border-transparent hover:border-slate-200 hover:bg-white hover:shadow-[0_1px_3px_rgba(15,23,42,0.05)]"
+              ? "border-ink-400/20 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+              : "border-transparent hover:border-ink-400/20 hover:bg-white hover:shadow-[0_1px_3px_rgba(15,23,42,0.05)]"
           }`}
         >
           <button
@@ -124,7 +124,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
             }
             className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
               hasChildren
-                ? "text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                ? "text-ink-400 hover:bg-ink-100 hover:text-ink-700"
                 : "pointer-events-none opacity-0"
             }`}
           >
@@ -147,7 +147,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
 
             <span
               className={`absolute h-5 w-5 rounded-full border ${
-                hasChildren ? "border-slate-200" : "border-slate-100"
+                hasChildren ? "border-ink-400/20" : "border-ink-400/10"
               }`}
             />
 
@@ -155,13 +155,13 @@ const AccountTreeNode = memo(function AccountTreeNode({
               <Circle
                 size={5}
                 fill="currentColor"
-                className="relative text-slate-400"
+                className="relative text-ink-400"
               />
             )}
           </div>
 
           <div className="w-[72px] shrink-0">
-            <span className="font-mono text-[0.6875rem] font-medium tracking-wide text-slate-400">
+            <span className="font-mono text-[0.6875rem] font-medium tracking-wide text-ink-400">
               {node.code}
             </span>
           </div>
@@ -175,15 +175,15 @@ const AccountTreeNode = memo(function AccountTreeNode({
             <div
               className={`truncate text-sm leading-5 ${
                 hasChildren
-                  ? "font-semibold text-slate-900"
-                  : "font-medium text-slate-700"
+                  ? "font-semibold text-ink-900"
+                  : "font-medium text-ink-700"
               }`}
             >
               {node.name}
             </div>
 
             {hasChildren && (
-              <div className="text-[0.625rem] leading-4 text-slate-400">
+              <div className="text-[0.625rem] leading-4 text-ink-400">
                 {node.children.length} {t("حساب فرعي")}
               </div>
             )}
@@ -196,13 +196,13 @@ const AccountTreeNode = memo(function AccountTreeNode({
           </span>
 
           {node.isPosting && (
-            <span className="hidden shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[0.625rem] font-medium text-slate-500 md:inline-flex">
+            <span className="hidden shrink-0 rounded-full bg-ink-100 px-2 py-1 text-[0.625rem] font-medium text-ink-400 md:inline-flex">
               {t("قابل للتسجيل")}
             </span>
           )}
 
           {!node.isActive && (
-            <span className="hidden shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[0.625rem] font-medium text-slate-500 lg:inline-flex">
+            <span className="hidden shrink-0 rounded-full bg-ink-100 px-2 py-1 text-[0.625rem] font-medium text-ink-400 lg:inline-flex">
               {t("غير فعال")}
             </span>
           )}
@@ -215,7 +215,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.92 }}
                 onClick={handleAddChild}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-blue-50 hover:text-blue-600"
+                className="rounded-lg p-1.5 text-ink-400 hover:bg-blue-50 hover:text-blue-600"
               >
                 <Plus size={14} />
               </motion.button>
@@ -227,7 +227,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={handleEdit}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 hover:text-ink-700"
             >
               <Pencil size={13} />
             </motion.button>
@@ -238,7 +238,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={handleDelete}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+              className="rounded-lg p-1.5 text-ink-400 hover:bg-red-50 hover:text-red-600"
             >
               <Trash2 size={13} />
             </motion.button>

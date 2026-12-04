@@ -19,9 +19,9 @@ const COLORS = { receivables: "#0C4A3E", payables: "#C9962C" };
 function Panel({ title, icon: Icon, children, className = "" }) {
   return (
     <div
-      className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 ${className}`}
+      className={`rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm dark:border-ink-900 dark:bg-ink-900 ${className}`}
     >
-      <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+      <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink-700 dark:text-ink-200">
         {Icon && <Icon size={15} className="text-teal-600 dark:text-teal-400" />}
         {title}
       </h3>
@@ -32,7 +32,7 @@ function Panel({ title, icon: Icon, children, className = "" }) {
 
 function Empty() {
   return (
-    <p className="py-6 text-center text-sm text-slate-400">
+    <p className="py-6 text-center text-sm text-ink-400">
       {t("لا توجد بيانات في هذه الفترة")}
     </p>
   );
@@ -45,7 +45,7 @@ function RankedList({ rows, currency, valueOf, subOf, linkOf, fmt }) {
     <ul className="space-y-3">
       {rows.map((r, i) => {
         const name = (
-          <span className="truncate text-sm font-medium text-slate-700 dark:text-slate-200">
+          <span className="truncate text-sm font-medium text-ink-700 dark:text-ink-200">
             {r.name}
           </span>
         );
@@ -64,14 +64,14 @@ function RankedList({ rows, currency, valueOf, subOf, linkOf, fmt }) {
                 {fmt(valueOf(r), currency)}
               </span>
             </div>
-            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink-100 dark:bg-ink-900">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-teal-600 to-amber-400"
                 style={{ width: `${Math.max((Math.abs(valueOf(r)) / max) * 100, 3)}%` }}
               />
             </div>
             {subOf && (
-              <p className="mt-0.5 text-xs text-slate-400">{subOf(r)}</p>
+              <p className="mt-0.5 text-xs text-ink-400">{subOf(r)}</p>
             )}
           </li>
         );
@@ -94,7 +94,7 @@ export default function DashboardInsights({ fromDate, toDate, currency, fmtMoney
   if (isError) return null;
   if (isLoading || !data) {
     return (
-      <div className="h-40 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />
+      <div className="h-40 animate-pulse rounded-2xl bg-ink-100 dark:bg-ink-900" />
     );
   }
 
@@ -140,7 +140,7 @@ export default function DashboardInsights({ fromDate, toDate, currency, fmtMoney
             <Empty />
           )}
           {hasAging && (
-            <p className="mt-2 text-xs text-slate-400">
+            <p className="mt-2 text-xs text-ink-400">
               {t("إجمالي لنا: {0} • إجمالي علينا: {1}", {
                 0: fmt(a.receivables.total, currency),
                 1: fmt(a.payables.total, currency),

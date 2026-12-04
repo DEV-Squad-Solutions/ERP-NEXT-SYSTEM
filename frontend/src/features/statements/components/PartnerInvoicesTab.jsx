@@ -46,11 +46,11 @@ export default function PartnerInvoicesTab({ partnerId, filters }) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ink-400/20 bg-white p-5 shadow-sm">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">{t("فواتير العميل")}</h2>
+          <h2 className="text-lg font-bold text-ink-900">{t("فواتير العميل")}</h2>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-ink-400">
             {t("إجمالي الفواتير:")} {data?.totalCount ?? data?.items?.length ?? 0}
           </p>
         </div>
@@ -62,7 +62,7 @@ export default function PartnerInvoicesTab({ partnerId, filters }) {
       {summary && <SalesStatsCards summary={summary} />}
 
       {/* Table */}
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-ink-400/20 bg-white shadow-sm">
         <SalesInvoicesTable
           data={data}
           isLoading={isLoading}

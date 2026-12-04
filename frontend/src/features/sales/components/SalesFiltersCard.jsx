@@ -63,11 +63,11 @@ export default function SalesFiltersCard({
   }, [draft]);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-4">
+    <div className="bg-white rounded-2xl border border-ink-400/20 shadow-sm overflow-hidden mb-4">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-4 hover:bg-slate-50 transition"
+        className="w-full flex items-center justify-between px-5 py-4 hover:bg-ink-50 transition"
       >
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center">
@@ -77,7 +77,7 @@ export default function SalesFiltersCard({
           <div className="text-start">
             <h3 className="font-semibold">{t("فلاتر البحث")}</h3>
 
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-ink-400">
               {activeFilters} {t("فلتر مفعل")}
             </span>
           </div>
@@ -296,7 +296,7 @@ export default function SalesFiltersCard({
                 />
               </div>
 
-              <div className="flex justify-end gap-3 mt-6 pt-5 border-t border-slate-200">
+              <div className="flex justify-end gap-3 mt-6 pt-5 border-t border-ink-400/20">
                 <Button type="button" variant="outline" onClick={onReset}>
                   <RotateCcw size={16} />
                   {t("إعادة تعيين")}

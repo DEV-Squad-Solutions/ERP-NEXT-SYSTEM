@@ -74,7 +74,7 @@ export default function ThemePicker() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink-100 text-ink-400 transition hover:bg-primary-50 hover:text-primary-500 dark:border-white/10 dark:text-slate-300"
+        className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink-100 text-ink-400 transition hover:bg-primary-50 hover:text-primary-500 dark:border-white/10 dark:text-ink-200"
         aria-label={t("المظهر")}
         aria-expanded={open}
       >
@@ -90,7 +90,7 @@ export default function ThemePicker() {
               className={`flex items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-sm ${
                 mode === "light"
                   ? "border-primary-500 bg-primary-50 text-primary-500"
-                  : "border-ink-100 text-ink-400 dark:border-white/10 dark:text-slate-300"
+                  : "border-ink-100 text-ink-400 dark:border-white/10 dark:text-ink-200"
               }`}
             >
               <Sun size={14} /> {t("فاتح")}
@@ -101,7 +101,7 @@ export default function ThemePicker() {
               className={`flex items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-sm ${
                 mode === "dark"
                   ? "border-primary-500 bg-primary-50 text-primary-500 dark:bg-white/10 dark:text-white"
-                  : "border-ink-100 text-ink-400 dark:border-white/10 dark:text-slate-300"
+                  : "border-ink-100 text-ink-400 dark:border-white/10 dark:text-ink-200"
               }`}
             >
               <Moon size={14} /> {t("داكن")}
@@ -109,7 +109,7 @@ export default function ThemePicker() {
           </div>
 
           <div className="mb-3">
-            <p className="mb-1.5 text-xs font-semibold text-ink-500 dark:text-slate-300">{t("حجم الخط")}</p>
+            <p className="mb-1.5 text-xs font-semibold text-ink-500 dark:text-ink-200">{t("حجم الخط")}</p>
             <div className="grid grid-cols-5 gap-1" role="radiogroup" aria-label={t("حجم الخط")}>
               {FONT_SCALES.map((f, i) => (
                 <button
@@ -122,7 +122,7 @@ export default function ThemePicker() {
                   className={`flex h-8 items-center justify-center rounded-lg border font-bold transition ${
                     fontScale === f.id
                       ? "border-primary-500 bg-primary-50 text-primary-500 dark:bg-white/10 dark:text-white"
-                      : "border-ink-100 text-ink-400 dark:border-white/10 dark:text-slate-300"
+                      : "border-ink-100 text-ink-400 dark:border-white/10 dark:text-ink-200"
                   }`}
                   style={{ fontSize: `${0.7 + i * 0.12}rem` }}
                 >
@@ -141,7 +141,7 @@ export default function ThemePicker() {
                   className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition hover:bg-ink-50 dark:hover:bg-white/5 ${
                     color === t.id
                       ? "font-bold text-primary-500 dark:text-white"
-                      : "text-ink-400 dark:text-slate-300"
+                      : "text-ink-400 dark:text-ink-200"
                   }`}
                 >
                   <span
@@ -160,12 +160,12 @@ export default function ThemePicker() {
               <button
                 type="button"
                 onClick={() => setMyTheme({ colorTheme: null, mode: null })}
-                className="w-full rounded-lg border border-ink-100 px-2 py-1.5 text-ink-500 hover:bg-ink-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5"
+                className="w-full rounded-lg border border-ink-100 px-2 py-1.5 text-ink-500 hover:bg-ink-50 dark:border-white/10 dark:text-ink-200 dark:hover:bg-white/5"
               >
                 {t("استخدام افتراضي الشركة")}
               </button>
             ) : (
-              <p className="text-ink-400 dark:text-slate-400">
+              <p className="text-ink-400 dark:text-ink-400">
                 {t("بتستخدم الافتراضي اللي حدده الأدمن للشركة.")}
               </p>
             )}

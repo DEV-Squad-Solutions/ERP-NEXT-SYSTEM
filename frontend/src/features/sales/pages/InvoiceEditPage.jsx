@@ -781,7 +781,7 @@ export default function InvoiceEditPage() {
           في فاتورة طويلة (أداء/UX)
       ====================================================== */}
 
-      <div className="sticky top-0 z-10 flex items-center justify-between mb-5 bg-slate-50/95 backdrop-blur py-2 -mx-1 px-1">
+      <div className="sticky top-0 z-10 flex items-center justify-between mb-5 bg-ink-50/95 backdrop-blur py-2 -mx-1 px-1">
         <div className="flex items-center gap-2">
           <button
             onClick={() => navigate(-1)}

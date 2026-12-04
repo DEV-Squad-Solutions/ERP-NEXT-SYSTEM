@@ -300,7 +300,7 @@ function LazyPage({ children }) {
 
 function ComingSoon({ title }) {
   return (
-    <div className="py-20 text-center text-gray-400">
+    <div className="py-20 text-center text-ink-400">
       <p className="text-lg">{title}</p>
       <p className="mt-1 text-sm">{t("هذه الصفحة قيد التطوير")}</p>
     </div>

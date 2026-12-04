@@ -53,7 +53,7 @@ export default function DriverDetailPage() {
         {t("رجوع للقائمة")}
       </button>
 
-      <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="rounded-xl border border-ink-400/20 bg-white p-6 shadow-sm">
         <div className="flex items-start justify-between mb-6">
           <div>
             <span className="font-mono text-xs text-ink-400">

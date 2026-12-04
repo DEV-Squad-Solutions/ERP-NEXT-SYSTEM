@@ -146,7 +146,7 @@ export default function EmployeeStatementTable({
     >
       <div className="overflow-x-auto custom-scroll">
         <table className="min-w-[1050px] border-collapse text-sm">
-          <thead className="bg-slate-50">
+          <thead className="bg-ink-50">
             <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
               <th className="w-48 px-4 py-3 text-center">
                 {t("الرصيد")}
@@ -195,8 +195,8 @@ export default function EmployeeStatementTable({
               return (
                 <tr
                   key={`${item.sourceType}-${item.sourceId}-${item.date}-${index}`}
-                  className={`border-b border-ink-400/5 transition-colors hover:bg-slate-50 last:border-0 ${
-                    item.isOpeningBalance ? "bg-slate-50/60" : ""
+                  className={`border-b border-ink-400/5 transition-colors hover:bg-ink-50 last:border-0 ${
+                    item.isOpeningBalance ? "bg-ink-50/60" : ""
                   }`}
                 >
                   <td className="px-4 py-3 text-center">
@@ -234,7 +234,7 @@ export default function EmployeeStatementTable({
                     </div>
 
                     {item.description && (
-                      <div className="mt-1 rounded-md bg-slate-50 px-2 py-1 text-xs text-ink-400">
+                      <div className="mt-1 rounded-md bg-ink-50 px-2 py-1 text-xs text-ink-400">
                         {item.description}
                       </div>
                     )}
@@ -275,7 +275,7 @@ export default function EmployeeStatementTable({
       </div>
 
       {data?.summary && (
-        <div className="border-t border-ink-400/10 bg-slate-50 px-5 py-5">
+        <div className="border-t border-ink-400/10 bg-ink-50 px-5 py-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold text-ink-900">

@@ -109,7 +109,7 @@ export default function DashboardLayout() {
             "overflow-y-auto",
             "print:h-auto print:overflow-visible print:bg-white",
             "custom-scroll",
-            "bg-gray-50",
+            "bg-ink-50",
             "dark:bg-ink-950",
           ].join(" ")}
         >

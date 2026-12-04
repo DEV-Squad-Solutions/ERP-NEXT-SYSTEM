@@ -166,10 +166,10 @@ export default function AccountFormModal({
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
           <div>
-            <label className="mb-1 block text-sm text-gray-600">{t("الاسم")}</label>
+            <label className="mb-1 block text-sm text-ink-600">{t("الاسم")}</label>
             <input
               {...register("name")}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-lg border border-ink-400/20 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
               placeholder={t("مثال: بنك الأهلي")}
             />
             {errors.name && (
@@ -179,7 +179,7 @@ export default function AccountFormModal({
         </div>
 
         <div>
-          <label className="mb-1 block text-sm text-gray-600">
+          <label className="mb-1 block text-sm text-ink-600">
             {t("الحساب الأب")}
           </label>
           <Controller
@@ -197,14 +197,14 @@ export default function AccountFormModal({
               />
             )}
           />
-          <p className="mt-1 text-xs text-gray-400">
+          <p className="mt-1 text-xs text-ink-400">
             {t("الأب لازم يكون حساب غير قابل للتسجيل. اختيار الأب بيحدد النوع وطبيعة الرصيد تلقائيًا.")}
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="mb-1 block text-sm text-gray-600">
+            <label className="mb-1 block text-sm text-ink-600">
               {t("نوع الحساب")}
             </label>
             <Controller
@@ -223,7 +223,7 @@ export default function AccountFormModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm text-gray-600">
+            <label className="mb-1 block text-sm text-ink-600">
               {t("طبيعة الرصيد")}
             </label>
             <Controller
@@ -243,7 +243,7 @@ export default function AccountFormModal({
         </div>
 
         <div className="flex items-center gap-6">
-          <label className="flex items-center gap-2 text-sm text-gray-700">
+          <label className="flex items-center gap-2 text-sm text-ink-700">
             <input
               type="checkbox"
               {...register("isPosting")}
@@ -251,7 +251,7 @@ export default function AccountFormModal({
             />
             {t("قابل للتسجيل عليه (حساب فرعي نهائي)")}
           </label>
-          <label className="flex items-center gap-2 text-sm text-gray-700">
+          <label className="flex items-center gap-2 text-sm text-ink-700">
             <input
               type="checkbox"
               {...register("isActive")}
@@ -277,7 +277,7 @@ export default function AccountFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+            className="rounded-lg border border-ink-400/20 px-4 py-2 text-sm text-ink-700 hover:bg-ink-50"
           >
             {t("إلغاء")}
           </button>

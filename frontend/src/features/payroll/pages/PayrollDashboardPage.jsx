@@ -69,20 +69,20 @@ function StatCard({
   valueClassName = "",
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div className="rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-slate-500">{title}</p>
+          <p className="text-xs font-medium text-ink-400">{title}</p>
 
           <p
-            className={`mt-2 truncate text-xl font-bold tracking-tight text-slate-900 ${valueClassName}`}
+            className={`mt-2 truncate text-xl font-bold tracking-tight text-ink-900 ${valueClassName}`}
           >
             {value}
           </p>
         </div>
 
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 ${iconClassName}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink-100 ${iconClassName}`}
         >
           <Icon size={19} />
         </div>
@@ -95,15 +95,15 @@ function SectionHeader({ icon: Icon, title, count }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-3">
       <div className="flex items-center gap-2">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink-100 text-ink-700">
           <Icon size={17} />
         </div>
 
         <div>
-          <h2 className="text-sm font-bold text-slate-900">{title}</h2>
+          <h2 className="text-sm font-bold text-ink-900">{title}</h2>
 
           {count !== undefined && (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-400">
               {count} {count === 1 ? t("عنصر") : t("عناصر")}
             </p>
           )}
@@ -115,15 +115,15 @@ function SectionHeader({ icon: Icon, title, count }) {
 
 function EmptyState({ title, description }) {
   return (
-    <div className="flex min-h-[180px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 px-5 text-center">
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-400 shadow-sm">
+    <div className="flex min-h-[180px] flex-col items-center justify-center rounded-2xl border border-dashed border-ink-400/20 bg-ink-50/60 px-5 text-center">
+      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink-400 shadow-sm">
         <ReceiptText size={20} />
       </div>
 
-      <p className="text-sm font-semibold text-slate-700">{title}</p>
+      <p className="text-sm font-semibold text-ink-700">{title}</p>
 
       {description && (
-        <p className="mt-1 max-w-md text-xs text-slate-500">{description}</p>
+        <p className="mt-1 max-w-md text-xs text-ink-400">{description}</p>
       )}
     </div>
   );
@@ -136,14 +136,14 @@ function DashboardSkeleton() {
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="h-[100px] animate-pulse rounded-2xl bg-slate-100"
+            className="h-[100px] animate-pulse rounded-2xl bg-ink-100"
           />
         ))}
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <div className="h-[320px] animate-pulse rounded-2xl bg-slate-100" />
-        <div className="h-[320px] animate-pulse rounded-2xl bg-slate-100" />
+        <div className="h-[320px] animate-pulse rounded-2xl bg-ink-100" />
+        <div className="h-[320px] animate-pulse rounded-2xl bg-ink-100" />
       </div>
     </div>
   );
@@ -281,11 +281,11 @@ export default function PayrollDashboardPage() {
     return (
       <div dir={getDir()} className="space-y-6">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">
+          <h1 className="text-xl font-bold text-ink-900">
             {t("لوحة الأجور والمرتبات")}
           </h1>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-ink-400">
             {t("ملخص شامل لحالة الرواتب والمدفوعات والاستحقاقات")}
           </p>
         </div>
@@ -300,11 +300,11 @@ export default function PayrollDashboardPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl font-bold tracking-tight text-ink-900">
             {t("لوحة الأجور والمرتبات")}
           </h1>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-ink-400">
             {t("ملخص شامل لحالة الرواتب والمدفوعات والاستحقاقات")}
           </p>
         </div>
@@ -320,17 +320,17 @@ export default function PayrollDashboardPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm">
         <div className="mb-4 flex items-center gap-2">
-          <CalendarDays size={17} className="text-slate-500" />
+          <CalendarDays size={17} className="text-ink-400" />
 
-          <h2 className="text-sm font-bold text-slate-900">{t("فلاتر التقرير")}</h2>
+          <h2 className="text-sm font-bold text-ink-900">{t("فلاتر التقرير")}</h2>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {/* From Date */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-600">
+            <label className="mb-1.5 block text-xs font-medium text-ink-600">
               {t("من تاريخ")}
             </label>
 
@@ -340,13 +340,13 @@ export default function PayrollDashboardPage() {
               max={fiscalYear?.endDate}
               value={fromDate}
               onChange={(event) => setFromDate(event.target.value)}
-              className="h-[38px] w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-2 focus:ring-slate-100"
+              className="h-[38px] w-full rounded-lg border border-ink-400/20 bg-white px-3 text-sm text-ink-700 outline-none transition focus:border-ink-400/30 focus:ring-2 focus:ring-ink-400/10"
             />
           </div>
 
           {/* To Date */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-600">
+            <label className="mb-1.5 block text-xs font-medium text-ink-600">
               {t("إلى تاريخ")}
             </label>
 
@@ -356,13 +356,13 @@ export default function PayrollDashboardPage() {
               max={fiscalYear?.endDate}
               value={toDate}
               onChange={(event) => setToDate(event.target.value)}
-              className="h-[38px] w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:ring-2 focus:ring-slate-100"
+              className="h-[38px] w-full rounded-lg border border-ink-400/20 bg-white px-3 text-sm text-ink-700 outline-none transition focus:border-ink-400/30 focus:ring-2 focus:ring-ink-400/10"
             />
           </div>
 
           {/* Employee */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-600">
+            <label className="mb-1.5 block text-xs font-medium text-ink-600">
               {t("الموظف")}
             </label>
 
@@ -377,7 +377,7 @@ export default function PayrollDashboardPage() {
 
           {/* Employee Type */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-600">
+            <label className="mb-1.5 block text-xs font-medium text-ink-600">
               {t("نوع الموظف")}
             </label>
 
@@ -404,7 +404,7 @@ export default function PayrollDashboardPage() {
           title={t("إجمالي كشوف الرواتب")}
           value={data?.totalPayrolls ?? 0}
           icon={ReceiptText}
-          iconClassName="text-slate-600"
+          iconClassName="text-ink-600"
         />
 
         <StatCard
@@ -450,7 +450,7 @@ export default function PayrollDashboardPage() {
       {/* Content */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {/* Pending Payrolls */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <section className="rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm">
           <SectionHeader
             icon={Clock3}
             title={t("كشوف الرواتب المعلقة")}
@@ -471,19 +471,19 @@ export default function PayrollDashboardPage() {
                   onClick={() =>
                     navigate(`/dashboard/payroll/salaries/${item.id}`)
                   }
-                  className="group flex w-full items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-start transition hover:border-slate-200 hover:bg-white hover:shadow-sm"
+                  className="group flex w-full items-center justify-between gap-3 rounded-xl border border-ink-400/10 bg-ink-50/70 p-3 text-start transition hover:border-ink-400/20 hover:bg-white hover:shadow-sm"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-500 shadow-sm">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-ink-400 shadow-sm">
                       <UserRound size={17} />
                     </div>
 
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-800">
+                      <p className="truncate text-sm font-semibold text-ink-900">
                         {item.employeeName || "—"}
                       </p>
 
-                      <p className="mt-0.5 text-xs text-slate-500">
+                      <p className="mt-0.5 text-xs text-ink-400">
                         {item.employeeCode || "—"} •{" "}
                         {item.employeeType === EMPLOYEE_TYPES.DAILY
                           ? t("يومي")
@@ -494,16 +494,16 @@ export default function PayrollDashboardPage() {
 
                   <div className="flex shrink-0 items-center gap-3">
                     <div className="text-end">
-                      <p className="text-xs text-slate-500">{t("صافي الراتب")}</p>
+                      <p className="text-xs text-ink-400">{t("صافي الراتب")}</p>
 
-                      <p className="mt-0.5 text-sm font-bold text-slate-900">
+                      <p className="mt-0.5 text-sm font-bold text-ink-900">
                         {fmtMoney(item.netSalary ?? 0)}
                       </p>
                     </div>
 
                     <ArrowUpRight
                       size={16}
-                      className="text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="text-ink-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   </div>
                 </button>
@@ -513,7 +513,7 @@ export default function PayrollDashboardPage() {
         </section>
 
         {/* Recent Operations */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <section className="rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm">
           <SectionHeader
             icon={TrendingUp}
             title={t("آخر العمليات")}
@@ -530,21 +530,21 @@ export default function PayrollDashboardPage() {
               {recentOperations.slice(0, 6).map((operation, index) => (
                 <div
                   key={`${operation.sourceId}-${index}`}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-ink-400/10 bg-ink-50/70 p-3"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-500 shadow-sm">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-ink-400 shadow-sm">
                       <CoinsIcon size={17} />
                     </div>
 
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-800">
+                      <p className="truncate text-sm font-semibold text-ink-900">
                         {operation.operationName ||
                           operation.operationType ||
                           t("عملية مالية")}
                       </p>
 
-                      <p className="mt-0.5 truncate text-xs text-slate-500">
+                      <p className="mt-0.5 truncate text-xs text-ink-400">
                         {operation.employeeName || "—"}
                         {operation.referenceNumber
                           ? ` • ${operation.referenceNumber}`
@@ -554,11 +554,11 @@ export default function PayrollDashboardPage() {
                   </div>
 
                   <div className="shrink-0 text-end">
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-bold text-ink-900">
                       {fmtMoney(operation.amount ?? 0)}
                     </p>
 
-                    <p className="mt-0.5 text-[0.6875rem] text-slate-400">
+                    <p className="mt-0.5 text-[0.6875rem] text-ink-400">
                       {operation.currency || "EGP"}
                     </p>
                   </div>
@@ -570,7 +570,7 @@ export default function PayrollDashboardPage() {
       </div>
 
       {/* Footer */}
-      <div className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 rounded-2xl border border-ink-400/20 bg-ink-50 px-4 py-3 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <CalendarDays size={14} />
 

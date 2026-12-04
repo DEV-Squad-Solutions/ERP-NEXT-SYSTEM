@@ -370,7 +370,7 @@ export default function FiscalYearsListPage() {
         >
           <div className="overflow-x-auto custom-scroll">
             <table className="min-w-full border-collapse text-sm">
-              <thead className="bg-slate-50">
+              <thead className="bg-ink-50">
                 <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
                   <th className="px-4 py-3 text-start">{t("الاسم")}</th>
                   <th className="px-4 py-3 text-center">{t("تاريخ البداية")}</th>
@@ -389,7 +389,7 @@ export default function FiscalYearsListPage() {
                   return (
                     <tr
                       key={fy.id}
-                      className="border-b border-ink-400/5 transition-colors last:border-0 hover:bg-slate-50 animate-fadeUp"
+                      className="border-b border-ink-400/5 transition-colors last:border-0 hover:bg-ink-50 animate-fadeUp"
                       style={{
                         animationDelay: `${Math.min(index, 12) * 25}ms`,
                       }}
@@ -565,7 +565,7 @@ export default function FiscalYearsListPage() {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-xl border border-ink-400/10 bg-slate-50 px-3 py-2 text-center"
+                    className="rounded-xl border border-ink-400/10 bg-ink-50 px-3 py-2 text-center"
                   >
                     <div className="num text-lg font-bold text-ink-900">
                       {item.value}
@@ -615,7 +615,7 @@ export default function FiscalYearsListPage() {
             </div>
           ) : null}
 
-          <div className="space-y-2 rounded-xl border border-ink-400/10 bg-slate-50 px-4 py-3">
+          <div className="space-y-2 rounded-xl border border-ink-400/10 bg-ink-50 px-4 py-3">
             <p className="text-xs font-semibold text-ink-700">
               {t("تأكيد هوية المدير (مطلوب لتنفيذ الحذف)")}
             </p>
@@ -678,7 +678,7 @@ export default function FiscalYearsListPage() {
         title={t("السنوات المحذوفة")}
       >
         <div className="space-y-3">
-          <div className="flex items-start gap-3 rounded-xl border border-ink-400/10 bg-slate-50 px-4 py-3">
+          <div className="flex items-start gap-3 rounded-xl border border-ink-400/10 bg-ink-50 px-4 py-3">
             <History
               size={16}
               className="mt-0.5 shrink-0 text-ink-400"
@@ -753,7 +753,7 @@ export default function FiscalYearsListPage() {
             </p>
           </div>
 
-          <div className="space-y-2 rounded-xl border border-ink-400/10 bg-slate-50 px-4 py-3">
+          <div className="space-y-2 rounded-xl border border-ink-400/10 bg-ink-50 px-4 py-3">
             <p className="text-xs font-semibold text-ink-700">
               {t("تأكيد هوية المدير (مطلوب لتنفيذ الاستعادة)")}
             </p>

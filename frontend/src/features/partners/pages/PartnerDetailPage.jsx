@@ -103,7 +103,7 @@ export default function PartnerDetailPage() {
           Partner Information
       ========================= */}
 
-      <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="rounded-xl border border-ink-400/20 bg-white p-6 shadow-sm">
         <div className="flex items-start justify-between mb-6">
           <div>
             <span className="font-mono text-xs text-ink-400">{party.code}</span>
@@ -184,7 +184,7 @@ export default function PartnerDetailPage() {
           Container Store
       ========================= */}
 
-      <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="rounded-xl border border-ink-400/20 bg-white p-6 shadow-sm">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-700/10 text-emerald-700">
@@ -235,8 +235,8 @@ export default function PartnerDetailPage() {
       ========================= */}
 
       {party.containers?.length > 0 && (
-        <div className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-          <div className="flex items-center justify-between p-4 border-b border-gray-100">
+        <div className="rounded-xl border border-ink-400/20 bg-white shadow-sm overflow-hidden">
+          <div className="flex items-center justify-between p-4 border-b border-ink-400/10">
             <div className="flex items-center gap-2">
               <Package size={16} className="text-emerald-700" />
 

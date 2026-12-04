@@ -118,22 +118,22 @@ function SummaryCard({
           duration: 0.2,
         },
       }}
-      className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+      className="group rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-xs font-medium text-slate-500">{title}</p>
+          <p className="truncate text-xs font-medium text-ink-400">{title}</p>
 
           <p
             className={`mt-2 truncate text-xl font-bold tracking-tight ${
-              danger ? "text-amber-600" : "text-slate-900"
+              danger ? "text-amber-600" : "text-ink-900"
             }`}
           >
             {value}
           </p>
 
           {description && (
-            <p className="mt-1 text-[0.6875rem] text-slate-400">{description}</p>
+            <p className="mt-1 text-[0.6875rem] text-ink-400">{description}</p>
           )}
         </div>
 
@@ -141,7 +141,7 @@ function SummaryCard({
           className={`shrink-0 rounded-xl p-2.5 transition-colors ${
             danger
               ? "bg-amber-50 text-amber-600"
-              : "bg-slate-50 text-slate-500 group-hover:bg-primary/10 group-hover:text-primary"
+              : "bg-ink-50 text-ink-400 group-hover:bg-primary/10 group-hover:text-primary"
           }`}
         >
           <Icon size={18} />
@@ -185,7 +185,7 @@ function CostStatusBadge({ status }) {
   }
 
   return (
-    <span className="inline-flex whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-[0.6875rem] text-slate-600">
+    <span className="inline-flex whitespace-nowrap rounded-full bg-ink-100 px-2.5 py-1 text-[0.6875rem] text-ink-600">
       {status || "—"}
     </span>
   );
@@ -215,7 +215,7 @@ function ItemProfitabilityPrint({ data, filters }) {
           <div>
             <h1 className="text-2xl font-bold">{t("تقرير ربحية الأصناف")}</h1>
 
-            <p className="mt-1 text-sm text-gray-600">
+            <p className="mt-1 text-sm text-ink-600">
               {t("إجمالي ربحية كل صنف بعد خصم مرتجعات البيع")}
             </p>
           </div>
@@ -241,7 +241,7 @@ function ItemProfitabilityPrint({ data, filters }) {
 
       <div className="mb-6 grid grid-cols-6 gap-2">
         <div className="rounded border p-3">
-          <div className="text-xs text-gray-500">{t("إيراد المبيعات")}</div>
+          <div className="text-xs text-ink-400">{t("إيراد المبيعات")}</div>
 
           <div className="mt-1 font-bold">
             {formatNumber(summary.salesRevenue)}
@@ -249,7 +249,7 @@ function ItemProfitabilityPrint({ data, filters }) {
         </div>
 
         <div className="rounded border p-3">
-          <div className="text-xs text-gray-500">{t("إيراد المرتجعات")}</div>
+          <div className="text-xs text-ink-400">{t("إيراد المرتجعات")}</div>
 
           <div className="mt-1 font-bold">
             {formatNumber(summary.returnRevenue)}
@@ -257,7 +257,7 @@ function ItemProfitabilityPrint({ data, filters }) {
         </div>
 
         <div className="rounded border p-3">
-          <div className="text-xs text-gray-500">{t("صافي الإيراد")}</div>
+          <div className="text-xs text-ink-400">{t("صافي الإيراد")}</div>
 
           <div className="mt-1 font-bold">
             {formatNumber(summary.netRevenue)}
@@ -265,7 +265,7 @@ function ItemProfitabilityPrint({ data, filters }) {
         </div>
 
         <div className="rounded border p-3">
-          <div className="text-xs text-gray-500">{t("مجمل الربح")}</div>
+          <div className="text-xs text-ink-400">{t("مجمل الربح")}</div>
 
           <div className="mt-1 font-bold">
             {formatNumber(summary.grossProfit)}
@@ -273,7 +273,7 @@ function ItemProfitabilityPrint({ data, filters }) {
         </div>
 
         <div className="rounded border p-3">
-          <div className="text-xs text-gray-500">{t("هامش الربح")}</div>
+          <div className="text-xs text-ink-400">{t("هامش الربح")}</div>
 
           <div className="mt-1 font-bold">
             {formatPercentage(summary.grossMarginPercentage)}
@@ -281,7 +281,7 @@ function ItemProfitabilityPrint({ data, filters }) {
         </div>
 
         <div className="rounded border p-3">
-          <div className="text-xs text-gray-500">{t("عدد الأصناف")}</div>
+          <div className="text-xs text-ink-400">{t("عدد الأصناف")}</div>
 
           <div className="mt-1 font-bold">
             {formatNumber(summary.itemCount)}
@@ -293,7 +293,7 @@ function ItemProfitabilityPrint({ data, filters }) {
 
       <table className="w-full border-collapse text-[0.625rem]">
         <thead>
-          <tr className="bg-gray-100">
+          <tr className="bg-ink-100">
             <th className="border p-2">{t("الصنف")}</th>
             <th className="border p-2">{t("الكود")}</th>
             <th className="border p-2">{t("الوحدة")}</th>
@@ -550,7 +550,7 @@ export default function ItemProfitabilityPage() {
 
   return (
     <>
-      <div dir={getDir()} className="min-h-full space-y-5 bg-slate-50/50 p-4 md:p-6">
+      <div dir={getDir()} className="min-h-full space-y-5 bg-ink-50/50 p-4 md:p-6">
         {/* ------------------------------------------------------------------ */}
         {/* Header                                                             */}
         {/* ------------------------------------------------------------------ */}
@@ -568,11 +568,11 @@ export default function ItemProfitabilityPage() {
               </div>
 
               <div>
-                <h1 className="text-xl font-bold tracking-tight text-slate-900 md:text-2xl">
+                <h1 className="text-xl font-bold tracking-tight text-ink-900 md:text-2xl">
                   {t("ربحية الأصناف")}
                 </h1>
 
-                <p className="mt-1 text-xs text-slate-500 md:text-sm">
+                <p className="mt-1 text-xs text-ink-400 md:text-sm">
                   {t("إجمالي ربحية كل صنف بعد خصم مرتجعات البيع")}
                 </p>
               </div>
@@ -606,21 +606,21 @@ export default function ItemProfitabilityPage() {
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+          className="overflow-hidden rounded-2xl border border-ink-400/20 bg-white shadow-sm"
         >
           <button
             type="button"
             onClick={() => setFiltersOpen((previous) => !previous)}
-            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-slate-50 md:px-5"
+            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-ink-50 md:px-5"
           >
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-slate-100 p-2 text-slate-600">
+              <div className="rounded-xl bg-ink-100 p-2 text-ink-600">
                 <SlidersHorizontal size={17} />
               </div>
 
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-semibold text-slate-800">
+                  <h2 className="text-sm font-semibold text-ink-900">
                     {t("فلاتر التقرير")}
                   </h2>
 
@@ -631,7 +631,7 @@ export default function ItemProfitabilityPage() {
                   )}
                 </div>
 
-                <p className="mt-0.5 text-[0.6875rem] text-slate-400">
+                <p className="mt-0.5 text-[0.6875rem] text-ink-400">
                   {t("حدد الفترة والعميل والمخزن والصنف والتصنيف")}
                 </p>
               </div>
@@ -645,7 +645,7 @@ export default function ItemProfitabilityPage() {
                 duration: 0.2,
               }}
             >
-              <ChevronDown size={18} className="text-slate-400" />
+              <ChevronDown size={18} className="text-ink-400" />
             </motion.div>
           </button>
 
@@ -669,7 +669,7 @@ export default function ItemProfitabilityPage() {
                   ease: "easeInOut",
                 }}
               >
-                <div className="border-t border-slate-100 px-4 pb-4 pt-4 md:px-5">
+                <div className="border-t border-ink-400/10 px-4 pb-4 pt-4 md:px-5">
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
                     <Input
                       label={t("من تاريخ")}
@@ -765,7 +765,7 @@ export default function ItemProfitabilityPage() {
                       {t("إعادة ضبط")}
                     </Button>
 
-                    <div className="me-auto flex items-center gap-1.5 text-xs text-slate-400">
+                    <div className="me-auto flex items-center gap-1.5 text-xs text-ink-400">
                       <CalendarDays size={14} />
                       {formatDate(filters.fromDate)} — {formatDate(filters.toDate)}
                     </div>
@@ -897,27 +897,27 @@ export default function ItemProfitabilityPage() {
             duration: 0.4,
             delay: 0.15,
           }}
-          className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+          className="overflow-hidden rounded-2xl border border-ink-400/20 bg-white shadow-sm"
         >
           {/* Table Header */}
 
-          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3.5 md:px-5">
+          <div className="flex items-center justify-between border-b border-ink-400/10 px-4 py-3.5 md:px-5">
             <div>
-              <h2 className="text-sm font-semibold text-slate-800">
+              <h2 className="text-sm font-semibold text-ink-900">
                 {t("ربحية الأصناف")}
               </h2>
 
-              <p className="mt-1 text-[0.6875rem] text-slate-400">
+              <p className="mt-1 text-[0.6875rem] text-ink-400">
                 {t("إجمالي النتائج:")} {data?.totalCount ?? 0}
               </p>
             </div>
 
             <div className="flex items-center gap-2">
               {isFetching && (
-                <RefreshCw size={16} className="animate-spin text-slate-400" />
+                <RefreshCw size={16} className="animate-spin text-ink-400" />
               )}
 
-              <div className="rounded-lg bg-slate-50 px-2.5 py-1 text-[0.6875rem] text-slate-500">
+              <div className="rounded-lg bg-ink-50 px-2.5 py-1 text-[0.6875rem] text-ink-400">
                 {data?.baseCurrency || "EGP"}
               </div>
             </div>
@@ -927,8 +927,8 @@ export default function ItemProfitabilityPage() {
 
           <div className="overflow-x-auto">
             <table className="min-w-[1500px] w-full text-xs">
-              <thead className="bg-slate-50/80">
-                <tr className="border-b border-slate-200 text-start text-slate-600">
+              <thead className="bg-ink-50/80">
+                <tr className="border-b border-ink-400/20 text-start text-ink-600">
                   <th className="px-4 py-3 font-semibold">{t("الصنف")}</th>
 
                   <th className="px-4 py-3 font-semibold">{t("الكود")}</th>
@@ -966,12 +966,12 @@ export default function ItemProfitabilityPage() {
               <tbody>
                 {isLoading ? (
                   Array.from({ length: 8 }).map((_, index) => (
-                    <tr key={index} className="border-b border-slate-100">
+                    <tr key={index} className="border-b border-ink-400/10">
                       {Array.from({
                         length: 16,
                       }).map((__, cellIndex) => (
                         <td key={cellIndex} className="px-4 py-4">
-                          <div className="h-3 animate-pulse rounded bg-slate-100" />
+                          <div className="h-3 animate-pulse rounded bg-ink-100" />
                         </td>
                       ))}
                     </tr>
@@ -989,7 +989,7 @@ export default function ItemProfitabilityPage() {
                   <tr>
                     <td
                       colSpan={16}
-                      className="px-4 py-12 text-center text-sm text-slate-500"
+                      className="px-4 py-12 text-center text-sm text-ink-400"
                     >
                       {t("لا توجد بيانات مطابقة للفلاتر")}
                     </td>
@@ -1012,17 +1012,17 @@ export default function ItemProfitabilityPage() {
                         transition={{
                           duration: 0.2,
                         }}
-                        className="border-b border-slate-100 transition hover:bg-slate-50"
+                        className="border-b border-ink-400/10 transition hover:bg-ink-50"
                       >
-                        <td className="max-w-[220px] truncate px-4 py-3 font-semibold text-slate-800">
+                        <td className="max-w-[220px] truncate px-4 py-3 font-semibold text-ink-900">
                           {item.itemName || "—"}
                         </td>
 
-                        <td className="px-4 py-3 text-slate-500">
+                        <td className="px-4 py-3 text-ink-400">
                           {item.itemCode || "—"}
                         </td>
 
-                        <td className="px-4 py-3 text-slate-600">
+                        <td className="px-4 py-3 text-ink-600">
                           {item.itemUnitName || "—"}
                         </td>
 
@@ -1034,7 +1034,7 @@ export default function ItemProfitabilityPage() {
                           {formatNumber(item.returnQuantity)}
                         </td>
 
-                        <td className="px-4 py-3 font-semibold text-slate-900">
+                        <td className="px-4 py-3 font-semibold text-ink-900">
                           {formatNumber(item.netQuantity)}
                         </td>
 
@@ -1054,7 +1054,7 @@ export default function ItemProfitabilityPage() {
                           {formatNumber(item.returnCost)}
                         </td>
 
-                        <td className="px-4 py-3 font-semibold text-slate-900">
+                        <td className="px-4 py-3 font-semibold text-ink-900">
                           {formatNumber(item.netRevenue)}
                         </td>
 
@@ -1068,7 +1068,7 @@ export default function ItemProfitabilityPage() {
                               ? Number(item.grossProfit) >= 0
                                 ? "text-emerald-600"
                                 : "text-red-600"
-                              : "text-slate-400"
+                              : "text-ink-400"
                           }`}
                         >
                           {profitAvailable
@@ -1100,7 +1100,7 @@ export default function ItemProfitabilityPage() {
           {/* Pagination */}
 
           {totalPages > 1 && (
-            <div className="border-t border-slate-100 p-4">
+            <div className="border-t border-ink-400/10 p-4">
               <Pagination
                 currentPage={pageNumber}
                 totalPages={totalPages}

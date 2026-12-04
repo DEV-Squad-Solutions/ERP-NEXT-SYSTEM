@@ -83,20 +83,20 @@ function InfoCard({ icon: Icon, label, value }) {
     <motion.div
       variants={itemVariants}
       whileHover={{ y: -2 }}
-      className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+      className="group rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 transition-colors group-hover:bg-primary/10">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink-100 transition-colors group-hover:bg-primary/10">
           <Icon
             size={18}
-            className="text-slate-600 transition-colors group-hover:text-primary"
+            className="text-ink-600 transition-colors group-hover:text-primary"
           />
         </div>
 
         <div className="min-w-0">
-          <p className="text-xs font-medium text-slate-500">{label}</p>
+          <p className="text-xs font-medium text-ink-400">{label}</p>
 
-          <p className="mt-1 truncate text-sm font-bold text-slate-900">
+          <p className="mt-1 truncate text-sm font-bold text-ink-900">
             {value || "—"}
           </p>
         </div>
@@ -110,27 +110,27 @@ function FinancialCard({
   title,
   value,
   description,
-  valueClassName = "text-slate-900",
+  valueClassName = "text-ink-900",
 }) {
   return (
     <motion.div
       variants={itemVariants}
       whileHover={{ y: -3 }}
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+      className="rounded-2xl border border-ink-400/20 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
+          <p className="text-sm font-medium text-ink-400">{title}</p>
 
           <p className={`mt-2 text-xl font-bold ${valueClassName}`}>{value}</p>
 
           {description && (
-            <p className="mt-1 text-xs text-slate-400">{description}</p>
+            <p className="mt-1 text-xs text-ink-400">{description}</p>
           )}
         </div>
 
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100">
-          <Icon size={18} className="text-slate-600" />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink-100">
+          <Icon size={18} className="text-ink-600" />
         </div>
       </div>
     </motion.div>
@@ -141,15 +141,15 @@ function MainMetric({
   icon: Icon,
   title,
   value,
-  valueClassName = "text-slate-900",
+  valueClassName = "text-ink-900",
 }) {
   return (
     <motion.div
       variants={itemVariants}
       whileHover={{ scale: 1.01 }}
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="rounded-2xl border border-ink-400/20 bg-white p-5 shadow-sm"
     >
-      <div className="flex items-center gap-2 text-slate-500">
+      <div className="flex items-center gap-2 text-ink-400">
         <Icon size={18} />
 
         <span className="text-sm font-medium">{title}</span>
@@ -190,7 +190,7 @@ function CostStatusBadge({ status }) {
   }
 
   return (
-    <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+    <span className="inline-flex rounded-full bg-ink-100 px-2.5 py-1 text-xs font-medium text-ink-600">
       {status || "—"}
     </span>
   );
@@ -206,19 +206,19 @@ function InvoiceProfitabilityPrint({ invoice }) {
   return (
     <div
       dir={getDir()}
-      className="invoice-profitability-print bg-white p-8 text-slate-900"
+      className="invoice-profitability-print bg-white p-8 text-ink-900"
     >
       {/* Print Header */}
-      <div className="mb-6 flex items-start justify-between border-b-2 border-slate-800 pb-5">
+      <div className="mb-6 flex items-start justify-between border-b-2 border-ink-900 pb-5">
         <div>
           <h1 className="text-2xl font-bold">{t("تقرير ربحية الفاتورة")}</h1>
 
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-ink-600">
             {t("رقم الفاتورة:")} <strong>{invoice.invoiceNumber || "—"}</strong>
           </p>
         </div>
 
-        <div className="text-end text-sm text-slate-600">
+        <div className="text-end text-sm text-ink-600">
           <p>
             {t("التاريخ:")}{" "}
             <strong>
@@ -234,56 +234,56 @@ function InvoiceProfitabilityPrint({ invoice }) {
 
       {/* Invoice Information */}
       <div className="mb-6 grid grid-cols-4 gap-3">
-        <div className="rounded-lg border border-slate-200 p-3">
-          <p className="text-xs text-slate-500">{t("العميل")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-3">
+          <p className="text-xs text-ink-400">{t("العميل")}</p>
           <p className="mt-1 font-semibold">
             {invoice.businessPartnerName || "—"}
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 p-3">
-          <p className="text-xs text-slate-500">{t("المخزن")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-3">
+          <p className="text-xs text-ink-400">{t("المخزن")}</p>
           <p className="mt-1 font-semibold">{invoice.storeName || "—"}</p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 p-3">
-          <p className="text-xs text-slate-500">{t("عدد السطور")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-3">
+          <p className="text-xs text-ink-400">{t("عدد السطور")}</p>
           <p className="mt-1 font-semibold">
             {invoice.lineCount ?? lines.length}
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 p-3">
-          <p className="text-xs text-slate-500">{t("حالة التكلفة")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-3">
+          <p className="text-xs text-ink-400">{t("حالة التكلفة")}</p>
           <p className="mt-1 font-semibold">{invoice.costStatus || "—"}</p>
         </div>
       </div>
 
       {/* Financial Summary */}
       <div className="mb-6 grid grid-cols-4 gap-3">
-        <div className="rounded-lg border border-slate-200 p-3">
-          <p className="text-xs text-slate-500">{t("الإيراد الإجمالي")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-3">
+          <p className="text-xs text-ink-400">{t("الإيراد الإجمالي")}</p>
           <p className="mt-1 text-lg font-bold">
             {formatNumber(invoice.grossRevenue)}
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 p-3">
-          <p className="text-xs text-slate-500">{t("الخصم")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-3">
+          <p className="text-xs text-ink-400">{t("الخصم")}</p>
           <p className="mt-1 text-lg font-bold">
             {formatNumber(invoice.discountAmount)}
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 p-3">
-          <p className="text-xs text-slate-500">{t("صافي الإيراد")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-3">
+          <p className="text-xs text-ink-400">{t("صافي الإيراد")}</p>
           <p className="mt-1 text-lg font-bold">
             {formatNumber(invoice.netRevenue)}
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 p-3">
-          <p className="text-xs text-slate-500">{t("التكلفة")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-3">
+          <p className="text-xs text-ink-400">{t("التكلفة")}</p>
           <p className="mt-1 text-lg font-bold">
             {formatNumber(invoice.recognizedCost)}
           </p>
@@ -292,8 +292,8 @@ function InvoiceProfitabilityPrint({ invoice }) {
 
       {/* Profit Summary */}
       <div className="mb-6 grid grid-cols-2 gap-3">
-        <div className="rounded-lg border border-slate-200 p-4">
-          <p className="text-xs text-slate-500">{t("مجمل الربح")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-4">
+          <p className="text-xs text-ink-400">{t("مجمل الربح")}</p>
           <p className="mt-1 text-xl font-bold">
             {invoice.grossProfit !== null && invoice.grossProfit !== undefined
               ? formatNumber(invoice.grossProfit)
@@ -301,8 +301,8 @@ function InvoiceProfitabilityPrint({ invoice }) {
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 p-4">
-          <p className="text-xs text-slate-500">{t("هامش الربح")}</p>
+        <div className="rounded-lg border border-ink-400/20 p-4">
+          <p className="text-xs text-ink-400">{t("هامش الربح")}</p>
           <p className="mt-1 text-xl font-bold">
             {formatPercentage(invoice.grossMarginPercentage)}
           </p>
@@ -312,85 +312,85 @@ function InvoiceProfitabilityPrint({ invoice }) {
       {/* Lines */}
       <table className="w-full border-collapse text-xs">
         <thead>
-          <tr className="bg-slate-100">
-            <th className="border border-slate-300 px-2 py-2 text-start">
+          <tr className="bg-ink-100">
+            <th className="border border-ink-400/20 px-2 py-2 text-start">
               {t("الصنف")}
             </th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("الكود")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("الكود")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("الوحدة")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("الوحدة")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("الكمية")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("الكمية")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("سعر البيع")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("سعر البيع")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("الإيراد")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("الإيراد")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("الخصم")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("الخصم")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("صافي الإيراد")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("صافي الإيراد")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("تكلفة الوحدة")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("تكلفة الوحدة")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("التكلفة")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("التكلفة")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("الربح")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("الربح")}</th>
 
-            <th className="border border-slate-300 px-2 py-2">{t("الهامش")}</th>
+            <th className="border border-ink-400/20 px-2 py-2">{t("الهامش")}</th>
           </tr>
         </thead>
 
         <tbody>
           {lines.map((line) => (
             <tr key={line.invoiceLineId}>
-              <td className="border border-slate-300 px-2 py-2 font-medium">
+              <td className="border border-ink-400/20 px-2 py-2 font-medium">
                 {line.itemName || "—"}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2">
+              <td className="border border-ink-400/20 px-2 py-2">
                 {line.itemCode || "—"}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2">
+              <td className="border border-ink-400/20 px-2 py-2">
                 {line.itemUnitName || "—"}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2">
+              <td className="border border-ink-400/20 px-2 py-2">
                 {formatNumber(line.quantity)}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2">
+              <td className="border border-ink-400/20 px-2 py-2">
                 {formatNumber(line.baseUnitPrice)}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2">
+              <td className="border border-ink-400/20 px-2 py-2">
                 {formatNumber(line.grossRevenue)}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2">
+              <td className="border border-ink-400/20 px-2 py-2">
                 {formatNumber(line.discountAmount)}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2 font-semibold">
+              <td className="border border-ink-400/20 px-2 py-2 font-semibold">
                 {formatNumber(line.netRevenue)}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2">
+              <td className="border border-ink-400/20 px-2 py-2">
                 {formatNumber(line.unitCost)}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2">
+              <td className="border border-ink-400/20 px-2 py-2">
                 {formatNumber(line.recognizedCost)}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2 font-semibold">
+              <td className="border border-ink-400/20 px-2 py-2 font-semibold">
                 {line.grossProfit !== null && line.grossProfit !== undefined
                   ? formatNumber(line.grossProfit)
                   : t("غير مكتمل")}
               </td>
 
-              <td className="border border-slate-300 px-2 py-2">
+              <td className="border border-ink-400/20 px-2 py-2">
                 {line.grossProfit !== null && line.grossProfit !== undefined
                   ? formatPercentage(line.grossMarginPercentage)
                   : "—"}
@@ -401,7 +401,7 @@ function InvoiceProfitabilityPrint({ invoice }) {
       </table>
 
       {/* Footer */}
-      <div className="mt-6 border-t border-slate-300 pt-3 text-center text-xs text-slate-500">
+      <div className="mt-6 border-t border-ink-400/20 pt-3 text-center text-xs text-ink-400">
         {t("تم إنشاء التقرير بواسطة نظام الإدارة")}
       </div>
     </div>
@@ -441,20 +441,20 @@ export default function InvoiceProfitabilityDetailsPage() {
     return (
       <div dir={getDir()} className="p-4 md:p-6">
         <div className="space-y-6">
-          <div className="h-10 w-72 animate-pulse rounded-xl bg-slate-100" />
+          <div className="h-10 w-72 animate-pulse rounded-xl bg-ink-100" />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, index) => (
               <div
                 key={index}
-                className="h-24 animate-pulse rounded-2xl bg-slate-100"
+                className="h-24 animate-pulse rounded-2xl bg-ink-100"
               />
             ))}
           </div>
 
-          <div className="h-32 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-32 animate-pulse rounded-2xl bg-ink-100" />
 
-          <div className="h-96 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-96 animate-pulse rounded-2xl bg-ink-100" />
         </div>
       </div>
     );
@@ -474,11 +474,11 @@ export default function InvoiceProfitabilityDetailsPage() {
           <AlertCircle size={34} className="error-text" />
         </div>
 
-        <h2 className="mt-4 text-lg font-bold text-slate-800">
+        <h2 className="mt-4 text-lg font-bold text-ink-900">
           {t("تعذر تحميل تفاصيل الفاتورة")}
         </h2>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-ink-400">
           {t("تأكد من أن الفاتورة موجودة وتنتمي للشركة الحالية.")}
         </p>
 
@@ -534,14 +534,14 @@ export default function InvoiceProfitabilityDetailsPage() {
         {/* Header */}
         <motion.div
           variants={itemVariants}
-          className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center md:justify-between"
+          className="flex flex-col gap-4 rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm md:flex-row md:items-center md:justify-between"
         >
           <div className="flex items-center gap-3">
             {/* Back */}
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-ink-400/20 bg-white text-ink-600 transition hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
               title={t("رجوع")}
             >
               <ArrowRight size={19} />
@@ -553,16 +553,16 @@ export default function InvoiceProfitabilityDetailsPage() {
 
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-bold text-slate-900">
+                <h1 className="text-xl font-bold text-ink-900">
                   {t("ربحية الفاتورة")}
                 </h1>
 
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                <span className="rounded-full bg-ink-100 px-2.5 py-1 text-xs font-semibold text-ink-600">
                   {invoice.invoiceNumber}
                 </span>
               </div>
 
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-ink-400">
                 {t("تحليل الإيراد والتكلفة والربح لكل صنف داخل الفاتورة")}
               </p>
             </div>
@@ -736,25 +736,25 @@ export default function InvoiceProfitabilityDetailsPage() {
         {/* Lines */}
         <motion.div
           variants={itemVariants}
-          className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+          className="overflow-hidden rounded-2xl border border-ink-400/20 bg-white shadow-sm"
         >
           {/* Table Header */}
-          <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-ink-400/20 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100">
-                <Package size={18} className="text-slate-600" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-ink-100">
+                <Package size={18} className="text-ink-600" />
               </div>
 
               <div>
-                <h2 className="font-bold text-slate-800">{t("تفاصيل الأصناف")}</h2>
+                <h2 className="font-bold text-ink-900">{t("تفاصيل الأصناف")}</h2>
 
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-ink-400">
                   {t("عدد السطور:")} {invoice.lineCount ?? lines.length}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-slate-500">
+            <div className="flex items-center gap-2 text-xs text-ink-400">
               <ArrowUpRight size={15} />
               {t("تفاصيل التكلفة والربحية")}
             </div>
@@ -763,57 +763,57 @@ export default function InvoiceProfitabilityDetailsPage() {
           {/* Table */}
           <div className="overflow-x-auto">
             <table className="min-w-[1400px] w-full text-sm">
-              <thead className="bg-slate-50">
-                <tr className="border-b border-slate-200 text-start">
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+              <thead className="bg-ink-50">
+                <tr className="border-b border-ink-400/20 text-start">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("الصنف")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("الكود")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("الوحدة")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("الكمية")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("سعر البيع")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("الإيراد")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("الخصم")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("صافي الإيراد")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("تكلفة الوحدة")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("التكلفة")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("الربح")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("الهامش")}
                   </th>
 
-                  <th className="px-4 py-3 font-semibold text-slate-600">
+                  <th className="px-4 py-3 font-semibold text-ink-600">
                     {t("حالة التكلفة")}
                   </th>
                 </tr>
@@ -824,7 +824,7 @@ export default function InvoiceProfitabilityDetailsPage() {
                   <tr>
                     <td
                       colSpan={13}
-                      className="px-4 py-14 text-center text-slate-500"
+                      className="px-4 py-14 text-center text-ink-400"
                     >
                       {t("لا توجد أصناف في الفاتورة")}
                     </td>
@@ -851,17 +851,17 @@ export default function InvoiceProfitabilityDetailsPage() {
                         transition={{
                           delay: Math.min(index * 0.025, 0.4),
                         }}
-                        className={`border-b border-slate-100 transition ${
+                        className={`border-b border-ink-400/10 transition ${
                           isReturn
                             ? "bg-red-50/40 hover:bg-red-50"
-                            : "hover:bg-slate-50"
+                            : "hover:bg-ink-50"
                         }`}
                       >
-                        <td className="px-4 py-3 font-semibold text-slate-800">
+                        <td className="px-4 py-3 font-semibold text-ink-900">
                           {line.itemName || "—"}
                         </td>
 
-                        <td className="px-4 py-3 text-slate-500">
+                        <td className="px-4 py-3 text-ink-400">
                           {line.itemCode || "—"}
                         </td>
 
@@ -873,7 +873,7 @@ export default function InvoiceProfitabilityDetailsPage() {
                           className={`px-4 py-3 font-semibold ${
                             Number(line.quantity) < 0
                               ? "text-red-600"
-                              : "text-slate-700"
+                              : "text-ink-700"
                           }`}
                         >
                           {formatNumber(line.quantity)}

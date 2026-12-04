@@ -305,12 +305,12 @@ export default function CashHandoverReportModal({
             </div>
 
             <div
-              className={`overflow-hidden rounded-xl border border-slate-200 transition-opacity duration-150 ${
+              className={`overflow-hidden rounded-xl border border-ink-400/20 transition-opacity duration-150 ${
                 isFetching ? "opacity-60" : "opacity-100"
               }`}
             >
               <div className="overflow-x-auto"><table className="w-full text-sm">
-                <thead className="bg-slate-50 text-xs text-ink-400">
+                <thead className="bg-ink-50 text-xs text-ink-400">
                   <tr>
                     <th className="px-3 py-2 text-start">{t("رقم السند")}</th>
 
@@ -326,7 +326,7 @@ export default function CashHandoverReportModal({
 
                 <tbody>
                   {items.map((v) => (
-                    <tr key={v.id} className="border-t border-slate-100">
+                    <tr key={v.id} className="border-t border-ink-400/10">
                       <td className="px-3 py-2 font-medium">
                         {v.voucherNumber}
                       </td>

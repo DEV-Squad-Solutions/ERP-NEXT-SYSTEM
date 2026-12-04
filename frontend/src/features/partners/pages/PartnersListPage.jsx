@@ -128,9 +128,9 @@ export default function PartnersListPage() {
   return (
     <div className="animate-fadeUp space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ink-400/20 bg-white p-5 shadow-sm">
         <div>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-ink-400">
             {t("إجمالي العملاء والموردين:")} {data?.totalCount ?? 0}
           </p>
         </div>
@@ -269,7 +269,7 @@ export default function PartnersListPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-ink-400/20 bg-white shadow-sm">
         {isLoading && (
           <div className="space-y-2 p-4">
             {[...Array(6)].map((_, index) => (

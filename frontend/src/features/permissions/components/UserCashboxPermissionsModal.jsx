@@ -204,7 +204,7 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
 
           {!allCashboxes && (
             <div className="overflow-hidden rounded-xl border border-ink-400/10">
-              <div className="flex items-center justify-between border-b border-ink-400/10 bg-slate-50 px-3 py-2 text-xs font-semibold text-ink-500">
+              <div className="flex items-center justify-between border-b border-ink-400/10 bg-ink-50 px-3 py-2 text-xs font-semibold text-ink-500">
                 <span>{t("الخزنة")}</span>
                 <span className="flex gap-6">
                   <span className="w-12 text-center">{t("عرض")}</span>

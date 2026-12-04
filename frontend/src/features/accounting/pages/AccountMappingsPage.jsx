@@ -206,12 +206,12 @@ export default function AccountMappingsPage() {
   };
 
   return (
-    <div dir={getDir()} className="min-h-screen bg-gray-50 px-3 py-4 sm:px-8 sm:py-6 overflow-x-hidden">
+    <div dir={getDir()} className="min-h-screen bg-ink-50 px-3 py-4 sm:px-8 sm:py-6 overflow-x-hidden">
       {/* breadcrumb */}
-      <div className="text-xs text-gray-400 mb-2">{t("المحاسبة")} {">"} {t("إعدادات")}</div>
+      <div className="text-xs text-ink-400 mb-2">{t("المحاسبة")} {">"} {t("إعدادات")}</div>
 
       <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
-        <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
+        <h1 className="text-xl sm:text-2xl font-bold text-ink-900">
           {t("إعدادات الربط المحاسبي")}
         </h1>
         <button
@@ -225,30 +225,30 @@ export default function AccountMappingsPage() {
           {isSaving ? t("جارِ الحفظ...") : t("حفظ الربط")}
         </button>
       </div>
-      <p className="text-sm text-gray-500 mb-6">
+      <p className="text-sm text-ink-400 mb-6">
         {t("اربط الخزائن وأنواع الحركات والفواتير بالحسابات الافتراضية لكل سنة مالية.")}
       </p>
 
-      <div className="bg-white border border-gray-200 rounded-xl mb-4">
+      <div className="bg-white border border-ink-400/20 rounded-xl mb-4">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-3 sm:p-4">
           <div className="flex items-center gap-3 border border-emerald-100 bg-emerald-50/40 rounded-lg px-4 py-2.5">
             <span
               className={`inline-block w-2 h-2 rounded-full ${
-                canEdit ? "bg-emerald-600" : "bg-gray-300"
+                canEdit ? "bg-emerald-600" : "bg-ink-300"
               }`}
             />
             <div>
-              <div className="text-sm font-semibold text-gray-900">
+              <div className="text-sm font-semibold text-ink-900">
                 {canEdit ? t("السنة مفتوحة") : t("السنة مغلقة")}
               </div>
-              <div className="text-xs text-gray-400">
+              <div className="text-xs text-ink-400">
                 {canEdit ? t("يمكن تعديل الربط") : t("لا يمكن تعديل الربط")}
               </div>
             </div>
           </div>
 
           <div className="flex-1 min-w-0">
-            <label className="block text-xs text-gray-500 mb-1">
+            <label className="block text-xs text-ink-400 mb-1">
               {t("بحث في عناصر الربط")}
             </label>
             <input
@@ -256,13 +256,13 @@ export default function AccountMappingsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("خزينة، نوع حركة، فاتورة...")}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm
+              className="w-full border border-ink-400/20 rounded-lg px-3 py-2 text-sm
                          outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
             />
           </div>
 
           <div className="w-full sm:w-56 min-w-0">
-            <label className="block text-xs text-gray-500 mb-1">
+            <label className="block text-xs text-ink-400 mb-1">
               {t("السنة المالية")}
             </label>
             <CompactSelect
@@ -275,22 +275,22 @@ export default function AccountMappingsPage() {
         </div>
       </div>
 
-      <div className="flex items-start gap-2 bg-gray-50 border border-gray-100 rounded-lg px-4 py-3 mb-4 text-xs text-gray-500">
+      <div className="flex items-start gap-2 bg-ink-50 border border-ink-400/10 rounded-lg px-4 py-3 mb-4 text-xs text-ink-400">
         <span className="mt-0.5">ⓘ</span>
         <p>
           {t("الربط الافتراضي يحدد الحساب الذي تستخدمه التقارير لاحقًا. لا يغيّر قيمة الفاتورة أو السند. ويمكن حذف أي ربط بتركه بدون حساب ثم الحفظ.")}
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl overflow-visible">
-        <div className="hidden sm:grid grid-cols-[1fr_140px_1fr] gap-4 px-6 py-3 text-xs text-gray-400 border-b border-gray-100">
+      <div className="bg-white border border-ink-400/20 rounded-xl overflow-visible">
+        <div className="hidden sm:grid grid-cols-[1fr_140px_1fr] gap-4 px-6 py-3 text-xs text-ink-400 border-b border-ink-400/10">
           <span>{t("المصدر")}</span>
           <span className="text-center">{t("نوع الربط")}</span>
           <span>{t("الحساب الافتراضي")}</span>
         </div>
 
         {(isLoading || isFetching) && (
-          <div className="px-6 py-10 text-center text-sm text-gray-400">
+          <div className="px-6 py-10 text-center text-sm text-ink-400">
             {t("جارِ التحميل...")}
           </div>
         )}
@@ -300,14 +300,14 @@ export default function AccountMappingsPage() {
             <div
               key={row.key}
               className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[1fr_140px_1fr] gap-x-3 gap-y-2 sm:gap-4 items-center px-3 sm:px-6 py-3
-                         border-b border-gray-50 last:border-b-0 hover:bg-gray-50/60"
+                         border-b border-ink-400/10 last:border-b-0 hover:bg-ink-50/60"
             >
               <div className="text-start min-w-0">
-                <div className="text-sm font-semibold break-words text-gray-900">
+                <div className="text-sm font-semibold break-words text-ink-900">
                   {row.sourceName}
                 </div>
                 {row.sourceSubLabel && (
-                  <div className="text-xs text-gray-400">
+                  <div className="text-xs text-ink-400">
                     {row.sourceSubLabel}
                   </div>
                 )}
@@ -332,7 +332,7 @@ export default function AccountMappingsPage() {
           ))}
 
         {!isLoading && rows.length === 0 && (
-          <div className="px-6 py-10 text-center text-sm text-gray-400">
+          <div className="px-6 py-10 text-center text-sm text-ink-400">
             {t("لا توجد نتائج مطابقة")}
           </div>
         )}

@@ -834,34 +834,34 @@ export default function JournalEntryFormPage() {
     return (
       <div
         dir={getDir()}
-        className="min-h-screen w-full overflow-x-hidden bg-slate-50 px-3 py-5 sm:px-5 lg:px-8 lg:py-7"
+        className="min-h-screen w-full overflow-x-hidden bg-ink-50 px-3 py-5 sm:px-5 lg:px-8 lg:py-7"
       >
         <div className="mx-auto w-full max-w-[1600px] animate-pulse">
           <div className="mb-6 flex items-center justify-between gap-4">
             <div>
-              <div className="mb-3 h-7 w-52 rounded-lg bg-slate-200" />
-              <div className="h-4 w-80 rounded bg-slate-100" />
+              <div className="mb-3 h-7 w-52 rounded-lg bg-ink-200" />
+              <div className="h-4 w-80 rounded bg-ink-100" />
             </div>
 
-            <div className="h-10 w-32 rounded-xl bg-slate-200" />
+            <div className="h-10 w-32 rounded-xl bg-ink-200" />
           </div>
 
-          <div className="mb-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="mb-5 rounded-2xl border border-ink-400/20 bg-white p-5 shadow-sm">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {Array.from({
                 length: 4,
               }).map((_, index) => (
                 <div key={index}>
-                  <div className="mb-2 h-3 w-24 rounded bg-slate-200" />
-                  <div className="h-10 rounded-xl bg-slate-100" />
+                  <div className="mb-2 h-3 w-24 rounded bg-ink-200" />
+                  <div className="h-10 rounded-xl bg-ink-100" />
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="border-b border-slate-100 p-5">
-              <div className="h-4 w-36 rounded bg-slate-200" />
+          <div className="overflow-hidden rounded-2xl border border-ink-400/20 bg-white shadow-sm">
+            <div className="border-b border-ink-400/10 p-5">
+              <div className="h-4 w-36 rounded bg-ink-200" />
             </div>
 
             {Array.from({
@@ -869,14 +869,14 @@ export default function JournalEntryFormPage() {
             }).map((_, index) => (
               <div
                 key={index}
-                className="grid grid-cols-1 gap-3 border-b border-slate-50 p-4 md:grid-cols-[minmax(220px,1fr)_minmax(180px,1fr)_130px_130px_44px]"
+                className="grid grid-cols-1 gap-3 border-b border-ink-400/10 p-4 md:grid-cols-[minmax(220px,1fr)_minmax(180px,1fr)_130px_130px_44px]"
               >
                 {Array.from({
                   length: 5,
                 }).map((__, childIndex) => (
                   <div
                     key={childIndex}
-                    className="h-10 rounded-xl bg-slate-100"
+                    className="h-10 rounded-xl bg-ink-100"
                   />
                 ))}
               </div>
@@ -891,18 +891,18 @@ export default function JournalEntryFormPage() {
     return (
       <div
         dir={getDir()}
-        className="flex min-h-screen w-full items-center justify-center bg-slate-50 px-4"
+        className="flex min-h-screen w-full items-center justify-center bg-ink-50 px-4"
       >
         <div className="w-full max-w-lg animate-[fadeIn_.35s_ease-out] rounded-3xl border border-red-100 bg-white p-7 text-center shadow-xl shadow-red-100/40">
           <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-3xl">
             ⚠️
           </div>
 
-          <h2 className="mb-2 text-xl font-bold text-slate-900">
+          <h2 className="mb-2 text-xl font-bold text-ink-900">
             {t("تعذر تحميل القيد")}
           </h2>
 
-          <p className="mb-6 text-sm leading-6 text-slate-500">
+          <p className="mb-6 text-sm leading-6 text-ink-400">
             {t("حصلت مشكلة أثناء تحميل بيانات القيد. حاول مرة أخرى.")}
           </p>
 
@@ -918,7 +918,7 @@ export default function JournalEntryFormPage() {
             <button
               type="button"
               onClick={() => navigate("/dashboard/journal-entries")}
-              className="rounded-xl border border-slate-200 bg-white px-6 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:border-slate-300 hover:bg-slate-50"
+              className="rounded-xl border border-ink-400/20 bg-white px-6 py-2.5 text-sm font-medium text-ink-600 transition-all duration-200 hover:border-ink-400/20 hover:bg-ink-50"
             >
               {t("العودة للقيود")}
             </button>
@@ -931,7 +931,7 @@ export default function JournalEntryFormPage() {
   return (
     <div
       dir={getDir()}
-      className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-slate-50 via-white to-emerald-50/30 px-3 py-4 sm:px-5 sm:py-6 lg:px-8 lg:py-7"
+      className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-ink-50 via-white to-emerald-50/30 px-3 py-4 sm:px-5 sm:py-6 lg:px-8 lg:py-7"
     >
       <div className="mx-auto w-full max-w-[1600px]">
         <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -944,7 +944,7 @@ export default function JournalEntryFormPage() {
               </span>
 
               {isEdit && existingEntry?.entryNumber && (
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.6875rem] font-bold text-slate-500">
+                <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[0.6875rem] font-bold text-ink-400">
                   #{existingEntry.entryNumber}
                 </span>
               )}
@@ -968,11 +968,11 @@ export default function JournalEntryFormPage() {
               )}
             </div>
 
-            <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-black tracking-tight text-ink-900 sm:text-3xl">
               {isEdit ? t("تعديل القيد") : t("قيد يدوي جديد")}
             </h1>
 
-            <p className="mt-1.5 text-sm text-slate-500">
+            <p className="mt-1.5 text-sm text-ink-400">
               {t("أدخل تفاصيل القيد والحسابات المرتبطة به بطريقة سريعة وواضحة.")}
             </p>
           </div>
@@ -982,7 +982,7 @@ export default function JournalEntryFormPage() {
               <button
                 type="button"
                 onClick={() => navigate("/dashboard/journal-entries")}
-                className="group w-full rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:shadow-md sm:w-auto"
+                className="group w-full rounded-xl border border-ink-400/20 bg-white px-5 py-2.5 text-sm font-medium text-ink-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-ink-400/20 hover:bg-ink-50 hover:shadow-md sm:w-auto"
               >
                 {t("إلغاء")}
               </button>
@@ -1016,7 +1016,7 @@ export default function JournalEntryFormPage() {
             <button
               type="button"
               onClick={() => navigate("/dashboard/journal-entries")}
-              className="w-full rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-600 shadow-sm transition-all duration-200 hover:bg-slate-50 sm:w-auto"
+              className="w-full rounded-xl border border-ink-400/20 bg-white px-5 py-2.5 text-sm font-medium text-ink-600 shadow-sm transition-all duration-200 hover:bg-ink-50 sm:w-auto"
             >
               {t("العودة للقيود")}
             </button>
@@ -1051,7 +1051,7 @@ export default function JournalEntryFormPage() {
         )}
 
         {existingEntry?.reversalOfEntryNumber && (
-          <div className="mb-5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
+          <div className="mb-5 rounded-2xl border border-ink-400/20 bg-ink-50 px-4 py-3 text-xs text-ink-600">
             {t("هذا القيد ناتج عن عكس القيد رقم")}{" "}
             <span className="font-bold">
               #{existingEntry.reversalOfEntryNumber}
@@ -1075,16 +1075,16 @@ export default function JournalEntryFormPage() {
           </div>
         )}
 
-        <section className="mb-5 overflow-visible rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-sm backdrop-blur-sm transition-shadow duration-300 hover:shadow-md sm:p-5">
+        <section className="mb-5 overflow-visible rounded-2xl border border-ink-400/20/80 bg-white/95 p-4 shadow-sm backdrop-blur-sm transition-shadow duration-300 hover:shadow-md sm:p-5">
           <div className="mb-4 flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
               <span className="text-sm font-black">01</span>
             </div>
 
             <div>
-              <h2 className="text-sm font-bold text-slate-900">{t("بيانات القيد")}</h2>
+              <h2 className="text-sm font-bold text-ink-900">{t("بيانات القيد")}</h2>
 
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-ink-400">
                 {t("البيانات الأساسية للقيد المحاسبي")}
               </p>
             </div>
@@ -1092,7 +1092,7 @@ export default function JournalEntryFormPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <div className="group min-w-0">
-              <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+              <label className="mb-1.5 block text-xs font-semibold text-ink-400">
                 {t("السنة المالية")}
               </label>
 
@@ -1112,7 +1112,7 @@ export default function JournalEntryFormPage() {
             </div>
 
             <div className="group min-w-0">
-              <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+              <label className="mb-1.5 block text-xs font-semibold text-ink-400">
                 {t("تاريخ القيد")}
               </label>
 
@@ -1121,18 +1121,18 @@ export default function JournalEntryFormPage() {
                 value={entryDate}
                 disabled={isReadOnly}
                 onChange={(event) => setEntryDate(event.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition-all duration-200 hover:border-slate-300 focus:-translate-y-0.5 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                className="w-full rounded-xl border border-ink-400/20 bg-white px-3 py-2.5 text-sm text-ink-700 outline-none transition-all duration-200 hover:border-ink-400/20 focus:-translate-y-0.5 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-400"
               />
             </div>
 
             <div className="group min-w-0">
-              <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+              <label className="mb-1.5 block text-xs font-semibold text-ink-400">
                 {t("نوع القيد")}
               </label>
 
               {isEdit ? (
                 // النوع بيتحدد وقت الإنشاء بس، الـ API مش بيقبل تغييره عند التعديل
-                <div className="flex h-[42px] items-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-500">
+                <div className="flex h-[42px] items-center rounded-xl border border-ink-400/20 bg-ink-50 px-3 text-sm font-medium text-ink-400">
                   {ENTRY_TYPE_LABELS[entryType] ?? entryType}
                 </div>
               ) : (
@@ -1148,7 +1148,7 @@ export default function JournalEntryFormPage() {
             </div>
 
             <div className="group min-w-0 sm:col-span-2 xl:col-span-1">
-              <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+              <label className="mb-1.5 block text-xs font-semibold text-ink-400">
                 {t("البيان")}
               </label>
 
@@ -1159,25 +1159,25 @@ export default function JournalEntryFormPage() {
                 disabled={isReadOnly}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder={t("وصف القيد...")}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition-all duration-200 placeholder:text-slate-300 hover:border-slate-300 focus:-translate-y-0.5 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                className="w-full rounded-xl border border-ink-400/20 bg-white px-3 py-2.5 text-sm text-ink-700 outline-none transition-all duration-200 placeholder:text-ink-200 hover:border-ink-400/20 focus:-translate-y-0.5 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-400"
               />
             </div>
           </div>
         </section>
 
-        <section className="w-full min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md">
-          <div className="flex flex-col gap-3 border-b border-slate-100 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        <section className="w-full min-w-0 overflow-hidden rounded-2xl border border-ink-400/20/80 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md">
+          <div className="flex flex-col gap-3 border-b border-ink-400/10 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                 <span className="text-sm font-black">02</span>
               </div>
 
               <div>
-                <h2 className="text-sm font-bold text-slate-900">
+                <h2 className="text-sm font-bold text-ink-900">
                   {t("تفاصيل القيد")}
                 </h2>
 
-                <p className="mt-0.5 text-xs text-slate-400">
+                <p className="mt-0.5 text-xs text-ink-400">
                   {t("اختر الحساب أو الطرف ثم أدخل القيمة المدينة أو الدائنة.")}
                 </p>
               </div>
@@ -1193,7 +1193,7 @@ export default function JournalEntryFormPage() {
 
           <div className="w-full overflow-x-auto">
             <div className="min-w-[960px]">
-              <div className="grid grid-cols-[minmax(220px,1fr)_minmax(200px,1fr)_130px_130px_84px] items-center gap-2 border-b border-slate-100 bg-slate-50/80 px-4 py-3 text-[0.6875rem] font-bold text-slate-400 sm:px-6">
+              <div className="grid grid-cols-[minmax(220px,1fr)_minmax(200px,1fr)_130px_130px_84px] items-center gap-2 border-b border-ink-400/10 bg-ink-50/80 px-4 py-3 text-[0.6875rem] font-bold text-ink-400 sm:px-6">
                 <span>{t("الحساب / الطرف")}</span>
 
                 <span>{t("البيان")}</span>
@@ -1216,7 +1216,7 @@ export default function JournalEntryFormPage() {
                   <div key={line.key}>
                     <div
                       className={[
-                        "group grid grid-cols-[minmax(220px,1fr)_minmax(200px,1fr)_130px_130px_84px] items-center gap-2 border-b border-slate-50 px-4 py-3 transition-all duration-200 sm:px-6",
+                        "group grid grid-cols-[minmax(220px,1fr)_minmax(200px,1fr)_130px_130px_84px] items-center gap-2 border-b border-ink-400/10 px-4 py-3 transition-all duration-200 sm:px-6",
                         line.useForeignCurrency ? "" : "last:border-b-0",
                         "hover:bg-emerald-50/30",
                         isAdding ? "animate-[slideIn_.35s_ease-out]" : "",
@@ -1256,7 +1256,7 @@ export default function JournalEntryFormPage() {
                             })
                           }
                           placeholder={t("بيان السطر (اختياري)")}
-                          className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition-all duration-200 placeholder:text-slate-300 hover:border-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                          className="w-full min-w-0 rounded-xl border border-ink-400/20 bg-white px-3 py-2.5 text-sm text-ink-700 outline-none transition-all duration-200 placeholder:text-ink-200 hover:border-ink-400/20 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-ink-50"
                         />
                       </div>
 
@@ -1270,7 +1270,7 @@ export default function JournalEntryFormPage() {
                             handleDebitChange(line.key, event.target.value)
                           }
                           placeholder="0.00"
-                          className="num w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-end text-sm font-medium text-slate-700 outline-none transition-all duration-200 placeholder:text-slate-300 hover:border-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                          className="num w-full min-w-0 rounded-xl border border-ink-400/20 bg-white px-3 py-2.5 text-end text-sm font-medium text-ink-700 outline-none transition-all duration-200 placeholder:text-ink-200 hover:border-ink-400/20 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-ink-50"
                         />
                       </div>
 
@@ -1284,7 +1284,7 @@ export default function JournalEntryFormPage() {
                             handleCreditChange(line.key, event.target.value)
                           }
                           placeholder="0.00"
-                          className="num w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-end text-sm font-medium text-slate-700 outline-none transition-all duration-200 placeholder:text-slate-300 hover:border-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                          className="num w-full min-w-0 rounded-xl border border-ink-400/20 bg-white px-3 py-2.5 text-end text-sm font-medium text-ink-700 outline-none transition-all duration-200 placeholder:text-ink-200 hover:border-ink-400/20 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-ink-50"
                         />
                       </div>
 
@@ -1302,7 +1302,7 @@ export default function JournalEntryFormPage() {
                           className={`flex h-8 w-8 items-center justify-center rounded-xl text-sm transition-all duration-200 disabled:pointer-events-none disabled:opacity-30 ${
                             line.useForeignCurrency
                               ? "bg-emerald-100 text-emerald-700"
-                              : "text-slate-300 opacity-0 hover:bg-slate-100 hover:text-slate-500 group-hover:opacity-100"
+                              : "text-ink-200 opacity-0 hover:bg-ink-100 hover:text-ink-400 group-hover:opacity-100"
                           }`}
                         >
                           🌐
@@ -1312,7 +1312,7 @@ export default function JournalEntryFormPage() {
                           type="button"
                           disabled={lines.length <= 2 || isReadOnly}
                           onClick={() => removeLine(line.key)}
-                          className="flex h-8 w-8 items-center justify-center rounded-xl text-lg font-light text-slate-300 opacity-0 transition-all duration-200 hover:bg-red-50 hover:text-red-500 group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-0"
+                          className="flex h-8 w-8 items-center justify-center rounded-xl text-lg font-light text-ink-200 opacity-0 transition-all duration-200 hover:bg-red-50 hover:text-red-500 group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-0"
                           title={t("حذف السطر")}
                         >
                           ×
@@ -1321,9 +1321,9 @@ export default function JournalEntryFormPage() {
                     </div>
 
                     {line.useForeignCurrency && (
-                      <div className="grid grid-cols-2 gap-2 border-b border-slate-50 bg-slate-50/60 px-4 py-3 sm:grid-cols-4 sm:px-6">
+                      <div className="grid grid-cols-2 gap-2 border-b border-ink-400/10 bg-ink-50/60 px-4 py-3 sm:grid-cols-4 sm:px-6">
                         <div className="min-w-0">
-                          <label className="mb-1 block text-[0.625rem] font-semibold text-slate-400">
+                          <label className="mb-1 block text-[0.625rem] font-semibold text-ink-400">
                             {t("العملة")}
                           </label>
 
@@ -1337,7 +1337,7 @@ export default function JournalEntryFormPage() {
                                 event.target.value,
                               )
                             }
-                            className="w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-700 outline-none focus:border-emerald-500"
+                            className="w-full rounded-lg border border-ink-400/20 bg-white px-2 py-2 text-xs text-ink-700 outline-none focus:border-emerald-500"
                           >
                             {CURRENCY_OPTIONS.map((option) => (
                               <option key={option.value} value={option.value}>
@@ -1348,7 +1348,7 @@ export default function JournalEntryFormPage() {
                         </div>
 
                         <div className="min-w-0">
-                          <label className="mb-1 block text-[0.625rem] font-semibold text-slate-400">
+                          <label className="mb-1 block text-[0.625rem] font-semibold text-ink-400">
                             {t("سعر الصرف")}
                           </label>
 
@@ -1365,12 +1365,12 @@ export default function JournalEntryFormPage() {
                               )
                             }
                             placeholder="0.00"
-                            className="num w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-700 outline-none focus:border-emerald-500"
+                            className="num w-full rounded-lg border border-ink-400/20 bg-white px-2 py-2 text-xs text-ink-700 outline-none focus:border-emerald-500"
                           />
                         </div>
 
                         <div className="min-w-0">
-                          <label className="mb-1 block text-[0.625rem] font-semibold text-slate-400">
+                          <label className="mb-1 block text-[0.625rem] font-semibold text-ink-400">
                             {t("مدين بالعملة")}
                           </label>
 
@@ -1392,12 +1392,12 @@ export default function JournalEntryFormPage() {
                               );
                             }}
                             placeholder="0.00"
-                            className="num w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-700 outline-none focus:border-emerald-500"
+                            className="num w-full rounded-lg border border-ink-400/20 bg-white px-2 py-2 text-xs text-ink-700 outline-none focus:border-emerald-500"
                           />
                         </div>
 
                         <div className="min-w-0">
-                          <label className="mb-1 block text-[0.625rem] font-semibold text-slate-400">
+                          <label className="mb-1 block text-[0.625rem] font-semibold text-ink-400">
                             {t("دائن بالعملة")}
                           </label>
 
@@ -1419,11 +1419,11 @@ export default function JournalEntryFormPage() {
                               );
                             }}
                             placeholder="0.00"
-                            className="num w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-700 outline-none focus:border-emerald-500"
+                            className="num w-full rounded-lg border border-ink-400/20 bg-white px-2 py-2 text-xs text-ink-700 outline-none focus:border-emerald-500"
                           />
                         </div>
 
-                        <p className="col-span-2 text-[0.625rem] text-slate-400 sm:col-span-4">
+                        <p className="col-span-2 text-[0.625rem] text-ink-400 sm:col-span-4">
                           {t("المبلغ بعملة الشركة الأساسية بيتحسب تلقائيًا = القيمة بالعملة × سعر الصرف.")}
                         </p>
                       </div>
@@ -1435,7 +1435,7 @@ export default function JournalEntryFormPage() {
           </div>
 
           {!isReadOnly && (
-            <div className="border-b border-slate-100 px-4 py-3 sm:px-6">
+            <div className="border-b border-ink-400/10 px-4 py-3 sm:px-6">
               <button
                 type="button"
                 onClick={addLine}
@@ -1449,27 +1449,27 @@ export default function JournalEntryFormPage() {
             </div>
           )}
 
-          <div className="bg-gradient-to-l from-slate-50 to-white px-4 py-4 sm:px-6">
+          <div className="bg-gradient-to-l from-ink-50 to-white px-4 py-4 sm:px-6">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="flex items-center gap-3">
                 <div
                   className={`flex h-10 w-10 items-center justify-center rounded-xl text-xs font-black ${
                     isBalanced
                       ? "bg-emerald-100 text-emerald-700"
-                      : "bg-slate-100 text-slate-500"
+                      : "bg-ink-100 text-ink-400"
                   }`}
                 >
                   Σ
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold text-slate-400">
+                  <p className="text-xs font-semibold text-ink-400">
                     {t("إجمالي القيد")}
                   </p>
 
                   <p
                     className={`text-sm font-bold ${
-                      isBalanced ? "text-emerald-700" : "text-slate-700"
+                      isBalanced ? "text-emerald-700" : "text-ink-700"
                     }`}
                   >
                     {isBalanced
@@ -1481,30 +1481,30 @@ export default function JournalEntryFormPage() {
                 </div>
               </div>
 
-              <div className="group rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div className="group rounded-2xl border border-ink-400/10 bg-white px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                 <div className="mb-1 flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-400">
+                  <span className="text-xs font-medium text-ink-400">
                     {t("مدين")}
                   </span>
 
                   <span className="h-2 w-2 rounded-full bg-emerald-500 transition-transform duration-200 group-hover:scale-125" />
                 </div>
 
-                <span className="num block text-lg font-black text-slate-900">
+                <span className="num block text-lg font-black text-ink-900">
                   {totalDebit.toFixed(2)}
                 </span>
               </div>
 
-              <div className="group rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div className="group rounded-2xl border border-ink-400/10 bg-white px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                 <div className="mb-1 flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-400">
+                  <span className="text-xs font-medium text-ink-400">
                     {t("دائن")}
                   </span>
 
                   <span className="h-2 w-2 rounded-full bg-blue-500 transition-transform duration-200 group-hover:scale-125" />
                 </div>
 
-                <span className="num block text-lg font-black text-slate-900">
+                <span className="num block text-lg font-black text-ink-900">
                   {totalCredit.toFixed(2)}
                 </span>
               </div>
@@ -1517,7 +1517,7 @@ export default function JournalEntryFormPage() {
             <button
               type="button"
               onClick={() => navigate("/dashboard/journal-entries")}
-              className="w-full rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-medium text-slate-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md sm:w-auto"
+              className="w-full rounded-xl border border-ink-400/20 bg-white px-6 py-3 text-sm font-medium text-ink-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink-50 hover:shadow-md sm:w-auto"
             >
               {t("إلغاء")}
             </button>
@@ -1549,8 +1549,8 @@ export default function JournalEntryFormPage() {
 
         {isEdit && isFetchingEntry && !isLoadingEntry && (
           <div className="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 animate-[slideUp_.25s_ease-out]">
-            <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-500 shadow-xl shadow-slate-900/10">
-              <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-slate-200 border-t-emerald-700" />
+            <div className="flex items-center gap-2 rounded-full border border-ink-400/20 bg-white px-4 py-2.5 text-xs font-medium text-ink-400 shadow-xl shadow-slate-900/10">
+              <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-ink-400/20 border-t-emerald-700" />
               {t("تحديث البيانات...")}
             </div>
           </div>

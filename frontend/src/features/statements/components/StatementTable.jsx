@@ -107,7 +107,7 @@ export default function StatementTable({
 
       <div className="overflow-x-auto custom-scroll">
         <table className="min-w-full border-collapse text-sm">
-          <thead className="bg-slate-50">
+          <thead className="bg-ink-50">
             <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
               <th className="w-48 px-4 py-3 text-center">{t("الرصيد")}</th>
 
@@ -139,8 +139,8 @@ export default function StatementTable({
             {items.map((item, index) => (
               <tr
                 key={index}
-                className={`border-b border-ink-400/5 transition-colors hover:bg-slate-50 last:border-0 ${
-                  item.isOpeningBalance ? "bg-slate-50/60" : ""
+                className={`border-b border-ink-400/5 transition-colors hover:bg-ink-50 last:border-0 ${
+                  item.isOpeningBalance ? "bg-ink-50/60" : ""
                 }`}
               >
                 {/* الرصيد */}
@@ -223,7 +223,7 @@ export default function StatementTable({
       </div>
 
       {data?.summary && (
-        <div className="border-t border-ink-400/10 bg-slate-50 px-5 py-4">
+        <div className="border-t border-ink-400/10 bg-ink-50 px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div className="flex items-center gap-2">
               <span className="text-sm text-ink-500">{t("رصيد أول المدة")}</span>

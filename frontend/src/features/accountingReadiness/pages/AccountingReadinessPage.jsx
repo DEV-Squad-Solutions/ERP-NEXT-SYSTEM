@@ -303,7 +303,7 @@ export default function AccountingReadinessPage() {
             </div>
             <div className="overflow-x-auto custom-scroll">
               <table className="min-w-full border-collapse text-sm">
-                <thead className="bg-slate-50">
+                <thead className="bg-ink-50">
                   <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
                     <th className="px-4 py-2.5 text-start">{t("النوع")}</th>
                     <th className="px-4 py-2.5 text-center">{t("الإجمالي")}</th>
@@ -315,7 +315,7 @@ export default function AccountingReadinessPage() {
                   {readiness.sources.map((s) => (
                     <tr
                       key={s.sourceType}
-                      className="border-b border-ink-400/5 last:border-0 hover:bg-slate-50"
+                      className="border-b border-ink-400/5 last:border-0 hover:bg-ink-50"
                     >
                       <td className="px-4 py-2.5 text-start font-medium text-ink-900">
                         {s.sourceType}
@@ -360,7 +360,7 @@ export default function AccountingReadinessPage() {
             ) : (
               <div className="overflow-x-auto custom-scroll">
                 <table className="min-w-full border-collapse text-sm">
-                  <thead className="bg-slate-50">
+                  <thead className="bg-ink-50">
                     <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
                       <th className="px-4 py-2.5 text-start">{t("النوع")}</th>
                       <th className="px-4 py-2.5 text-start">{t("المصدر")}</th>
@@ -378,7 +378,7 @@ export default function AccountingReadinessPage() {
                       return (
                         <tr
                           key={`${issue.sourceType}-${issue.sourceId}-${i}`}
-                          className="border-b border-ink-400/5 last:border-0 hover:bg-slate-50"
+                          className="border-b border-ink-400/5 last:border-0 hover:bg-ink-50"
                         >
                           <td className="px-4 py-2.5 text-start">
                             <span

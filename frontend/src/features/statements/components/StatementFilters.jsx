@@ -51,11 +51,11 @@ export default function StatementFilters({
   }, [draft]);
 
   return (
-    <div className="mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="mb-4 overflow-hidden rounded-2xl border border-ink-400/20 bg-white shadow-sm">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between px-5 py-4 transition hover:bg-slate-50"
+        className="flex w-full items-center justify-between px-5 py-4 transition hover:bg-ink-50"
       >
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50">
@@ -65,7 +65,7 @@ export default function StatementFilters({
           <div className="text-start">
             <h3 className="font-semibold">{t("فلاتر كشف الحساب")}</h3>
 
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-ink-400">
               {activeFilters} {t("فلتر مفعل")}
             </span>
           </div>
@@ -141,7 +141,7 @@ export default function StatementFilters({
                 </div>
               </div>
 
-              <div className="mt-6 flex justify-end gap-3 border-t border-slate-200 pt-5">
+              <div className="mt-6 flex justify-end gap-3 border-t border-ink-400/20 pt-5">
                 <Button type="button" variant="outline" onClick={onReset}>
                   <RotateCcw size={16} />
                   {t("إعادة تعيين")}

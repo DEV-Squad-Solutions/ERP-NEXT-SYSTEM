@@ -180,7 +180,7 @@ export default function UnitsPage() {
             isFetching ? "opacity-60" : ""
           }`}
         >
-          <div className="overflow-x-auto"><table className="w-full text-start">
+          <div className="overflow-x-auto"><table className="cards-on-phone w-full text-start">
             <thead>
               <tr className="border-b border-ink-400/10 bg-ink-400/5 text-xs text-ink-400">
                 <th className="py-3 px-4 font-medium">{t("الاسم")}</th>
@@ -194,10 +194,10 @@ export default function UnitsPage() {
                   key={unit.id}
                   className="border-b border-ink-400/5 last:border-0"
                 >
-                  <td className="py-3 px-4 text-sm text-ink-900">
+                  <td data-label={t("الاسم")} className="py-3 px-4 text-sm text-ink-900">
                     {unit.name}
                   </td>
-                  <td className="py-3 px-4 text-sm">
+                  <td data-label={t("الحالة")} className="py-3 px-4 text-sm">
                     <span
                       className={`px-2 py-0.5 rounded-full text-xs ${
                         unit.isActive
@@ -208,7 +208,7 @@ export default function UnitsPage() {
                       {unit.isActive ? t("نشطة") : t("غير نشطة")}
                     </span>
                   </td>
-                  <td className="py-3 px-4">
+                  <td data-wide className="py-3 px-4">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => openEdit(unit)}

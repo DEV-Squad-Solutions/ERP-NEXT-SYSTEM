@@ -202,7 +202,7 @@ export default function ExpensesPage() {
         >
           <div className="overflow-x-auto">
             <table
-              className="w-full min-w-[1150px] table-fixed text-sm"
+              className="cards-on-phone w-full min-w-[1150px] table-fixed text-sm"
               dir={getDir()}
             >
               <colgroup>
@@ -257,7 +257,7 @@ export default function ExpensesPage() {
               <tbody>
                 {data.items?.length === 0 ? (
                   <tr>
-                    <td
+                    <td data-wide
                       colSpan={10}
                       className="px-3 py-14 text-center text-ink-400"
                     >
@@ -270,7 +270,7 @@ export default function ExpensesPage() {
                       key={v.id}
                       className="border-t border-ink-400/10 transition-colors hover:bg-ink-900/[0.015]"
                     >
-                      <td className="px-3 py-2.5">
+                      <td data-label={t("رقم السند")} className="px-3 py-2.5">
                         <button
                           type="button"
                           onClick={() => openVoucher(v)}
@@ -303,17 +303,17 @@ export default function ExpensesPage() {
                         )}
                       </td>
 
-                      <td className="whitespace-nowrap px-3 py-2.5 text-xs text-ink-600">
+                      <td data-label={t("التاريخ")} className="whitespace-nowrap px-3 py-2.5 text-xs text-ink-600">
                         {fmtDate(v.voucherDate)}
                       </td>
 
-                      <td className="px-3 py-2.5" title={v.cashboxName || ""}>
+                      <td data-label={t("الخزينة")} className="px-3 py-2.5" title={v.cashboxName || ""}>
                         <span className="block truncate font-medium text-ink-800">
                           {v.cashboxName || "—"}
                         </span>
                       </td>
 
-                      <td
+                      <td data-label={t("نوع الحركة")}
                         className="px-3 py-2.5"
                         title={seededName(v.cashMovementTypeName) || ""}
                       >
@@ -322,7 +322,7 @@ export default function ExpensesPage() {
                         </span>
                       </td>
 
-                      <td
+                      <td data-label={t("حساب المصروف")}
                         className="px-3 py-2.5"
                         title={
                           v.accountName
@@ -347,13 +347,13 @@ export default function ExpensesPage() {
                         )}
                       </td>
 
-                      <td className="px-3 py-2.5" title={partyLabel(v)}>
+                      <td data-label={t("الجهة")} className="px-3 py-2.5" title={partyLabel(v)}>
                         <span className="block truncate text-ink-700">
                           {partyLabel(v)}
                         </span>
                       </td>
 
-                      <td className="whitespace-nowrap px-3 py-2.5 font-bold error-text">
+                      <td data-label={t("المبلغ")} className="whitespace-nowrap px-3 py-2.5 font-bold error-text">
                         {fmtAmount(v.amount, v.currency)}
 
                         {v.baseCurrency &&
@@ -365,7 +365,7 @@ export default function ExpensesPage() {
                           )}
                       </td>
 
-                      <td
+                      <td data-label={t("الوصف")}
                         className="px-3 py-2.5 text-ink-400"
                         title={v.description || ""}
                       >
@@ -374,7 +374,7 @@ export default function ExpensesPage() {
                         </span>
                       </td>
 
-                      <td className="px-3 py-2.5">
+                      <td data-label={t("الحالة")} className="px-3 py-2.5">
                         {v.isDraft ? (
                           <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-amber-500/10 px-2 py-1 text-[0.6875rem] text-amber-600">
                             <FileWarning size={12} />
@@ -387,7 +387,7 @@ export default function ExpensesPage() {
                         )}
                       </td>
 
-                      <td className="px-3 py-2.5">
+                      <td data-wide className="px-3 py-2.5">
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"

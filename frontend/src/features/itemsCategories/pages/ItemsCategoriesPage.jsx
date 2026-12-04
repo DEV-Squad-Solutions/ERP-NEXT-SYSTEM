@@ -195,7 +195,7 @@ export default function ItemsCategoriesPage() {
               <tbody>
                 {rows.length === 0 && !isAdding && (
                   <tr>
-                    <td colSpan={3} className="py-14">
+                    <td data-wide colSpan={3} className="py-14">
                       <div className="text-center">
                         <div className="w-12 h-12 rounded-full bg-ink-400/5 flex items-center justify-center mx-auto mb-3">
                           <FileSearch
@@ -220,19 +220,19 @@ export default function ItemsCategoriesPage() {
                     key={cat.id}
                     className="border-b border-ink-400/5 last:border-0 hover:bg-ink-900/[0.01] transition-colors"
                   >
-                    <td className="p-2.5 text-sm font-medium text-ink-900 border-e border-ink-400/5">
+                    <td data-label={t("الاسم")} className="p-2.5 text-sm font-medium text-ink-900 border-e border-ink-400/5">
                       <span className="inline-flex items-center gap-1.5">
                         <Tag size={13} className="text-ink-400" />
                         {cat.name}
                       </span>
                     </td>
-                    <td
+                    <td data-label={t("ملاحظات")}
                       className="p-2.5 text-sm text-ink-600 border-e border-ink-400/5 max-w-[300px] truncate"
                       title={cat.notes}
                     >
                       {cat.notes || "—"}
                     </td>
-                    <td className="p-2.5">
+                    <td data-label={t("الحالة")} className="p-2.5">
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.6875rem] font-medium ${
                           cat.isActive
@@ -248,7 +248,7 @@ export default function ItemsCategoriesPage() {
 
                 {isAdding && (
                   <tr className="bg-primary-50/30">
-                    <td className="p-1.5 border-e border-ink-400/5">
+                    <td data-wide className="p-1.5 border-e border-ink-400/5">
                       <input
                         autoFocus
                         type="text"
@@ -264,7 +264,7 @@ export default function ItemsCategoriesPage() {
                         className="w-full text-sm bg-white border border-ink-400/15 rounded-lg px-2.5 py-1.5"
                       />
                     </td>
-                    <td className="p-1.5 border-e border-ink-400/5">
+                    <td data-wide className="p-1.5 border-e border-ink-400/5">
                       <input
                         type="text"
                         placeholder={t("ملاحظات (اختياري)")}
@@ -279,7 +279,7 @@ export default function ItemsCategoriesPage() {
                         className="w-full text-sm bg-white border border-ink-400/15 rounded-lg px-2.5 py-1.5"
                       />
                     </td>
-                    <td className="p-1.5">
+                    <td data-wide className="p-1.5">
                       <div className="flex items-center gap-2">
                         <label className="flex items-center gap-1.5 text-xs text-ink-700 cursor-pointer select-none">
                           <input

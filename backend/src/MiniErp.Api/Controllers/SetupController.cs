@@ -73,6 +73,14 @@ public sealed class SetupController(ISetupService setupService)
         }
 
         var result = await setupService.ImportFromBackupAsync(path, key, setupToken, cancellationToken);
+
+        // A refused import leaves nothing behind: the staged upload goes as soon
+        // as the gate says no, and the successful path deletes it after restore.
+        if (result.IsFailure)
+        {
+            try { System.IO.File.Delete(path); } catch { /* nothing left to clean */ }
+        }
+
         return this.ToActionResult(result);
     }
 

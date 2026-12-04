@@ -74,6 +74,7 @@ const REPORT_PATHS = [
 ];
 
 const ADMIN_ONLY = [
+  "/dashboard/company",
   "/dashboard/permissions",
   "/dashboard/ai-center",
   "/dashboard/backups",

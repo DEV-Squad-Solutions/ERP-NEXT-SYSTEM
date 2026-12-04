@@ -107,6 +107,9 @@ const AuditLogsPage = lazy(
 const PermissionsPage = lazy(
   () => import("../features/permissions/pages/PermissionsPage"),
 );
+const CompanyDetailsPage = lazy(
+  () => import("../features/company/pages/CompanyDetailsPage"),
+);
 const CashMovementTypesListPage = lazy(
   () => import("../features/cashMovementTypes/pages/CashMovementTypesListPage"),
 );
@@ -1161,6 +1164,14 @@ export const router = createBrowserRouter([
             <Role roles={[ROLES.ADMIN]}>
               <AuditLogsPage />
             </Role>
+          </LazyPage>
+        ),
+      },
+      {
+        path: "company",
+        element: (
+          <LazyPage>
+            <CompanyDetailsPage />
           </LazyPage>
         ),
       },

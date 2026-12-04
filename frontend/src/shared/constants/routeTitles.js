@@ -98,6 +98,7 @@ export const routeTitles = {
   "/dashboard/reports/expenses": t("تقرير المصروفات"),
 
   "/dashboard/permissions": t("الشركات والمستخدمون"),
+  "/dashboard/company": t("بيانات الشركة"),
   "/dashboard/profile": t("الملف الشخصي"),
   "/dashboard/profile/edit": t("تعديل الملف الشخصي"),
 };

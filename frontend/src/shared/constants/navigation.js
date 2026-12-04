@@ -555,6 +555,14 @@ export const navigationItems = [
   },
 
   {
+    label: t("بيانات الشركة"),
+    path: "/dashboard/company",
+    icon: Building,
+    end: true,
+    roles: ["Admin"],
+  },
+
+  {
     label: t("الشركات والمستخدمون"),
     path: "/dashboard/permissions",
     icon: ShieldCheck,

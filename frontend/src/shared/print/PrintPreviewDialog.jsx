@@ -5,6 +5,7 @@ import Button from "../components/ui/Button";
 import Modal from "../components/ui/Modal";
 import { t } from "../../i18n";
 import { MARGIN_PRESETS, PAPER_SIZES, previewSheet } from "./printService";
+import PrintDevFooter from "../components/print/PrintDevFooter";
 
 const ZOOMS = [0.5, 0.75, 1];
 
@@ -142,7 +143,10 @@ export default function PrintPreviewDialog({
             >
               {/* the print ref sits here, unstyled: the printed clone is the
                   template alone, without the preview sizing or margin */}
-              <div ref={printRef}>{children}</div>
+              <div ref={printRef}>
+                {children}
+                <PrintDevFooter />
+              </div>
             </div>
           </div>
         </div>

@@ -21,6 +21,7 @@ import {
   useBackfillAccountingReadinessMutation,
 } from "../accountingReadinessApi";
 import { useGetFiscalYearsQuery } from "../../fiscalYears/fiscalYearsApi";
+import { t } from "../../../i18n";
 import { useSelector } from "react-redux";
 import { selectSelectedFiscalYearId } from "../../fiscalYears/fiscalYearSlice";
 
@@ -29,7 +30,6 @@ import Button from "../../../shared/components/ui/Button";
 import Modal from "../../../shared/components/ui/Modal";
 import { formatDate } from "../../../lib/date.js";
 
-import { t } from "../../../i18n";
 const ISSUE_LABELS = {
   MissingJournal: t("قيد ناقص"),
   PendingInventoryCost: t("تكلفة مخزون معلّقة"),
@@ -47,6 +47,15 @@ const ISSUE_BADGE = {
   UnbalancedAutomaticJournal: "bg-negative/10 text-negative",
   MissingMapping: "bg-amber-500/10 text-amber-700",
 };
+
+// تسمية عربية لكل نوع مصدر يرجعه الـAPI، وإلا ظهر اسمه الإنجليزي في الواجهة العربية
+const SOURCE_TYPE_AR = {
+  Invoice: "فاتورة", CashVoucher: "سند", CashboxOpeningBalance: "رصيد افتتاحي لخزنة",
+  CashboxTransfer: "تحويل خزنة", StockAdjustment: "تسوية مخزون", DriverTrip: "رحلة",
+  StockOpeningBalance: "رصيد افتتاحي للمخزون", EmployeeOpeningBalance: "رصيد افتتاحي لموظف",
+  JournalEntry: "قيد يومية",
+};
+const sourceTypeLabel = (v) => (SOURCE_TYPE_AR[v] ? t(SOURCE_TYPE_AR[v]) : v);
 
 // يبني رابط الانتقال للمصدر نفسه حسب نوعه (لصفحة التفاصيل لو متاحة)
 const SOURCE_ROUTE_BUILDERS = {
@@ -314,11 +323,11 @@ export default function AccountingReadinessPage() {
                 <tbody>
                   {readiness.sources.map((s) => (
                     <tr
-                      key={s.sourceType}
+                      key={sourceTypeLabel(s.sourceType)}
                       className="border-b border-ink-400/5 last:border-0 hover:bg-ink-50"
                     >
                       <td className="px-4 py-2.5 text-start font-medium text-ink-900">
-                        {s.sourceType}
+                        {sourceTypeLabel(s.sourceType)}
                       </td>
                       <td className="num px-4 py-2.5 text-center text-ink-600">
                         {s.totalSources}
@@ -377,7 +386,7 @@ export default function AccountingReadinessPage() {
 
                       return (
                         <tr
-                          key={`${issue.sourceType}-${issue.sourceId}-${i}`}
+                          key={`${sourceTypeLabel(issue.sourceType)}-${issue.sourceId}-${i}`}
                           className="border-b border-ink-400/5 last:border-0 hover:bg-ink-50"
                         >
                           <td className="px-4 py-2.5 text-start">
@@ -391,7 +400,7 @@ export default function AccountingReadinessPage() {
                             </span>
                           </td>
                           <td className="px-4 py-2.5 text-start text-ink-600">
-                            {issue.sourceType}
+                            {sourceTypeLabel(issue.sourceType)}
                           </td>
                           <td className="num px-4 py-2.5 text-center">
                             {sourceLink ? (

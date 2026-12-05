@@ -15,12 +15,30 @@ import {
 const selectCls =
   "h-[38px] w-full rounded-lg border border-ink-400/25 bg-white px-3 text-[0.8125rem] text-ink-800 dark:bg-ink-900 dark:text-white";
 
-const ACTION_AR = { Created: "إضافة", Updated: "تعديل", Deleted: "حذف", PriceChange: "تعديل أسعار" };
+const ACTION_AR = {
+  Created: "إضافة", Updated: "تعديل", Deleted: "حذف", PriceChange: "تعديل أسعار", Settings: "إعدادات",
+};
+// كل نوع كيان يرجعه /auditlogs/filters لازم يكون له تسمية عربية، وإلا ظهر الاسم الإنجليزي في الواجهة العربية
 const ENTITY_AR = {
-  Employee: "موظف", Invoice: "فاتورة", Item: "صنف", Account: "حساب", JournalEntry: "قيد يومية",
-  BusinessPartner: "عميل/مورد", Cashbox: "خزنة", CashVoucher: "سند", Store: "مخزن", Driver: "سائق",
-  DriverTrip: "رحلة", PayrollEntry: "حركة مرتب", EmployeeAttendance: "حضور", EmployeeMovement: "حركة موظف",
-  FiscalYear: "سنة مالية", Company: "شركة", User: "مستخدم", StockAdjustment: "تسوية مخزون", StockTransfer: "تحويل مخزني",
+  Account: "حساب", AccountMapping: "ربط حساب", AccountStatementMapping: "ربط بند قوائم",
+  AuditLogPurge: "تنظيف سجل التدقيق", AuditLogRetention: "مدة الاحتفاظ بالسجل",
+  BusinessPartner: "عميل/مورد", BusinessPartnerMovement: "حركة عميل/مورد",
+  Cashbox: "خزنة", CashboxTransfer: "تحويل خزنة", CashMovementType: "نوع حركة نقدية",
+  CashVoucher: "سند", Company: "شركة", Container: "حاوية", Country: "دولة",
+  Driver: "سائق", DriverOpeningBalance: "رصيد افتتاحي لسائق", DriverTrip: "رحلة",
+  Employee: "موظف", EmployeeAttendance: "حضور", EmployeeMovement: "حركة موظف",
+  EmployeeOpeningBalance: "رصيد افتتاحي لموظف", ExchangeRate: "سعر صرف",
+  FinancialStatementLine: "بند قوائم مالية", FiscalYear: "سنة مالية",
+  InventoryCount: "جرد مخزون", InventoryCountLine: "سطر جرد",
+  Invoice: "فاتورة", InvoiceLine: "سطر فاتورة", InvoicePayment: "دفعة فاتورة",
+  Item: "صنف", ItemMovement: "حركة صنف", ItemsCategory: "تصنيف أصناف",
+  ItemStoreBalance: "رصيد صنف بمخزن", ItemUnit: "وحدة صنف",
+  JournalEntry: "قيد يومية", JournalEntryLine: "سطر قيد",
+  PartnerOpeningBalance: "رصيد افتتاحي لعميل/مورد", PayrollEntry: "حركة مرتب",
+  StockAdjustment: "تسوية مخزون", StockAdjustmentLine: "سطر تسوية مخزون",
+  StockOpeningBalance: "رصيد افتتاحي للمخزون", StockOpeningBalanceLine: "سطر رصيد افتتاحي",
+  StockTransfer: "تحويل مخزني", StockTransferLine: "سطر تحويل مخزني",
+  Store: "مخزن", User: "مستخدم",
 };
 const actionLabel = (a) => (ACTION_AR[a] ? t(ACTION_AR[a]) : a);
 const entityLabel = (e) => (ENTITY_AR[e] ? t(ENTITY_AR[e]) : e);

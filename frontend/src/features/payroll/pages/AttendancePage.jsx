@@ -709,7 +709,7 @@ export default function AttendancePage() {
                           <button
                             type="button"
                             onClick={() => openDetails(row)}
-                            className="rounded-lg p-1.5 text-ink-400 transition-colors hover:bg-primary-50 hover:text-primary-600"
+                            className="rounded-lg p-2 text-ink-400 transition-colors hover:bg-primary-50 hover:text-primary-600"
                             title={t("تفاصيل السجل")}
                           >
                             <Eye size={15} />
@@ -720,7 +720,7 @@ export default function AttendancePage() {
                               <button
                                 type="button"
                                 onClick={() => openEdit(row)}
-                                className="rounded-lg p-1.5 text-ink-400 transition-colors hover:bg-primary-50 hover:text-primary-600"
+                                className="rounded-lg p-2 text-ink-400 transition-colors hover:bg-primary-50 hover:text-primary-600"
                                 title={t("تعديل")}
                               >
                                 <Pencil size={15} />
@@ -729,7 +729,7 @@ export default function AttendancePage() {
                               <button
                                 type="button"
                                 onClick={() => handleDelete(row)}
-                                className="rounded-lg p-1.5 text-ink-400 transition-colors hover:bg-negative/10 hover:text-negative"
+                                className="rounded-lg p-2 text-ink-400 transition-colors hover:bg-negative/10 hover:text-negative"
                                 title={t("حذف")}
                               >
                                 <Trash2 size={15} />

@@ -402,7 +402,7 @@ export default function SalesInvoicesTable({
 
               <button
                 onClick={() => navigate(`/dashboard/sales/${inv.id}`)}
-                className="rounded-lg p-1.5 text-primary-500 hover:bg-primary-50"
+                className="rounded-lg p-2 text-primary-500 hover:bg-primary-50"
                 title={t("عرض")}
               >
                 <Eye size={14} />
@@ -412,7 +412,7 @@ export default function SalesInvoicesTable({
 
               <button
                 onClick={() => navigate(`/dashboard/sales/${inv.id}/edit`)}
-                className="rounded-lg p-1.5 text-primary-500 hover:bg-primary-50"
+                className="rounded-lg p-2 text-primary-500 hover:bg-primary-50"
                 title={t("تعديل")}
               >
                 <Pencil size={14} />
@@ -426,7 +426,7 @@ export default function SalesInvoicesTable({
 
               <button
                 onClick={(event) => toggleMenu(event, inv.id)}
-                className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-400/5"
+                className="rounded-lg p-2 text-ink-400 hover:bg-ink-400/5"
                 title={t("المزيد")}
               >
                 <MoreVertical size={14} />

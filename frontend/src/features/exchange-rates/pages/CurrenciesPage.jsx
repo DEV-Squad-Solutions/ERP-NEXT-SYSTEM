@@ -219,7 +219,7 @@ export default function CurrenciesPage() {
                                 type="button"
                                 onClick={() => setEditingRate(r)}
                                 title={t("تعديل السعر")}
-                                className="rounded-lg p-1.5 text-ink-400 transition hover:bg-primary-500/10 hover:text-primary-600"
+                                className="rounded-lg p-2 text-ink-400 transition hover:bg-primary-500/10 hover:text-primary-600"
                               >
                                 <Pencil size={15} />
                               </button>
@@ -229,7 +229,7 @@ export default function CurrenciesPage() {
                                 onClick={() => handleDelete(r)}
                                 disabled={isDeleting}
                                 title={t("حذف السعر")}
-                                className="rounded-lg p-1.5 text-ink-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40"
+                                className="rounded-lg p-2 text-ink-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40"
                               >
                                 <Trash2 size={15} />
                               </button>

@@ -391,7 +391,7 @@ export default function ExpensesPage() {
                             type="button"
                             onClick={() => setViewingVoucher(v)}
                             title={t("عرض التفاصيل")}
-                            className="rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-400/10 hover:text-ink-700"
+                            className="rounded-lg p-2 text-ink-400 transition hover:bg-ink-400/10 hover:text-ink-700"
                           >
                             <Eye size={15} />
                           </button>

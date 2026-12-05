@@ -416,14 +416,14 @@ export default function CashMovementTypesListPage() {
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => openEdit(type)}
-                          className="rounded-lg p-1.5 text-ink/50 transition-colors hover:bg-ink/5 hover:text-ink"
+                          className="rounded-lg p-2 text-ink/50 transition-colors hover:bg-ink/5 hover:text-ink"
                           title={t("تعديل")}
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => openDeleteConfirm(type)}
-                          className="rounded-lg p-1.5 text-red-500/70 transition-colors hover:bg-red-50 hover:text-red-700"
+                          className="rounded-lg p-2 text-red-500/70 transition-colors hover:bg-red-50 hover:text-red-700"
                           title={t("حذف")}
                         >
                           <Trash2 className="h-4 w-4" />

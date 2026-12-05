@@ -654,7 +654,7 @@ export default function SalariesPage() {
                               type="button"
                               onClick={() => setMoveModalRow(row)}
                               title={t("ترحيل الراتب لحساب الموظف")}
-                              className="rounded-lg p-1.5 text-ink-400 transition hover:bg-primary-500/10 hover:text-primary-600"
+                              className="rounded-lg p-2 text-ink-400 transition hover:bg-primary-500/10 hover:text-primary-600"
                             >
                               <Send size={14} />
                             </button>
@@ -665,7 +665,7 @@ export default function SalariesPage() {
                             onClick={() => handleRecalculate(row.id)}
                             disabled={isRecalculating || isFiscalYearReadOnly}
                             title={t("إعادة احتساب")}
-                            className="rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-400/10 hover:text-ink-700 disabled:opacity-40"
+                            className="rounded-lg p-2 text-ink-400 transition hover:bg-ink-400/10 hover:text-ink-700 disabled:opacity-40"
                           >
                             <RotateCw
                               size={14}

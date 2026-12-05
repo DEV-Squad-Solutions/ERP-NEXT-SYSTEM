@@ -431,7 +431,7 @@ export default function AccountingReadinessPage() {
                                 <button
                                   type="button"
                                   onClick={() => navigate(sourceLink)}
-                                  className="rounded-lg p-1.5 text-ink-400 transition-colors hover:bg-primary-50 hover:text-primary-600"
+                                  className="rounded-lg p-2 text-ink-400 transition-colors hover:bg-primary-50 hover:text-primary-600"
                                   title={t("فتح المصدر")}
                                 >
                                   <ExternalLink size={14} />
@@ -441,7 +441,7 @@ export default function AccountingReadinessPage() {
                                 <button
                                   type="button"
                                   onClick={() => navigate(mappingLink)}
-                                  className="rounded-lg p-1.5 text-ink-400 transition-colors hover:bg-amber-50 hover:text-amber-600"
+                                  className="rounded-lg p-2 text-ink-400 transition-colors hover:bg-amber-50 hover:text-amber-600"
                                   title={t("تصحيح الربط المحاسبي")}
                                 >
                                   <Wrench size={14} />

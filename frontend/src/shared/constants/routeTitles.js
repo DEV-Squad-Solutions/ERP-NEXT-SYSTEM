@@ -3,6 +3,10 @@ export const routeTitles = {
   "/dashboard": t("الرئيسية"),
   "/dashboard/home": t("لوحة التحكم"),
   "/dashboard/audit-log": t("سجل العمليات"),
+  "/dashboard/ai-center": t("مركز الذكاء الاصطناعي"),
+  "/dashboard/backups": t("النسخ الاحتياطي"),
+  "/dashboard/change-password": t("تغيير كلمة المرور"),
+  "/dashboard/financial-statements": t("تشكيل القوائم المالية"),
   "/dashboard/price-changes": t("تعديل أسعار الأصناف"),
   "/dashboard/sales/price-changes": t("تعديل أسعار الأصناف"),
 

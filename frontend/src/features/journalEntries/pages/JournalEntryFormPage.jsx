@@ -1303,7 +1303,7 @@ export default function JournalEntryFormPage() {
                           className={`flex h-8 w-8 items-center justify-center rounded-xl text-sm transition-all duration-200 disabled:pointer-events-none disabled:opacity-30 ${
                             line.useForeignCurrency
                               ? "bg-emerald-100 text-emerald-700"
-                              : "text-ink-200 opacity-0 hover:bg-ink-100 hover:text-ink-400 group-hover:opacity-100"
+                              : "text-ink-200 opacity-100 hover:bg-ink-100 hover:text-ink-400 sm:opacity-0 sm:group-hover:opacity-100"
                           }`}
                         >
                           🌐
@@ -1313,7 +1313,7 @@ export default function JournalEntryFormPage() {
                           type="button"
                           disabled={lines.length <= 2 || isReadOnly}
                           onClick={() => removeLine(line.key)}
-                          className="flex h-8 w-8 items-center justify-center rounded-xl text-lg font-light text-ink-200 opacity-0 transition-all duration-200 hover:bg-red-50 hover:text-red-500 group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-0"
+                          className="flex h-8 w-8 items-center justify-center rounded-xl text-lg font-light text-ink-200 opacity-100 transition-all duration-200 hover:bg-red-50 hover:text-red-500 sm:opacity-0 sm:group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-0"
                           title={t("حذف السطر")}
                         >
                           ×

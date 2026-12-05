@@ -1128,7 +1128,7 @@ function InvoiceLineRow({
         <button
           type="button"
           onClick={handleRemove}
-          className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-300 opacity-0 transition-all duration-150 group-hover:opacity-100 hover:bg-negative/10 hover:text-negative hover:scale-105 active:scale-90"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-300 opacity-100 transition-all duration-150 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-negative/10 hover:text-negative hover:scale-105 active:scale-90"
           title={t("حذف الصنف")}
         >
           <Trash2 size={15} />

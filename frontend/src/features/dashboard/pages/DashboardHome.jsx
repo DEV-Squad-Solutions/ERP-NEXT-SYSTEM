@@ -88,6 +88,9 @@ const getCurrencyLabel = (code) =>
     ? code
     : CURRENCIES.find((c) => c.value === code)?.label ?? code ?? t("جنيه مصري");
 
+const fmtCount = (v) =>
+  Number(v ?? 0).toLocaleString(getLocale(), { maximumFractionDigits: 2 });
+
 const fmtMoney = (v, currencyCode = "EGP") =>
   `${(v ?? 0).toLocaleString(getLocale(), { maximumFractionDigits: 2 })} ${getCurrencyLabel(
     currencyCode,
@@ -742,7 +745,7 @@ export default function DashboardPage() {
                 <span>{a.message}</span>
                 {a.count > 0 && (
                   <span className="me-auto rounded-full bg-white/60 px-2 py-0.5 text-xs font-semibold dark:bg-black/20">
-                    {a.count}
+                    {fmtCount(a.count)}
                   </span>
                 )}
               </motion.div>
@@ -771,7 +774,7 @@ export default function DashboardPage() {
                   format={(v) => fmtMoney(v, c.currency)}
                 />
               </p>
-              <p className="text-xs text-ink-400">{c.cashboxCount} {t("خزينة")}</p>
+              <p className="text-xs text-ink-400">{fmtCount(c.cashboxCount)} {t("خزينة")}</p>
             </motion.div>
           ))}
         </div>

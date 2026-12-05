@@ -97,14 +97,32 @@ function fitHeaderRow(row) {
 }
 
 function mountSlot(found) {
-  const { heading, row } = found;
+  const { heading, controls, row } = found;
   const slot = document.createElement("span");
   slot.setAttribute("data-print-slot", "");
   slot.className = "inline-flex shrink-0 items-center print:hidden";
+
+  // The print icon sits in the page's own button cluster, touching the main action (Add), at every width.
+  // Appending it to a header row that also holds the title would push it to the far end of a justify-between row.
+  const primary = controls.find((el) => isPrimaryControl(el)) || null;
+  const holder = primary ? primary.parentElement : null;
+  if (primary && holder) {
+    if (heading && holder.contains(heading)) {
+      const cluster = document.createElement("span");
+      cluster.className = "inline-flex shrink-0 items-center gap-2";
+      holder.insertBefore(cluster, primary);
+      cluster.appendChild(primary);
+      cluster.appendChild(slot);
+      fitHeaderRow(holder);
+      return slot;
+    }
+    primary.after(slot);
+    fitHeaderRow(holder);
+    return slot;
+  }
+
   if (row) {
     row.appendChild(slot);
-    // The print icon belongs with the page's own buttons, next to the Add action - never beside the title.
-    // The row compacts itself to one line on phones, and wraps as a block when it still cannot fit.
     fitHeaderRow(row);
     return slot;
   }

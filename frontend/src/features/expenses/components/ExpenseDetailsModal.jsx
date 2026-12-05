@@ -1,4 +1,7 @@
 import Modal from "../../../shared/components/ui/Modal";
+import Button from "../../../shared/components/ui/Button";
+import CashVoucherPrintTemplate from "../../../shared/components/print/CashVoucherPrintTemplate";
+import { useCashVoucherPrint } from "../../../shared/hooks/useCashVoucherPrint";
 import { seededName } from "../../../i18n";
 import InvoiceNumberLink from "../../../shared/components/InvoiceNumberLink";
 import { formatDate } from "../../../lib/date.js";
@@ -52,6 +55,7 @@ function Row({ label, value }) {
 
 export default function ExpenseDetailsModal({ voucher, onClose, onEdit }) {
   const v = voucher;
+  const { printVoucher, printRef, voucherToPrint } = useCashVoucherPrint();
 
   return (
     <Modal
@@ -117,6 +121,16 @@ export default function ExpenseDetailsModal({ voucher, onClose, onEdit }) {
               </>
             )}
             <Row label={t("الحالة")} value={v.isDraft ? t("مسودة") : t("معتمد")} />
+          </div>
+
+          {/* السند لوحده على ورقة، اللي بيتسلّم للعميل أو للمورد */}
+          <div className="mt-4 flex justify-end">
+            <Button onClick={() => printVoucher(v)}>{t("طباعة السند")}</Button>
+          </div>
+          <div style={{ display: "none" }}>
+            <div ref={printRef}>
+              {voucherToPrint && <CashVoucherPrintTemplate voucher={voucherToPrint} />}
+            </div>
           </div>
         </div>
       )}

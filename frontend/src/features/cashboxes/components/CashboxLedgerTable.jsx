@@ -13,6 +13,7 @@ import {
   ArrowLeftRight,
   UserRound,
   PenLine,
+  Printer,
 } from "lucide-react";
 import { useSelector } from "react-redux";
 import { toast } from "sonner";
@@ -20,6 +21,8 @@ import { useFiscalYearGuard } from "../../../lib/useFiscalYearGuard";
 import { formatDate, todayInCairo } from "../../../lib/date";
 import { round2 } from "../../../lib/number";
 import CashVoucherEditModal from "./CashVoucherEditModal";
+import CashVoucherPrintTemplate from "../../../shared/components/print/CashVoucherPrintTemplate";
+import { useCashVoucherPrint } from "../../../shared/hooks/useCashVoucherPrint";
 import DescriptionCascadeSelect from "./DescriptionCascadeSelect";
 import Pagination from "../../../shared/components/ui/Pagination";
 import { useGetCashVoucherPartySelectQuery, useGetCashVoucherByIdQuery } from "../cashVouchersApi";
@@ -250,6 +253,7 @@ export default function CashboxLedgerTable({
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState(emptyDraft());
   const [editingRow, setEditingRow] = useState(null);
+  const { printVoucher, printRef, voucherToPrint } = useCashVoucherPrint();
   const [updatingRowId, setUpdatingRowId] = useState(null);
   const [deletingRowId, setDeletingRowId] = useState(null);
   const [descriptionUpdatingId, setDescriptionUpdatingId] = useState(null);
@@ -1496,6 +1500,19 @@ export default function CashboxLedgerTable({
                         </div>
 
                         <div className="flex shrink-0 items-center gap-0.5">
+                          {/* السند لوحده على ورقة، اللي بيتسلّم للعميل أو المورد */}
+                          <button
+                            type="button"
+                            title={t("طباعة السند")}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              printVoucher(row);
+                            }}
+                            className="rounded-md p-1 text-ink-300 transition-all duration-150 hover:bg-primary-50 hover:text-primary-600 active:scale-90"
+                          >
+                            <Printer size={12} />
+                          </button>
+
                           {isRowEditable && (
                             <button
                               type="button"
@@ -1557,6 +1574,12 @@ export default function CashboxLedgerTable({
               })}
             </tbody>
           </table>
+        </div>
+
+        <div style={{ display: "none" }}>
+          <div ref={printRef}>
+            {voucherToPrint && <CashVoucherPrintTemplate voucher={voucherToPrint} />}
+          </div>
         </div>
 
         <CashVoucherEditModal

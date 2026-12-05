@@ -12,6 +12,7 @@ import { useCreateUserMutation } from "../../permissions/usersApi";
 import {
   useGetSetupStatusQuery,
   useInitializeSetupMutation,
+  useRestoreBackupMutation,
 } from "../setupApi";
 
 import { t } from "../../../i18n";
@@ -75,6 +76,23 @@ function Field({ label, value, onChange, type = "text", dir, optional, error, ma
   );
 }
 
+function FileField({ label, hint, accept, file, onChange }) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-[0.6875rem] font-semibold text-ink-600">{label}</span>
+      <input
+        type="file"
+        accept={accept}
+        onChange={(e) => onChange(e.target.files && e.target.files[0] ? e.target.files[0] : null)}
+        className="block w-full cursor-pointer rounded-xl border border-ink-200 bg-white px-3 py-2 text-sm file:me-3 file:rounded-lg file:border-0 file:bg-primary-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-primary-700 focus:border-primary-500"
+      />
+      <span className="mt-1 block text-[0.6875rem] text-ink-400">
+        {file ? `${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB` : hint}
+      </span>
+    </label>
+  );
+}
+
 function AdminFields({ admin, setAdmin }) {
   const errs = visibleErrors(validateAdminUser(admin), admin);
   const set = (key) => (value) => setAdmin((prev) => ({ ...prev, [key]: value }));
@@ -113,9 +131,9 @@ const Card = ({ title, children }) => (
   </section>
 );
 
-const Button = ({ loading, children, ...props }) => (
+const Button = ({ loading, children, type = "submit", ...props }) => (
   <button
-    type="submit"
+    type={type}
     disabled={loading}
     className="mt-4 h-11 rounded-xl bg-primary-500 px-6 text-sm font-semibold text-white disabled:opacity-60"
     {...props}
@@ -123,6 +141,86 @@ const Button = ({ loading, children, ...props }) => (
     {loading ? t("جارٍ الحفظ...") : children}
   </button>
 );
+
+/**
+ * First-run import: take the data from a backup instead of starting empty.
+ * The server refuses unless the target is blank and first-run import is enabled,
+ * and its message is what the operator sees.
+ */
+function RestoreFromBackup({ tokenRequired }) {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [restore, { isLoading }] = useRestoreBackupMutation();
+  const [file, setFile] = useState(null);
+  const [keyFile, setKeyFile] = useState(null);
+  const [setupToken, setSetupToken] = useState("");
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(null);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setError("");
+    if (!file || !keyFile) {
+      setError(t("اختر ملف النسخة الاحتياطية وملف المفتاح."));
+      return;
+    }
+    try {
+      const result = await restore({ file, keyFile, setupToken: setupToken || null }).unwrap();
+      setDone(result || { tables: [], totalRows: 0 });
+      dispatch(baseApi.util.resetApiState());
+      toast.success(t("تمت استعادة البيانات"));
+    } catch (err) {
+      setError(errorText(err));
+    }
+  };
+
+  if (done) {
+    return (
+      <Card title={t("تمت الاستعادة")}>
+        <p className="text-sm text-ink-700">
+          {t("تم استيراد {0} صف في {1} جدول. يمكنك الدخول ببيانات المستخدمين الموجودة في النسخة.", {
+            0: Number(done.totalRows || 0).toLocaleString("en-US"),
+            1: Number((done.tables || []).length).toLocaleString("en-US"),
+          })}
+        </p>
+        <Button type="button" onClick={() => navigate("/login", { replace: true })}>
+          {t("الانتقال لتسجيل الدخول")}
+        </Button>
+      </Card>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-4">
+      <Card title={t("استعادة من نسخة احتياطية")}>
+        <div className="space-y-3">
+          <FileField
+            label={t("ملف النسخة الاحتياطية")}
+            hint={t("الملف المشفر الناتج من النسخ الاحتياطي.")}
+            accept=".enc,.bak,.zip"
+            file={file}
+            onChange={setFile}
+          />
+          <FileField
+            label={t("ملف المفتاح")}
+            hint={t("يُنتج مع كل نسخة احتياطية ويحمل المفتاح بصيغة base64.")}
+            accept=".key,.txt,.b64"
+            file={keyFile}
+            onChange={setKeyFile}
+          />
+          {tokenRequired && (
+            <Field label="Setup token" value={setupToken} onChange={setSetupToken} type="password" dir="ltr" />
+          )}
+          <p className="text-[0.6875rem] text-ink-400">
+            {t("الاستعادة مسموحة على تثبيت جديد فقط: إذا كانت قاعدة البيانات تحتوي بيانات سيرفض السيرفر العملية ويوضح السبب.")}
+          </p>
+        </div>
+      </Card>
+      {error && <p className="text-sm error-text">{error}</p>}
+      <Button loading={isLoading} disabled={!file || !keyFile}>{t("استعادة البيانات")}</Button>
+    </form>
+  );
+}
 
 /** First-run: creates the first admin + first company in one request, then signs in. */
 function FirstRunSetup() {
@@ -156,7 +254,32 @@ function FirstRunSetup() {
     navigate("/", { replace: true });
   };
 
+  const [path, setPath] = useState("new");
+
   return (
+    <div className="space-y-4">
+      <div role="tablist" aria-label={t("طريقة بدء التشغيل")} className="flex gap-2 rounded-xl border border-ink-200/70 bg-white p-1">
+        {[
+          ["new", t("بدء نظام جديد")],
+          ["restore", t("استعادة من نسخة احتياطية")],
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={path === id}
+            onClick={() => setPath(id)}
+            className={`h-9 flex-1 rounded-lg px-3 text-xs font-semibold transition-colors ${
+              path === id ? "bg-primary-500 text-white" : "text-ink-600 hover:bg-ink-400/10"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {path === "restore" ? (
+        <RestoreFromBackup tokenRequired={Boolean(status?.tokenRequired)} />
+      ) : (
     <form onSubmit={submit} className="space-y-4">
       <Card title={t("1) بيانات الأدمن")}>
         <AdminFields admin={admin} setAdmin={setAdmin} />
@@ -172,6 +295,8 @@ function FirstRunSetup() {
       {error && <p className="text-sm error-text">{error}</p>}
       <Button loading={isLoading || loggingIn} disabled={hasErrors(validateAdminUser(admin)) || hasErrors(validateCompanyBasic(company))}>{t("إنشاء وبدء الاستخدام")}</Button>
     </form>
+      )}
+    </div>
   );
 }
 

@@ -91,7 +91,7 @@ export default function CashboxCard({ cashbox, onClick, onEdit, onDelete }) {
         </div>
 
         {/* Summary */}
-        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-ink-400/10 mt-3">
+        <div className="grid grid-cols-3 [&>*+*]:border-s [&>*+*]:border-ink-400/10 mt-3">
           <div className="px-2 first:pe-0">
             <p className="text-[0.625rem] text-ink-400 mb-1">{t("الافتتاحي")}</p>
 

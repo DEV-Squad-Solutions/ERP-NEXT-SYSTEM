@@ -165,7 +165,7 @@ public sealed class InvoiceInventoryService(
         if (store.IsContainerStore)
         {
             return Result<InvoiceItemBalanceResponse>.Failure(
-                ContainerStoreNotAllowed());
+                ItemBalanceContainerStoreNotAllowed());
         }
 
         var item = await dbContext.Items

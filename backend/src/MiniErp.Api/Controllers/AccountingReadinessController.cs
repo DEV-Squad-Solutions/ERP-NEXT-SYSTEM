@@ -18,10 +18,14 @@ public sealed class AccountingReadinessController(
         StatusCodes.Status200OK)]
     public async Task<IActionResult> Get(
         [FromQuery] int fiscalYearId,
-        CancellationToken cancellationToken)
+        [FromQuery] int pageNumber = 1,
+        [FromQuery] int pageSize = AccountingReadinessPaging.DefaultPageSize,
+        CancellationToken cancellationToken = default)
     {
         var result = await accountingReadinessService.GetAsync(
             fiscalYearId,
+            pageNumber,
+            pageSize,
             cancellationToken);
         return this.ToActionResult(result);
     }

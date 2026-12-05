@@ -27,4 +27,7 @@ public sealed record PartnerItemReportResponse(
     DateOnly? FromDate,
     DateOnly? ToDate,
     PartnerItemReportSummaryResponse Summary,
-    IReadOnlyList<PartnerItemReportMovementResponse> Movements);
+    IReadOnlyList<PartnerItemReportMovementResponse> Movements,
+    int MovementsTotal,
+    int PageNumber,
+    int PageSize);

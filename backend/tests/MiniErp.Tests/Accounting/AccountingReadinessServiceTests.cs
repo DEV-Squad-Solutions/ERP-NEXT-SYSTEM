@@ -324,6 +324,24 @@ public sealed class AccountingReadinessServiceTests
             issue.IssueType == "MissingInventoryMovement");
     }
 
+    [Fact]
+    public async Task GetAsync_ReturnsPagingMetadataAndClampsPageSize()
+    {
+        await using var database = await TestDatabase.CreateAsync();
+
+        var result = await database.Service.GetAsync(
+            1,
+            pageNumber: 0,
+            pageSize: 5000);
+
+        Assert.True(result.IsSuccess, result.Error?.Description);
+        Assert.Equal(1, result.Value.PageNumber);
+        Assert.Equal(
+            MiniErp.Application.Features.AccountingReadiness.AccountingReadinessPaging.MaxPageSize,
+            result.Value.PageSize);
+        Assert.Equal(result.Value.IssuesTotal, result.Value.Issues.Count);
+    }
+
     private sealed class TestDatabase : IAsyncDisposable
     {
         private readonly SqliteConnection connection;

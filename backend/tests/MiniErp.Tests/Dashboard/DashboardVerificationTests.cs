@@ -26,10 +26,10 @@ public sealed class DashboardVerificationTests(ITestOutputHelper output)
 
     private sealed class ReadyAccounting : IAccountingReadinessService
     {
-        public Task<Result<AccountingReadinessResponse>> GetAsync(int fiscalYearId, CancellationToken cancellationToken = default) =>
+        public Task<Result<AccountingReadinessResponse>> GetAsync(int fiscalYearId, int pageNumber = 1, int pageSize = 50, CancellationToken cancellationToken = default) =>
             Task.FromResult(Result<AccountingReadinessResponse>.Success(new AccountingReadinessResponse(
                 fiscalYearId, "x", new DateOnly(2000, 1, 1), new DateOnly(2100, 1, 1), true,
-                0, 0, 0, 0, 0, 0, 0, 0, 0, [], [])));
+                0, 0, 0, 0, 0, 0, 0, 0, 0, [], [], 0, 1, 50)));
 
         public Task<Result<AccountingBackfillResponse>> BackfillAsync(int fiscalYearId, CancellationToken cancellationToken = default) =>
             throw new NotSupportedException();

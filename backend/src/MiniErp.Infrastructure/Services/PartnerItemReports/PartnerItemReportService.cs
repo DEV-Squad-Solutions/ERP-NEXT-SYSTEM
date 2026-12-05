@@ -19,7 +19,8 @@ public sealed class PartnerItemReportService(
         PartnerItemReportFilterRequest filters,
         CancellationToken cancellationToken = default)
     {
-        if (filters.BusinessPartnerId is <= 0)
+        if (!filters.BusinessPartnerId.HasValue
+            || filters.BusinessPartnerId.Value <= 0)
         {
             return Result<PartnerItemReportResponse>.Failure(
                 BusinessPartnerRequired());
@@ -184,6 +185,18 @@ public sealed class PartnerItemReportService(
                 .Where(movement => movement.MovementType == "purchase")
                 .Sum(movement => movement.Weight));
 
+        var pageNumber = Math.Max(1, filters.PageNumber);
+        var pageSize = Math.Clamp(
+            filters.PageSize,
+            1,
+            PartnerItemReportPaging.MaxPageSize);
+        var allMovements = movements.ToList();
+        var movementsTotal = allMovements.Count;
+        var pagedMovements = allMovements
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .ToList();
+
         return Result<PartnerItemReportResponse>.Success(
             new PartnerItemReportResponse(
                 BusinessPartnerId: filters.BusinessPartnerId,
@@ -193,6 +206,9 @@ public sealed class PartnerItemReportService(
                 FromDate: filters.FromDate,
                 ToDate: filters.ToDate,
                 Summary: summary,
-                Movements: movements));
+                Movements: pagedMovements,
+                MovementsTotal: movementsTotal,
+                PageNumber: pageNumber,
+                PageSize: pageSize));
     }
 }

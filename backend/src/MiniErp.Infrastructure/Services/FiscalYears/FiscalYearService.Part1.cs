@@ -596,7 +596,7 @@ public sealed partial class FiscalYearService
                 ? null
                 : await accountingReadinessService.GetAsync(
                     fiscalYear.Id,
-                    cancellationToken);
+                    cancellationToken: cancellationToken);
             if (readiness is { IsFailure: true })
             {
                 return Result<FiscalYearResponse>.Failure(readiness.Errors);

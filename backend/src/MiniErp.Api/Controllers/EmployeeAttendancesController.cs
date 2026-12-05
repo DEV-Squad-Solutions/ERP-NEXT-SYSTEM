@@ -35,8 +35,22 @@ public sealed class EmployeeAttendancesController(
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetReport(
         [FromQuery] EmployeeAttendanceReportRequest request,
-        CancellationToken cancellationToken)
+        [FromQuery] DateOnly? fromDate = null,
+        [FromQuery] DateOnly? toDate = null,
+        CancellationToken cancellationToken = default)
     {
+        // fromDate/toDate is the standard across the API; startDate/endDate
+        // stays for existing callers. Either pair fills the same range.
+        request = request with
+        {
+            StartDate = request.StartDate != default
+                ? request.StartDate
+                : fromDate ?? default,
+            EndDate = request.EndDate != default
+                ? request.EndDate
+                : toDate ?? default,
+        };
+
         var result = await employeeAttendanceService.GetReportAsync(
             request,
             cancellationToken);

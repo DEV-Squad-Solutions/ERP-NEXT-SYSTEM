@@ -425,6 +425,12 @@ public static class InvoiceErrors
             "المخزن غير نشط.",
             nameof(InvoiceRequest.StoreId));
 
+    public static Error ItemBalanceContainerStoreNotAllowed() =>
+        Error.Validation(
+            "Invoices.ItemBalanceContainerStoreNotAllowed",
+            "اختر مخزن المنتجات، وليس مخزن العبوات.",
+            nameof(InvoiceRequest.StoreId));
+
     public static Error ContainerStoreNotAllowed() =>
         Error.Conflict(
             "Invoices.ContainerStoreNotAllowed",

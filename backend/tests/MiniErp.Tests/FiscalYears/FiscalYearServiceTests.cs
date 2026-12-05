@@ -1077,6 +1077,8 @@ public sealed class FiscalYearServiceTests
     {
         public Task<Result<AccountingReadinessResponse>> GetAsync(
             int fiscalYearId,
+            int pageNumber = 1,
+            int pageSize = 50,
             CancellationToken cancellationToken = default) =>
             Task.FromResult(
                     Result<AccountingReadinessResponse>.Success(
@@ -1104,7 +1106,10 @@ public sealed class FiscalYearServiceTests
                             SourceDate: null,
                             MappingType: null,
                             MappingSourceId: null,
-                            Message: "missing")])));
+                            Message: "missing")],
+                        IssuesTotal: 1,
+                        PageNumber: 1,
+                        PageSize: 50)));
 
         public Task<Result<AccountingBackfillResponse>> BackfillAsync(
             int fiscalYearId,
@@ -1268,6 +1273,8 @@ public sealed class FiscalYearServiceTests
     {
         public Task<Result<AccountingReadinessResponse>> GetAsync(
             int fiscalYearId,
+            int pageNumber = 1,
+            int pageSize = 50,
             CancellationToken cancellationToken = default) =>
             Task.FromResult(
                     Result<AccountingReadinessResponse>.Success(
@@ -1287,7 +1294,10 @@ public sealed class FiscalYearServiceTests
                         MissingOrInvalidMappings: 0,
                         DeferredPayrollSources: 0,
                         Sources: [],
-                        Issues: [])));
+                        Issues: [],
+                    IssuesTotal: 0,
+                    PageNumber: 1,
+                    PageSize: 50)));
 
         public Task<Result<AccountingBackfillResponse>> BackfillAsync(
             int fiscalYearId,

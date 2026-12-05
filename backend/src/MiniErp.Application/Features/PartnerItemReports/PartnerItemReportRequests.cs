@@ -9,4 +9,6 @@ public sealed record PartnerItemReportFilterRequest(
     string? Search = null,
     InvoiceType? MovementType = null,
     DateOnly? FromDate = null,
-    DateOnly? ToDate = null);
+    DateOnly? ToDate = null,
+    int PageNumber = 1,
+    int PageSize = PartnerItemReportPaging.DefaultPageSize);

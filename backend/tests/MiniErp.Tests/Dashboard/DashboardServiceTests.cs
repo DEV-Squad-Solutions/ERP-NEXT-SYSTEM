@@ -734,6 +734,8 @@ public sealed class DashboardServiceTests
     {
         public Task<Result<AccountingReadinessResponse>> GetAsync(
             int fiscalYearId,
+            int pageNumber = 1,
+            int pageSize = 50,
             CancellationToken cancellationToken = default) =>
             Task.FromResult(Result<AccountingReadinessResponse>.Success(
                 new AccountingReadinessResponse(
@@ -752,7 +754,10 @@ public sealed class DashboardServiceTests
                     MissingOrInvalidMappings: 0,
                     DeferredPayrollSources: 0,
                     Sources: [],
-                    Issues: [])));
+                    Issues: [],
+                    IssuesTotal: 0,
+                    PageNumber: 1,
+                    PageSize: 50)));
 
         public Task<Result<AccountingBackfillResponse>> BackfillAsync(
             int fiscalYearId,

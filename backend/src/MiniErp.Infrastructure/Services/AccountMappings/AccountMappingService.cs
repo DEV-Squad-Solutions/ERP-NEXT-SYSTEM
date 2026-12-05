@@ -22,6 +22,12 @@ public sealed class AccountMappingService(
         int fiscalYearId,
         CancellationToken cancellationToken = default)
     {
+        if (fiscalYearId <= 0)
+        {
+            return Result<IReadOnlyList<AccountMappingResponse>>.Failure(
+                InvalidFiscalYearId());
+        }
+
         var fiscalYearValidation = await ValidateFiscalYearAsync(
             fiscalYearId,
             requireOpen: false,

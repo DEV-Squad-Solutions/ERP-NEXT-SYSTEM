@@ -34,7 +34,10 @@ public sealed record AccountingReadinessResponse(
     int MissingOrInvalidMappings,
     int DeferredPayrollSources,
     IReadOnlyList<AccountingReadinessSourceSummary> Sources,
-    IReadOnlyList<AccountingReadinessIssue> Issues);
+    IReadOnlyList<AccountingReadinessIssue> Issues,
+    int IssuesTotal,
+    int PageNumber,
+    int PageSize);
 
 public sealed record AccountingBackfillResponse(
     int FiscalYearId,

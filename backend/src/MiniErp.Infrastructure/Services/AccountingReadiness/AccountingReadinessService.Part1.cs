@@ -22,8 +22,15 @@ public sealed partial class AccountingReadinessService
 {
     public async Task<Result<AccountingReadinessResponse>> GetAsync(
         int fiscalYearId,
+        int pageNumber = 1,
+        int pageSize = AccountingReadinessPaging.DefaultPageSize,
         CancellationToken cancellationToken = default)
     {
+        pageNumber = Math.Max(1, pageNumber);
+        pageSize = Math.Clamp(
+            pageSize,
+            1,
+            AccountingReadinessPaging.MaxPageSize);
         logger.LogInformation(
             LogEvents.ReadinessStarted,
             "Accounting readiness check started for company {CompanyId}, fiscal year {FiscalYearId}",
@@ -32,7 +39,11 @@ public sealed partial class AccountingReadinessService
 
         try
         {
-            var result = await GetCoreAsync(fiscalYearId, cancellationToken);
+            var result = await GetCoreAsync(
+                fiscalYearId,
+                pageNumber,
+                pageSize,
+                cancellationToken);
             if (result.IsFailure)
             {
                 logger.LogWarning(
@@ -85,6 +96,8 @@ public sealed partial class AccountingReadinessService
 
     private async Task<Result<AccountingReadinessResponse>> GetCoreAsync(
         int fiscalYearId,
+        int pageNumber,
+        int pageSize,
         CancellationToken cancellationToken)
     {
         var fiscalYearResult = await GetFiscalYearAsync(
@@ -344,6 +357,12 @@ public sealed partial class AccountingReadinessService
             unresolvedCounts.Count == 0 &&
             mappingIssues.Count == 0;
 
+        var issuesTotal = issues.Count;
+        var pagedIssues = issues
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .ToList();
+
         return Result<AccountingReadinessResponse>.Success(
             new AccountingReadinessResponse(
                 fiscalYear.Id,
@@ -361,7 +380,10 @@ public sealed partial class AccountingReadinessService
                 mappingIssues.Count,
                 deferredPayrollSources,
                 sourceSummaries,
-                issues));
+                pagedIssues,
+                issuesTotal,
+                pageNumber,
+                pageSize));
     }
 
     public async Task<Result<AccountingBackfillResponse>> BackfillAsync(
@@ -585,7 +607,8 @@ public sealed partial class AccountingReadinessService
 
         var readinessResult = await GetAsync(
             fiscalYearId,
-            cancellationToken);
+            pageSize: AccountingReadinessPaging.MaxPageSize,
+            cancellationToken: cancellationToken);
         if (readinessResult.IsFailure)
         {
             await transaction.RollbackAsync(cancellationToken);

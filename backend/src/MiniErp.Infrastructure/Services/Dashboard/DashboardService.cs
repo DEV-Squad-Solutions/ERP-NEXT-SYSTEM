@@ -178,7 +178,9 @@ public sealed class DashboardService(
         }
         else
         {
-            readinessResult = await accountingReadinessService.GetAsync(fiscalYear.Id, cancellationToken);
+            readinessResult = await accountingReadinessService.GetAsync(
+                fiscalYear.Id,
+                cancellationToken: cancellationToken);
             if (readinessResult.IsSuccess && readinessCache is not null)
             {
                 readinessCache.Items[readinessKey] = (readinessResult, timeProvider.GetUtcNow().AddSeconds(30));

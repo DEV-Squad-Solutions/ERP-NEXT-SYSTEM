@@ -9,6 +9,11 @@ public static class AccountMappingErrors
         "AccountMappings.FiscalYearNotFound",
         $"السنة المالية رقم {id} غير موجودة في الشركة الحالية.");
 
+    public static Error InvalidFiscalYearId() => Error.Validation(
+        "AccountMappings.InvalidFiscalYearId",
+        "يجب اختيار سنة مالية صحيحة.",
+        "FiscalYearId");
+
     public static Error FiscalYearClosed() => Error.Conflict(
         "AccountMappings.FiscalYearClosed",
         "لا يمكن تعديل الربط المحاسبي لسنة مالية مغلقة. أعد فتح السنة أولًا.");

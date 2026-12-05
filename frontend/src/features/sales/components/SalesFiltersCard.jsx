@@ -64,7 +64,7 @@ export default function SalesFiltersCard({
   }, [draft]);
 
   return (
-    <div className="bg-white rounded-2xl border border-ink-400/20 shadow-sm overflow-hidden mb-4">
+    <div className="bg-white rounded-2xl border border-ink-400/20 shadow-sm overflow-hidden mb-4 print:hidden">
       <button
         type="button"
         onClick={() => setOpen(!open)}

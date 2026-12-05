@@ -136,7 +136,7 @@ export default function PartnersListPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 print:hidden">
           {/* Filters */}
           <div className="relative">
             <Button

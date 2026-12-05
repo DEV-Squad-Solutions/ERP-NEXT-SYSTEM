@@ -310,7 +310,7 @@ export default function PayrollDashboardPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
           <Button variant="outline" onClick={refetch} disabled={isFetching}>
             <RefreshCw size={15} className={isFetching ? "animate-spin" : ""} />
             {t("تحديث")}
@@ -321,7 +321,7 @@ export default function PayrollDashboardPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-ink-400/20 bg-white p-4 shadow-sm print:hidden">
         <div className="mb-4 flex items-center gap-2">
           <CalendarDays size={17} className="text-ink-400" />
 

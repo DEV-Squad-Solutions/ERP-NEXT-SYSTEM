@@ -99,6 +99,7 @@ export default function Pagination({
       dir={getDir()}
       className="
         mt-4
+        print:hidden
         rounded-2xl
         border
         border-ink-400/10

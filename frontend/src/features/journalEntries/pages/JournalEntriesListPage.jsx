@@ -582,7 +582,7 @@ export default function JournalEntriesListPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 print:hidden">
             <ActionButton
               icon={RefreshCw}
               label={t("تحديث")}
@@ -614,6 +614,7 @@ export default function JournalEntriesListPage() {
         <div
           className="
             mb-5
+            print:hidden
             overflow-hidden
             rounded-2xl
             border

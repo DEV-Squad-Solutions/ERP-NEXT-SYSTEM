@@ -170,7 +170,7 @@ export default function SalesPage() {
     <ErrorBoundary>
     <div className="animate-fadeUp">
       <h1 className="sr-only">{t("المبيعات")}</h1>
-      <div className="flex flex-wrap items-center justify-end gap-2 mb-5">
+      <div className="flex flex-wrap items-center justify-end gap-2 mb-5 print:hidden">
         <Button onClick={() => navigate("/dashboard/sales/new")}>
           <Plus size={16} />
           {t("فاتورة جديدة")}

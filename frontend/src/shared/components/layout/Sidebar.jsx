@@ -668,7 +668,9 @@ function Sidebar({ isOpen, onClose, hideOnDesktop = false, onSwitchLayout, pinne
         className={[
           "fixed top-0 start-0",
           isOpen || rail ? "z-[42]" : "z-30",
-          railMode ? "sidebar-h" : "sidebar-h w-[260px]",
+          // Phone drawer: 260px clipped the longest nav labels (e.g. "Trial balance before adjustments").
+          // The drawer gets 300px, capped so it still leaves a tappable backdrop on small phones.
+          railMode ? "sidebar-h" : hideOnDesktop ? "sidebar-h w-[300px] max-w-[92vw]" : "sidebar-h w-[260px]",
           railMode ? "sidebar-rail w-[56px] sm:w-[72px] data-[rail]:w-[260px]" : "",
           "overflow-hidden",
           "flex flex-col",

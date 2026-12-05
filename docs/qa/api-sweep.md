@@ -196,3 +196,68 @@ Paging defaults: 50 rows, capped at 100 (`AccountingReadinessPaging`, `PartnerIt
 `fromDate`/`toDate` is now the documented standard; `startDate`/`endDate` keeps working everywhere it did before, and no existing parameter was renamed.
 
 Regression tests: `backend/tests/MiniErp.Tests/Qa/ApiSweepDefectTests.cs` covers D1, D3 (required filter, paging, clamp), D4 and D5 for both reports; `AccountingReadinessServiceTests` covers the D2 paging contract. Filtered run: 60 passed, 0 failed.
+
+## Path-parameter GETs (47)
+
+How: as the test admin in company 2, with a real id read from each module's own list endpoint. Every `{id:int}` route was also called with `999999` to prove it answers 404 with the module's own error code instead of a 500 or a generic route error. Every call was read-only; nothing was created, changed or deleted.
+
+Result: **47 of 47 pass.** 25 returned real data. 22 could only be proven on the 404 path, because company 2 has no rows for those modules (or no employees): the route resolves and the error shape is right, but their happy path is unproven.
+
+Findings, documented and not changed in this pass:
+
+1. **Two list routes break the `/api/v1/{resource}` pattern.** Backup destinations live at `/api/v1/backup-destinations` (hyphen, so `/api/v1/backupdestinations` answers 404 `Request.RouteNotFound`) and the employee list is `/api/v1/employees/GetAll` (`/api/v1/employees` answers 405). Every other module answers on the plain resource name. Low severity; whether to rename or just document is Ahmed's call, since renaming would break existing callers.
+2. **`GET /api/v1/drivertrips` answers 405 by design.** The controller has no list action: by-id, create and `cost-entry` only.
+3. **`GET /api/v1/cashboxes/{id}` answers 403, not 404, for a cashbox outside the user's scope.** Correct given cashbox permissions, but a client that only handles 404 will misreport it.
+4. **`GET /api/v1/backups/{id}/download` answered 200.** The body was cancelled after the headers so the backup file itself was not pulled down; the earlier backup report already proved a real download.
+
+| Endpoint | Action | Status | Bytes | Verdict |
+| --- | --- | --- | --- | --- |
+| `/api/v1/accounts/{id:int}` | GetById | 200 | 234 | pass |
+| `/api/v1/backup-destinations/copies/{backupId:guid}` | Copies | 200 | 2 | pass |
+| `/api/v1/backups/{id:guid}` | Get | 200 | 644 | pass |
+| `/api/v1/backups/{id:guid}/download` | Download | 200 | stream | pass |
+| `/api/v1/backups/{id:guid}/restore-preview` | RestorePreview | 200 | 865 | pass |
+| `/api/v1/businesspartners/{id:int}` | GetById | 200 | 254 | pass |
+| `/api/v1/businesspartners/{id:int}/container-store` | GetContainerStore | 200 | 230 | pass |
+| `/api/v1/cashboxes/{id:int}` | GetById | 200 | 352 | pass |
+| `/api/v1/cashboxtransfers/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/cashmovementtypes/{id:int}` | GetById | 200 | 302 | pass |
+| `/api/v1/cashvouchers/{id:int}` | GetById | 200 | 1183 | pass |
+| `/api/v1/cashvouchers/{id:int}/allocations` | GetAllocations | 200 | 152 | pass |
+| `/api/v1/companies/{id:int}` | GetById | 200 | 301 | pass |
+| `/api/v1/companies/{id:int}/deletion-preview` | DeletionPreview | 200 | 1452 | pass |
+| `/api/v1/containers/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/countries/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/driveropeningbalances/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/drivers/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/drivertrips/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/employeeattendances/{id:int}` | GetById | 200 | 297 | pass |
+| `/api/v1/employeemovements/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/employeeopeningbalances/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/employees/{id:int}` | GetById | 404 | 392 | pass (404 on an id that cannot exist) - no employee rows available in company 2; route resolves, 404 correct |
+| `/api/v1/exchangerates/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/financialstatementlines/{id:int}` | GetById | 404 | 439 | pass (404 on an id that cannot exist) - no statement lines in company 2; route resolves, 404 correct |
+| `/api/v1/fiscalyears/{id:int}` | GetById | 200 | 162 | pass |
+| `/api/v1/fiscalyears/{id:int}/delete-review` | GetDeleteReview | 200 | 266 | pass |
+| `/api/v1/inventorycounts/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/invoices/{id:int}` | GetById | 200 | 2019 | pass |
+| `/api/v1/items/{id:int}` | GetById | 200 | 168 | pass |
+| `/api/v1/itemscategories/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/itemunits/{id:int}` | GetById | 200 | 56 | pass |
+| `/api/v1/journalentries/{id:int}` | GetById | 200 | 1323 | pass |
+| `/api/v1/partneropeningbalances/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/payrollentries/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/screenaccess/users/{userId:guid}` | GetForUser | 200 | 68 | pass |
+| `/api/v1/dashboard/payroll/employees/statement` | GetEmployeeStatement | 404 | 409 | pass (404 on an id that cannot exist) - no employee rows available in company 2; route resolves, 404 correct |
+| `/api/v1/statements/employee/{employeeId:int}/account` | GetEmployeeAccountSummary | 404 | 406 | pass (404 on an id that cannot exist) - no employee rows available in company 2; route resolves, 404 correct |
+| `/api/v1/statements/employee/{employeeId:int}/balance` | GetEmployeeBalance | 404 | 406 | pass (404 on an id that cannot exist) - no employee rows available in company 2; route resolves, 404 correct |
+| `/api/v1/statements/profitability/invoices/{invoiceId:int}` | GetInvoiceProfitabilityDetails | 200 | 1171 | pass |
+| `/api/v1/stockadjustments/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/stockopeningbalances/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/stocktransfers/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/storecontainers/{id:int}` | GetById | 404 |  | pass (404 on an id that cannot exist) - no rows in company 2; route resolves, 404 correct |
+| `/api/v1/stores/{id:int}` | GetById | 200 | 195 | pass |
+| `/api/v1/userpermissions/users/{userId:guid}` | ForUser | 200 | 66 | pass |
+| `/api/v1/users/{id:guid}` | GetById | 200 | 242 | pass |
+
+The progress file now records 171 endpoints: the 123 no-parameter GETs plus these 47.

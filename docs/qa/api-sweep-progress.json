@@ -1,740 +1,1076 @@
 {
  "/api/v1/accountingreadiness": {
-  "status": 200,
   "path": "/api/v1/accountingreadiness?…",
+  "sig": "fiscalYearId,fiscalYearName,startDate,endDate,isReady,totalSources,postedSources",
   "size": 239480,
-  "sig": "fiscalYearId,fiscalYearName,startDate,endDate,isReady,totalSources,postedSources"
+  "status": 200
  },
  "/api/v1/accountmappings": {
-  "status": 200,
   "path": "/api/v1/accountmappings?…",
+  "sig": "arr:32",
   "size": 8217,
-  "sig": "arr:32"
+  "status": 200
  },
  "/api/v1/accounts": {
-  "status": 200,
   "path": "/api/v1/accounts",
+  "sig": "items:20",
   "size": 5056,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/accounts/expense-select": {
-  "status": 200,
   "path": "/api/v1/accounts/expense-select",
+  "sig": "arr:7",
   "size": 610,
-  "sig": "arr:7"
+  "status": 200
  },
  "/api/v1/accounts/journal-select": {
-  "status": 200,
   "path": "/api/v1/accounts/journal-select?…",
+  "sig": "arr:20",
   "size": 18255,
-  "sig": "arr:20"
+  "status": 200
  },
  "/api/v1/accounts/select": {
-  "status": 200,
   "path": "/api/v1/accounts/select",
+  "sig": "arr:20",
   "size": 1444,
-  "sig": "arr:20"
+  "status": 200
  },
  "/api/v1/accounts/tree": {
-  "status": 200,
   "path": "/api/v1/accounts/tree",
+  "sig": "arr:5",
   "size": 4998,
-  "sig": "arr:5"
+  "status": 200
+ },
+ "/api/v1/accounts/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/accounts/{id:int}",
+  "sig": "1000",
+  "size": 234,
+  "status": 200
  },
  "/api/v1/accountstatementmappings": {
-  "status": 200,
   "path": "/api/v1/accountstatementmappings",
+  "sig": "arr:9",
   "size": 2398,
-  "sig": "arr:9"
+  "status": 200
  },
  "/api/v1/ai/history": {
-  "status": 200,
   "path": "/api/v1/ai/history",
+  "sig": "arr:1",
   "size": 343,
-  "sig": "arr:1"
+  "status": 200
  },
  "/api/v1/aireports/dashboard-summary": {
-  "status": 200,
   "path": "/api/v1/aireports/dashboard-summary",
+  "sig": "narrative,highlights,suggestedActions,source,provider,figures",
   "size": 2620,
-  "sig": "narrative,highlights,suggestedActions,source,provider,figures"
+  "status": 200
  },
  "/api/v1/analytics/overview": {
-  "status": 200,
   "path": "/api/v1/analytics/overview",
+  "sig": "period,topItems,slowItems,topCustomers,topSuppliers,trend,aging",
   "size": 4041,
-  "sig": "period,topItems,slowItems,topCustomers,topSuppliers,trend,aging"
+  "status": 200
  },
  "/api/v1/anomalies": {
-  "status": 200,
   "path": "/api/v1/anomalies",
+  "sig": "items:9",
   "size": 2212,
-  "sig": "items:9"
+  "status": 200
  },
  "/api/v1/auditlogs": {
-  "status": 200,
   "path": "/api/v1/auditlogs",
+  "sig": "items:20",
   "size": 7129,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/auditlogs/filters": {
-  "status": 200,
   "path": "/api/v1/auditlogs/filters",
+  "sig": "users,roles,actions,entityTypes",
   "size": 590,
-  "sig": "users,roles,actions,entityTypes"
+  "status": 200
  },
  "/api/v1/auditlogs/retention": {
-  "status": 200,
   "path": "/api/v1/auditlogs/retention",
+  "sig": "retentionDays,allowedDays",
   "size": 43,
-  "sig": "retentionDays,allowedDays"
+  "status": 200
  },
  "/api/v1/auth/companies": {
-  "status": 200,
   "path": "/api/v1/auth/companies",
+  "sig": "arr:2",
   "size": 69,
-  "sig": "arr:2"
+  "status": 200
  },
  "/api/v1/backup-destinations": {
-  "status": 200,
   "path": "/api/v1/backup-destinations",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
+ },
+ "/api/v1/backup-destinations/copies/{backupId:guid}": {
+  "pass": "detail",
+  "path": "/api/v1/backup-destinations/copies/{backupId:guid}",
+  "sig": "ok",
+  "size": 2,
+  "status": 200
  },
  "/api/v1/backups": {
-  "status": 200,
   "path": "/api/v1/backups",
+  "sig": "items:18",
   "size": 16646,
-  "sig": "items:18"
+  "status": 200
  },
  "/api/v1/backups/audit": {
-  "status": 200,
   "path": "/api/v1/backups/audit",
+  "sig": "items:20",
   "size": 4393,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/backups/dashboard": {
-  "status": 200,
   "path": "/api/v1/backups/dashboard",
+  "sig": "lastSuccessfulBackupUtc,nextScheduledBackupUtc,totalBackups,failedBackups,localHealth,googleDriveHealth,databaseName",
   "size": 652,
-  "sig": "lastSuccessfulBackupUtc,nextScheduledBackupUtc,totalBackups,failedBackups,localHealth,googleDriveHealth,databaseName"
+  "status": 200
  },
  "/api/v1/backups/google": {
-  "status": 200,
   "path": "/api/v1/backups/google",
+  "sig": "clientConfigured,connected,accountEmail,clientId,redirectUri,connectedAtUtc",
   "size": 182,
-  "sig": "clientConfigured,connected,accountEmail,clientId,redirectUri,connectedAtUtc"
+  "status": 200
  },
  "/api/v1/backups/google/callback": {
-  "status": 200,
   "path": "/api/v1/backups/google/callback",
+  "sig": "txt:Invalid or expired request. Start the co",
   "size": 68,
-  "sig": "txt:Invalid or expired request. Start the co"
+  "status": 200
  },
  "/api/v1/backups/key": {
-  "status": 200,
   "path": "/api/v1/backups/key",
+  "sig": "source,activeKeyId,keys",
   "size": 156,
-  "sig": "source,activeKeyId,keys"
+  "status": 200
  },
  "/api/v1/backups/restore-upload/info": {
-  "status": 200,
   "path": "/api/v1/backups/restore-upload/info",
+  "sig": "targetDatabase,confirmationPhrase,restoreEnabled,warnings",
   "size": 1086,
-  "sig": "targetDatabase,confirmationPhrase,restoreEnabled,warnings"
+  "status": 200
  },
  "/api/v1/backups/settings": {
-  "status": 200,
   "path": "/api/v1/backups/settings",
+  "sig": "frequency,mode,timeOfDay,timeZoneId,weeklyDay,monthlyDay,threeDayAnchor",
   "size": 573,
-  "sig": "frequency,mode,timeOfDay,timeZoneId,weeklyDay,monthlyDay,threeDayAnchor"
+  "status": 200
+ },
+ "/api/v1/backups/{id:guid}": {
+  "pass": "detail",
+  "path": "/api/v1/backups/{id:guid}",
+  "sig": "ok",
+  "size": 644,
+  "status": 200
+ },
+ "/api/v1/backups/{id:guid}/download": {
+  "pass": "detail",
+  "path": "/api/v1/backups/{id:guid}/download",
+  "sig": "ok",
+  "size": -1,
+  "status": 200
+ },
+ "/api/v1/backups/{id:guid}/restore-preview": {
+  "pass": "detail",
+  "path": "/api/v1/backups/{id:guid}/restore-preview",
+  "sig": "ok",
+  "size": 865,
+  "status": 200
  },
  "/api/v1/businesspartners": {
-  "status": 200,
   "path": "/api/v1/businesspartners",
+  "sig": "items:20",
   "size": 5210,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/businesspartners/item-report": {
-  "status": 200,
   "path": "/api/v1/businesspartners/item-report",
+  "sig": "businessPartnerId,businessPartnerName,itemId,itemName,fromDate,toDate,summary",
   "size": 253799,
-  "sig": "businessPartnerId,businessPartnerName,itemId,itemName,fromDate,toDate,summary"
+  "status": 200
  },
  "/api/v1/businesspartners/select": {
-  "status": 200,
   "path": "/api/v1/businesspartners/select",
+  "sig": "arr:107",
   "size": 7727,
-  "sig": "arr:107"
+  "status": 200
+ },
+ "/api/v1/businesspartners/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/businesspartners/{id:int}",
+  "sig": "BPR-0107",
+  "size": 254,
+  "status": 200
+ },
+ "/api/v1/businesspartners/{id:int}/container-store": {
+  "pass": "detail",
+  "path": "/api/v1/businesspartners/{id:int}/container-store",
+  "sig": "ok",
+  "size": 230,
+  "status": 200
  },
  "/api/v1/cashboxes": {
-  "status": 200,
   "path": "/api/v1/cashboxes",
+  "sig": "items:2",
   "size": 759,
-  "sig": "items:2"
+  "status": 200
  },
  "/api/v1/cashboxes/select": {
-  "status": 200,
   "path": "/api/v1/cashboxes/select",
+  "sig": "arr:2",
   "size": 200,
-  "sig": "arr:2"
+  "status": 200
+ },
+ "/api/v1/cashboxes/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/cashboxes/{id:int}",
+  "sig": "CBX-0001",
+  "size": 352,
+  "status": 200
  },
  "/api/v1/cashboxpermissions/current": {
-  "status": 200,
   "path": "/api/v1/cashboxpermissions/current",
+  "sig": "hasAllCashboxes,viewCashboxIds,executeCashboxIds",
   "size": 67,
-  "sig": "hasAllCashboxes,viewCashboxIds,executeCashboxIds"
+  "status": 200
  },
  "/api/v1/cashboxrevaluations": {
-  "status": 200,
   "path": "/api/v1/cashboxrevaluations",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
  },
  "/api/v1/cashboxtransfers": {
-  "status": 200,
   "path": "/api/v1/cashboxtransfers",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/cashboxtransfers/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/cashboxtransfers/{id:int}",
+  "sig": "CashboxTransfers.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/cashmovementtypes": {
-  "status": 200,
   "path": "/api/v1/cashmovementtypes",
+  "sig": "items:9",
   "size": 2765,
-  "sig": "items:9"
+  "status": 200
  },
  "/api/v1/cashmovementtypes/select": {
-  "status": 200,
   "path": "/api/v1/cashmovementtypes/select",
+  "sig": "arr:9",
   "size": 2057,
-  "sig": "arr:9"
+  "status": 200
+ },
+ "/api/v1/cashmovementtypes/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/cashmovementtypes/{id:int}",
+  "sig": "ok",
+  "size": 302,
+  "status": 200
  },
  "/api/v1/cashvouchers": {
-  "status": 200,
   "path": "/api/v1/cashvouchers",
+  "sig": "items:20",
   "size": 23467,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/cashvouchers/handover-report": {
-  "status": 200,
   "path": "/api/v1/cashvouchers/handover-report",
+  "sig": "items:0",
   "size": 148,
-  "sig": "items:0"
+  "status": 200
  },
  "/api/v1/cashvouchers/party-select": {
-  "status": 200,
   "path": "/api/v1/cashvouchers/party-select",
+  "sig": "businessPartners,drivers,employees,expenses,revenues",
   "size": 5430,
-  "sig": "businessPartners,drivers,employees,expenses,revenues"
+  "status": 200
+ },
+ "/api/v1/cashvouchers/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/cashvouchers/{id:int}",
+  "sig": "ok",
+  "size": 1183,
+  "status": 200
+ },
+ "/api/v1/cashvouchers/{id:int}/allocations": {
+  "pass": "detail",
+  "path": "/api/v1/cashvouchers/{id:int}/allocations",
+  "sig": "ok",
+  "size": 152,
+  "status": 200
  },
  "/api/v1/companies": {
-  "status": 200,
   "path": "/api/v1/companies",
+  "sig": "items:2",
   "size": 670,
-  "sig": "items:2"
+  "status": 200
  },
  "/api/v1/companies/select": {
-  "status": 200,
   "path": "/api/v1/companies/select",
+  "sig": "arr:2",
   "size": 69,
-  "sig": "arr:2"
+  "status": 200
+ },
+ "/api/v1/companies/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/companies/{id:int}",
+  "sig": "ok",
+  "size": 301,
+  "status": 200
+ },
+ "/api/v1/companies/{id:int}/deletion-preview": {
+  "pass": "detail",
+  "path": "/api/v1/companies/{id:int}/deletion-preview",
+  "sig": "ok",
+  "size": 1452,
+  "status": 200
  },
  "/api/v1/containers": {
-  "status": 200,
   "path": "/api/v1/containers",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
  },
  "/api/v1/containers/select": {
-  "status": 200,
   "path": "/api/v1/containers/select",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
+ },
+ "/api/v1/containers/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/containers/{id:int}",
+  "sig": "Containers.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/countries": {
-  "status": 200,
   "path": "/api/v1/countries",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
  },
  "/api/v1/countries/select": {
-  "status": 200,
   "path": "/api/v1/countries/select",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
+ },
+ "/api/v1/countries/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/countries/{id:int}",
+  "sig": "Countries.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/currencies/select": {
-  "status": 200,
   "path": "/api/v1/currencies/select",
+  "sig": "arr:7",
   "size": 329,
-  "sig": "arr:7"
+  "status": 200
  },
  "/api/v1/dashboard": {
-  "status": 200,
   "path": "/api/v1/dashboard",
+  "sig": "fiscalYearId,fiscalYearName,fromDate,toDate,baseCurrency,sales,purchases",
   "size": 2249,
-  "sig": "fiscalYearId,fiscalYearName,fromDate,toDate,baseCurrency,sales,purchases"
+  "status": 200
+ },
+ "/api/v1/dashboard/payroll/employees/statement": {
+  "pass": "detail",
+  "path": "/api/v1/dashboard/payroll/employees/statement",
+  "sig": "Statements.EmployeeNotFound",
+  "size": 409,
+  "status": 404
  },
  "/api/v1/driveropeningbalances": {
-  "status": 200,
   "path": "/api/v1/driveropeningbalances",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/driveropeningbalances/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/driveropeningbalances/{id:int}",
+  "sig": "DriverOpeningBalances.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/drivers": {
-  "status": 200,
   "path": "/api/v1/drivers",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
  },
  "/api/v1/drivers/select": {
-  "status": 200,
   "path": "/api/v1/drivers/select",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
+ },
+ "/api/v1/drivers/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/drivers/{id:int}",
+  "sig": "Drivers.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/drivertrips/cost-entry": {
-  "status": 200,
   "path": "/api/v1/drivertrips/cost-entry",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/drivertrips/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/drivertrips/{id:int}",
+  "sig": "DriverTrips.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/employeeattendances": {
-  "status": 200,
   "path": "/api/v1/employeeattendances",
+  "sig": "items:2",
   "size": 671,
-  "sig": "items:2"
+  "status": 200
  },
  "/api/v1/employeeattendances/report": {
-  "status": 200,
   "path": "/api/v1/employeeattendances/report?startDate=2026-01-01&endDate=2026-12-31",
+  "sig": "startDate,endDate,totalEmployees,totalPresentDays,totalAbsentDays,totalWorkedUnits",
   "size": 492,
-  "sig": "startDate,endDate,totalEmployees,totalPresentDays,totalAbsentDays,totalWorkedUnits"
+  "status": 200
  },
  "/api/v1/employeeattendances/select": {
-  "status": 200,
   "path": "/api/v1/employeeattendances/select",
+  "sig": "arr:2",
   "size": 52,
-  "sig": "arr:2"
+  "status": 200
+ },
+ "/api/v1/employeeattendances/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/employeeattendances/{id:int}",
+  "sig": "ok",
+  "size": 297,
+  "status": 200
  },
  "/api/v1/employeemovements": {
-  "status": 200,
   "path": "/api/v1/employeemovements",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
  },
  "/api/v1/employeemovements/report": {
-  "status": 200,
   "path": "/api/v1/employeemovements/report",
+  "sig": "items:0",
   "size": 128,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/employeemovements/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/employeemovements/{id:int}",
+  "sig": "EmployeeMovements.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/employeeopeningbalances": {
-  "status": 200,
   "path": "/api/v1/employeeopeningbalances",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/employeeopeningbalances/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/employeeopeningbalances/{id:int}",
+  "sig": "EmployeeOpeningBalances.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/employees/GetAll": {
-  "status": 200,
   "path": "/api/v1/employees/GetAll",
+  "sig": "employees,pageNumber,pageSize,totalCount,totalPages,summary",
   "size": 839,
-  "sig": "employees,pageNumber,pageSize,totalCount,totalPages,summary"
+  "status": 200
  },
  "/api/v1/employees/select": {
-  "status": 200,
   "path": "/api/v1/employees/select",
+  "sig": "arr:2",
   "size": 116,
-  "sig": "arr:2"
+  "status": 200
+ },
+ "/api/v1/employees/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/employees/{id:int}",
+  "sig": "Employee.NotFound",
+  "size": 392,
+  "status": 404
  },
  "/api/v1/exchangerates": {
-  "status": 200,
   "path": "/api/v1/exchangerates",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
  },
  "/api/v1/exchangerates/resolve": {
-  "status": 400,
   "path": "/api/v1/exchangerates/resolve",
+  "sig": "err:The request data is invalid. :: There is no exchange rate for currency USD on or before 2026-12-31.",
   "size": 462,
-  "sig": "err:The request data is invalid. :: There is no exchange rate for currency USD on or before 2026-12-31."
+  "status": 400
+ },
+ "/api/v1/exchangerates/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/exchangerates/{id:int}",
+  "sig": "ExchangeRates.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/financialstatementlines": {
-  "status": 200,
   "path": "/api/v1/financialstatementlines",
+  "sig": "items:10",
   "size": 2990,
-  "sig": "items:10"
+  "status": 200
  },
  "/api/v1/financialstatementlines/select": {
-  "status": 200,
   "path": "/api/v1/financialstatementlines/select",
+  "sig": "arr:9",
   "size": 623,
-  "sig": "arr:9"
+  "status": 200
  },
  "/api/v1/financialstatementlines/tree": {
-  "status": 200,
   "path": "/api/v1/financialstatementlines/tree",
+  "sig": "arr:3",
   "size": 2610,
-  "sig": "arr:3"
+  "status": 200
+ },
+ "/api/v1/financialstatementlines/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/financialstatementlines/{id:int}",
+  "sig": "404 Financial statement line not found",
+  "size": 439,
+  "status": 404
  },
  "/api/v1/fiscalyears": {
-  "status": 200,
   "path": "/api/v1/fiscalyears",
+  "sig": "items:4",
   "size": 721,
-  "sig": "items:4"
+  "status": 200
  },
  "/api/v1/fiscalyears/current": {
-  "status": 200,
   "path": "/api/v1/fiscalyears/current",
+  "sig": "id,companyId,name,startDate,endDate,status,isCurrent",
   "size": 161,
-  "sig": "id,companyId,name,startDate,endDate,status,isCurrent"
+  "status": 200
  },
  "/api/v1/fiscalyears/deleted": {
-  "status": 200,
   "path": "/api/v1/fiscalyears/deleted",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
  },
  "/api/v1/fiscalyears/select": {
-  "status": 200,
   "path": "/api/v1/fiscalyears/select",
+  "sig": "arr:4",
   "size": 420,
-  "sig": "arr:4"
+  "status": 200
+ },
+ "/api/v1/fiscalyears/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/fiscalyears/{id:int}",
+  "sig": "ok",
+  "size": 162,
+  "status": 200
+ },
+ "/api/v1/fiscalyears/{id:int}/delete-review": {
+  "pass": "detail",
+  "path": "/api/v1/fiscalyears/{id:int}/delete-review",
+  "sig": "ok",
+  "size": 266,
+  "status": 200
  },
  "/api/v1/forecasts/sales": {
-  "status": 200,
   "path": "/api/v1/forecasts/sales",
+  "sig": "metric,monthsOfHistory,produced,method,months,note",
   "size": 468,
-  "sig": "metric,monthsOfHistory,produced,method,months,note"
+  "status": 200
  },
  "/api/v1/inventory/ledger": {
-  "status": 200,
   "path": "/api/v1/inventory/ledger",
+  "sig": "items:20",
   "size": 6654,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/inventorycounts": {
-  "status": 200,
   "path": "/api/v1/inventorycounts",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/inventorycounts/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/inventorycounts/{id:int}",
+  "sig": "InventoryCounts.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/inventoryreports/cost": {
-  "status": 409,
   "path": "/api/v1/inventoryreports/cost?storeId=4&itemId=106&fromDate=2026-01-01&toDate=2026-12-31",
+  "sig": "err:There is a data conflict. :: The item average cost report is available for product warehouses only.",
   "size": 479,
-  "sig": "err:There is a data conflict. :: The item average cost report is available for product warehouses only."
+  "status": 409
  },
  "/api/v1/inventoryreports/stock": {
-  "status": 400,
   "path": "/api/v1/inventoryreports/stock?storeId=4&fromDate=2026-01-01&toDate=2026-12-31",
+  "sig": "err:The request data is invalid. :: Select a product warehouse, not a containers warehouse.",
   "size": 454,
-  "sig": "err:The request data is invalid. :: Select a product warehouse, not a containers warehouse."
+  "status": 400
  },
  "/api/v1/invoiceitempricing": {
-  "status": 200,
   "path": "/api/v1/invoiceitempricing",
+  "sig": "items:20",
   "size": 12802,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/invoicereports/aging": {
-  "status": 200,
   "path": "/api/v1/invoicereports/aging",
+  "sig": "kind,asOfDate,baseCurrency,rows,totals",
   "size": 13407,
-  "sig": "kind,asOfDate,baseCurrency,rows,totals"
+  "status": 200
  },
  "/api/v1/invoicereports/summary": {
-  "status": 200,
   "path": "/api/v1/invoicereports/summary",
+  "sig": "fromDate,toDate,baseCurrency,types,months,netSales,netPurchases",
   "size": 1348,
-  "sig": "fromDate,toDate,baseCurrency,types,months,netSales,netPurchases"
+  "status": 200
  },
  "/api/v1/invoices": {
-  "status": 200,
   "path": "/api/v1/invoices",
+  "sig": "items:20",
   "size": 27955,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/invoices/item-balance": {
-  "status": 409,
   "path": "/api/v1/invoices/item-balance?…",
+  "sig": "err:There is a data conflict.",
   "size": 449,
-  "sig": "err:There is a data conflict."
+  "status": 409
  },
  "/api/v1/invoices/numbering-settings": {
-  "status": 200,
   "path": "/api/v1/invoices/numbering-settings",
+  "sig": "invoiceNumberMode",
   "size": 28,
-  "sig": "invoiceNumberMode"
+  "status": 200
  },
  "/api/v1/invoices/return-sources": {
-  "status": 400,
   "path": "/api/v1/invoices/return-sources",
+  "sig": "err:The request data is invalid. :: Select the customer or supplier first.",
   "size": 425,
-  "sig": "err:The request data is invalid. :: Select the customer or supplier first."
+  "status": 400
+ },
+ "/api/v1/invoices/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/invoices/{id:int}",
+  "sig": "ok",
+  "size": 2019,
+  "status": 200
  },
  "/api/v1/items": {
-  "status": 200,
   "path": "/api/v1/items",
+  "sig": "items:20",
   "size": 3439,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/items/select": {
-  "status": 200,
   "path": "/api/v1/items/select",
+  "sig": "arr:106",
   "size": 3979,
-  "sig": "arr:106"
+  "status": 200
+ },
+ "/api/v1/items/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/items/{id:int}",
+  "sig": "ITM-0106",
+  "size": 168,
+  "status": 200
  },
  "/api/v1/itemscategories": {
-  "status": 200,
   "path": "/api/v1/itemscategories",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
  },
  "/api/v1/itemscategories/select": {
-  "status": 200,
   "path": "/api/v1/itemscategories/select",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
+ },
+ "/api/v1/itemscategories/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/itemscategories/{id:int}",
+  "sig": "ItemsCategories.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/itemunits": {
-  "status": 200,
   "path": "/api/v1/itemunits",
+  "sig": "items:4",
   "size": 287,
-  "sig": "items:4"
+  "status": 200
  },
  "/api/v1/itemunits/select": {
-  "status": 200,
   "path": "/api/v1/itemunits/select",
+  "sig": "arr:4",
   "size": 98,
-  "sig": "arr:4"
+  "status": 200
+ },
+ "/api/v1/itemunits/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/itemunits/{id:int}",
+  "sig": "ok",
+  "size": 56,
+  "status": 200
  },
  "/api/v1/journalentries": {
-  "status": 200,
   "path": "/api/v1/journalentries",
+  "sig": "items:20",
   "size": 26176,
-  "sig": "items:20"
+  "status": 200
+ },
+ "/api/v1/journalentries/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/journalentries/{id:int}",
+  "sig": "ok",
+  "size": 1323,
+  "status": 200
  },
  "/api/v1/kpis": {
-  "status": 200,
   "path": "/api/v1/kpis",
+  "sig": "items:14",
   "size": 2351,
-  "sig": "items:14"
+  "status": 200
  },
  "/api/v1/monetaryaccountrevaluations": {
-  "status": 200,
   "path": "/api/v1/monetaryaccountrevaluations",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
  },
  "/api/v1/monetaryaccountrevaluations/options": {
-  "status": 200,
   "path": "/api/v1/monetaryaccountrevaluations/options",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
  },
  "/api/v1/partneropeningbalances": {
-  "status": 200,
   "path": "/api/v1/partneropeningbalances",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/partneropeningbalances/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/partneropeningbalances/{id:int}",
+  "sig": "PartnerOpeningBalances.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/payrollentries": {
-  "status": 200,
   "path": "/api/v1/payrollentries",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
  },
  "/api/v1/payrollentries/dashboard": {
-  "status": 200,
   "path": "/api/v1/payrollentries/dashboard",
+  "sig": "fiscalYearId,fiscalYearName,totalPayrolls,netPayable,totalPaid,totalDeductions,totalDebits",
   "size": 186,
-  "sig": "fiscalYearId,fiscalYearName,totalPayrolls,netPayable,totalPaid,totalDeductions,totalDebits"
+  "status": 200
  },
  "/api/v1/payrollentries/report": {
-  "status": 200,
   "path": "/api/v1/payrollentries/report?startDate=2026-01-01&endDate=2026-12-31",
+  "sig": "fiscalYearId,fiscalYearName,startDate,endDate,summary,employees",
   "size": 554,
-  "sig": "fiscalYearId,fiscalYearName,startDate,endDate,summary,employees"
+  "status": 200
+ },
+ "/api/v1/payrollentries/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/payrollentries/{id:int}",
+  "sig": "PayrollEntry.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/registrationrequests": {
-  "status": 200,
   "path": "/api/v1/registrationrequests",
+  "sig": "arr:1",
   "size": 262,
-  "sig": "arr:1"
+  "status": 200
  },
  "/api/v1/screenaccess/me": {
-  "status": 200,
   "path": "/api/v1/screenaccess/me",
+  "sig": "userId,hiddenScreens",
   "size": 68,
-  "sig": "userId,hiddenScreens"
+  "status": 200
+ },
+ "/api/v1/screenaccess/users/{userId:guid}": {
+  "pass": "detail",
+  "path": "/api/v1/screenaccess/users/{userId:guid}",
+  "sig": "ok",
+  "size": 68,
+  "status": 200
  },
  "/api/v1/setup/status": {
-  "status": 200,
   "path": "/api/v1/setup/status",
+  "sig": "requiresSetup,tokenRequired,tokenSource",
   "size": 63,
-  "sig": "requiresSetup,tokenRequired,tokenSource"
+  "status": 200
+ },
+ "/api/v1/statements//api/v{version:apiVersion}/dashboard/payroll/employees/statement": {
+  "pass": "detail",
+  "path": "/api/v1/statements//api/v{version:apiVersion}/dashboard/payroll/employees/statement",
+  "sig": "",
+  "size": null,
+  "status": null
  },
  "/api/v1/statements/cash-flow": {
-  "status": 200,
   "path": "/api/v1/statements/cash-flow",
+  "sig": "items:9",
   "size": 3621,
-  "sig": "items:9"
+  "status": 200
  },
  "/api/v1/statements/cashbox": {
-  "status": 200,
   "path": "/api/v1/statements/cashbox?…",
+  "sig": "items:9",
   "size": 5465,
-  "sig": "items:9"
+  "status": 200
  },
  "/api/v1/statements/container-store": {
-  "status": 400,
   "path": "/api/v1/statements/container-store",
+  "sig": "err:Data validation failed. :: Please review the invalid fields and try again.",
   "size": 433,
-  "sig": "err:Data validation failed. :: Please review the invalid fields and try again."
+  "status": 400
  },
  "/api/v1/statements/driver": {
-  "status": 404,
   "path": "/api/v1/statements/driver",
+  "sig": "err:The requested item does not exist. :: Driver 1 was not found.",
   "size": 373,
-  "sig": "err:The requested item does not exist. :: Driver 1 was not found."
+  "status": 404
  },
  "/api/v1/statements/employee": {
-  "status": 200,
   "path": "/api/v1/statements/employee?…",
+  "sig": "items:1",
   "size": 1100,
-  "sig": "items:1"
+  "status": 200
+ },
+ "/api/v1/statements/employee/{employeeId:int}/account": {
+  "pass": "detail",
+  "path": "/api/v1/statements/employee/{employeeId:int}/account",
+  "sig": "Statements.EmployeeNotFound",
+  "size": 406,
+  "status": 404
+ },
+ "/api/v1/statements/employee/{employeeId:int}/balance": {
+  "pass": "detail",
+  "path": "/api/v1/statements/employee/{employeeId:int}/balance",
+  "sig": "Statements.EmployeeNotFound",
+  "size": 406,
+  "status": 404
  },
  "/api/v1/statements/expenses": {
-  "status": 200,
   "path": "/api/v1/statements/expenses",
+  "sig": "items:4",
   "size": 1211,
-  "sig": "items:4"
+  "status": 200
  },
  "/api/v1/statements/financial-position": {
-  "status": 200,
   "path": "/api/v1/statements/financial-position",
+  "sig": "items:6",
   "size": 2555,
-  "sig": "items:6"
+  "status": 200
  },
  "/api/v1/statements/income-statement": {
-  "status": 200,
   "path": "/api/v1/statements/income-statement",
+  "sig": "items:5",
   "size": 2197,
-  "sig": "items:5"
+  "status": 200
  },
  "/api/v1/statements/operational-trial-balance": {
-  "status": 200,
   "path": "/api/v1/statements/operational-trial-balance",
+  "sig": "items:94",
   "size": 24559,
-  "sig": "items:94"
+  "status": 200
  },
  "/api/v1/statements/partner": {
-  "status": 200,
   "path": "/api/v1/statements/partner?…",
+  "sig": "items:4",
   "size": 2646,
-  "sig": "items:4"
+  "status": 200
  },
  "/api/v1/statements/profitability/invoices": {
-  "status": 200,
   "path": "/api/v1/statements/profitability/invoices",
+  "sig": "includeReturns,baseCurrency,fromDate,toDate,invoices,pageNumber,pageSize",
   "size": 10871,
-  "sig": "includeReturns,baseCurrency,fromDate,toDate,invoices,pageNumber,pageSize"
+  "status": 200
+ },
+ "/api/v1/statements/profitability/invoices/{invoiceId:int}": {
+  "pass": "detail",
+  "path": "/api/v1/statements/profitability/invoices/{invoiceId:int}",
+  "sig": "ok",
+  "size": 1171,
+  "status": 200
  },
  "/api/v1/statements/profitability/items": {
-  "status": 200,
   "path": "/api/v1/statements/profitability/items",
+  "sig": "items:20",
   "size": 11111,
-  "sig": "items:20"
+  "status": 200
  },
  "/api/v1/statements/trial-balance": {
-  "status": 200,
   "path": "/api/v1/statements/trial-balance",
+  "sig": "items:10",
   "size": 2798,
-  "sig": "items:10"
+  "status": 200
  },
  "/api/v1/stockadjustments": {
-  "status": 200,
   "path": "/api/v1/stockadjustments",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/stockadjustments/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/stockadjustments/{id:int}",
+  "sig": "StockAdjustments.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/stockopeningbalances": {
-  "status": 200,
   "path": "/api/v1/stockopeningbalances",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/stockopeningbalances/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/stockopeningbalances/{id:int}",
+  "sig": "StockOpeningBalances.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/stocktransfers": {
-  "status": 200,
   "path": "/api/v1/stocktransfers",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
+ },
+ "/api/v1/stocktransfers/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/stocktransfers/{id:int}",
+  "sig": "StockTransfers.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/storecontainers": {
-  "status": 200,
   "path": "/api/v1/storecontainers",
+  "sig": "items:0",
   "size": 71,
-  "sig": "items:0"
+  "status": 200
  },
  "/api/v1/storecontainers/select": {
-  "status": 200,
   "path": "/api/v1/storecontainers/select?…",
+  "sig": "arr:0",
   "size": 2,
-  "sig": "arr:0"
+  "status": 200
  },
  "/api/v1/storecontainers/workspace": {
-  "status": 200,
   "path": "/api/v1/storecontainers/workspace?…",
+  "sig": "containerStore,businessPartner,containers",
   "size": 476,
-  "sig": "containerStore,businessPartner,containers"
+  "status": 200
+ },
+ "/api/v1/storecontainers/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/storecontainers/{id:int}",
+  "sig": "StoreContainers.NotFound",
+  "size": null,
+  "status": 404
  },
  "/api/v1/stores": {
-  "status": 200,
   "path": "/api/v1/stores",
+  "sig": "items:3",
   "size": 644,
-  "sig": "items:3"
+  "status": 200
  },
  "/api/v1/stores/container-select": {
-  "status": 200,
   "path": "/api/v1/stores/container-select",
+  "sig": "arr:1",
   "size": 30,
-  "sig": "arr:1"
+  "status": 200
  },
  "/api/v1/stores/select": {
-  "status": 200,
   "path": "/api/v1/stores/select",
+  "sig": "arr:2",
   "size": 70,
-  "sig": "arr:2"
+  "status": 200
+ },
+ "/api/v1/stores/{id:int}": {
+  "pass": "detail",
+  "path": "/api/v1/stores/{id:int}",
+  "sig": "STR-0003",
+  "size": 195,
+  "status": 200
  },
  "/api/v1/theme": {
-  "status": 200,
   "path": "/api/v1/theme",
+  "sig": "userColorTheme,userMode,companyColorTheme,companyMode,effectiveColorTheme,effectiveMode",
   "size": 153,
-  "sig": "userColorTheme,userMode,companyColorTheme,companyMode,effectiveColorTheme,effectiveMode"
+  "status": 200
  },
  "/api/v1/userpermissions/definitions": {
-  "status": 200,
   "path": "/api/v1/userpermissions/definitions",
+  "sig": "arr:1",
   "size": 75,
-  "sig": "arr:1"
+  "status": 200
  },
  "/api/v1/userpermissions/me": {
-  "status": 200,
   "path": "/api/v1/userpermissions/me",
+  "sig": "userId,permissions",
   "size": 87,
-  "sig": "userId,permissions"
+  "status": 200
+ },
+ "/api/v1/userpermissions/users/{userId:guid}": {
+  "pass": "detail",
+  "path": "/api/v1/userpermissions/users/{userId:guid}",
+  "sig": "ok",
+  "size": 66,
+  "status": 200
  },
  "/api/v1/users": {
-  "status": 200,
   "path": "/api/v1/users",
+  "sig": "items:2",
   "size": 600,
-  "sig": "items:2"
+  "status": 200
  },
  "/api/v1/users/roles": {
-  "status": 200,
   "path": "/api/v1/users/roles",
+  "sig": "arr:4",
   "size": 39,
-  "sig": "arr:4"
+  "status": 200
+ },
+ "/api/v1/users/{id:guid}": {
+  "pass": "detail",
+  "path": "/api/v1/users/{id:guid}",
+  "sig": "ok",
+  "size": 242,
+  "status": 200
  }
 }

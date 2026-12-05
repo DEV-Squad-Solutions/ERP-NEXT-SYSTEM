@@ -186,6 +186,8 @@ const InvoiceProfitabilityPage = lazy(
 );
 const StockTransfersPage = lazy(
   () => import("../features/inventory/pages/StockTransfersPage"),
+);
+const StockLedgerPage = lazy(
   () => import("../features/inventory/pages/StockLedgerPage"),
 );
 const AttendanceTakingPage = lazy(

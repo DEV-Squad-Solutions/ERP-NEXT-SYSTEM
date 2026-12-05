@@ -774,7 +774,7 @@ export default function DashboardPage() {
                   format={(v) => fmtMoney(v, c.currency)}
                 />
               </p>
-              <p className="text-xs text-ink-400">{fmtCount(c.cashboxCount)} {t("خزينة")}</p>
+              <p className="text-xs text-ink-400">{fmtCount(c.cashboxCount)} {c.cashboxCount === 1 ? t("خزينة") : t("خزائن")}</p>
             </motion.div>
           ))}
         </div>

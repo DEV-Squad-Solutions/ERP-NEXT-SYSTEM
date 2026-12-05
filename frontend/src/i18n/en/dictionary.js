@@ -2193,6 +2193,7 @@ export default {
  "طباعة كشف الحساب": "Print statement",
  "اختر عميل أو مورد أولاً": "Select a customer or supplier first",
  "طرف متاح": "Party available",
+ "أطراف متاحة": "Parties available",
  "اكتب للبحث السريع": "Type to search quickly",
  "حركة-صنف-{0}": "item-movement-{0}",
  "اختر صنف وابحث لعرض حركته": "Select an item and search to view its movement",

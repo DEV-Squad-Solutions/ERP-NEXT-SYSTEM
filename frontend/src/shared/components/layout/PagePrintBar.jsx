@@ -86,6 +86,10 @@ function fitHeaderRow(row) {
   if (!row) return;
   row.querySelectorAll("[data-compact-btn]").forEach((el) => el.removeAttribute("data-compact-btn"));
   row.style.flexWrap = "";
+  // A stacked (column) cluster has no horizontal pressure: compacting there would only hide the labels of
+  // full-width buttons, which is how "Save entry" lost its text on phone form pages.
+  const flow = getComputedStyle(row).flexDirection;
+  if (flow === "column" || flow === "column-reverse") return;
   if (window.innerWidth >= 640 || !isWrapped(row)) return;
   const controls = [...row.querySelectorAll("button, a[href]")];
   // 1) secondary buttons (refresh, export, filter, print...) shrink to icons; the main action keeps its text.

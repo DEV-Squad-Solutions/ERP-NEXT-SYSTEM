@@ -186,6 +186,38 @@ export const cashVouchersApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: tagsFor("CashVoucher"),
     }), // cashVouchersApi.js — إضافة جوه injectEndpoints بتاع نفس السلايس
+    // =========================================================
+    // تخصيص سند القبض على الفواتير (تسوية العميل على فواتيره)
+    // =========================================================
+    // GET /CashVouchers/{id}/allocations — السند + الفواتير اللي اتخصّص
+    // عليها + المتبقي غير المخصص.
+    getCashVoucherAllocations: builder.query({
+      query: (id) => `CashVouchers/${id}/allocations`,
+      providesTags: (result, error, id) => [{ type: "CashVoucher", id }],
+    }),
+
+    // POST /CashVouchers/{id}/allocations — تخصيص (أو زيادة تخصيص) على فاتورة
+    // أو أكثر. السند لازم يكون مرحّل وله طرف، والمبلغ ما يزيدش عن المتبقي
+    // غير المخصص على السند ولا عن المتبقي على الفاتورة.
+    allocateCashVoucher: builder.mutation({
+      query: ({ id, lines }) => ({
+        url: `CashVouchers/${id}/allocations`,
+        method: "POST",
+        body: { lines },
+      }),
+      invalidatesTags: [...tagsFor("CashVoucher"), ...tagsFor("Invoice")],
+    }),
+
+    // DELETE /CashVouchers/{id}/allocations/{invoiceId} — عكس التخصيص
+    // للفاتورة، والسند يرجع للمبلغ غير المخصص.
+    reverseCashVoucherAllocation: builder.mutation({
+      query: ({ id, invoiceId }) => ({
+        url: `CashVouchers/${id}/allocations/${invoiceId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [...tagsFor("CashVoucher"), ...tagsFor("Invoice")],
+    }),
+
     getCashHandoverReport: builder.query({
       query: (params) => ({
         url: "/CashVouchers/handover-report",
@@ -213,4 +245,7 @@ export const {
   useUpdateDraftCashVoucherMutation,
   useDeleteCashVoucherMutation,
   useGetCashHandoverReportQuery,
+  useGetCashVoucherAllocationsQuery,
+  useAllocateCashVoucherMutation,
+  useReverseCashVoucherAllocationMutation,
 } = cashVouchersApi;

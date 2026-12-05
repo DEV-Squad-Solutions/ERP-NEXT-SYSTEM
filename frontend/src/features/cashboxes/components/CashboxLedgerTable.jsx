@@ -21,6 +21,7 @@ import { useFiscalYearGuard } from "../../../lib/useFiscalYearGuard";
 import { formatDate, todayInCairo } from "../../../lib/date";
 import { round2 } from "../../../lib/number";
 import CashVoucherEditModal from "./CashVoucherEditModal";
+import ReceiptAllocationModal from "./ReceiptAllocationModal";
 import CashVoucherPrintTemplate from "../../../shared/components/print/CashVoucherPrintTemplate";
 import { useCashVoucherPrint } from "../../../shared/hooks/useCashVoucherPrint";
 import DescriptionCascadeSelect from "./DescriptionCascadeSelect";
@@ -253,6 +254,7 @@ export default function CashboxLedgerTable({
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState(emptyDraft());
   const [editingRow, setEditingRow] = useState(null);
+  const [allocatingRow, setAllocatingRow] = useState(null);
   const { printVoucher, printRef, voucherToPrint } = useCashVoucherPrint();
   const [updatingRowId, setUpdatingRowId] = useState(null);
   const [deletingRowId, setDeletingRowId] = useState(null);
@@ -1300,6 +1302,19 @@ export default function CashboxLedgerTable({
                   isAdmin &&
                   Boolean(onDeleteOpeningBalance);
 
+                // سند القبض اللي له طرف هو اللي بيتخصّص على فواتيره.
+                // السندات المولدة من فاتورة أو تحويل أو رصيد افتتاحي مستثناة.
+                const isAllocatableReceipt =
+                  canExecute &&
+                  !isFiscalYearReadOnly &&
+                  row.direction === "Receipt" &&
+                  Boolean(row.businessPartnerId) &&
+                  !row.isDraft &&
+                  !isOpeningBalanceRow &&
+                  !isCashboxTransferRow &&
+                  !isInvoiceGenerated &&
+                  !isNonEditableRow(row);
+
                 const descriptionGroups = getDescriptionGroups(row.direction);
 
                 const selectedDescription = getCurrentDescriptionValue(row);
@@ -1500,6 +1515,20 @@ export default function CashboxLedgerTable({
                         </div>
 
                         <div className="flex shrink-0 items-center gap-0.5">
+                          {isAllocatableReceipt && (
+                            <button
+                              type="button"
+                              title={t("تخصيص على الفواتير")}
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                setAllocatingRow(row);
+                              }}
+                              className="rounded-md p-1 text-ink-300 transition-all duration-150 hover:bg-primary-50 hover:text-primary-600 active:scale-90"
+                            >
+                              <ArrowLeftRight size={12} />
+                            </button>
+                          )}
+
                           {/* السند لوحده على ورقة، اللي بيتسلّم للعميل أو المورد */}
                           <button
                             type="button"
@@ -1595,6 +1624,12 @@ export default function CashboxLedgerTable({
           partyOptions={partyOptions}
           driverOptions={driverOptions}
           employeeOptions={employeeOptions}
+        />
+
+        <ReceiptAllocationModal
+          isOpen={allocatingRow !== null}
+          onClose={() => setAllocatingRow(null)}
+          voucher={allocatingRow}
         />
 
         {totalCount > 0 && (

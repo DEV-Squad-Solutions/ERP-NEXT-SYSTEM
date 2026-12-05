@@ -63,3 +63,23 @@ Validation paths that answered correctly but were not re-run with valid input: `
 | Stores | 7, 8, 9 | empty, referenced by their containers, no delete path in the API |
 
 Everything else created during the sweep was deleted and verified with a 404 on the follow-up read. The journal entry count in company 2 is back to 189, the payroll entry list to 0, and the opening-balance and trip postings were reversed with their documents.
+
+## Skipped, and why
+
+Each of these was left alone on purpose. In every case the write either cannot be undone with a plain delete, or undoing it would rewrite configuration that other records and reports read.
+
+| Module | Why it was skipped |
+| --- | --- |
+| Financial statement lines, accounts, account mappings, account statement mappings | Chart-of-accounts and posting configuration. A create and delete can leave mappings pointing at a removed line and change how every document posts afterwards. |
+| Fiscal years, companies | Would lock or destroy the test company's own data. |
+| Monetary account revaluations, cashbox revaluations | Recalculate balances and post by design; deleting the document does not visibly unwind the recomputed balances. |
+| Invoice price changes (apply, preview) | Bulk repricing across items; deleting the change record does not restore the previous prices. |
+| Exchange rate import (and preview) | Bulk load of rates other documents resolve against, with no per-row delete. |
+| Payroll move-salary, out-company, recalculate | Posts salary accruals to the ledger and the employee account; the reversal path is not a plain delete. |
+| Cash voucher bulk, allocations, draft | Allocations settle invoice balances, so deleting a voucher that allocated money touches the invoices too. The single voucher create, update and delete is covered in batch 3. |
+| `drivertrips/bulk-costs` | Bulk cost update across many trips; meaningful only with a set of trips, and the single trip update is covered in batch 5. |
+| `storecontainers/upsert` | Container-store configuration that stock movements reference. |
+| `invoiceitempricing/{itemId}/expenses` | Item cost configuration that feeds the average-cost reports. |
+| Audit log retention | A global policy setting, not a record. |
+| Container movements | Container stock counts; the delete path does not visibly reverse the units, so the rollback is unproven. |
+| Backups, restore, backup keys, setup, registration requests, users and permissions | Covered in the coverage section: destructive, secret-bearing, or behind step-up confirmation. |

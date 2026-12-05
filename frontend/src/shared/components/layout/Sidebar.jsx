@@ -787,7 +787,8 @@ function Sidebar({ isOpen, onClose, hideOnDesktop = false, onSwitchLayout, pinne
               aria-label={t("إغلاق القائمة")}
               className={[
                 "flex shrink-0 items-center justify-center",
-                "rounded-lg p-1.5",
+                // Phone drawer: the close control is the main way out, so give it a 38px tap area.
+                "rounded-lg p-2.5",
                 "text-white/70",
                 "transition-colors duration-200",
                 "hover:bg-white/[0.06]",

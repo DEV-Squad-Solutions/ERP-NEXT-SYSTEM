@@ -3,7 +3,7 @@ import { toast } from "sonner";
 
 import Pagination from "../../../shared/components/ui/Pagination";
 import Input from "../../../shared/components/ui/Input";
-import { t } from "../../../i18n";
+import { t, isRtl } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
 import {
   useGetAuditLogsQuery,
@@ -42,6 +42,15 @@ const ENTITY_AR = {
 };
 const actionLabel = (a) => (ACTION_AR[a] ? t(ACTION_AR[a]) : a);
 const entityLabel = (e) => (ENTITY_AR[e] ? t(ENTITY_AR[e]) : e);
+
+// الخادم يبني الملخص بالإنجليزية دائماً: "Store STR-0005" أو "JournalEntryLine #11068".
+// في الواجهة العربية نستبدل اسم الكيان في أول الملخص بتسميته العربية ونترك المعرّف كما هو.
+const ENTITY_KEYS = Object.keys(ENTITY_AR).sort((a, b) => b.length - a.length);
+const summaryLabel = (summary) => {
+  if (!summary || !isRtl()) return summary;
+  const key = ENTITY_KEYS.find((k) => summary === k || summary.startsWith(`${k} `));
+  return key ? `${t(ENTITY_AR[key])}${summary.slice(key.length)}` : summary;
+};
 
 const fmt = (iso) => {
   if (!iso) return "";
@@ -143,7 +152,7 @@ export default function AuditLogsPage() {
                 <td className="px-3 py-2">{actionLabel(r.action)}</td>
                 <td className="px-3 py-2">{entityLabel(r.entityType)}</td>
                 <td className="px-3 py-2">
-                  {r.summary}
+                  {summaryLabel(r.summary)}
                   {open === r.id && r.details && (
                     <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-ink-400/5 p-2 text-[0.75rem]" dir="ltr">{r.details}</pre>
                   )}

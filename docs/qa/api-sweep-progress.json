@@ -1115,10 +1115,31 @@
   "size": 0,
   "status": 204
  },
+ "DELETE /api/v1/driveropeningbalances/{id}?rowVersion=": {
+  "pass": "write-batch-5",
+  "path": "DELETE /api/v1/driveropeningbalances/{id}?rowVersion=",
+  "sig": "ok with the current rowVersion",
+  "size": 0,
+  "status": 204
+ },
  "DELETE /api/v1/drivers/{id}": {
-  "pass": "write-batch-1",
+  "pass": "write-batch-5",
   "path": "DELETE /api/v1/drivers/{id}",
-  "sig": "ok",
+  "sig": "DEFECT: deleted documents still count as dependencies",
+  "size": 0,
+  "status": 409
+ },
+ "DELETE /api/v1/drivertrips/{id}?rowVersion=": {
+  "pass": "write-batch-5",
+  "path": "DELETE /api/v1/drivertrips/{id}?rowVersion=",
+  "sig": "ok with the current rowVersion",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/employeeopeningbalances/{id}": {
+  "pass": "write-batch-5",
+  "path": "DELETE /api/v1/employeeopeningbalances/{id}",
+  "sig": "ok, posting reversed",
   "size": 0,
   "status": 204
  },
@@ -1175,6 +1196,13 @@
   "pass": "write-batch-4",
   "path": "DELETE /api/v1/journalentries/{id}?rowVersion=",
   "sig": "ok with the current rowVersion; a stale one answers 409",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/partneropeningbalances/{id}": {
+  "pass": "write-batch-5",
+  "path": "DELETE /api/v1/partneropeningbalances/{id}",
+  "sig": "ok, posting reversed",
   "size": 0,
   "status": 204
  },
@@ -1248,11 +1276,32 @@
   "size": 121,
   "status": 201
  },
+ "POST /api/v1/driveropeningbalances": {
+  "pass": "write-batch-5",
+  "path": "POST /api/v1/driveropeningbalances",
+  "sig": "ok",
+  "size": 336,
+  "status": 201
+ },
  "POST /api/v1/drivers": {
-  "pass": "write-batch-1",
+  "pass": "write-batch-5",
   "path": "POST /api/v1/drivers",
-  "sig": "DRV-0001",
-  "size": 202,
+  "sig": "ok",
+  "size": 196,
+  "status": 201
+ },
+ "POST /api/v1/drivertrips": {
+  "pass": "write-batch-5",
+  "path": "POST /api/v1/drivertrips",
+  "sig": "ok; response keys the id as driverTripId",
+  "size": 442,
+  "status": 201
+ },
+ "POST /api/v1/employeeopeningbalances": {
+  "pass": "write-batch-5",
+  "path": "POST /api/v1/employeeopeningbalances",
+  "sig": "ok",
+  "size": 558,
   "status": 201
  },
  "POST /api/v1/employees": {
@@ -1316,6 +1365,13 @@
   "path": "POST /api/v1/journalentries",
   "sig": "ok (balanced manual entry on two equity accounts)",
   "size": 1257,
+  "status": 201
+ },
+ "POST /api/v1/partneropeningbalances": {
+  "pass": "write-batch-5",
+  "path": "POST /api/v1/partneropeningbalances",
+  "sig": "ok",
+  "size": 399,
   "status": 201
  },
  "POST /api/v1/stockadjustments": {
@@ -1395,11 +1451,32 @@
   "size": 130,
   "status": 200
  },
+ "PUT /api/v1/driveropeningbalances/{id}": {
+  "pass": "write-batch-5",
+  "path": "PUT /api/v1/driveropeningbalances/{id}",
+  "sig": "ok",
+  "size": 336,
+  "status": 200
+ },
  "PUT /api/v1/drivers/{id}": {
-  "pass": "write-batch-1",
+  "pass": "write-batch-5",
   "path": "PUT /api/v1/drivers/{id}",
-  "sig": "DRV-0001",
-  "size": 208,
+  "sig": "ok",
+  "size": 197,
+  "status": 200
+ },
+ "PUT /api/v1/drivertrips/{id}": {
+  "pass": "write-batch-5",
+  "path": "PUT /api/v1/drivertrips/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 200
+ },
+ "PUT /api/v1/employeeopeningbalances/{id}": {
+  "pass": "write-batch-5",
+  "path": "PUT /api/v1/employeeopeningbalances/{id}",
+  "sig": "ok",
+  "size": 558,
   "status": 200
  },
  "PUT /api/v1/employees/{id}": {
@@ -1456,6 +1533,13 @@
   "path": "PUT /api/v1/journalentries/{id}",
   "sig": "ok",
   "size": 1261,
+  "status": 200
+ },
+ "PUT /api/v1/partneropeningbalances/{id}": {
+  "pass": "write-batch-5",
+  "path": "PUT /api/v1/partneropeningbalances/{id}",
+  "sig": "ok",
+  "size": 399,
   "status": 200
  },
  "PUT /api/v1/stockadjustments/{id}": {

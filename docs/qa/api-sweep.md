@@ -382,3 +382,42 @@ Findings:
 3. **User management is behind step-up confirmation.** `POST /users` answers 403 `Security.StepUpRequired` with an Arabic message asking the user to confirm their user name and password first (`POST /auth/step-up-confirm`). I did not attempt to satisfy it: re-entering the admin's credentials to unlock user creation is not something this sweep should do on its own. No user was created, and company 2 still has its two original users.
 
 Leftovers after this batch: none. Journal entry 205 (JV-0194) and the QA employee were deleted and verified 404. The five QA master-data rows from batch 2 (items 109, 110; stores 7, 8, 9) remain and still cannot be deleted through the API.
+
+## Write endpoints - batch 5: opening balances, drivers, driver trips (13 endpoints, 1 defect)
+
+Company 2, `QA-SWEEP-20261205`. Partner 4, employee 2, and a QA driver created for the purpose.
+
+| Endpoint | Result | Bytes | Verdict |
+| --- | --- | --- | --- |
+| `POST /partneropeningbalances` (receivable 10.00) | 201 | 399 | pass |
+| `GET /partneropeningbalances/{id}` | 200 | 399 | pass |
+| `PUT /partneropeningbalances/{id}` (10 to 11) | 200 | 399 | pass |
+| `DELETE /partneropeningbalances/{id}` | 204, then 404 | 0 | pass, posting reversed |
+| `POST /employeeopeningbalances` | 201 | 558 | pass |
+| `GET /employeeopeningbalances/{id}` | 200 | 558 | pass |
+| `PUT /employeeopeningbalances/{id}` | 200 | 558 | pass |
+| `DELETE /employeeopeningbalances/{id}` | 204, then 404 | 0 | pass, posting reversed |
+| `POST /drivers` | 201 | 196 | pass |
+| `GET /drivers/{id}` | 200 | 196 | pass |
+| `PUT /drivers/{id}` | 200 | 197 | pass |
+| `DELETE /drivers/{id}` | **409 `Drivers.HasDependencies`** | - | **defect, see below** |
+| `POST /driveropeningbalances` | 201 | 336 | pass |
+| `GET /driveropeningbalances/{id}` | 200 | 339 | pass |
+| `PUT /driveropeningbalances/{id}` | 200 | 336 | pass |
+| `DELETE /driveropeningbalances/{id}` without a version | 400 | 0 | by design |
+| `DELETE /driveropeningbalances/{id}?rowVersion=` (current) | 204, then 404 | 0 | pass, posting reversed |
+| `POST /drivertrips` | 201 | 442 | pass, see finding 2 |
+| `GET /drivertrips/{id}` | 200 | - | pass |
+| `PUT /drivertrips/{id}` (cost 10 to 11) | 200 | - | pass |
+| `DELETE /drivertrips/{id}` without a version | 400 `DriverTrips.RowVersionRequired` | 0 | by design |
+| `DELETE /drivertrips/{id}?rowVersion=` (current) | 204, then 404 | 0 | pass, posting reversed |
+
+Findings:
+
+1. **A driver can never be deleted once it has had any document, even after that document is deleted.** `DriverService.DeleteAsync` (`backend/src/MiniErp.Infrastructure/Services/Drivers/DriverService.cs`, the dependency block before the `HasDependencies()` failure) checks invoices, driver trips, cash vouchers, driver opening balances and journal entry lines with `IgnoreQueryFilters()`, so soft-deleted rows still count. Reproduced live: driver 3 (`DRV-0002`) was created, given one opening balance and one trip, and both were deleted (204, then 404 on read, and the two journal entries they posted were reversed, entry count back to 189). `DELETE /drivers/3` still answers 409 `Drivers.HasDependencies`. The driver is now deactivated (`isActive: false`) and stays in company 2 as a QA-SWEEP leftover.
+   What it should do: ignore soft-deleted documents in the dependency check, or fall back to a hard delete when nothing live references the driver. As it stands, every driver that ever had a trip is permanent.
+2. **Trip responses key the id as `driverTripId`, not `id`.** Every other module returns `id`, so a client that reads `id` from the create response gets nothing. Same field name appears in `GET /drivertrips/cost-entry`.
+3. **There is no trip list endpoint.** `GET /drivertrips` answers 405 `Request.MethodNotAllowed`; the controller has only `GET /drivertrips/{id}`, `GET /drivertrips/cost-entry` and `PUT /drivertrips/bulk-costs`. Trips are listed through the cost-entry view, which needs a driver and fiscal year. Recorded with the other route findings.
+4. **Opening-balance and trip postings are reversible.** Partner, employee, driver opening balances and the driver trip each wrote a journal entry on create, and each delete removed it: the entry count was 189 before the driver documents, 191 while both existed, and 189 again after both were deleted. Deleting any of them needs the current `rowVersion`; a stale or missing one answers 400.
+
+Leftovers in company 2 from this batch: driver 3 (`DRV-0002`, `QA-SWEEP-20261205-DRIVER2`, deactivated, not deletable). Everything else was deleted and verified 404.

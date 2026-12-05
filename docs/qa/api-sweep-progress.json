@@ -1136,6 +1136,20 @@
   "size": 0,
   "status": 204
  },
+ "DELETE /api/v1/employeeattendances/bulk": {
+  "pass": "write-batch-7",
+  "path": "DELETE /api/v1/employeeattendances/bulk",
+  "sig": "ok with attendanceIds; ids is refused",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/employeeattendances/{id}": {
+  "pass": "write-batch-7",
+  "path": "DELETE /api/v1/employeeattendances/{id}",
+  "sig": "ok, hard delete",
+  "size": 0,
+  "status": 204
+ },
  "DELETE /api/v1/employeeopeningbalances/{id}": {
   "pass": "write-batch-5",
   "path": "DELETE /api/v1/employeeopeningbalances/{id}",
@@ -1310,6 +1324,20 @@
   "sig": "ok; response keys the id as driverTripId",
   "size": 442,
   "status": 201
+ },
+ "POST /api/v1/employeeattendances": {
+  "pass": "write-batch-7",
+  "path": "POST /api/v1/employeeattendances",
+  "sig": "ok",
+  "size": 317,
+  "status": 201
+ },
+ "POST /api/v1/employeeattendances/bulk": {
+  "pass": "write-batch-7",
+  "path": "POST /api/v1/employeeattendances/bulk",
+  "sig": "ok",
+  "size": 300,
+  "status": 200
  },
  "POST /api/v1/employeeopeningbalances": {
   "pass": "write-batch-5",
@@ -1498,6 +1526,20 @@
   "path": "PUT /api/v1/drivertrips/{id}",
   "sig": "ok",
   "size": 0,
+  "status": 200
+ },
+ "PUT /api/v1/employeeattendances/bulk": {
+  "pass": "write-batch-7",
+  "path": "PUT /api/v1/employeeattendances/bulk",
+  "sig": "ok",
+  "size": 307,
+  "status": 200
+ },
+ "PUT /api/v1/employeeattendances/{id}": {
+  "pass": "write-batch-7",
+  "path": "PUT /api/v1/employeeattendances/{id}",
+  "sig": "ok",
+  "size": 317,
   "status": 200
  },
  "PUT /api/v1/employeeopeningbalances/{id}": {

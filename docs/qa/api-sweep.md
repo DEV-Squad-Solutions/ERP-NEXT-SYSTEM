@@ -441,3 +441,20 @@ Notes:
 1. **Payroll entries do not post accruals on create.** The journal entry count stayed at 189 through both the single and the bulk cycle, and `DeleteAsync` (`backend/src/MiniErp.Infrastructure/Services/PayrollEntries/PayrollEntryService.Part3.cs`) is a plain `Remove` with no posting to reverse. Accrual happens on the move-salary action, which this sweep has not exercised.
 2. **The bulk endpoints answer 200 with the created or updated rows**, while the single create answers 201.
 3. **Payroll list rows carry no entry number.** `GET /payrollentries` items have no `entryNumber`, only the detail read has it, so a list view has to open each row to show its number.
+
+## Write endpoints - batch 7: employee attendance (6 endpoints)
+
+Company 2, employee 2, work date 2026-12-05. All created records deleted; the day's list is back to empty.
+
+| Endpoint | Result | Bytes | Verdict |
+| --- | --- | --- | --- |
+| `POST /employeeattendances` | 201 | 317 | pass |
+| `GET /employeeattendances/{id}` | 200 | 317 | pass |
+| `PUT /employeeattendances/{id}` (check-out 17:00 to 18:00) | 200 | 317 | pass |
+| `DELETE /employeeattendances/{id}` | 204, then 404 `EmployeeAttendance.NotFound` | 0 | pass |
+| `POST /employeeattendances/bulk` | 200 | 300 | pass |
+| `PUT /employeeattendances/bulk` | 200 | 307 | pass |
+| `DELETE /employeeattendances/bulk` with `{ids: [...]}` | 400 `EmployeeAttendance.EmptyBulkRequest` | 480 | wrong field name |
+| `DELETE /employeeattendances/bulk` with `{attendanceIds: [...]}` | 204 | 0 | pass |
+
+Finding: the bulk delete reads `attendanceIds`, and an `ids` array is reported as an empty request with a message that says the identifiers must be specified, which points the caller at the wrong problem. Every other bulk delete in this API takes the module's own plural field name, so this is consistent in its own way, but the error text should name the expected field.

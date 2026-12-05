@@ -132,7 +132,12 @@ function mountSlot(found) {
     return slot;
   }
 
-  if (row) {
+  // Only a row that sits beside the title counts as a header row. A filter card's own control (the clear "x"
+  // inside a store picker, for example) is page content: appending the icon there drops it on top of a form
+  // field, which is what the reports pages were doing on a phone.
+  const inTitleBand =
+    row && heading ? row.getBoundingClientRect().top <= heading.getBoundingClientRect().bottom + 16 : Boolean(row);
+  if (row && inTitleBand) {
     row.appendChild(slot);
     fitHeaderRow(row);
     return slot;

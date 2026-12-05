@@ -60,6 +60,7 @@ import CashHandoverReportModal from "../components/CashHandoverReportModal";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
+import { currencyLabel } from "../../../lib/currencyLabel.js";
 const currencySymbols = {
   EGP: t("ج.م"),
   USD: "$",
@@ -463,7 +464,7 @@ export default function CashboxDetailPage() {
                       : "border-primary-200 bg-primary-50 text-primary-600"
                   }`}
                 >
-                  {currencySymbols[cashboxCurrency]} {cashboxCurrency}
+                  {currencyLabel(currencySymbols, cashboxCurrency)}
                 </span>
               )}
             </div>

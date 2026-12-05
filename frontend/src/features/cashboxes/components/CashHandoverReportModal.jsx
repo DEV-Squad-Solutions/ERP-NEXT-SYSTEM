@@ -15,6 +15,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
+import { currencyLabel } from "../../../lib/currencyLabel.js";
 const currencySymbols = {
   EGP: t("ج.م"),
   USD: "$",
@@ -134,7 +135,7 @@ export default function CashHandoverReportModal({
             >
               <p className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold text-primary-700">
                 <Wallet size={13} />
-                {currencySymbols[b.currency] || ""} {b.currency}
+                {currencyLabel(currencySymbols, b.currency)}
               </p>
 
               <div className="grid grid-cols-2 gap-y-2 text-xs">
@@ -274,7 +275,7 @@ export default function CashHandoverReportModal({
                   className="rounded-xl border border-ink-400/10 bg-cream-50 p-4"
                 >
                   <p className="mb-2 text-xs font-semibold text-ink-500">
-                    {currencySymbols[s.currency] || ""} {s.currency} — {s.count}{" "}
+                    {currencyLabel(currencySymbols, s.currency)} — {s.count}{" "}
                     {t("سند")}
                   </p>
 

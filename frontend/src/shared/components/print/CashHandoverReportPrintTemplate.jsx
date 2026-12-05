@@ -2,6 +2,7 @@ import { formatDateTime } from "../../../lib/date.js";
 import { formatDate } from "../../../lib/date.js";
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { currencyLabel } from "../../../lib/currencyLabel.js";
 const currencySymbols = {
   EGP: t("ج.م"),
   USD: "$",
@@ -66,7 +67,7 @@ export default function CashHandoverReportPrintTemplate({
                 className="rounded-lg border border-ink-200 p-4"
               >
                 <p className="mb-3 text-sm font-bold">
-                  {currencySymbols[balance.currency] || ""} {balance.currency}
+                  {currencyLabel(currencySymbols, balance.currency)}
                 </p>
 
                 <div className="grid grid-cols-2 gap-3 text-sm">
@@ -107,7 +108,7 @@ export default function CashHandoverReportPrintTemplate({
                 className="rounded-lg border border-ink-200 p-4"
               >
                 <p className="mb-3 text-sm font-bold">
-                  {currencySymbols[summary.currency] || ""} {summary.currency} —{" "}
+                  {currencyLabel(currencySymbols, summary.currency)} —{" "}
                   {summary.count} {t("سند")}
                 </p>
 

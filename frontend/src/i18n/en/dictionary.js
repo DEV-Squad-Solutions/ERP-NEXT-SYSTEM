@@ -3536,4 +3536,12 @@ export default {
     "The file downloaded is the server's current key, and it is checked against this backup's key id before saving. If the key changed after this backup was made, the download is refused and you need the older key you saved at the time.",
  "مطلوب من السائق": "Due from the driver",
  "مطلوب دفعه": "Due to be paid",
+ "النقدية وما في حكمها": "Cash and cash equivalents",
+ "العملاء": "Customers",
+ "ذمم الموظفين المدينة": "Employee receivables",
+ "الموردون": "Suppliers",
+ "مستحقات الموظفين": "Employee payables",
+ "مستحقات السائقين": "Driver payables",
+ "رأس المال": "Capital",
+ "مقابل الأرصدة الافتتاحية": "Contra opening balances",
 };

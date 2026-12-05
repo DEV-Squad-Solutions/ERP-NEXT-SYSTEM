@@ -175,7 +175,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
                   : "font-medium text-ink-700"
               }`}
             >
-              {node.name}
+              {t(node.name)}
             </div>
 
             {hasChildren && (

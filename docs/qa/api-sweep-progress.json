@@ -1122,6 +1122,13 @@
   "size": 0,
   "status": 204
  },
+ "DELETE /api/v1/inventorycounts/{id}?rowVersion=": {
+  "pass": "write-batch-2",
+  "path": "DELETE /api/v1/inventorycounts/{id}?rowVersion=",
+  "sig": "ok with the rowVersion query parameter",
+  "size": 0,
+  "status": 204
+ },
  "DELETE /api/v1/items/{id}": {
   "pass": "write-batch-1",
   "path": "DELETE /api/v1/items/{id}",
@@ -1139,6 +1146,27 @@
  "DELETE /api/v1/itemunits/{id}": {
   "pass": "write-batch-1",
   "path": "DELETE /api/v1/itemunits/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/stockadjustments/{id}": {
+  "pass": "write-batch-2",
+  "path": "DELETE /api/v1/stockadjustments/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/stockopeningbalances/{id}": {
+  "pass": "write-batch-2",
+  "path": "DELETE /api/v1/stockopeningbalances/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/stocktransfers/{id}": {
+  "pass": "write-batch-2",
+  "path": "DELETE /api/v1/stocktransfers/{id}",
   "sig": "ok",
   "size": 0,
   "status": 204
@@ -1199,6 +1227,20 @@
   "size": 304,
   "status": 201
  },
+ "POST /api/v1/inventorycounts": {
+  "pass": "write-batch-2",
+  "path": "POST /api/v1/inventorycounts",
+  "sig": "ok (whole store snapshot in the response)",
+  "size": 25297,
+  "status": 201
+ },
+ "POST /api/v1/inventorycounts/{id}/reconcile": {
+  "pass": "write-batch-2",
+  "path": "POST /api/v1/inventorycounts/{id}/reconcile",
+  "sig": "skipped: posts stock adjustments",
+  "size": null,
+  "status": null
+ },
  "POST /api/v1/items": {
   "pass": "write-batch-1",
   "path": "POST /api/v1/items",
@@ -1218,6 +1260,27 @@
   "path": "POST /api/v1/itemunits",
   "sig": "ok",
   "size": 78,
+  "status": 201
+ },
+ "POST /api/v1/stockadjustments": {
+  "pass": "write-batch-2",
+  "path": "POST /api/v1/stockadjustments",
+  "sig": "ok (a line needs unitCost on an increase)",
+  "size": 754,
+  "status": 201
+ },
+ "POST /api/v1/stockopeningbalances": {
+  "pass": "write-batch-2",
+  "path": "POST /api/v1/stockopeningbalances",
+  "sig": "ok",
+  "size": 720,
+  "status": 201
+ },
+ "POST /api/v1/stocktransfers": {
+  "pass": "write-batch-2",
+  "path": "POST /api/v1/stocktransfers",
+  "sig": "ok",
+  "size": 964,
   "status": 201
  },
  "POST /api/v1/stores": {
@@ -1276,6 +1339,13 @@
   "size": 333,
   "status": 200
  },
+ "PUT /api/v1/inventorycounts/{id}": {
+  "pass": "write-batch-2",
+  "path": "PUT /api/v1/inventorycounts/{id}",
+  "sig": "InventoryCounts.LinesDoNotMatchSnapshot",
+  "size": 537,
+  "status": 400
+ },
  "PUT /api/v1/items/{id}": {
   "pass": "write-batch-1",
   "path": "PUT /api/v1/items/{id}",
@@ -1295,6 +1365,27 @@
   "path": "PUT /api/v1/itemunits/{id}",
   "sig": "ok",
   "size": 82,
+  "status": 200
+ },
+ "PUT /api/v1/stockadjustments/{id}": {
+  "pass": "write-batch-2",
+  "path": "PUT /api/v1/stockadjustments/{id}",
+  "sig": "ok",
+  "size": 758,
+  "status": 200
+ },
+ "PUT /api/v1/stockopeningbalances/{id}": {
+  "pass": "write-batch-2",
+  "path": "PUT /api/v1/stockopeningbalances/{id}",
+  "sig": "ok",
+  "size": 724,
+  "status": 200
+ },
+ "PUT /api/v1/stocktransfers/{id}": {
+  "pass": "write-batch-2",
+  "path": "PUT /api/v1/stocktransfers/{id}",
+  "sig": "ok",
+  "size": 968,
   "status": 200
  },
  "PUT /api/v1/stores/{id}": {

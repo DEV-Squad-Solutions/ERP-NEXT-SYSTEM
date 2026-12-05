@@ -289,3 +289,44 @@ Findings from this batch:
 3. Nothing else: all 11 modules answer the expected 201 / 200 / 204 / 404 sequence with small payloads (78 to 324 bytes).
 
 Still to sweep in later batches: invoices, cash vouchers, journal entries, stock documents (opening balances, transfers, adjustments, inventory counts), employee and payroll, driver trips, opening balances, fiscal years, users and permissions, companies, backups and the AI endpoints.
+
+## Write endpoints - batch 2: stock documents (12 endpoints, 1 skipped)
+
+Company 2 only, `QA-SWEEP-20261205T132026` records, two QA warehouses (STR-0005/0006) and a QA item (ITM-0108) created first so the documents had something real to move.
+
+| Endpoint | Result | Bytes | Verdict |
+| --- | --- | --- | --- |
+| `POST /stockopeningbalances` (5 units into the QA store) | 201 | 720 | pass |
+| `GET /stockopeningbalances/{id}` | 200 | 720 | pass |
+| `PUT /stockopeningbalances/{id}` | 200 | 724 | pass |
+| `DELETE /stockopeningbalances/{id}` | 204, then 404 | 0 | pass |
+| `POST /stocktransfers` (2 units A to B) | 201 | 964 | pass |
+| `GET /stocktransfers/{id}` | 200 | 964 | pass |
+| `PUT /stocktransfers/{id}` | 200 | 968 | pass |
+| `DELETE /stocktransfers/{id}` | 204, then 404 | 0 | pass |
+| `POST /stockadjustments` (+1 unit) | 400 without `unitCost`, 201 with it | 754 | pass, with a finding |
+| `PUT /stockadjustments/{id}` | 200 | 758 | pass |
+| `DELETE /stockadjustments/{id}` | 204, then 404 | 0 | pass |
+| `POST /inventorycounts` | 201 | **25,297** | pass, with a finding |
+| `PUT /inventorycounts/{id}` | 400 `InventoryCounts.LinesDoNotMatchSnapshot` | 537 | expected by design |
+| `DELETE /inventorycounts/{id}?rowVersion=...` | 204, then 404 | 0 | pass |
+| `POST /inventorycounts/{id}/reconcile` | not run | - | skipped: it posts stock adjustments, so it is not reversible |
+
+Findings:
+
+1. **An increase adjustment needs `unitCost` on each line, but the API does not say so.** Without it the call answers 400 `Validation.Failed` with no field named; adding `unitCost: 10` makes the same call 201. The line validator only checks `UnitCost` when it is present. A one-line rule (required when `Direction = Increase`) would turn a guessing game into a named field error. Not fixed in this pass - it is a validation change and I am reporting before touching it.
+2. **`POST /inventorycounts` returns the whole store snapshot: 25,297 bytes for a store with one item.** The response carries every item in the warehouse with its system quantity, so the payload grows with the warehouse, not with the count. Same shape as the readiness and item-report defects fixed earlier; a `pageNumber`/`pageSize` or a summary-plus-lines split would be the fix.
+3. **`PUT /inventorycounts/{id}` requires the complete snapshot line set** (400 `InventoryCounts.LinesDoNotMatchSnapshot` when a subset is sent), and **`DELETE` requires the `rowVersion` as a query parameter** (400 `InventoryCounts.RowVersionRequired` otherwise). Both are correct-by-design but undocumented for clients; they are now in the docs.
+4. **Deleting a stock document does not free the item or the warehouse.** After every document in this batch was deleted, `DELETE /items/{id}` answers 409 `Items.InUse` and `DELETE /stores/{id}` answers 409 `Stores.HasDependencies`, because the movement history stays. Expected for an audit trail, but it means a QA warehouse cannot be thrown away.
+
+Left behind, with ids (all named `QA-SWEEP`, all with zero stock and zero inventory value - verified through `item-balance`):
+
+| What | Id | Name |
+| --- | --- | --- |
+| item | 109 | QA-SWEEP-20261205T132026-ITEM |
+| item | 110 | QA-SWEEP-CLEAN-20261205T1321-ITEM |
+| store | 7 | QA-SWEEP-20261205T132026-STORE-A |
+| store | 8 | QA-SWEEP-20261205T132026-STORE-B |
+| store | 9 | QA-SWEEP-CLEAN-20261205T1321-STORE |
+
+Every document they were used in was deleted, and `item-balance` reports `balance 0`, `averageCost 0`, `inventoryValue 0` for both items in all three warehouses, so they carry no stock or money. They can only be removed with a direct database statement, which is outside what this pass may do. The stocktake document itself (id 1) was cancelled with its rowVersion and is gone.

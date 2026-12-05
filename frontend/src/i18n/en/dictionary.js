@@ -1,5 +1,15 @@
 // Auto-assembled English dictionary: Arabic source text -> English.
 export default {
+ "عميل/مورد": "Customer/supplier",
+ "حساب": "Account",
+ "سجل الحضور والانصراف": "Attendance records",
+ "الموظفين والمرتبات": "Employees and payroll",
+ "المبيعات والربحية": "Sales and profitability",
+ "التقارير المالية": "Financial reports",
+ "مخزن": "Store",
+ "حركة مرتب": "Payroll entry",
+ "حركة موظف": "Employee movement",
+ "رحلة": "Trip",
  "روابط الشركة الرسمية.": "The company's official links.",
  "تابع الفريق": "Follow the team",
  "تفاصيل أعضاء الفريق وخبراته تُضاف هنا عند اعتمادها من الفريق.": "Team members and their experience go here once the team approves them.",

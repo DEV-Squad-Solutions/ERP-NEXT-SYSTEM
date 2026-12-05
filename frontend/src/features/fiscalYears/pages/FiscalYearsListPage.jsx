@@ -438,7 +438,7 @@ export default function FiscalYearsListPage() {
                           <button
                             onClick={() => openEditForm(fy)}
                             disabled={isBusy}
-                            className="rounded-lg p-1.5 text-ink-400 transition-colors hover:bg-ink-400/5 hover:text-ink-700 disabled:opacity-40"
+                            className="rounded-lg p-2 text-ink-400 transition-colors hover:bg-ink-400/5 hover:text-ink-700 disabled:opacity-40"
                             title={t("تعديل")}
                           >
                             <Pencil size={14} />
@@ -448,7 +448,7 @@ export default function FiscalYearsListPage() {
                             <button
                               onClick={() => handleClose(fy)}
                               disabled={isBusy}
-                              className="rounded-lg p-1.5 text-amber-600 transition-colors hover:bg-amber-50 disabled:opacity-40"
+                              className="rounded-lg p-2 text-amber-600 transition-colors hover:bg-amber-50 disabled:opacity-40"
                               title={t("إغلاق السنة المالية")}
                             >
                               {isBusy ? (
@@ -461,7 +461,7 @@ export default function FiscalYearsListPage() {
                             <button
                               onClick={() => handleReopen(fy)}
                               disabled={isBusy}
-                              className="rounded-lg p-1.5 text-positive transition-colors hover:bg-positive/10 disabled:opacity-40"
+                              className="rounded-lg p-2 text-positive transition-colors hover:bg-positive/10 disabled:opacity-40"
                               title={t("إعادة فتح السنة المالية")}
                             >
                               {isBusy ? (
@@ -475,7 +475,7 @@ export default function FiscalYearsListPage() {
                           <button
                             onClick={() => handleDelete(fy)}
                             disabled={isBusy}
-                            className="rounded-lg p-1.5 text-negative transition-colors hover:bg-negative/10 disabled:opacity-40"
+                            className="rounded-lg p-2 text-negative transition-colors hover:bg-negative/10 disabled:opacity-40"
                             title={t("حذف")}
                           >
                             <Trash2 size={14} />

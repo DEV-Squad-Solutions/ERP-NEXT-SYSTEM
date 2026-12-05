@@ -24,7 +24,7 @@ export default function StoreCard({ store, onClick, onEdit, onDelete }) {
                 e.stopPropagation();
                 onEdit?.(store);
               }}
-              className="text-ink-400 hover:text-emerald-700 p-1"
+              className="text-ink-400 hover:text-emerald-700 p-2"
               title={t("تعديل")}
             >
               <Pencil size={14} />
@@ -34,7 +34,7 @@ export default function StoreCard({ store, onClick, onEdit, onDelete }) {
                 e.stopPropagation();
                 onDelete?.(store);
               }}
-              className="text-ink-400 hover:text-red-600 p-1"
+              className="text-ink-400 hover:text-red-600 p-2"
               title={t("حذف")}
             >
               <Trash2 size={14} />

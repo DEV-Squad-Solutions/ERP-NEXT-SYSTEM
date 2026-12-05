@@ -47,6 +47,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
+import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
 const emptyFilters = {
   employeeId: "",
   fromDate: "",
@@ -342,13 +343,15 @@ export default function AttendancePage() {
           </p>
         </div>
 
-        <Button
-          onClick={() => navigate("/dashboard/payroll/attendance")}
-          disabled={isFiscalYearReadOnly}
-        >
-          <Plus size={16} />
-          {t("تسجيل حضور")}
-        </Button>
+        <div className="print:hidden">
+          <Button
+            onClick={() => navigate("/dashboard/payroll/attendance")}
+            disabled={isFiscalYearReadOnly}
+          >
+            <Plus size={16} />
+            {t("تسجيل حضور")}
+          </Button>
+        </div>
       </div>
 
       {isFiscalYearReadOnly && (
@@ -371,7 +374,29 @@ export default function AttendancePage() {
         />
       </div>
 
-      <div className="rounded-2xl border border-ink-400/10 bg-white p-4 shadow-card">
+      <PrintFiltersLine
+        items={[
+          {
+            label: "الموظف",
+            value:
+              employeeOptions.find((o) => o.value === String(applied.employeeId))
+                ?.label || "",
+          },
+          { label: "من تاريخ", value: formatPrintDate(applied.fromDate) },
+          { label: "إلى تاريخ", value: formatPrintDate(applied.toDate) },
+          {
+            label: "الحالة",
+            value:
+              applied.status === "Present" || applied.status === "1"
+                ? t("حاضر")
+                : applied.status === "Absent" || applied.status === "0"
+                  ? t("غائب")
+                  : "",
+          },
+        ]}
+      />
+
+      <div className="rounded-2xl border border-ink-400/10 bg-white p-4 shadow-card print:hidden">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label className="mb-1 block text-xs font-medium text-ink-400">

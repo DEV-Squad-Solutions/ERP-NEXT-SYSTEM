@@ -46,6 +46,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
+import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
 export default function FiscalYearsListPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
@@ -247,7 +248,7 @@ export default function FiscalYearsListPage() {
             <CalendarRange size={20} />
           </div>
           <div>
-            <h1 className="sr-only">{t("السنوات المالية")}</h1>
+            <h1 className="sr-only print:not-sr-only print:mb-1 print:font-display print:text-2xl print:font-bold print:text-ink-900">{t("السنوات المالية")}</h1>
             <p className="text-sm text-ink-400 mt-0.5">
               {t("إدارة الفترات المالية المفتوحة والمغلقة للشركة")}
             </p>
@@ -273,7 +274,18 @@ export default function FiscalYearsListPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card p-4 transition-shadow hover:shadow-md">
+      <PrintFiltersLine
+        items={[
+          { label: "بحث", value: search },
+          {
+            label: "الحالة",
+            value:
+              fiscalYearStatusOptions.find((o) => o.value === status)?.label || "",
+          },
+        ]}
+      />
+
+      <div className="rounded-2xl border border-ink-400/10 bg-white shadow-card p-4 print:hidden transition-shadow hover:shadow-md">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="lg:col-span-2">
             <label className="block text-xs font-medium text-ink-400 mb-1">

@@ -29,6 +29,7 @@ import { formatDate } from "../../../lib/date";
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
+import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
 export default function StockAdjustmentsListPage() {
   const navigate = useNavigate();
   const isAdmin = useSelector((state) => state.auth.roles?.includes("Admin"));
@@ -85,7 +86,7 @@ export default function StockAdjustmentsListPage() {
         {isAdmin && !isFiscalYearReadOnly && (
           <button
             onClick={() => navigate("/dashboard/inventory/adjustments/new")}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-primary-500 hover:bg-primary-600 transition-colors"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-primary-500 hover:bg-primary-600 transition-colors print:hidden"
           >
             <Plus className="w-4 h-4" />
             {t("تسوية جديدة")}
@@ -98,7 +99,28 @@ export default function StockAdjustmentsListPage() {
       )}
 
       {/* فلاتر */}
-      <div className="bg-white rounded-2xl shadow-card p-4 mb-5 flex items-center gap-3 flex-wrap">
+      <PrintFiltersLine
+        items={[
+          { label: "رقم المستند", value: documentNumber },
+          {
+            label: "المخزن",
+            value:
+              asList(stores).find((st) => String(st.id) === String(storeId))?.name ||
+              "",
+          },
+          {
+            label: "النوع",
+            value:
+              direction === "Increase"
+                ? t("زيادة")
+                : direction === "Decrease"
+                  ? t("نقص")
+                  : "",
+          },
+        ]}
+      />
+
+      <div className="bg-white rounded-2xl shadow-card p-4 mb-5 print:hidden flex items-center gap-3 flex-wrap">
         <input
           value={documentNumber}
           onChange={(e) => {

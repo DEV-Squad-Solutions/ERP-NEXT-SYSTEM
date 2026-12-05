@@ -19,6 +19,7 @@ import { formatDate } from "../../../lib/date.js";
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
+import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
 const emptyFilters = {
   search: "",
   voucherNumber: "",
@@ -149,7 +150,7 @@ export default function ExpensesPage() {
     <div className="animate-fadeUp">
       <div className="mb-5 flex items-start justify-between gap-4">
         <div>
-          <h1 className="sr-only">{t("المصاريف")}</h1>
+          <h1 className="sr-only print:not-sr-only print:mb-1 print:font-display print:text-2xl print:font-bold print:text-ink-900">{t("المصاريف")}</h1>
 
           <p className="mt-1 text-sm text-ink-400">
             {t("جميع سندات الصرف المصنّفة كمصروفات")}
@@ -157,7 +158,18 @@ export default function ExpensesPage() {
         </div>
       </div>
 
-      <ExpenseFilters
+      <PrintFiltersLine
+        items={[
+          { label: "من تاريخ", value: formatPrintDate(filters.applied.fromDate) },
+          { label: "إلى تاريخ", value: formatPrintDate(filters.applied.toDate) },
+          { label: "رقم السند", value: filters.applied.voucherNumber },
+          { label: "بحث", value: filters.applied.search },
+          { label: "مسودات فقط", value: filters.applied.isDraft ? t("نعم") : "" },
+        ]}
+      />
+
+      <div className="print:hidden">
+        <ExpenseFilters
         draft={filters.draft}
         cashboxes={cashboxes}
         cashMovementTypes={cashMovementTypes}
@@ -171,6 +183,7 @@ export default function ExpensesPage() {
         onSearch={handleSearch}
         onReset={handleReset}
       />
+      </div>
 
       {isLoading && (
         <div className="rounded-2xl border border-dashed border-ink-400/20 py-16 text-center text-ink-400">

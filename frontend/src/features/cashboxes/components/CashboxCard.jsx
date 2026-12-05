@@ -55,7 +55,7 @@ export default function CashboxCard({ cashbox, onClick, onEdit, onDelete }) {
               e.stopPropagation();
               onEdit?.(cashbox);
             }}
-            className="p-1.5 rounded-lg text-ink-400 hover:text-emerald-700 hover:bg-emerald-700/5 transition-colors"
+            className="p-2 rounded-lg text-ink-400 hover:text-emerald-700 hover:bg-emerald-700/5 transition-colors"
             title={t("تعديل")}
           >
             <Pencil size={14} />
@@ -66,7 +66,7 @@ export default function CashboxCard({ cashbox, onClick, onEdit, onDelete }) {
               e.stopPropagation();
               onDelete?.(cashbox);
             }}
-            className="p-1.5 rounded-lg text-ink-400 hover:text-red-600 hover:bg-red-500/5 transition-colors"
+            className="p-2 rounded-lg text-ink-400 hover:text-red-600 hover:bg-red-500/5 transition-colors"
             title={t("حذف")}
           >
             <Trash2 size={14} />

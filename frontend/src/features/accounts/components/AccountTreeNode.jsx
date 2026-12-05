@@ -118,7 +118,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
             aria-label={
               hasChildren ? (expanded ? t("طي الحساب") : t("فتح الحساب")) : undefined
             }
-            className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
+            className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
               hasChildren
                 ? "text-ink-400 hover:bg-ink-100 hover:text-ink-700"
                 : "pointer-events-none opacity-0"
@@ -211,7 +211,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.92 }}
                 onClick={handleAddChild}
-                className="rounded-lg p-1.5 text-ink-400 hover:bg-blue-50 hover:text-blue-600"
+                className="rounded-lg p-2 text-ink-400 hover:bg-blue-50 hover:text-blue-600"
               >
                 <Plus size={14} />
               </motion.button>
@@ -223,7 +223,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={handleEdit}
-              className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 hover:text-ink-700"
+              className="rounded-lg p-2 text-ink-400 hover:bg-ink-100 hover:text-ink-700"
             >
               <Pencil size={13} />
             </motion.button>
@@ -234,7 +234,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={handleDelete}
-              className="rounded-lg p-1.5 text-ink-400 hover:bg-red-50 hover:text-red-600"
+              className="rounded-lg p-2 text-ink-400 hover:bg-red-50 hover:text-red-600"
             >
               <Trash2 size={13} />
             </motion.button>

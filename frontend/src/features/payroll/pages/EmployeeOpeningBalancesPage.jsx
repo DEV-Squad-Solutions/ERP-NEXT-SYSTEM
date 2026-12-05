@@ -593,7 +593,7 @@ export default function EmployeeOpeningBalancesPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(row)}
-                            className="p-1.5 rounded-lg text-ink-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+                            className="p-2 rounded-lg text-ink-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
                             title={t("تعديل")}
                           >
                             <Pencil size={15} />
@@ -604,7 +604,7 @@ export default function EmployeeOpeningBalancesPage() {
                           <button
                             type="button"
                             onClick={() => handleDelete(row)}
-                            className="p-1.5 rounded-lg text-ink-400 hover:text-negative hover:bg-negative/10 transition-colors"
+                            className="p-2 rounded-lg text-ink-400 hover:text-negative hover:bg-negative/10 transition-colors"
                             title={t("حذف")}
                           >
                             <Trash2 size={15} />

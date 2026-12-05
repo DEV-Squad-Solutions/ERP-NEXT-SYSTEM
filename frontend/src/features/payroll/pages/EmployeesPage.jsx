@@ -404,21 +404,21 @@ export default function EmployeesPage() {
                           onClick={() =>
                             navigate(`/dashboard/payroll/employees/${emp.id}`)
                           }
-                          className="p-1.5 rounded-lg text-ink-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+                          className="p-2 rounded-lg text-ink-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
                           title={t("عرض")}
                         >
                           <Eye size={15} />
                         </button>
                         <button
                           onClick={() => openEditModal(emp)}
-                          className="p-1.5 rounded-lg text-ink-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+                          className="p-2 rounded-lg text-ink-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
                           title={t("تعديل")}
                         >
                           <Pencil size={15} />
                         </button>
                         <button
                           onClick={() => handleDelete(emp)}
-                          className="p-1.5 rounded-lg text-ink-400 hover:text-negative hover:bg-negative/10 transition-colors"
+                          className="p-2 rounded-lg text-ink-400 hover:text-negative hover:bg-negative/10 transition-colors"
                           title={t("حذف")}
                         >
                           <Trash2 size={15} />

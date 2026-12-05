@@ -148,6 +148,30 @@ public sealed class Invoice : AuditableEntity
         LastModifiedAt = utcNow;
     }
 
+    /// <summary>
+    /// Sets what has been paid against this invoice and keeps the base-currency
+    /// figure in step. Allocation of a receipt calls this after it recomputes
+    /// the paid total from the invoice's live payment rows.
+    /// </summary>
+    public void SetPaidAmount(decimal paidAmount)
+    {
+        var rounded = decimal.Round(
+            paidAmount,
+            InvoiceAmountRules.MoneyScale,
+            MidpointRounding.AwayFromZero);
+        if (rounded < 0m || rounded > Total)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(paidAmount),
+                "Paid amount must sit between zero and the invoice total.");
+        }
+
+        PaidAmount = rounded;
+        BasePaidAmountAtInvoiceRate = ExchangeRateRules.ConvertToBase(
+            PaidAmount,
+            ExchangeRate);
+    }
+
     public PaymentStatus GetPaymentStatus() => PaymentStatus;
 
     public void ApplyExchangeRate(

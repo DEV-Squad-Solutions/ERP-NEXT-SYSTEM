@@ -91,10 +91,13 @@ public sealed class InvoicePaymentConfiguration
                 ExchangeRateRules.BaseAmountScale)
             .IsRequired();
 
+        // A receipt may pay several invoices, so one voucher can own several
+        // allocation rows. What stays unique is one row per voucher and invoice.
         builder.HasIndex(payment => new
         {
             payment.CompanyId,
-            payment.CashVoucherId
+            payment.CashVoucherId,
+            payment.InvoiceId
         })
             .IsUnique()
             .HasFilter("[IsDeleted] = 0");
@@ -126,13 +129,13 @@ public sealed class InvoicePaymentConfiguration
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(payment => payment.CashVoucher)
-            .WithOne(voucher => voucher.InvoicePayment)
-            .HasForeignKey<InvoicePayment>(payment => new
+            .WithMany(voucher => voucher.InvoicePayments)
+            .HasForeignKey(payment => new
             {
                 payment.CompanyId,
                 payment.CashVoucherId
             })
-            .HasPrincipalKey<Domain.Entities.CashManagement.CashVoucher>(
+            .HasPrincipalKey(
                 voucher => new
                 {
                     voucher.CompanyId,

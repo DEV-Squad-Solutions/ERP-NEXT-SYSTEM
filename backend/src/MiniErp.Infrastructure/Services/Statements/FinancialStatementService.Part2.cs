@@ -241,7 +241,7 @@ public sealed partial class FinancialStatementService
                 JournalEntryId = line.JournalEntryId,
                 CashVoucherId = voucher != null && voucher.IsPosted &&
                     voucher.FiscalYearId == fiscalYearId && voucher.BusinessPartnerId == partnerId &&
-                    voucher.InvoiceId == null && voucher.InvoicePayment == null &&
+                    voucher.InvoiceId == null && !voucher.InvoicePayments.Any() &&
                     voucher.CashboxTransferId == null && voucher.Cashbox != null
                     ? voucher.Id
                     : null,

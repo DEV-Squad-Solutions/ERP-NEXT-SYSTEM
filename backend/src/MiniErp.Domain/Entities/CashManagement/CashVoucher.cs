@@ -131,7 +131,13 @@ public sealed class CashVoucher : AuditableEntity
 
     public bool IsDraft => !IsPosted;
 
-    public InvoicePayment? InvoicePayment { get; set; }
+    // A receipt may settle several invoices, so the voucher owns a set of
+    // allocation rows; a voucher created from an invoice owns exactly one.
+    public ICollection<InvoicePayment> InvoicePayments { get; set; } = [];
+
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+    public InvoicePayment? InvoicePayment =>
+        InvoicePayments.Count == 0 ? null : InvoicePayments.First();
 
     public void Touch(DateTime utcNow)
     {

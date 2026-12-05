@@ -154,7 +154,7 @@ public sealed partial class InvoiceQueryService(
     {
         var ids = await dbContext.CashVouchers.AsNoTracking()
             .Where(voucher => voucher.CompanyId == companyId &&
-                (voucher.InvoiceId == id || (voucher.InvoicePayment != null && voucher.InvoicePayment.InvoiceId == id)))
+                (voucher.InvoiceId == id || voucher.InvoicePayments.Any(payment => payment.InvoiceId == id)))
             .Select(voucher => voucher.CashboxId).Distinct().ToListAsync(cancellationToken);
         foreach (var cashboxId in ids)
         {

@@ -5519,12 +5519,12 @@ namespace MiniErp.Infrastructure.Migrations
 
                     b.HasAlternateKey("CompanyId", "Id");
 
-                    b.HasIndex("CompanyId", "CashVoucherId")
-                        .IsUnique()
-                        .HasFilter("[IsDeleted] = 0");
-
                     b.HasIndex("CompanyId", "FiscalYearId")
                         .HasDatabaseName("IX_InvoicePayments_Company_FiscalYear");
+
+                    b.HasIndex("CompanyId", "CashVoucherId", "InvoiceId")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
 
                     b.HasIndex("CompanyId", "InvoiceId", "Id");
 
@@ -7837,9 +7837,9 @@ namespace MiniErp.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("MiniErp.Domain.Entities.CashManagement.CashVoucher", "CashVoucher")
-                        .WithOne("InvoicePayment")
-                        .HasForeignKey("MiniErp.Domain.Entities.Invoicing.InvoicePayment", "CompanyId", "CashVoucherId")
-                        .HasPrincipalKey("MiniErp.Domain.Entities.CashManagement.CashVoucher", "CompanyId", "Id")
+                        .WithMany("InvoicePayments")
+                        .HasForeignKey("CompanyId", "CashVoucherId")
+                        .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -8072,7 +8072,7 @@ namespace MiniErp.Infrastructure.Migrations
 
             modelBuilder.Entity("MiniErp.Domain.Entities.CashManagement.CashVoucher", b =>
                 {
-                    b.Navigation("InvoicePayment");
+                    b.Navigation("InvoicePayments");
                 });
 
             modelBuilder.Entity("MiniErp.Domain.Entities.CashManagement.Cashbox", b =>

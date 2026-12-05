@@ -302,8 +302,8 @@ export default function StockLedgerTable({
             <td className="p-3.5 num">
               {totalValue.toLocaleString(getLocale(), { maximumFractionDigits: 2 })} {t("ج.م")}
             </td>
-            <td className="p-3.5"></td>
-            <td className="p-3.5"></td>
+            <td className="p-3.5" data-label=""></td>
+            <td className="p-3.5" data-label=""></td>
           </tr>
         </tfoot>
       </table>

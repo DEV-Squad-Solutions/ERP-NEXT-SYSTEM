@@ -2,16 +2,45 @@ import { useEffect } from "react";
 
 // جداول بكلاس "cards-on-phone" بتتحول لكروت على الموبايل (CSS في index.css).
 // هنا بس بنكتب اسم العمود (من الـ thead) على كل خلية عشان يظهر جنب القيمة.
-const labelTable = (table) => {
-  const headRows = table.querySelectorAll("thead tr");
-  if (!headRows.length) return;
-  const headCells = [...headRows[headRows.length - 1].children];
-  const labels = [];
-  headCells.forEach((th) => {
-    const span = Number(th.getAttribute("colspan") || 1);
-    const text = (th.textContent || "").replace(/\s+/g, " ").trim();
-    for (let i = 0; i < span; i += 1) labels.push(text);
+//
+// الهيدر ممكن يكون أكتر من صف (عناوين مجمعة: "الكمية" فوق "وارد/صادر")، وخلية
+// ممكن تمتد على أكتر من صف أو عمود. بنحسب لكل عمود كل العناوين اللي بتغطيه من
+// فوق لتحت ونلزقهم، فيطلع اسم مفيد زي "الكمية وارد" بدل "وارد" لوحده.
+const buildColumnLabels = (headRows) => {
+  const rows = [];
+  headRows.forEach((tr, rowIndex) => {
+    let col = 0;
+    [...tr.children].forEach((cell) => {
+      if (!rows[rowIndex]) rows[rowIndex] = [];
+      while (rows[rowIndex][col] !== undefined) col += 1;
+      const colSpan = Number(cell.getAttribute("colspan") || 1);
+      const rowSpan = Number(cell.getAttribute("rowspan") || 1);
+      const text = (cell.textContent || "").replace(/\s+/g, " ").trim();
+      for (let r = rowIndex; r < rowIndex + rowSpan; r += 1) {
+        if (!rows[r]) rows[r] = [];
+        for (let c = col; c < col + colSpan; c += 1) rows[r][c] = text;
+      }
+      col += colSpan;
+    });
   });
+
+  const width = rows.reduce((max, row) => Math.max(max, row.length), 0);
+  const labels = [];
+  for (let c = 0; c < width; c += 1) {
+    const parts = [];
+    rows.forEach((row) => {
+      const text = row[c];
+      if (text && !parts.includes(text)) parts.push(text);
+    });
+    labels.push(parts.join(" "));
+  }
+  return labels;
+};
+
+const labelTable = (table) => {
+  const headRows = [...table.querySelectorAll("thead tr")];
+  if (!headRows.length) return;
+  const labels = buildColumnLabels(headRows);
   table.querySelectorAll("tbody tr, tfoot tr").forEach((tr) => {
     let col = 0;
     [...tr.children].forEach((td) => {

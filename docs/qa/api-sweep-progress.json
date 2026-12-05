@@ -1072,5 +1072,236 @@
   "sig": "ok",
   "size": 242,
   "status": 200
+ },
+ "DELETE /api/v1/businesspartners/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/businesspartners/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/cashboxes/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/cashboxes/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/cashmovementtypes/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/cashmovementtypes/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/containers/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/containers/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/countries/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/countries/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/drivers/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/drivers/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/exchangerates/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/exchangerates/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/items/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/items/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/itemscategories/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/itemscategories/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/itemunits/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/itemunits/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/stores/{id}": {
+  "pass": "write-batch-1",
+  "path": "DELETE /api/v1/stores/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "POST /api/v1/businesspartners": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/businesspartners",
+  "sig": "BPR-0108",
+  "size": 225,
+  "status": 201
+ },
+ "POST /api/v1/cashboxes": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/cashboxes",
+  "sig": "CBX-0002",
+  "size": 324,
+  "status": 201
+ },
+ "POST /api/v1/cashmovementtypes": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/cashmovementtypes",
+  "sig": "ok",
+  "size": 308,
+  "status": 201
+ },
+ "POST /api/v1/containers": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/containers",
+  "sig": "CNT-0001",
+  "size": 119,
+  "status": 201
+ },
+ "POST /api/v1/countries": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/countries",
+  "sig": "CTR-0001",
+  "size": 121,
+  "status": 201
+ },
+ "POST /api/v1/drivers": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/drivers",
+  "sig": "DRV-0001",
+  "size": 202,
+  "status": 201
+ },
+ "POST /api/v1/exchangerates": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/exchangerates",
+  "sig": "ok",
+  "size": 304,
+  "status": 201
+ },
+ "POST /api/v1/items": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/items",
+  "sig": "ITM-0107",
+  "size": 157,
+  "status": 201
+ },
+ "POST /api/v1/itemscategories": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/itemscategories",
+  "sig": "ok",
+  "size": 117,
+  "status": 201
+ },
+ "POST /api/v1/itemunits": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/itemunits",
+  "sig": "ok",
+  "size": 78,
+  "status": 201
+ },
+ "POST /api/v1/stores": {
+  "pass": "write-batch-1",
+  "path": "POST /api/v1/stores",
+  "sig": "STR-0004",
+  "size": 188,
+  "status": 201
+ },
+ "PUT /api/v1/businesspartners/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/businesspartners/{id}",
+  "sig": "BPR-0108",
+  "size": 229,
+  "status": 200
+ },
+ "PUT /api/v1/cashboxes/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/cashboxes/{id}",
+  "sig": "CBX-0002",
+  "size": 328,
+  "status": 200
+ },
+ "PUT /api/v1/cashmovementtypes/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/cashmovementtypes/{id}",
+  "sig": "ok",
+  "size": 312,
+  "status": 200
+ },
+ "PUT /api/v1/containers/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/containers/{id}",
+  "sig": "CNT-0001",
+  "size": 123,
+  "status": 200
+ },
+ "PUT /api/v1/countries/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/countries/{id}",
+  "sig": "CTR-0001",
+  "size": 130,
+  "status": 200
+ },
+ "PUT /api/v1/drivers/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/drivers/{id}",
+  "sig": "DRV-0001",
+  "size": 208,
+  "status": 200
+ },
+ "PUT /api/v1/exchangerates/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/exchangerates/{id}",
+  "sig": "ok",
+  "size": 333,
+  "status": 200
+ },
+ "PUT /api/v1/items/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/items/{id}",
+  "sig": "ITM-0107",
+  "size": 161,
+  "status": 200
+ },
+ "PUT /api/v1/itemscategories/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/itemscategories/{id}",
+  "sig": "ok",
+  "size": 121,
+  "status": 200
+ },
+ "PUT /api/v1/itemunits/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/itemunits/{id}",
+  "sig": "ok",
+  "size": 82,
+  "status": 200
+ },
+ "PUT /api/v1/stores/{id}": {
+  "pass": "write-batch-1",
+  "path": "PUT /api/v1/stores/{id}",
+  "sig": "STR-0004",
+  "size": 192,
+  "status": 200
  }
 }

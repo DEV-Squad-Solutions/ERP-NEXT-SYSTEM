@@ -261,3 +261,31 @@ Findings, documented and not changed in this pass:
 | `/api/v1/users/{id:guid}` | GetById | 200 | 242 | pass |
 
 The progress file now records 171 endpoints: the 123 no-parameter GETs plus these 47.
+
+## Write endpoints - batch 1: master data (33 endpoints)
+
+Company 2 only, signed in as the test admin. Every record was named `QA-SWEEP-<timestamp>` (that run: `QA-SWEEP-20261205T131233`), created with the smallest valid payload, updated, read back, then deleted, and the delete was verified by reading the same id again. Deletes are hard deletes here: the id answers 404 straight after.
+
+| Module | POST create | GET after create | PUT update | DELETE | GET after delete | Create bytes |
+| --- | --- | --- | --- | --- | --- | --- |
+| countries | 201 | 200 | 200 | 204 | 404 | 121 |
+| itemunits | 201 | 200 | 200 | 204 | 404 | 78 |
+| itemscategories | 201 | 200 | 200 | 204 | 404 | 117 |
+| cashmovementtypes | 201 | 200 | 200 | 204 | 404 | 308 |
+| stores | 201 | 200 | 200 | 204 | 404 | 188 |
+| businesspartners | 201 | 200 | 200 | 204 | 404 | 225 |
+| items | 201 | 200 | 200 | 204 | 404 | 157 |
+| cashboxes | 201 | 200 | 200 | 204 | 403 | 324 |
+| drivers | 201 | 200 | 200 | 204 | 404 | 202 |
+| containers | 201 | 200 | 200 | 204 | 404 | 119 |
+| exchangerates | 201 | 200 | 200 | 204 | 404 | 304 |
+
+Cleanup proof: after the run every module was listed again (100 rows per page) and no row whose name starts with `QA-SWEEP` was left. Totals were unchanged from before the run: items 106, business partners 107, item units 4, stores 3, cashboxes 2, cash movement types 9; countries, item categories, containers, drivers and exchange rates were empty before and are empty after.
+
+Findings from this batch:
+
+1. **`GET /api/v1/cashboxes/{id}` after the delete answered 403 `CashboxPermissions.ViewDenied`, not 404.** Same permission-scope behaviour seen in the read pass: a cashbox the user cannot see is denied before existence is checked. Consistent, but a client cannot tell "gone" from "not yours".
+2. **`pageSize=200` answers 400 `Validation.Failed`.** The pagination cap is 100, so a client that asks for more is refused rather than clamped - unlike the two report endpoints fixed earlier in this sweep, which clamp.
+3. Nothing else: all 11 modules answer the expected 201 / 200 / 204 / 404 sequence with small payloads (78 to 324 bytes).
+
+Still to sweep in later batches: invoices, cash vouchers, journal entries, stock documents (opening balances, transfers, adjustments, inventory counts), employee and payroll, driver trips, opening balances, fiscal years, users and permissions, companies, backups and the AI endpoints.

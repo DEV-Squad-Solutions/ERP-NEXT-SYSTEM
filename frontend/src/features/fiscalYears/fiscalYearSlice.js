@@ -28,7 +28,7 @@ const persistState = (state) => {
     // snapshot للسنة المختارة (حدودها وحالتها) عشان تكون معروفة من أول
     // render بعد Refresh، قبل ما قائمة السنوات ترجع من الـ API.
     const snapshot =
-      state.fiscalYears.find(
+      (Array.isArray(state.fiscalYears) ? state.fiscalYears : []).find(
         (year) => year.id === state.selectedFiscalYearId,
       ) || null;
 
@@ -62,7 +62,7 @@ const fiscalYearSlice = createSlice({
      * (isCurrent = true) للشركة.
      */
     setFiscalYears: (state, action) => {
-      const years = action.payload || [];
+      const years = Array.isArray(action.payload) ? action.payload : [];
       const previousSelectedId = state.selectedFiscalYearId;
       const previousRecord = state.fiscalYears.find(
         (year) => year.id === previousSelectedId,
@@ -149,9 +149,11 @@ export const selectFiscalYears = (state) => state.fiscalYear.fiscalYears;
 export const selectSelectedFiscalYearId = (state) =>
   state.fiscalYear.selectedFiscalYearId;
 
-export const selectSelectedFiscalYear = (state) =>
-  state.fiscalYear.fiscalYears.find(
+export const selectSelectedFiscalYear = (state) => {
+  const list = state.fiscalYear.fiscalYears;
+  return (Array.isArray(list) ? list : []).find(
     (year) => year.id === state.fiscalYear.selectedFiscalYearId,
   ) || null;
+};
 
 export default fiscalYearSlice.reducer;

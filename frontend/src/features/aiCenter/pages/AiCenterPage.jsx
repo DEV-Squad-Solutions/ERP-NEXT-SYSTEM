@@ -2,6 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 import {
   useGetKpisQuery,
   useGetAnomaliesQuery,
@@ -40,7 +41,7 @@ function RankTable({ title, rows, valueKey, valueLabel, nameLabel }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map((r, i) => (
+              {asList(rows).map((r, i) => (
                 <tr key={`${r.itemId ?? r.partnerId ?? i}`} className="border-t border-ink-400/10">
                   <td className="px-1 py-1">{r.name}</td>
                   <td className="px-1 py-1">{num(r[valueKey])}</td>
@@ -136,7 +137,7 @@ export default function AiCenterPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {analytics.trend.map((m) => (
+                    {asList(analytics.trend).map((m) => (
                       <tr key={`${m.year}-${m.month}`} className="border-t border-ink-400/10">
                         <td className="px-1 py-1">{`${m.year}-${String(m.month).padStart(2, "0")}`}</td>
                         <td className="px-1 py-1">{num(m.sales)}</td>
@@ -157,7 +158,7 @@ export default function AiCenterPage() {
                       {AGING_LABELS.map(([f, label]) => (
                         <tr key={f} className="border-t border-ink-400/10">
                           <td className="px-1 py-1">{t(label)}</td>
-                          <td className="px-1 py-1">{num(analytics.aging[k][f])}</td>
+                          <td className="px-1 py-1">{num(analytics.aging?.[k]?.[f])}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -178,7 +179,7 @@ export default function AiCenterPage() {
         )}
         {forecast?.produced && (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {forecast.months.map((m) => (
+            {asList(forecast.months).map((m) => (
               <div key={`${m.year}-${m.month}`} className="rounded-xl border border-ink-400/15 p-3">
                 <div className="text-[0.75rem] text-ink-500">{`${t(MONTHS[m.month - 1])} ${m.year}`}</div>
                 <div className="mt-1 text-lg font-bold">{num(m.expected)}</div>

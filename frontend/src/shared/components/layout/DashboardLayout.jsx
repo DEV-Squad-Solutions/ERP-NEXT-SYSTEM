@@ -11,6 +11,7 @@ import PrintHeader from "./PrintHeader";
 import PagePrintBar from "./PagePrintBar";
 import UnauthorizedPage from "../UnauthorizedPage";
 import useHiddenScreens from "../../../features/screenAccess/useHiddenScreens";
+import ErrorBoundary from "../ErrorBoundary";
 import { isPathHidden } from "../../../features/screenAccess/screenList";
 import { getDir, t } from "../../../i18n";
 import { usePhone } from "../../../utils/viewport";
@@ -51,6 +52,7 @@ export default function DashboardLayout() {
   const hiddenScreens = useHiddenScreens();
 
   return (
+    <ErrorBoundary>
     <div
       dir={getDir()}
       className={[
@@ -186,5 +188,6 @@ export default function DashboardLayout() {
         </main>
       </div>
     </div>
+    </ErrorBoundary>
   );
 }

@@ -137,7 +137,7 @@ function SettingsForm({ settings, driveReady }) {
 function SettingsFormBody({ settings, driveReady }) {
   const [form, setForm] = useState(() => ({
     ...settings,
-    frequency: typeof settings.frequency === "number" ? settings.frequency : Object.keys(FREQ_NAME).indexOf(settings.frequency) + 1,
+    frequency: typeof settings.frequency === "number" ? settings.frequency : Math.max(1, Object.keys(FREQ_NAME).indexOf(settings.frequency) + 1),
     weeklyDay: typeof settings.weeklyDay === "number" ? settings.weeklyDay : EN_DAYS.indexOf(settings.weeklyDay),
   }));
   const [save, { isLoading }] = useUpdateBackupSettingsMutation();
@@ -170,7 +170,7 @@ function SettingsFormBody({ settings, driveReady }) {
   const [hh, mm] = String(form.timeOfDay || "01:00").slice(0, 5).split(":");
   const setTime = (h, m) => setForm((f) => ({ ...f, timeOfDay: `${h}:${m}` }));
   const minutes = MINUTES.includes(mm) ? MINUTES : [...MINUTES, mm].sort();
-  const zones = ZONES.includes(form.timeZoneId) ? ZONES : [form.timeZoneId, ...ZONES];
+  const zones = ZONES.includes(form.timeZoneId) ? ZONES : [form.timeZoneId, ...ZONES].filter((z) => typeof z === "string" && z);
   const driveStuck = !!form.googleDriveEnabled && !driveReady;
   return (
     <div className={`${cardCls} space-y-4`}>

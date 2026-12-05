@@ -2582,6 +2582,12 @@ export default {
  "المسودات دي سجلات عهدة تشغيلية فقط، ومش مؤثرة على رصيد الخزنة الفعلي ولا كشوف الحسابات ولا القيود المحاسبية لحد ما يتم ترحيلها.": "These drafts are operational custody records only, and do not affect the actual cashbox balance, account statements or accounting entries until they are posted.",
  "رقم السند أو البيان": "Voucher number or description",
  "مسح الفلاتر": "Clear filters",
+ "من صفحة النسخ الاحتياطية: بطاقة مفتاح التشفير، إظهار المفتاح، تنزيل ملف المفتاح.": "On the Backups page: the encryption key card, reveal key, download key file.",
+ "رمز الإعداد (من السيرفر)": "Setup token (from the server)",
+ "تم نسخ الرمز": "Token copied",
+ "تعذر النسخ، حدد الرمز وانسخه يدويًا": "Could not copy; select the token and copy it by hand",
+ "السيرفر يولّده تلقائيًا ويحفظه مع التثبيت، فلا حاجة لكتابته أو البحث عنه.": "The server generates it and keeps it with this installation, so there is nothing to type or look for.",
+ "السيرفر يطلب رمز إعداد لكنه لا يعرضه لأن الرمز محدد في إعدادات الخادم. حدد Setup:Token في appsettings أو في متغيرات البيئة ثم ضعه هنا.": "The server requires a setup token but does not display it, because the token is set in the server configuration. Set Setup:Token in appsettings or in the environment, then paste it here.",
  "طريقة بدء التشغيل": "Start mode",
  "بدء نظام جديد": "Start a new system",
  "استعادة من نسخة احتياطية": "Restore from a backup file",
@@ -3166,5 +3172,26 @@ export default {
  "وصف السطر يجب ألا يتجاوز {n} حرفًا": "Line description must not exceed {n} characters",
  "أدخل قيمة صحيحة": "Enter a valid value",
  "القيمة صغيرة جدًا": "The value is too small",
- "هذا ميزان تشغيلي: يعرض الخزائن والعملاء والموردين والسائقين والموظفين والإيرادات والمصروفات فقط، ولا يشمل حسابات حقوق الملكية (مثل مقابل الأرصدة الافتتاحية) والمخزون، لذلك قد لا يتساوى المدين والدائن فيه. القيود المحاسبية نفسها متزنة.": "This is an operational trial balance: it shows cashboxes, customers and suppliers, drivers, employees, revenue and expenses only. It does not include equity accounts (such as the opening balance offset) or inventory, so debit and credit may not match here. The journal entries themselves are balanced."
+ "هذا ميزان تشغيلي: يعرض الخزائن والعملاء والموردين والسائقين والموظفين والإيرادات والمصروفات فقط، ولا يشمل حسابات حقوق الملكية (مثل مقابل الأرصدة الافتتاحية) والمخزون، لذلك قد لا يتساوى المدين والدائن فيه. القيود المحاسبية نفسها متزنة.": "This is an operational trial balance: it shows cashboxes, customers and suppliers, drivers, employees, revenue and expenses only. It does not include equity accounts (such as the opening balance offset) or inventory, so debit and credit may not match here. The journal entries themselves are balanced.",
+
+  "تنزيل + المفتاح":
+    "Download + key",
+  "تنزيل النسخة مع ملف مفتاحها في نفس الوقت":
+    "Download the backup together with its key file",
+  "المفتاح في هذه البيئة جاي من إعدادات الخادم، فمفيش ملف مفتاح ينزل من هنا. هاته من مسؤول الخادم.":
+    "The key in this environment comes from server settings, so there is no key file to download here. Get it from the server administrator.",
+  "لسه مفيش مفتاح محفوظ على الخادم، اعمل مفتاح من كارت مفتاح التشفير الأول.":
+    "No key is stored on the server yet. Create one from the encryption key card first.",
+  "نزلت النسخة وملف المفتاح. خزّنهم في نفس المكان.":
+    "The backup and the key file were downloaded. Keep them in the same place.",
+  "تنزيل ملف المفتاح مع النسخة":
+    "Download the key file with the backup",
+  "النسخة نزلت. اكتب كلمة السر الحالية عشان ننزل ملف المفتاح اللي بيفتحها، وخزّن الاتنين في نفس المكان.":
+    "The backup has been downloaded. Enter your current password to download the key file that opens it, and keep both in the same place.",
+  "المفتاح اللي بيتنزل هنا هو مفتاح الخادم الحالي. لو النسخة دي قديمة ومفتاحها اتغير، هتحتاج المفتاح القديم اللي نزلته وقتها.":
+    "The key downloaded here is the server's current key. If this backup is older and its key has since changed, you will need the older key you downloaded at the time.",
+  "كلمة سرك الحالية":
+    "Your current password",
+  "تنزيل المفتاح":
+    "Download the key",
 };

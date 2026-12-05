@@ -36,11 +36,27 @@ public sealed class SetupTokenPolicyTests
     [InlineData("Development")]
     [InlineData("Testing")]
     [InlineData(null)]
-    public void NonProduction_KeepsTokenOptional(string? environment)
+    public void EveryEnvironment_GetsItsOwnToken(string? environment)
     {
-        var config = Config(("ASPNETCORE_ENVIRONMENT", environment));
+        var config = Config(("ASPNETCORE_ENVIRONMENT", environment), ("Setup:TokenFile", TempFile()));
 
-        Assert.Null(SetupTokenPolicy.ExpectedToken(config));
-        Assert.False(SetupTokenPolicy.UsesGeneratedToken(config));
+        // The install screen shows this token, so the gate stays closed without anyone configuring one.
+        var token = SetupTokenPolicy.ExpectedToken(config);
+
+        Assert.True(SetupTokenPolicy.UsesGeneratedToken(config));
+        Assert.False(string.IsNullOrWhiteSpace(token));
+        Assert.Equal(token, SetupTokenPolicy.ExpectedToken(config));
+        Assert.Equal(token, SetupTokenPolicy.DisplayableToken(config));
     }
+
+    [Fact]
+    public void ConfiguredToken_IsNeverDisplayed()
+    {
+        var config = Config(("Setup:Token", "my-own-token"));
+
+        Assert.Null(SetupTokenPolicy.DisplayableToken(config));
+    }
+
+    private static string TempFile() =>
+        Path.Combine(Path.GetTempPath(), $"setup-token-{Guid.NewGuid():N}");
 }

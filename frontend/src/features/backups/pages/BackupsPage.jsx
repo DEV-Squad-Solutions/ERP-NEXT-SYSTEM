@@ -736,6 +736,11 @@ function BackupsContent() {
   const [restoring, setRestoring] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [deleting, setDeleting] = useState(null);
+  const [pairRow, setPairRow] = useState(null);
+  const [pairPw, setPairPw] = useState("");
+  const [pairBusy, setPairBusy] = useState(false);
+  const [revealKey] = useRevealBackupKeyMutation();
+  const { data: keyStatus } = useGetBackupKeyQuery();
 
   // تنزيل الملف المشفر كما هو مخزن على الخادم (يفتح بمفتاح النسخ الاحتياطي)
   const downloadBackup = async (r) => {
@@ -750,6 +755,36 @@ function BackupsContent() {
       toast.error(t("تعذر تنزيل النسخة الاحتياطية"));
     } finally {
       setDownloadingId(null);
+    }
+  };
+
+  // تنزيل النسخة وملف مفتاحها مع بعض، عشان الاتنين ما يتفصلوش
+  const keyFileName = (r) => `${r.fileName}.key.txt`;
+  const downloadWithKey = async (r) => {
+    await downloadBackup(r);
+    if (keyStatus?.source === "config") {
+      toast.error(t("المفتاح في هذه البيئة جاي من إعدادات الخادم، فمفيش ملف مفتاح ينزل من هنا. هاته من مسؤول الخادم."));
+      return;
+    }
+    if (keyStatus?.source === "none") {
+      toast.error(t("لسه مفيش مفتاح محفوظ على الخادم، اعمل مفتاح من كارت مفتاح التشفير الأول."));
+      return;
+    }
+    setPairPw("");
+    setPairRow(r);
+  };
+  const confirmPairKey = async () => {
+    if (!pairPw) { toast.error(t("اكتب كلمة السر الحالية أولا")); return; }
+    setPairBusy(true);
+    try {
+      const k = await revealKey({ password: pairPw }).unwrap();
+      saveBlob(keyFileName(pairRow), new Blob([`${k.keyBase64}\n`], { type: "text/plain" }));
+      toast.success(t("نزلت النسخة وملف المفتاح. خزّنهم في نفس المكان."));
+      setPairRow(null); setPairPw("");
+    } catch (e) {
+      toast.error(errMsg(e));
+    } finally {
+      setPairBusy(false);
     }
   };
 
@@ -875,6 +910,12 @@ function BackupsContent() {
                       title={r.localStatus !== "Succeeded" ? t("التنزيل متاح للنسخ الموجودة على الخادم فقط") : t("تنزيل الملف المشفر كما هو")}>
                       {downloadingId === r.id ? t("جاري التنزيل...") : t("تنزيل")}
                     </button>
+                    <button type="button" className={`${btnGhost} w-full sm:w-auto`}
+                      disabled={r.localStatus !== "Succeeded" || downloadingId === r.id}
+                      onClick={() => downloadWithKey(r)}
+                      title={r.localStatus !== "Succeeded" ? t("التنزيل متاح للنسخ الموجودة على الخادم فقط") : t("تنزيل النسخة مع ملف مفتاحها في نفس الوقت")}>
+                      {t("تنزيل + المفتاح")}
+                    </button>
                     <button type="button" className={`${btnGhost} w-full border-red-400/40 text-red-600 hover:bg-red-500/10 sm:w-auto dark:text-red-300`}
                       disabled={r.overallStatus === "Running"} onClick={() => setDeleting(r)}>
                       {t("حذف")}
@@ -894,6 +935,26 @@ function BackupsContent() {
       {restoring && <RestoreModal key={restoring.id} backup={restoring} onClose={() => setRestoring(null)} />}
       {uploading && <UploadRestoreModal onClose={() => setUploading(false)} />}
       {deleting && <DeleteModal key={deleting.id} backup={deleting} onClose={() => setDeleting(null)} />}
+      <Modal isOpen={!!pairRow} onClose={pairBusy ? () => {} : () => setPairRow(null)} title={t("تنزيل ملف المفتاح مع النسخة")}>
+        <div className="space-y-3">
+          <p className="text-[0.8125rem] text-ink-700 dark:text-white/80">
+            {t("النسخة نزلت. اكتب كلمة السر الحالية عشان ننزل ملف المفتاح اللي بيفتحها، وخزّن الاتنين في نفس المكان.")}
+          </p>
+          {pairRow && (
+            <p className="rounded-lg bg-ink-400/10 p-2 text-[0.75rem]" dir="ltr">
+              <span className="font-mono break-all">{keyFileName(pairRow)}</span>
+            </p>
+          )}
+          <p className="rounded-lg bg-amber-50 p-3 text-[0.75rem] text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+            {t("المفتاح اللي بيتنزل هنا هو مفتاح الخادم الحالي. لو النسخة دي قديمة ومفتاحها اتغير، هتحتاج المفتاح القديم اللي نزلته وقتها.")}
+          </p>
+          <Input type="password" autoComplete="current-password" label={t("كلمة سرك الحالية")} value={pairPw} onChange={(e) => setPairPw(e.target.value)} />
+          <div className="flex gap-2">
+            <Button onClick={confirmPairKey} loading={pairBusy} disabled={!pairPw}>{t("تنزيل المفتاح")}</Button>
+            <Button variant="ghost" onClick={() => setPairRow(null)} disabled={pairBusy}>{t("إلغاء")}</Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

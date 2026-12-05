@@ -272,7 +272,7 @@ export default function ExpensesPage() {
                         <button
                           type="button"
                           onClick={() => openVoucher(v)}
-                          className="group flex max-w-full items-center gap-1.5 text-start"
+                          className="group -my-1.5 flex max-w-full items-center gap-1.5 py-1.5 text-start"
                           title={t("فتح السند داخل الخزنة")}
                         >
                           <span className="truncate font-semibold text-primary-600 transition-colors group-hover:text-primary-800 group-hover:underline">

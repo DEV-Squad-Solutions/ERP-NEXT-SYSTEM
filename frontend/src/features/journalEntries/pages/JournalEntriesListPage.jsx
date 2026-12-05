@@ -1370,7 +1370,7 @@ export default function JournalEntriesListPage() {
                                 bg-ink-50
                                 px-2
                                 py-0.5
-                                text-[0.5625rem]
+                                text-[0.6875rem]
                                 font-medium
                                 text-ink-400
                               "
@@ -1438,7 +1438,7 @@ export default function JournalEntriesListPage() {
                             </span>
 
                             {primaryCurrency && !isMultiCurrency && (
-                              <span className="text-[0.5625rem] font-semibold text-ink-400">
+                              <span className="text-[0.6875rem] font-semibold text-ink-400">
                                 {primaryCurrency}
                               </span>
                             )}
@@ -1463,7 +1463,7 @@ export default function JournalEntriesListPage() {
                             </span>
 
                             {primaryCurrency && !isMultiCurrency && (
-                              <span className="text-[0.5625rem] font-semibold text-ink-400">
+                              <span className="text-[0.6875rem] font-semibold text-ink-400">
                                 {primaryCurrency}
                               </span>
                             )}

@@ -336,7 +336,7 @@ export default function EmployeesPage() {
                         onClick={() =>
                           navigate(`/dashboard/payroll/employees/${emp.id}`)
                         }
-                        className="text-primary-600 hover:text-primary-700 hover:underline text-sm font-medium transition-colors"
+                        className="-my-1.5 py-1.5 text-primary-600 hover:text-primary-700 hover:underline text-sm font-medium transition-colors"
                       >
                         {emp.name}
                       </button>

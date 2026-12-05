@@ -166,7 +166,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
             type="button"
             onClick={toggleExpanded}
             disabled={!hasChildren}
-            className="min-w-0 flex-1 text-start"
+            className="-my-1.5 min-w-0 flex-1 py-1.5 text-start"
           >
             <div
               className={`break-words text-sm leading-5 ${

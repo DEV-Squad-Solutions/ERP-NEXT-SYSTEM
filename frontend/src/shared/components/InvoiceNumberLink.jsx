@@ -74,7 +74,7 @@ export default function InvoiceNumberLink({
         navigate(`${basePath}/${invoiceId}`);
       }}
       title={title ?? t("عرض تفاصيل الفاتورة")}
-      className={`cursor-pointer text-primary-600 transition-colors hover:text-primary-700 hover:underline underline-offset-2 ${className}`}
+      className={`-my-1.5 cursor-pointer py-1.5 text-primary-600 transition-colors hover:text-primary-700 hover:underline underline-offset-2 ${className}`}
     >
       {label ?? "—"}
     </button>

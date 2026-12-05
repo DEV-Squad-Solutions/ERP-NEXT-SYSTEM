@@ -82,7 +82,7 @@ function BalanceBadge({ description }) {
             : "text-ink-400 bg-ink-400/10"
       }`}
     >
-      {description}
+      {t(description)}
     </span>
   );
 }

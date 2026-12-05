@@ -190,7 +190,7 @@ export default function StatementTable({
                     )}
 
                     <span className="font-medium text-ink-900">
-                      {item.description || "—"}
+                      {item.description ? t(item.description) : "—"}
                     </span>
                   </div>
                 </td>

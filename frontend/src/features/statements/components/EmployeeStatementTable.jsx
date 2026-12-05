@@ -236,7 +236,7 @@ export default function EmployeeStatementTable({
 
                     {item.description && (
                       <div className="mt-1 rounded-md bg-ink-50 px-2 py-1 text-xs text-ink-400">
-                        {item.description}
+                        {t(item.description)}
                       </div>
                     )}
                   </td>

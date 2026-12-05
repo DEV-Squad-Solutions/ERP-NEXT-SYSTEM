@@ -3533,5 +3533,7 @@ export default {
   "مفتاح النسخة":
     "Backup key",
   "الملف اللي هينزل هو مفتاح الخادم الحالي، وبنسأل قبل الحفظ إنه نفس مفتاح النسخة دي. لو المفتاح اتغير بعد ما النسخة دي اتعملت، الاستخدام هيترفض ومحتاج المفتاح القديم اللي حفظته وقتها.":
-    "The file downloaded is the server's current key, and it is checked against this backup's key id before saving. If the key changed after this backup was made, the download is refused and you need the older key you saved at the time."
+    "The file downloaded is the server's current key, and it is checked against this backup's key id before saving. If the key changed after this backup was made, the download is refused and you need the older key you saved at the time.",
+ "مطلوب من السائق": "Due from the driver",
+ "مطلوب دفعه": "Due to be paid",
 };

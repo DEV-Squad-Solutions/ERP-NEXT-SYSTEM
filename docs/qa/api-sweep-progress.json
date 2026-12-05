@@ -1094,6 +1094,13 @@
   "size": 0,
   "status": 204
  },
+ "DELETE /api/v1/cashvouchers/{id}": {
+  "pass": "write-batch-3",
+  "path": "DELETE /api/v1/cashvouchers/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
  "DELETE /api/v1/containers/{id}": {
   "pass": "write-batch-1",
   "path": "DELETE /api/v1/containers/{id}",
@@ -1125,6 +1132,13 @@
  "DELETE /api/v1/inventorycounts/{id}?rowVersion=": {
   "pass": "write-batch-2",
   "path": "DELETE /api/v1/inventorycounts/{id}?rowVersion=",
+  "sig": "ok with the rowVersion query parameter",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/invoices/{id}?rowVersion=": {
+  "pass": "write-batch-3",
+  "path": "DELETE /api/v1/invoices/{id}?rowVersion=",
   "sig": "ok with the rowVersion query parameter",
   "size": 0,
   "status": 204
@@ -1199,6 +1213,13 @@
   "size": 308,
   "status": 201
  },
+ "POST /api/v1/cashvouchers": {
+  "pass": "write-batch-3",
+  "path": "POST /api/v1/cashvouchers",
+  "sig": "ok",
+  "size": 1111,
+  "status": 201
+ },
  "POST /api/v1/containers": {
   "pass": "write-batch-1",
   "path": "POST /api/v1/containers",
@@ -1240,6 +1261,13 @@
   "sig": "skipped: posts stock adjustments",
   "size": null,
   "status": null
+ },
+ "POST /api/v1/invoices": {
+  "pass": "write-batch-3",
+  "path": "POST /api/v1/invoices",
+  "sig": "ok (credit invoice with a service line)",
+  "size": 1983,
+  "status": 201
  },
  "POST /api/v1/items": {
   "pass": "write-batch-1",
@@ -1311,6 +1339,13 @@
   "size": 312,
   "status": 200
  },
+ "PUT /api/v1/cashvouchers/{id}": {
+  "pass": "write-batch-3",
+  "path": "PUT /api/v1/cashvouchers/{id}",
+  "sig": "Validation.Failed EmployeeId: create accepts the same payload, update refuses it",
+  "size": 431,
+  "status": 400
+ },
  "PUT /api/v1/containers/{id}": {
   "pass": "write-batch-1",
   "path": "PUT /api/v1/containers/{id}",
@@ -1345,6 +1380,13 @@
   "sig": "InventoryCounts.LinesDoNotMatchSnapshot",
   "size": 537,
   "status": 400
+ },
+ "PUT /api/v1/invoices/{id}": {
+  "pass": "write-batch-3",
+  "path": "PUT /api/v1/invoices/{id}",
+  "sig": "ok",
+  "size": 1987,
+  "status": 200
  },
  "PUT /api/v1/items/{id}": {
   "pass": "write-batch-1",

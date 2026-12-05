@@ -330,3 +330,28 @@ Left behind, with ids (all named `QA-SWEEP`, all with zero stock and zero invent
 | store | 9 | QA-SWEEP-CLEAN-20261205T1321-STORE |
 
 Every document they were used in was deleted, and `item-balance` reports `balance 0`, `averageCost 0`, `inventoryValue 0` for both items in all three warehouses, so they carry no stock or money. They can only be removed with a direct database statement, which is outside what this pass may do. The stocktake document itself (id 1) was cancelled with its rowVersion and is gone.
+
+## Write endpoints - batch 3: invoices and cash vouchers (8 endpoints)
+
+Company 2, `QA-SWEEP-20261205T133140`. Invoices were created as a credit sale with a service line (`itemId: null`) so no stock moved and nothing was posted against inventory; cash vouchers used the existing test cashbox (id 3) and a real cash movement type (id 18), one receipt of 1 EGP.
+
+| Endpoint | Result | Bytes | Verdict |
+| --- | --- | --- | --- |
+| `POST /invoices` (credit, service line) | 201 | 1,983 | pass |
+| `GET /invoices/{id}` | 200 | 1,983 | pass |
+| `PUT /invoices/{id}` | 200 | 1,987 | pass |
+| `DELETE /invoices/{id}` without a version | 400 `Invoices.RowVersionRequired` | 411 | by design, see finding 1 |
+| `DELETE /invoices/{id}?rowVersion=...` | 204, then 404 | 0 | pass |
+| `POST /cashvouchers` (1 EGP receipt) | 201 | 1,111 | pass |
+| `PUT /cashvouchers/{id}` | 400 `Validation.Failed`, field `EmployeeId` | 431 | see finding 2 |
+| `DELETE /cashvouchers/{id}` | 204, then 404 | 0 | pass |
+
+Findings:
+
+1. **`DELETE /invoices/{id}` requires the row version as a query parameter**, exactly like the stocktake delete. Correct by design and now documented; a client that sends only the id gets a 400 that reads like a validation failure rather than a precondition.
+2. **The cash-voucher create and update validators disagree.** A receipt with `cashMovementTypeId` set, no party and no account is accepted on `POST` (201) but the same content on `PUT` answers 400 `{"EmployeeId": ["Select only one party, or one expense or income account, for the voucher."]}`. Either create should refuse it too or update should accept it; right now a voucher created through the API cannot be edited without adding a party or an account. Reported, not fixed - it is a business-rule decision.
+3. **A cash invoice must be fully paid.** `POST /invoices` with `paymentTerm: 1` and `paidAmount: 0` answers 400 `{"PaidAmount": ["A cash invoice must be fully paid."]}`. That is the rule working, and the field is named correctly; recorded so the next client does not trip on it.
+
+Correction to batch 2, finding 1: the increase adjustment **does** name the problem. Re-checked live: without `unitCost` the response is 400 with `errors: {"Lines": ["The unit cost must be entered for each line when increasing inventory."]}`. The batch-2 recorder only kept `detail`, which is the generic "Please review the invalid fields", so the field error was missed. No validator change was needed and none was made.
+
+Leftovers after this batch: none from invoices or vouchers (both deleted and verified 404). The five QA master-data rows from batch 2 (items 109, 110 and stores 7, 8, 9) are still there and still cannot be deleted through the API.

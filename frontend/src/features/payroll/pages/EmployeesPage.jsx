@@ -35,6 +35,7 @@ import Pagination from "../../../shared/components/ui/Pagination";
 import { t } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
 import { asList } from "../../../lib/asList.js";
+import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
 const emptyFilters = {
   search: "",
   employeeType: "",
@@ -126,11 +127,37 @@ export default function EmployeesPage() {
             {t("إدارة بيانات الموظفين والأجور")}
           </p>
         </div>
-        <Button onClick={openAddModal}>
-          <Plus size={16} />
-          {t("إضافة موظف")}
-        </Button>
+        <div className="print:hidden">
+          <Button onClick={openAddModal}>
+            <Plus size={16} />
+            {t("إضافة موظف")}
+          </Button>
+        </div>
       </div>
+
+      <PrintFiltersLine
+        items={[
+          { label: "بحث", value: applied.search },
+          {
+            label: "نوع الموظف",
+            value:
+              applied.employeeType === "Daily"
+                ? t("يومي")
+                : applied.employeeType === "Monthly"
+                  ? t("شهري")
+                  : "",
+          },
+          {
+            label: "الحالة",
+            value:
+              applied.isActive === "true"
+                ? t("نشط")
+                : applied.isActive === "false"
+                  ? t("غير نشط")
+                  : "",
+          },
+        ]}
+      />
 
       {data?.summary && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -162,7 +189,7 @@ export default function EmployeesPage() {
       )}
 
       {/* الفلاتر - بسيطة في الأساس + فلاتر متقدمة قابلة للطي */}
-      <div className="bg-white rounded-2xl border border-ink-400/10 shadow-card p-4">
+      <div className="bg-white rounded-2xl border border-ink-400/10 shadow-card p-4 print:hidden">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
             <Input

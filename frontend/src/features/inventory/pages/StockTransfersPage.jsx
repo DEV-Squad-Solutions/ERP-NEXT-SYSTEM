@@ -40,6 +40,7 @@ import { formatDate } from "../../../lib/date.js";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
+import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
 const emptyFilters = {
   search: "",
   sourceStoreId: "",
@@ -200,11 +201,21 @@ export default function StockTransfersPage() {
           </p>
         </div>
 
-        <Button onClick={openCreate} disabled={isFiscalYearReadOnly}>
-          <Plus size={16} />
-          {t("تحويل مخزني")}
-        </Button>
+        <div className="print:hidden">
+          <Button onClick={openCreate} disabled={isFiscalYearReadOnly}>
+            <Plus size={16} />
+            {t("تحويل مخزني")}
+          </Button>
+        </div>
       </div>
+
+      <PrintFiltersLine
+        items={[
+          { label: "من تاريخ", value: formatPrintDate(applied.fromDate) },
+          { label: "إلى تاريخ", value: formatPrintDate(applied.toDate) },
+          { label: "بحث", value: applied.search },
+        ]}
+      />
 
       {isFiscalYearReadOnly && (
         <ReadOnlyFiscalYearBanner fiscalYear={fiscalYear} />
@@ -234,7 +245,7 @@ export default function StockTransfersPage() {
 
       {/* Filters */}
 
-      <div className="bg-white rounded-2xl border border-ink-400/10 shadow-card p-4">
+      <div className="bg-white rounded-2xl border border-ink-400/10 shadow-card p-4 print:hidden">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <Input
             label={t("بحث")}

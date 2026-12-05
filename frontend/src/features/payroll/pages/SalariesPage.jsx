@@ -14,6 +14,7 @@ import {
   RotateCw,
   Plus,
   FileSpreadsheet,
+  FileDown,
   Trash2,
   Loader2,
 } from "lucide-react";
@@ -369,13 +370,13 @@ export default function SalariesPage() {
             </>
           )}
 
-          <Button variant="outline" className="h-9" onClick={() => handleExport("xlsx")}>
+          <Button variant="outline" className="h-9" onClick={() => handleExport("xlsx")} title={t("تصدير Excel")} aria-label={t("تصدير Excel")}>
             <FileSpreadsheet size={14} />
             {t("تصدير Excel")}
           </Button>
 
-          <Button variant="outline" className="h-9" onClick={() => handleExport("csv")}>
-            <FileSpreadsheet size={14} />
+          <Button variant="outline" className="h-9" onClick={() => handleExport("csv")} title={t("تصدير CSV")} aria-label={t("تصدير CSV")}>
+            <FileDown size={14} />
             {t("تصدير CSV")}
           </Button>
         </div>

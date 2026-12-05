@@ -7,7 +7,7 @@ import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Plus, RefreshCw, FileSpreadsheet } from "lucide-react";
+import { Plus, RefreshCw, FileSpreadsheet, FileDown } from "lucide-react";
 import {
   useGetInvoicesForSummaryQuery,
   useGetInvoicesQuery,
@@ -196,13 +196,13 @@ export default function SalesPage() {
           {t("تحديث")}
         </Button>
 
-        <Button variant="outline" onClick={() => handleExport("xlsx")} disabled={isExporting}>
+        <Button variant="outline" onClick={() => handleExport("xlsx")} disabled={isExporting} title={t("تصدير Excel")} aria-label={t("تصدير Excel")}>
           <FileSpreadsheet size={16} />
           {isExporting ? t("جاري التصدير...") : t("تصدير Excel")}
         </Button>
 
-        <Button variant="outline" onClick={() => handleExport("csv")} disabled={isExporting}>
-          <FileSpreadsheet size={16} />
+        <Button variant="outline" onClick={() => handleExport("csv")} disabled={isExporting} title={t("تصدير CSV")} aria-label={t("تصدير CSV")}>
+          <FileDown size={16} />
           {isExporting ? t("جاري التصدير...") : t("تصدير CSV")}
         </Button>
       </div>

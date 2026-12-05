@@ -312,6 +312,23 @@ export default function SalariesPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Button
+            onClick={() => navigate("/dashboard/payroll/salaries/create")}
+            className="h-9"
+            disabled={isFiscalYearReadOnly}
+          >
+            <Plus size={14} />
+            {t("قيود مرتبات جديدة")}
+          </Button>
+
+          <PrintButton onClick={() => {
+              if (!rows.length) {
+                toastError(t("لا توجد بيانات للطباعة"));
+                return;
+              }
+              setPreviewOpen(true);
+            }} title={t("لا توجد بيانات للطباعة")} />
+
           {selectedIds.size > 0 && (
             <>
               <Button
@@ -342,14 +359,6 @@ export default function SalariesPage() {
             </>
           )}
 
-          <PrintButton onClick={() => {
-              if (!rows.length) {
-                toastError(t("لا توجد بيانات للطباعة"));
-                return;
-              }
-              setPreviewOpen(true);
-            }} title={t("لا توجد بيانات للطباعة")} />
-
           <Button variant="outline" className="h-9" onClick={() => handleExport("xlsx")}>
             <FileSpreadsheet size={14} />
             {t("تصدير Excel")}
@@ -358,15 +367,6 @@ export default function SalariesPage() {
           <Button variant="outline" className="h-9" onClick={() => handleExport("csv")}>
             <FileSpreadsheet size={14} />
             {t("تصدير CSV")}
-          </Button>
-
-          <Button
-            onClick={() => navigate("/dashboard/payroll/salaries/create")}
-            className="h-9"
-            disabled={isFiscalYearReadOnly}
-          >
-            <Plus size={14} />
-            {t("قيود مرتبات جديدة")}
           </Button>
         </div>
       </div>

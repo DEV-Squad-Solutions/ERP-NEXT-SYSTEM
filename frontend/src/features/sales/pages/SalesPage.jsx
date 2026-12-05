@@ -172,6 +172,8 @@ export default function SalesPage() {
           {t("فاتورة جديدة")}
         </Button>
 
+        <PrintButton onClick={handlePrint} disabled={isPreparingPrint} loading={isPreparingPrint} title={t("طباعة")} />
+
         <Button variant="outline" onClick={refetch}>
           <RefreshCw size={16} className={isFetching ? "animate-spin" : ""} />
           {t("تحديث")}
@@ -186,8 +188,6 @@ export default function SalesPage() {
           <FileSpreadsheet size={16} />
           {isExporting ? t("جاري التصدير...") : t("تصدير CSV")}
         </Button>
-
-        <PrintButton onClick={handlePrint} disabled={isPreparingPrint} loading={isPreparingPrint} title={t("طباعة")} />
       </div>
 
       <SalesStatsCards summary={Summary} />

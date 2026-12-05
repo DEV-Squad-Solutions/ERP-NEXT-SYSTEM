@@ -258,6 +258,17 @@ public sealed class BusinessPartnerService(
             return Result<BusinessPartnerResponse>.Failure(NotFound(id));
         }
 
+        // The list computes balances in one batch; the detail projection has no
+        // such column, so it has to be summed here or the partner page shows 0.
+        var balance = await PostedJournalLedgerLines
+            .Create(dbContext, companyId)
+            .Where(line =>
+                (line.PartyType == JournalPartyType.Customer ||
+                 line.PartyType == JournalPartyType.Supplier) &&
+                line.PartyId == id)
+            .Select(line => (decimal?)(line.Debit - line.Credit))
+            .SumAsync(cancellationToken) ?? 0m;
+
         var containerStore = await dbContext.Stores
             .AsNoTracking()
             .Where(store =>
@@ -276,6 +287,7 @@ public sealed class BusinessPartnerService(
         return Result<BusinessPartnerResponse>.Success(
             response with
             {
+                Balance = balance,
                 ContainerStore = containerStore,
                 Containers = containers
             });

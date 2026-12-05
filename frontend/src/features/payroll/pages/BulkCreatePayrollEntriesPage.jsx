@@ -416,7 +416,7 @@ export default function BulkCreatePayrollEntriesPage() {
 
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 print:hidden">
             <button
               type="button"
               onClick={() => navigate("/dashboard/payroll/salaries")}
@@ -660,7 +660,7 @@ export default function BulkCreatePayrollEntriesPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 print:hidden">
             <Button
               variant="outline"
               className="h-9"

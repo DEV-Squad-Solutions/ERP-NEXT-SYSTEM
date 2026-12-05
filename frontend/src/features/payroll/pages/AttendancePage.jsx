@@ -436,7 +436,7 @@ export default function AttendancePage() {
 
       {selectedIds.length > 0 && (
         <div className="flex items-center justify-between rounded-2xl border border-primary-500/15 bg-primary-50/40 px-4 py-2.5">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 print:hidden">
             <CheckSquare size={16} className="text-primary-600" />
 
             <p className="text-sm text-ink-900">

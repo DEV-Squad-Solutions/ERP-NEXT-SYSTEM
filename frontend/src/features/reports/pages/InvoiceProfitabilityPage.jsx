@@ -582,7 +582,7 @@ export default function InvoiceProfitabilityPage() {
               </div>
 
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 print:hidden">
                   <h2 className="text-sm font-semibold text-ink-900">
                     {t("فلاتر التقرير")}
                   </h2>

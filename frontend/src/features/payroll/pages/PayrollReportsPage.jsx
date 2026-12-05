@@ -258,7 +258,7 @@ export default function PayrollReportsPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
           <Button variant="outline" onClick={refetch} disabled={isFetching}>
             <RefreshCw size={15} className={isFetching ? "animate-spin" : ""} />
             {t("تحديث")}

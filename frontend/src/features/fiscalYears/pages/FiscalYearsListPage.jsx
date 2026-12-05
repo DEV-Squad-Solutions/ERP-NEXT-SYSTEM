@@ -254,7 +254,7 @@ export default function FiscalYearsListPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 print:hidden">
           <Button
             variant="outline"
             onClick={() => setIsDeletedOpen(true)}

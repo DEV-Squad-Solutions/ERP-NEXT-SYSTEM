@@ -98,7 +98,7 @@ export default function CurrenciesPage() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
           {isAdmin && (
             <Button variant="outline" onClick={() => setImportOpen(true)}>
               <Download size={16} />

@@ -311,7 +311,7 @@ export default function SalariesPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
           <Button
             onClick={() => navigate("/dashboard/payroll/salaries/create")}
             className="h-9"

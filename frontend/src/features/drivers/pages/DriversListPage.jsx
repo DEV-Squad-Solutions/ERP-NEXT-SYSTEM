@@ -114,7 +114,7 @@ export default function DriversListPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 print:hidden">
           <div className="relative">
             <Button variant="outline" onClick={() => setShowFilters((s) => !s)}>
               <SlidersHorizontal size={16} />

@@ -165,7 +165,7 @@ export default function CashboxesListPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 print:hidden">
           <div className="relative">
             <button
               type="button"

@@ -241,7 +241,7 @@ export default function DriverTripCostEntryPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
           {isAdmin && (
             <Button
               variant="outline"

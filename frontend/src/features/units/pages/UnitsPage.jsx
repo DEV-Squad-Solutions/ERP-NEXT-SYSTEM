@@ -87,7 +87,7 @@ export default function UnitsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 print:hidden">
           <div className="relative" ref={filtersRef}>
             <Button variant="outline" onClick={() => setShowFilters((s) => !s)}>
               <SlidersHorizontal size={16} />

@@ -139,7 +139,7 @@ export default function IncomeStatementPage({ companyName = "" }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 print:hidden">
           <PrintButton onClick={() => printReport()} disabled={!data || items.length === 0} title={t("طباعة")} />
           <button
             type="button"

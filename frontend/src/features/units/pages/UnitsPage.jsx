@@ -181,7 +181,7 @@ export default function UnitsPage() {
             isFetching ? "opacity-60" : ""
           }`}
         >
-          <div className="overflow-x-auto"><table className="cards-on-phone w-full text-start">
+          <div className="overflow-x-auto"><table className="print-hide-actions cards-on-phone w-full text-start">
             <thead>
               <tr className="border-b border-ink-400/10 bg-ink-400/5 text-xs text-ink-400">
                 <th className="py-3 px-4 font-medium">{t("الاسم")}</th>

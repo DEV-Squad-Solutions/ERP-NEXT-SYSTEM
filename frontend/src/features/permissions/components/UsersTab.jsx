@@ -131,7 +131,7 @@ export default function UsersTab() {
           }`}
         >
           <div className="overflow-x-auto custom-scroll">
-            <table className="cards-on-phone min-w-full border-collapse text-sm">
+            <table className="print-hide-actions cards-on-phone min-w-full border-collapse text-sm">
               <thead className="bg-ink-900/[0.03]">
                 <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-400">
                   <th className="min-w-[160px] px-4 py-3 text-start">{t("الاسم")}</th>

@@ -34,8 +34,6 @@ const TYPE_LABELS = {
   Expense: t("مصروفات"),
 };
 
-const INDENT_WIDTH = 28;
-
 const AccountTreeNode = memo(function AccountTreeNode({
   node,
   depth = 0,
@@ -80,8 +78,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
         {linePrefix.map((showLine, index) => (
           <div
             key={index}
-            className="relative h-[46px] shrink-0"
-            style={{ width: INDENT_WIDTH }}
+            className="relative h-[46px] w-3.5 shrink-0 sm:w-7"
           >
             {showLine && (
               <span className="absolute bottom-0 right-1/2 top-0 border-s border-ink-400/20" />
@@ -91,8 +88,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
 
         {depth > 0 && (
           <div
-            className="relative h-[46px] shrink-0"
-            style={{ width: INDENT_WIDTH }}
+            className="relative h-[46px] w-3.5 shrink-0 sm:w-7"
           >
             <span className="absolute right-1/2 top-0 h-1/2 border-s border-ink-400/20" />
 
@@ -160,7 +156,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
             )}
           </div>
 
-          <div className="w-[72px] shrink-0">
+          <div className="w-11 shrink-0 sm:w-[72px]">
             <span className="font-mono text-[0.6875rem] font-medium tracking-wide text-ink-400">
               {node.code}
             </span>
@@ -173,7 +169,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
             className="min-w-0 flex-1 text-start"
           >
             <div
-              className={`truncate text-sm leading-5 ${
+              className={`break-words text-sm leading-5 ${
                 hasChildren
                   ? "font-semibold text-ink-900"
                   : "font-medium text-ink-700"
@@ -207,7 +203,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
             </span>
           )}
 
-          <div className="me-1 flex shrink-0 items-center gap-0.5 opacity-0 transition-all duration-150 group-hover:opacity-100">
+          <div className="me-1 hidden shrink-0 items-center gap-0.5 opacity-0 transition-all duration-150 group-hover:opacity-100 sm:flex">
             {!node.isPosting && (
               <motion.button
                 type="button"

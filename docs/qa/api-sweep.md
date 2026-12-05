@@ -355,3 +355,30 @@ Findings:
 Correction to batch 2, finding 1: the increase adjustment **does** name the problem. Re-checked live: without `unitCost` the response is 400 with `errors: {"Lines": ["The unit cost must be entered for each line when increasing inventory."]}`. The batch-2 recorder only kept `detail`, which is the generic "Please review the invalid fields", so the field error was missed. No validator change was needed and none was made.
 
 Leftovers after this batch: none from invoices or vouchers (both deleted and verified 404). The five QA master-data rows from batch 2 (items 109, 110 and stores 7, 8, 9) are still there and still cannot be deleted through the API.
+
+## Write endpoints - batch 4: journal entries, employees, users (8 endpoints, 1 gated)
+
+Company 2, `QA-SWEEP-20261205T134312` (journal entry and employee) and `QA-SWEEP-20261205T134411` (user).
+
+| Endpoint | Result | Bytes | Verdict |
+| --- | --- | --- | --- |
+| `POST /journalentries` on cash/receivables accounts | 400 `JournalEntries.PartyRequired` | 518 | rule working, see finding 1 |
+| `POST /journalentries` on two equity accounts | 201 | 1,257 | pass |
+| `GET /journalentries/{id}` | 200 | 1,257 | pass |
+| `PUT /journalentries/{id}` | 200 | 1,261 | pass |
+| `DELETE /journalentries/{id}` without a version | 400 `JournalEntries.RowVersionRequired` | 400 | by design |
+| `DELETE /journalentries/{id}` with a stale version | 409 | - | by design |
+| `DELETE /journalentries/{id}?rowVersion=` (current) | 204, then 404 | 0 | pass |
+| `POST /employees` | 201 | 293 | pass |
+| `GET /employees/{id}` | 200 | 296 | pass |
+| `PUT /employees/{id}` | 200 | 300 | pass |
+| `DELETE /employees/{id}` | 204, then 404 | 0 | pass |
+| `POST /users` | 403 `Security.StepUpRequired` | 459 | gated, not attempted |
+
+Findings:
+
+1. **Party-controlled accounts are enforced with a named field error.** Posting a manual entry to cash (1110) and receivables (1200) answers 400 with `errors: {"Lines[0].PartyId": [...], "Lines[1].PartyId": [...]}`. Good behaviour, recorded so clients know the entry needs `partyType`/`partyId` on those lines.
+2. **Deleting a journal entry needs the row version of the entry's current state.** No version: 400 `JournalEntries.RowVersionRequired`. The version read before an update: 409, because the update moves it on. The version read after the update: 204. This is correct optimistic concurrency, but a client that reads once and then edits and deletes gets a 409 on the delete; documented.
+3. **User management is behind step-up confirmation.** `POST /users` answers 403 `Security.StepUpRequired` with an Arabic message asking the user to confirm their user name and password first (`POST /auth/step-up-confirm`). I did not attempt to satisfy it: re-entering the admin's credentials to unlock user creation is not something this sweep should do on its own. No user was created, and company 2 still has its two original users.
+
+Leftovers after this batch: none. Journal entry 205 (JV-0194) and the QA employee were deleted and verified 404. The five QA master-data rows from batch 2 (items 109, 110; stores 7, 8, 9) remain and still cannot be deleted through the API.

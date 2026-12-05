@@ -1122,6 +1122,13 @@
   "size": 0,
   "status": 204
  },
+ "DELETE /api/v1/employees/{id}": {
+  "pass": "write-batch-4",
+  "path": "DELETE /api/v1/employees/{id}",
+  "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
  "DELETE /api/v1/exchangerates/{id}": {
   "pass": "write-batch-1",
   "path": "DELETE /api/v1/exchangerates/{id}",
@@ -1161,6 +1168,13 @@
   "pass": "write-batch-1",
   "path": "DELETE /api/v1/itemunits/{id}",
   "sig": "ok",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/journalentries/{id}?rowVersion=": {
+  "pass": "write-batch-4",
+  "path": "DELETE /api/v1/journalentries/{id}?rowVersion=",
+  "sig": "ok with the current rowVersion; a stale one answers 409",
   "size": 0,
   "status": 204
  },
@@ -1241,6 +1255,13 @@
   "size": 202,
   "status": 201
  },
+ "POST /api/v1/employees": {
+  "pass": "write-batch-4",
+  "path": "POST /api/v1/employees",
+  "sig": "ok",
+  "size": 293,
+  "status": 201
+ },
  "POST /api/v1/exchangerates": {
   "pass": "write-batch-1",
   "path": "POST /api/v1/exchangerates",
@@ -1290,6 +1311,13 @@
   "size": 78,
   "status": 201
  },
+ "POST /api/v1/journalentries": {
+  "pass": "write-batch-4",
+  "path": "POST /api/v1/journalentries",
+  "sig": "ok (balanced manual entry on two equity accounts)",
+  "size": 1257,
+  "status": 201
+ },
  "POST /api/v1/stockadjustments": {
   "pass": "write-batch-2",
   "path": "POST /api/v1/stockadjustments",
@@ -1317,6 +1345,13 @@
   "sig": "STR-0004",
   "size": 188,
   "status": 201
+ },
+ "POST /api/v1/users": {
+  "pass": "write-batch-4",
+  "path": "POST /api/v1/users",
+  "sig": "Security.StepUpRequired - sensitive action, not attempted",
+  "size": 459,
+  "status": 403
  },
  "PUT /api/v1/businesspartners/{id}": {
   "pass": "write-batch-1",
@@ -1367,6 +1402,13 @@
   "size": 208,
   "status": 200
  },
+ "PUT /api/v1/employees/{id}": {
+  "pass": "write-batch-4",
+  "path": "PUT /api/v1/employees/{id}",
+  "sig": "ok",
+  "size": 300,
+  "status": 200
+ },
  "PUT /api/v1/exchangerates/{id}": {
   "pass": "write-batch-1",
   "path": "PUT /api/v1/exchangerates/{id}",
@@ -1407,6 +1449,13 @@
   "path": "PUT /api/v1/itemunits/{id}",
   "sig": "ok",
   "size": 82,
+  "status": 200
+ },
+ "PUT /api/v1/journalentries/{id}": {
+  "pass": "write-batch-4",
+  "path": "PUT /api/v1/journalentries/{id}",
+  "sig": "ok",
+  "size": 1261,
   "status": 200
  },
  "PUT /api/v1/stockadjustments/{id}": {

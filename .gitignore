@@ -19,3 +19,9 @@ desktop/dist/
 # build artifacts
 backend/src/MiniErp.Api/tmp/
 backend/src/MiniErp.Api/App_Data/keys/
+
+# Committed build output once leaked the production connection string.
+# Never commit build artifacts or temp publish folders.
+backend/artifacts/
+backend/tmp/
+**/artifacts/

@@ -3,6 +3,7 @@ import { isPhone } from "../../../utils/viewport";
 import { Search, RotateCcw, Filter, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useGetPartiesSelectQuery } from "../../partners/partiesApi";
+import { asList } from "../../../lib/asList";
 import { useGetStoresSelectQuery } from "../../stores/storesApi";
 import { useGetDriversSelectQuery } from "../../drivers/driversApi";
 import { useGetCountriesSelectQuery } from "../../countries/countriesApi";
@@ -75,7 +76,7 @@ export default function SalesFiltersCard({
           </div>
 
           <div className="text-start">
-            <h3 className="font-semibold">{t("فلاتر البحث")}</h3>
+            <h2 className="font-semibold">{t("فلاتر البحث")}</h2>
 
             <span className="text-xs text-ink-400">
               {activeFilters} {t("فلتر مفعل")}
@@ -143,10 +144,10 @@ export default function SalesFiltersCard({
 
                   <CompactSelect
                     options={
-                      parties?.map((p) => ({
+                      asList(parties).map((p) => ({
                         value: p.id,
                         label: p.name,
-                      })) || []
+                      }))
                     }
                     value={draft.partyId}
                     onChange={(v) => set("partyId", v)}
@@ -162,7 +163,7 @@ export default function SalesFiltersCard({
 
                   <CompactSelect
                     options={
-                      countries?.map((c) => ({
+                      asList(countries).map((c) => ({
                         value: c.id,
                         label: c.name,
                       })) || []
@@ -181,7 +182,7 @@ export default function SalesFiltersCard({
 
                   <CompactSelect
                     options={
-                      stores?.map((s) => ({
+                      asList(stores).map((s) => ({
                         value: s.id,
                         label: s.name,
                       })) || []
@@ -200,7 +201,7 @@ export default function SalesFiltersCard({
 
                   <CompactSelect
                     options={
-                      drivers?.map((d) => ({
+                      asList(drivers).map((d) => ({
                         value: d.id,
                         label: d.name,
                       })) || []
@@ -218,7 +219,7 @@ export default function SalesFiltersCard({
 
                   <CompactSelect
                     options={
-                      items?.map((i) => ({
+                      asList(items).map((i) => ({
                         value: i.id,
                         label: i.name,
                       })) || []

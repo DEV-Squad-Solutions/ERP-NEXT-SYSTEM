@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { asList } from "../../../../lib/asList";
 import {
   Plus,
   Save,
@@ -298,7 +299,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
     [stores],
   );
   const countryOptions = useMemo(
-    () => countries?.map((c) => ({ value: c.id, label: c.name })) || [],
+    () => asList(countries).map((c) => ({ value: c.id, label: c.name })),
     [countries],
   );
 

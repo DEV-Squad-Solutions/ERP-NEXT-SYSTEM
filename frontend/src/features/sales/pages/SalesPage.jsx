@@ -19,6 +19,7 @@ import InvoiceListPrintTemplate from "../../../shared/components/print/InvoiceLi
 import PrintPreviewDialog from "../../../shared/print/PrintPreviewDialog";
 
 import { t } from "../../../i18n";
+import ErrorBoundary from "../../../shared/components/ErrorBoundary";
 const emptyFilters = {
   invoiceNumber: "",
   movementType: "",
@@ -165,6 +166,7 @@ export default function SalesPage() {
   const Summary = data?.summary;
 
   return (
+    <ErrorBoundary>
     <div className="animate-fadeUp">
       <h1 className="sr-only">{t("المبيعات")}</h1>
       <div className="flex flex-wrap items-center justify-end gap-2 mb-5">
@@ -234,5 +236,6 @@ export default function SalesPage() {
         />
       </PrintPreviewDialog>
     </div>
+    </ErrorBoundary>
   );
 }

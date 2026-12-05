@@ -1,6 +1,7 @@
 // features/sales/pages/InvoiceEditPage.jsx
 
 import { useState, useEffect, useRef, useMemo } from "react";
+import { asList } from "../../../lib/asList";
 import { useParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Save, ArrowRight, Plus, AlertCircle } from "lucide-react";
@@ -201,7 +202,7 @@ export default function InvoiceEditPage() {
   );
 
   const countryOptions = useMemo(
-    () => countries?.map((c) => ({ value: c.id, label: c.name })) || [],
+    () => asList(countries).map((c) => ({ value: c.id, label: c.name })),
     [countries],
   );
 

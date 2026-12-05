@@ -1422,48 +1422,52 @@ export default function JournalEntriesListPage() {
 
                         {/* Debit */}
 
-                        <div data-label={t("مدين")} className="flex min-w-0 items-center justify-end gap-1.5">
-                          <span
-                            className="
-                              truncate
-                              text-left
-                              text-sm
-                              font-semibold
-                              tabular-nums
-                              text-ink-900
-                            "
-                          >
-                            {money(entry.totalDebit)}
-                          </span>
-
-                          {primaryCurrency && !isMultiCurrency && (
-                            <span className="text-[0.5625rem] font-semibold text-ink-400">
-                              {primaryCurrency}
+                        <div data-label={t("مدين")} className="min-w-0">
+                          <div className="flex min-w-0 items-center justify-end gap-1.5">
+                            <span
+                              className="
+                                truncate
+                                text-left
+                                text-sm
+                                font-semibold
+                                tabular-nums
+                                text-ink-900
+                              "
+                            >
+                              {money(entry.totalDebit)}
                             </span>
-                          )}
+
+                            {primaryCurrency && !isMultiCurrency && (
+                              <span className="text-[0.5625rem] font-semibold text-ink-400">
+                                {primaryCurrency}
+                              </span>
+                            )}
+                          </div>
                         </div>
 
                         {/* Credit */}
 
-                        <div data-label={t("دائن")} className="flex min-w-0 items-center justify-end gap-1.5">
-                          <span
-                            className="
-                              truncate
-                              text-left
-                              text-sm
-                              font-semibold
-                              tabular-nums
-                              text-ink-900
-                            "
-                          >
-                            {money(entry.totalCredit)}
-                          </span>
-
-                          {primaryCurrency && !isMultiCurrency && (
-                            <span className="text-[0.5625rem] font-semibold text-ink-400">
-                              {primaryCurrency}
+                        <div data-label={t("دائن")} className="min-w-0">
+                          <div className="flex min-w-0 items-center justify-end gap-1.5">
+                            <span
+                              className="
+                                truncate
+                                text-left
+                                text-sm
+                                font-semibold
+                                tabular-nums
+                                text-ink-900
+                              "
+                            >
+                              {money(entry.totalCredit)}
                             </span>
-                          )}
+
+                            {primaryCurrency && !isMultiCurrency && (
+                              <span className="text-[0.5625rem] font-semibold text-ink-400">
+                                {primaryCurrency}
+                              </span>
+                            )}
+                          </div>
                         </div>
 
                         {/* Status */}

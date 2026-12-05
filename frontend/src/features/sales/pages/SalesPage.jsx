@@ -173,6 +173,8 @@ export default function SalesPage() {
     <div className="animate-fadeUp">
       <PrintLandscape />
 
+      <h1 className="sr-only print:not-sr-only print:mb-1 print:font-display print:text-2xl print:font-bold print:text-ink-900">{t("المبيعات")}</h1>
+
       <PrintFiltersLine
         items={[
           { label: "من تاريخ", value: formatPrintDate(appliedFilters.fromDate) },
@@ -180,7 +182,6 @@ export default function SalesPage() {
           { label: "رقم الفاتورة", value: appliedFilters.invoiceNumber },
         ]}
       />
-      <h1 className="sr-only">{t("المبيعات")}</h1>
       <div className="flex flex-wrap items-center justify-end gap-2 mb-5 print:hidden">
         <Button onClick={() => navigate("/dashboard/sales/new")}>
           <Plus size={16} />

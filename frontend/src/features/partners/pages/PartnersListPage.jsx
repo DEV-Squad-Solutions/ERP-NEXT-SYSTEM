@@ -132,6 +132,7 @@ export default function PartnersListPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ink-400/20 bg-white p-5 shadow-sm">
         <div>
+          <h1 className="sr-only print:not-sr-only print:mb-1 print:font-display print:text-2xl print:font-bold print:text-ink-900">{t("العملاء والموردين")}</h1>
           <p className="mt-1 text-sm text-ink-400">
             {t("إجمالي العملاء والموردين:")} {data?.totalCount ?? 0}
           </p>

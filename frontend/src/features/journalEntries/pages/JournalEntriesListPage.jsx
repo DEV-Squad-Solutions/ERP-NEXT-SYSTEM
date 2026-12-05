@@ -514,13 +514,6 @@ export default function JournalEntriesListPage() {
     <>
       <PrintLandscape />
 
-      <PrintFiltersLine
-        items={[
-          { label: "من تاريخ", value: formatPrintDate(filters.fromDate) },
-          { label: "إلى تاريخ", value: formatPrintDate(filters.toDate) },
-          { label: "بحث", value: filters.search },
-        ]}
-      />
       <motion.div
         dir={getDir()}
         variants={pageVariants}
@@ -564,7 +557,7 @@ export default function JournalEntriesListPage() {
 
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="sr-only">
+                <h1 className="sr-only print:not-sr-only print:mb-1 print:font-display print:text-2xl print:font-bold print:text-ink-900">
                   {t("قيود اليومية")}
                 </h1>
 
@@ -613,6 +606,14 @@ export default function JournalEntriesListPage() {
             )}
           </div>
         </div>
+
+          <PrintFiltersLine
+            items={[
+              { label: "من تاريخ", value: formatPrintDate(filters.fromDate) },
+              { label: "إلى تاريخ", value: formatPrintDate(filters.toDate) },
+              { label: "بحث", value: filters.search },
+            ]}
+          />
 
         {isFiscalYearReadOnly && (
           <ReadOnlyFiscalYearBanner fiscalYear={fiscalYear} />

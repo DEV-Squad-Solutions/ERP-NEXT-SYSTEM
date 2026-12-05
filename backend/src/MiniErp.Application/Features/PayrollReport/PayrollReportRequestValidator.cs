@@ -7,16 +7,16 @@ public sealed class PayrollPeriodReportByDateRangeRequestValidator
 {
     public PayrollPeriodReportByDateRangeRequestValidator()
     {
-        RuleFor(r => r.StartDate)
+        RuleFor(r => r.EffectiveStartDate)
             .NotEmpty()
             .WithMessage("تاريخ البدء مطلوب.");
 
-        RuleFor(r => r.EndDate)
+        RuleFor(r => r.EffectiveEndDate)
             .NotEmpty()
             .WithMessage("تاريخ الانتهاء مطلوب.");
 
         RuleFor(r => r)
-            .Must(r => r.StartDate <= r.EndDate)
+            .Must(r => r.EffectiveStartDate <= r.EffectiveEndDate)
             .WithMessage("تاريخ البدء يجب أن يكون قبل أو يساوي تاريخ الانتهاء.");
 
         RuleFor(r => r.FiscalYearId)

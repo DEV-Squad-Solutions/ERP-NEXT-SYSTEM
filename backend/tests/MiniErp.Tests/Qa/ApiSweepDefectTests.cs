@@ -203,9 +203,11 @@ public sealed class ApiSweepDefectTests
         };
 
         await controller.GetReport(
-            new PayrollPeriodReportByDateRangeRequest(default, default),
-            fromDate: new DateOnly(2026, 3, 1),
-            toDate: new DateOnly(2026, 3, 31));
+            new PayrollPeriodReportByDateRangeRequest(
+                default,
+                default,
+                FromDate: new DateOnly(2026, 3, 1),
+                ToDate: new DateOnly(2026, 3, 31)));
 
         Assert.NotNull(reportService.Captured);
         Assert.Equal(new DateOnly(2026, 3, 1), reportService.Captured!.Value.Start);

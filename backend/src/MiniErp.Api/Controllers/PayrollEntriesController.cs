@@ -67,25 +67,13 @@ public sealed class PayrollEntriesController(
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetReport(
         [FromQuery] PayrollPeriodReportByDateRangeRequest request,
-        [FromQuery] DateOnly? fromDate = null,
-        [FromQuery] DateOnly? toDate = null,
         CancellationToken cancellationToken = default)
     {
         // fromDate/toDate is the standard across the API; startDate/endDate
-        // stays for existing callers. Either pair fills the same range.
-        request = request with
-        {
-            StartDate = request.StartDate != default
-                ? request.StartDate
-                : fromDate ?? default,
-            EndDate = request.EndDate != default
-                ? request.EndDate
-                : toDate ?? default,
-        };
-
+        // stays for existing callers. Either pair describes the same range.
         var result = await payrollReportService.BuildReportAsync(
-            request.StartDate,
-            request.EndDate,
+            request.EffectiveStartDate,
+            request.EffectiveEndDate,
             request.EmployeeId,
             request.IsMoved,
             request.WorkPlaceStatus,

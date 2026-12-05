@@ -35,8 +35,8 @@ public sealed class InvoicesController(
     [HttpGet("item-balance")]
     [ProducesResponseType<InvoiceItemBalanceResponse>(
         StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
-    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> GetItemBalance(
         [FromQuery] int storeId,
         [FromQuery] int itemId,

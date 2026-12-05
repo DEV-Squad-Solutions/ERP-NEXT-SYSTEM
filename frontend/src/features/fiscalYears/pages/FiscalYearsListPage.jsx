@@ -416,7 +416,7 @@ export default function FiscalYearsListPage() {
                       </td>
 
                       <td data-label={t("الحالية")} className="px-4 py-3 text-center">
-                        {fy.isCurrent && (
+                        {fy.isCurrent ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-[0.6875rem] font-semibold text-primary-600">
                             <Star
                               size={11}
@@ -424,6 +424,8 @@ export default function FiscalYearsListPage() {
                             />
                             {t("الحالية")}
                           </span>
+                        ) : (
+                          <span className="text-ink-400">—</span>
                         )}
                       </td>
 

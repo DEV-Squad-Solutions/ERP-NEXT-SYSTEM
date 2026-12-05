@@ -30,7 +30,7 @@ export default function ExpenseFilters({
   return (
     <div className="mb-4 rounded-2xl border border-ink-400/10 bg-white p-4 shadow-card">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="col-span-2 flex flex-col gap-1 text-sm sm:col-span-1">
           <span className="font-medium text-ink-400">{t("بحث")}</span>
           <input
             className={fieldCls}
@@ -40,7 +40,7 @@ export default function ExpenseFilters({
           />
         </label>
 
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="col-span-2 flex flex-col gap-1 text-sm sm:col-span-1">
           <span className="font-medium text-ink-400">{t("رقم السند")}</span>
           <input
             className={fieldCls}

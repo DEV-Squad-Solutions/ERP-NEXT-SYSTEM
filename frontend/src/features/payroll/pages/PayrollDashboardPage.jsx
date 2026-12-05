@@ -105,7 +105,7 @@ function SectionHeader({ icon: Icon, title, count }) {
 
           {count !== undefined && (
             <p className="text-xs text-ink-400">
-              {count} {count === 1 ? t("عنصر") : t("عناصر")}
+              {fmtMoney(count)} {count === 1 ? t("عنصر") : t("عناصر")}
             </p>
           )}
         </div>

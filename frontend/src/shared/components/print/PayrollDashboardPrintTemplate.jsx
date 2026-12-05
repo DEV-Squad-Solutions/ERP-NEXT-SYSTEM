@@ -114,7 +114,7 @@ export default function PayrollDashboardPrintTemplate({
 
       {/* Stats */}
       <div style={styles.statsGrid}>
-        <StatBox title={t("إجمالي كشوف الرواتب")} value={data?.totalPayrolls ?? 0} />
+        <StatBox title={t("إجمالي كشوف الرواتب")} value={fmtMoney(data?.totalPayrolls ?? 0)} />
 
         <StatBox title={t("صافي المستحق")} value={fmtMoney(data?.netPayable ?? 0)} />
 
@@ -133,7 +133,7 @@ export default function PayrollDashboardPrintTemplate({
           value={fmtMoney(data?.totalAdvances ?? 0)}
         />
 
-        <StatBox title={t("عدد الموظفين")} value={data?.employeeCount ?? 0} />
+        <StatBox title={t("عدد الموظفين")} value={fmtMoney(data?.employeeCount ?? 0)} />
       </div>
 
       {/* Pending Payrolls */}
@@ -141,7 +141,7 @@ export default function PayrollDashboardPrintTemplate({
         <div style={styles.sectionHeader}>
           <h2 style={styles.sectionTitle}>{t("كشوف الرواتب المعلقة")}</h2>
 
-          <span style={styles.sectionCount}>{pendingPayrolls.length}</span>
+          <span style={styles.sectionCount}>{fmtMoney(pendingPayrolls.length)}</span>
         </div>
 
         {pendingPayrolls.length === 0 ? (
@@ -195,7 +195,7 @@ export default function PayrollDashboardPrintTemplate({
         <div style={styles.sectionHeader}>
           <h2 style={styles.sectionTitle}>{t("آخر العمليات")}</h2>
 
-          <span style={styles.sectionCount}>{recentOperations.length}</span>
+          <span style={styles.sectionCount}>{fmtMoney(recentOperations.length)}</span>
         </div>
 
         {recentOperations.length === 0 ? (

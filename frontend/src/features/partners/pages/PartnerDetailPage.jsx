@@ -185,13 +185,13 @@ export default function PartnerDetailPage() {
       ========================= */}
 
       <div className="rounded-xl border border-ink-400/20 bg-white p-6 shadow-sm">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex min-w-0 items-start gap-3">
             <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-700/10 text-emerald-700">
               <Warehouse size={20} />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <h3 className="text-sm font-bold text-ink-900">{t("مخزن العبوات")}</h3>
 
               {party.containerStore ? (
@@ -222,7 +222,7 @@ export default function PartnerDetailPage() {
 
           {/* سواء يوجد مخزن أو لا، ندخل نفس الصفحة */}
 
-          <Button variant="outline" onClick={openContainerStore}>
+          <Button variant="outline" onClick={openContainerStore} className="w-full shrink-0 sm:w-auto">
             <Warehouse size={14} />
 
             {party.containerStore ? t("تفاصيل المخزن") : t("إدارة مخزن العبوات")}

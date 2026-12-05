@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown, ChevronLeft, Loader2, Search } from "lucide-react";
 
-import { t } from "../../../i18n";
+import { t, getDir } from "../../../i18n";
 /**
  * Select متداخل (Nested / Accordion) لتوصيف حركة الخزنة.
  *
@@ -149,7 +149,7 @@ export default function DescriptionCascadeSelect({
       {isOpen && !isDisabled && rect && createPortal(
         <div
           ref={panelRef}
-          dir="rtl"
+          dir={getDir()}
           style={{
             position: "fixed",
             top: Math.min(rect.bottom + 4, window.innerHeight - 330),

@@ -6,7 +6,7 @@ import Modal from "../../../shared/components/ui/Modal";
 import DateInput from "../../../shared/components/ui/DateInput";
 import NumericInput from "../../../shared/components/ui/NumericInput";
 import SearchableSelect from "../../../shared/components/ui/SearchableSelect";
-import { t, getLocale } from "../../../i18n";
+import { t, getLocale, getDir } from "../../../i18n";
 import { useGetItemsSelectQuery } from "../../inventory/inventoryApi";
 import { useGetPartiesSelectQuery } from "../../partners/partiesApi";
 import {
@@ -150,7 +150,7 @@ export default function InvoicePriceChangesPage() {
     !applying;
 
   return (
-    <div className="space-y-5" dir="rtl">
+    <div className="space-y-5" dir={getDir()}>
       <div>
         <h1 className="text-lg font-bold">{t("تعديل أسعار أصناف في الفواتير")}</h1>
         <p className="mt-1 text-[0.8125rem] text-ink-500">

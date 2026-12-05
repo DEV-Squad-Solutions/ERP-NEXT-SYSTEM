@@ -43,6 +43,7 @@ export const routeTitles = {
   "/dashboard/inventory/opening-balances": t("أرصدة افتتاحية مخزنية"),
   "/dashboard/inventory/stock-transfers": t("التحويلات المخزنية"),
   "/dashboard/inventory/adjustments": t("تسويات المخزون"),
+  "/dashboard/inventory/ledger": t("دفتر حركة المخزون"),
   "/dashboard/inventory/adjustments/new": t("تسوية مخزون جديدة"),
   "/dashboard/inventory/adjustments/:id": t("تفاصيل التسوية"),
   "/dashboard/inventory/adjustments/:id/edit": t("تعديل التسوية"),

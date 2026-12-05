@@ -1,5 +1,18 @@
 // Auto-assembled English dictionary: Arabic source text -> English.
 export default {
+ "دفتر حركة المخزون": "Stock ledger",
+ "كل حركة على المخزون والرصيد بعدها": "Every stock movement and the balance after it",
+ "الرصيد بعد الحركة": "Balance after",
+ "رصيد الصنف في المخزن بعد هذه الحركة": "The item's balance in the store after this movement",
+ "المخزن": "Store",
+ "كل المخازن": "All stores",
+ "مرتجع بيع": "Sales return",
+ "مرتجع شراء": "Purchase return",
+ "رصيد افتتاحي": "Opening balance",
+ "تسوية بالزيادة": "Increase adjustment",
+ "تسوية بالنقص": "Decrease adjustment",
+ "تحويل وارد": "Transfer in",
+ "تحويل صادر": "Transfer out",
  "تخصيص على الفواتير": "Allocate to invoices",
  "تخصيص سند القبض {0} على الفواتير": "Allocate receipt {0} to invoices",
  "قيمة السند": "Voucher amount",

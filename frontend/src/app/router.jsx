@@ -186,6 +186,7 @@ const InvoiceProfitabilityPage = lazy(
 );
 const StockTransfersPage = lazy(
   () => import("../features/inventory/pages/StockTransfersPage"),
+  () => import("../features/inventory/pages/StockLedgerPage"),
 );
 const AttendanceTakingPage = lazy(
   () => import("../features/payroll/pages/AttendanceTakingPage"),
@@ -677,6 +678,16 @@ export const router = createBrowserRouter([
           <LazyPage>
             <Role roles={FULL_ACCESS_ROLES}>
               <StockTransfersPage />
+            </Role>
+          </LazyPage>
+        ),
+      },
+      {
+        path: "inventory/ledger",
+        element: (
+          <LazyPage>
+            <Role roles={FULL_ACCESS_ROLES}>
+              <StockLedgerPage />
             </Role>
           </LazyPage>
         ),

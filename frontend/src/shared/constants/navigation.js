@@ -142,6 +142,13 @@ export const navigationItems = [
         roles: FULL_ACCESS_ROLES,
       },
       {
+        label: t("دفتر حركة المخزون"),
+        path: "/dashboard/inventory/ledger",
+        icon: BookOpen,
+        end: true,
+        roles: FULL_ACCESS_ROLES,
+      },
+      {
         label: t("تسويات المخزون"),
         path: "/dashboard/inventory/adjustments",
         icon: SlidersHorizontal,

@@ -4,7 +4,6 @@ import {
 } from "../inventoryApi";
 import {
   Trash2,
-  Pencil,
   Boxes,
   ArrowDownCircle,
   ArrowUpCircle,
@@ -14,12 +13,40 @@ import { formatDate } from "../../../lib/date.js";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
+import Pagination from "../../../shared/components/ui/Pagination";
 import { asList } from "../../../lib/asList.js";
 /**
  * @param {{ filters: Object }} props
  */
-export default function StockLedgerTable({ filters }) {
-  const { data: rows, isLoading, isError } = useGetStockLedgerQuery(filters);
+const MOVEMENT_LABELS = {
+  1: { label: t("بيع"), tone: "negative", icon: "out" },
+  2: { label: t("مرتجع بيع"), tone: "positive", icon: "in" },
+  3: { label: t("شراء"), tone: "positive", icon: "in" },
+  4: { label: t("مرتجع شراء"), tone: "negative", icon: "out" },
+  5: { label: t("رصيد افتتاحي"), tone: "positive", icon: "in" },
+  6: { label: t("تسوية بالزيادة"), tone: "positive", icon: "in" },
+  7: { label: t("تسوية بالنقص"), tone: "negative", icon: "out" },
+  8: { label: t("تحويل وارد"), tone: "positive", icon: "in" },
+  9: { label: t("تحويل صادر"), tone: "negative", icon: "out" },
+};
+
+const num = (value) =>
+  Number(value ?? 0).toLocaleString(getLocale(), { maximumFractionDigits: 2 });
+
+export default function StockLedgerTable({
+  filters,
+  page = 1,
+  pageSize = 25,
+  onPageChange,
+  onPageSizeChange,
+}) {
+  const { data, isLoading, isError } = useGetStockLedgerQuery({
+    ...filters,
+    pageNumber: page,
+    pageSize,
+  });
+  const rows = data?.items;
+  const totalCount = data?.totalCount ?? 0;
   const [deleteEntry] = useDeleteStockEntryMutation();
 
   if (isLoading) {
@@ -39,7 +66,7 @@ export default function StockLedgerTable({ filters }) {
       </p>
     );
 
-  if (rows?.length === 0) {
+  if (!rows || rows.length === 0) {
     return (
       <EmptyState
         icon={Boxes}
@@ -125,6 +152,13 @@ export default function StockLedgerTable({ filters }) {
             <th
               className="p-3 font-medium border-b border-ink-400/10"
               rowSpan={2}
+              title={t("رصيد الصنف في المخزن بعد هذه الحركة")}
+            >
+              {t("الرصيد بعد الحركة")}
+            </th>
+            <th
+              className="p-3 font-medium border-b border-ink-400/10"
+              rowSpan={2}
             >
               {t("إجراءات")}
             </th>
@@ -152,24 +186,43 @@ export default function StockLedgerTable({ filters }) {
               key={row.id}
               className="border-b border-ink-400/5 last:border-0 hover:bg-ink-900/[0.015] transition-colors"
             >
-              <td className="p-3.5 num text-ink-600">{row.invoiceNumber}</td>
+              <td className="p-3.5 num text-ink-600">{row.referenceNumber}</td>
               <td className="p-3.5 num text-ink-600">{formatDate(row.date)}</td>
               <td className="p-3.5">
-                {row.movementType === "purchase" ? (
-                  <span className="inline-flex items-center gap-1.5 bg-positive/10 text-positive text-xs font-medium px-2.5 py-1 rounded-full">
-                    <ArrowDownCircle size={13} />
-                    {t("شراء")}
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 bg-negative/10 text-negative text-xs font-medium px-2.5 py-1 rounded-full">
-                    <ArrowUpCircle size={13} />
-                    {t("بيع")}
-                  </span>
-                )}
+                {(() => {
+                  const meta = MOVEMENT_LABELS[row.movementType] || {
+                    label: row.movementType,
+                    tone: "positive",
+                    icon: "in",
+                  };
+                  return (
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full whitespace-nowrap ${
+                        meta.tone === "positive"
+                          ? "bg-positive/10 text-positive"
+                          : "bg-negative/10 text-negative"
+                      }`}
+                    >
+                      {meta.icon === "in" ? (
+                        <ArrowDownCircle size={13} />
+                      ) : (
+                        <ArrowUpCircle size={13} />
+                      )}
+                      {meta.label}
+                    </span>
+                  );
+                })()}
               </td>
 
               <td className="p-3.5 text-ink-900">{row.partyName}</td>
-              <td className="p-3.5 font-medium text-ink-900">{row.itemName}</td>
+              <td className="p-3.5 font-medium text-ink-900">
+                {row.itemName}
+                {row.storeName ? (
+                  <span className="block text-[11px] font-normal text-ink-400">
+                    {row.storeName}
+                  </span>
+                ) : null}
+              </td>
               <td className="p-3.5 num text-positive border-x border-ink-400/5 text-center">
                 {row.quantityIn > 0
                   ? row.quantityIn.toLocaleString(getLocale(), { maximumFractionDigits: 2 })
@@ -195,18 +248,13 @@ export default function StockLedgerTable({ filters }) {
                 {row.profit > 0 ? row.profit.toLocaleString(getLocale(), { maximumFractionDigits: 2 }) : "—"}
               </td>
               <td className="p-3.5 num font-medium text-ink-900">
-                {row.total.toLocaleString(getLocale(), { maximumFractionDigits: 2 })}
+                {num(row.total)}
+              </td>
+              <td className="p-3.5 num font-semibold text-ink-900 whitespace-nowrap">
+                {num(row.balance)}
               </td>
               <td className="p-3.5">
                 <div className="flex gap-1">
-                  <button
-                    type="button"
-                    aria-label={t("تعديل")}
-                    title={t("تعديل")}
-                    className="p-1.5 rounded-lg text-primary-500 hover:bg-primary-50 transition-colors"
-                  >
-                    <Pencil size={15} aria-hidden="true" />
-                  </button>
                   <button
                     type="button"
                     aria-label={t("حذف")}
@@ -244,9 +292,21 @@ export default function StockLedgerTable({ filters }) {
               {totalValue.toLocaleString(getLocale(), { maximumFractionDigits: 2 })} {t("ج.م")}
             </td>
             <td className="p-3.5"></td>
+            <td className="p-3.5"></td>
           </tr>
         </tfoot>
       </table>
+
+      {onPageChange && totalCount > 0 && (
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          totalCount={totalCount}
+          onPageChange={onPageChange}
+          onPageSizeChange={onPageSizeChange}
+          label={t("حركة")}
+        />
+      )}
     </div>
   );
 }

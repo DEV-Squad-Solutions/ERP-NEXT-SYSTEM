@@ -1,4 +1,5 @@
 import { useGetItemsSelectQuery } from "../inventoryApi";
+import { useGetStoresSelectQuery } from "../../stores/storesApi";
 import Input from "../../../shared/components/ui/Input";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import { t } from "../../../i18n";
@@ -14,6 +15,7 @@ const movementTabs = [
  */
 export default function StockLedgerFilters({ filters, onChange }) {
   const { data: items, isLoading } = useGetItemsSelectQuery();
+  const { data: stores, isLoading: storesLoading } = useGetStoresSelectQuery();
 
   return (
     <div className="bg-white rounded-2xl border border-ink-400/10 shadow-card p-4 mb-4">
@@ -34,7 +36,7 @@ export default function StockLedgerFilters({ filters, onChange }) {
           ))}
         </div>
 
-        <div className="flex-1 grid grid-cols-1 justify-center sm:grid-cols-3 gap-3">
+        <div className="flex-1 grid grid-cols-1 justify-center sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <Input
             label={t("التاريخ من")}
             type="date"
@@ -66,6 +68,29 @@ export default function StockLedgerFilters({ filters, onChange }) {
               }
               isLoading={isLoading}
               placeholder={t("كل الأصناف")}
+              isClearable
+            />
+          </div>
+
+          <div className="p-2">
+            {t("المخزن")}
+            <CompactSelect
+              label={t("المخزن")}
+              options={
+                asList(stores).map((store) => ({
+                  value: store.id,
+                  label: store.name,
+                })) || []
+              }
+              value={filters.storeId}
+              onChange={(value) =>
+                onChange({
+                  ...filters,
+                  storeId: value,
+                })
+              }
+              isLoading={storesLoading}
+              placeholder={t("كل المخازن")}
               isClearable
             />
           </div>

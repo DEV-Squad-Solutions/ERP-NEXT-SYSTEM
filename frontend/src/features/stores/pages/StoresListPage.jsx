@@ -121,8 +121,8 @@ export default function StoresListPage() {
           Header
       ====================================================== */}
 
-      <div className="flex items-center justify-between mb-6">
-        <div>
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <h1 className="font-display text-2xl font-bold text-ink-900">
             {t("المخازن")}
           </h1>
@@ -132,7 +132,7 @@ export default function StoresListPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {/* =================================================
               Filters
           ================================================== */}

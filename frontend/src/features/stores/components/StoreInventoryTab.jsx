@@ -669,7 +669,7 @@ function ItemBalanceModal({
               {expenses.length ? (
                 <div className="border border-ink-100 rounded-xl overflow-hidden">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
+                    <table className="print-hide-actions w-full text-sm">
                       <thead>
                         <tr className="bg-ink-50 text-xs text-ink-500">
                           <th className="py-2.5 px-3 text-start font-medium">

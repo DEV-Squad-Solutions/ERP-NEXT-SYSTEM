@@ -95,7 +95,7 @@ export default function StockLedgerTable({
 
   return (
     <div className="overflow-x-auto custom-scroll rounded-2xl border border-ink-400/10 bg-white shadow-card">
-      <table className="cards-on-phone w-full text-start border-collapse min-w-[1200px]">
+      <table className="print-hide-actions cards-on-phone w-full text-start border-collapse min-w-[1200px]">
         <thead>
           {/* الصف الأول: العناوين المجمعة (الكمية / الوزن) */}
           <tr className="bg-ink-400/5 text-xs text-ink-400">

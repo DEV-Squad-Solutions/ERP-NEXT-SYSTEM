@@ -329,7 +329,7 @@ export default function StockTransfersPage() {
               ${isFetching ? "opacity-60" : ""}
             `}
           >
-            <table className="cards-on-phone w-full min-w-[1000px] text-start border-collapse">
+            <table className="print-hide-actions cards-on-phone w-full min-w-[1000px] text-start border-collapse">
               <thead>
                 <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="p-2.5 font-medium border-e border-ink-400/5">

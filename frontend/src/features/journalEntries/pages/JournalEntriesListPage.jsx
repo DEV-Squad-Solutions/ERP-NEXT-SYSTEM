@@ -42,6 +42,7 @@ import JournalEntriesListPrintTemplate from "../../../shared/components/print/Jo
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
+import PrintLandscape from "../../../shared/components/PrintLandscape";
 import { getDir, getLocale } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
 // =========================================================
@@ -510,6 +511,7 @@ export default function JournalEntriesListPage() {
 
   return (
     <>
+      <PrintLandscape />
       <motion.div
         dir={getDir()}
         variants={pageVariants}
@@ -1190,7 +1192,7 @@ export default function JournalEntriesListPage() {
                 <span className="text-end">{t("مدين")}</span>
                 <span className="text-end">{t("دائن")}</span>
                 <span>{t("الحالة")}</span>
-                <span className="text-end">{t("الإجراءات")}</span>
+                <span className="je-actions text-end">{t("الإجراءات")}</span>
               </div>
 
               {/* Loading */}
@@ -1496,7 +1498,7 @@ export default function JournalEntriesListPage() {
 
                         {/* Actions */}
 
-                        <div data-label={t("الإجراءات")} className="flex justify-end gap-1">
+                        <div data-label={t("الإجراءات")} className="je-actions flex justify-end gap-1">
                           {canModify ? (
                             <>
                               <motion.button

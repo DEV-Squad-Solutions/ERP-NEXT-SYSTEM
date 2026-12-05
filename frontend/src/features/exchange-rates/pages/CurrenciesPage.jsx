@@ -163,7 +163,7 @@ export default function CurrenciesPage() {
           }`}
         >
           <div className="overflow-x-auto">
-            <table className="cards-on-phone w-full text-sm" dir={getDir()}>
+            <table className="print-hide-actions cards-on-phone w-full text-sm" dir={getDir()}>
               <thead>
                 <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="px-3 py-2.5 text-start font-medium">{t("العملة")}</th>

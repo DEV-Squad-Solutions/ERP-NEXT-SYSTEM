@@ -313,7 +313,7 @@ export default function EmployeeMovementsPage() {
           }`}
         >
           <div className="overflow-x-auto custom-scroll">
-            <table className="min-w-full border-collapse text-sm">
+            <table className="print-hide-actions min-w-full border-collapse text-sm">
               <thead className="bg-ink-50">
                 <tr className="border-b border-ink-400/10 text-xs font-semibold text-ink-600">
                   <th className="px-4 py-3 text-start">{t("الموظف")}</th>

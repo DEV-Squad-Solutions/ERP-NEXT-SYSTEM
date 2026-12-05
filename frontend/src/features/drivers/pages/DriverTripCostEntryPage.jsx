@@ -388,7 +388,7 @@ export default function DriverTripCostEntryPage() {
               isFetching ? "opacity-60" : ""
             }`}
           >
-            <table className="w-full text-start border-collapse min-w-[1150px]">
+            <table className="print-hide-actions w-full text-start border-collapse min-w-[1150px]">
               <thead>
                 <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="p-2.5 font-medium border-e border-ink-400/5">

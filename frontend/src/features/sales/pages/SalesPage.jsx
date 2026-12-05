@@ -1,4 +1,5 @@
 import PrintButton from "../../../shared/components/ui/PrintButton";
+import PrintLandscape from "../../../shared/components/PrintLandscape";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 import { useState, useEffect } from "react";
@@ -169,6 +170,7 @@ export default function SalesPage() {
   return (
     <ErrorBoundary>
     <div className="animate-fadeUp">
+      <PrintLandscape />
       <h1 className="sr-only">{t("المبيعات")}</h1>
       <div className="flex flex-wrap items-center justify-end gap-2 mb-5 print:hidden">
         <Button onClick={() => navigate("/dashboard/sales/new")}>

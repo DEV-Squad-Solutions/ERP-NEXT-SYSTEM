@@ -306,7 +306,7 @@ export default function PartnersListPage() {
         {!isLoading && !isError && parties.length > 0 && (
           <>
             <div className="overflow-x-auto">
-              <table className="cards-on-phone w-full text-start">
+              <table className="print-hide-actions cards-on-phone w-full text-start">
                 <thead>
                   <tr className="bg-ink-400/5 text-xs text-ink-400">
                     <th className="px-4 py-3 font-medium">{t("الكود")}</th>

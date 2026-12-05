@@ -291,7 +291,7 @@ export default function EmployeesPage() {
           <div
             className={`overflow-x-auto custom-scroll rounded-2xl border border-ink-400/10 bg-white shadow-card transition-opacity duration-200 ${isFetching ? "opacity-60" : ""}`}
           >
-            <table className="cards-on-phone w-full text-start border-collapse min-w-[1100px]">
+            <table className="print-hide-actions cards-on-phone w-full text-start border-collapse min-w-[1100px]">
               <thead>
                 <tr className="bg-ink-400/5 text-xs text-ink-400">
                   <th className="p-2.5 font-medium border-e border-ink-400/5">

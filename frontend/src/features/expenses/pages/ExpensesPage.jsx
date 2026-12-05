@@ -200,7 +200,7 @@ export default function ExpensesPage() {
         >
           <div className="overflow-x-auto">
             <table
-              className="cards-on-phone w-full min-w-[1150px] table-fixed text-sm"
+              className="print-hide-actions cards-on-phone w-full min-w-[1150px] table-fixed text-sm"
               dir={getDir()}
             >
               <colgroup>

@@ -309,7 +309,7 @@ export default function CashMovementTypesListPage() {
           isFetching ? "opacity-60" : "opacity-100"
         }`}
       >
-        <div className="overflow-x-auto"><table className="cards-on-phone w-full min-w-[720px] text-sm">
+        <div className="overflow-x-auto"><table className="print-hide-actions cards-on-phone w-full min-w-[720px] text-sm">
           <thead className="bg-ink/[0.03] text-ink/60">
             <tr>
               <th className="px-4 py-3 text-start text-xs font-medium">

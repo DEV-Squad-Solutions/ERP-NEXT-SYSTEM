@@ -367,7 +367,7 @@ export default function CashboxTransfersPage() {
           }`}
         >
           <div className="overflow-x-auto">
-            <table className="cards-on-phone w-full text-sm">
+            <table className="print-hide-actions cards-on-phone w-full text-sm">
               <thead>
                 <tr className="bg-ink-900/[0.025] text-ink-500">
                   <th className="px-4 py-3 text-start font-medium">

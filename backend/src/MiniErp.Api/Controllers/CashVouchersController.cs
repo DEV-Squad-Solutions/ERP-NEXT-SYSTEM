@@ -14,9 +14,56 @@ namespace MiniErp.Api.Controllers;
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden)]
 public sealed class CashVouchersController(
-    ICashVoucherService cashVoucherService)
+    ICashVoucherService cashVoucherService,
+    IInvoiceReceiptAllocationService allocationService)
     : ApiControllerBase
 {
+    [Authorize(Roles = ApplicationRoles.AdminOrAccountant)]
+    [HttpGet("{id:int}/allocations")]
+    [ProducesResponseType<InvoiceReceiptAllocationResponse>(
+        StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAllocations(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var result = await allocationService.GetAllocationsAsync(
+            id,
+            cancellationToken);
+        return this.ToActionResult(result);
+    }
+
+    [Authorize(Roles = ApplicationRoles.AdminOrAccountant)]
+    [HttpPost("{id:int}/allocations")]
+    [ProducesResponseType<InvoiceReceiptAllocationResponse>(
+        StatusCodes.Status200OK)]
+    public async Task<IActionResult> Allocate(
+        int id,
+        [FromBody] InvoiceReceiptAllocationRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await allocationService.AllocateAsync(
+            id,
+            request,
+            cancellationToken);
+        return this.ToActionResult(result);
+    }
+
+    [Authorize(Roles = ApplicationRoles.AdminOrAccountant)]
+    [HttpDelete("{id:int}/allocations/{invoiceId:int}")]
+    [ProducesResponseType<InvoiceReceiptAllocationResponse>(
+        StatusCodes.Status200OK)]
+    public async Task<IActionResult> ReverseAllocation(
+        int id,
+        int invoiceId,
+        CancellationToken cancellationToken)
+    {
+        var result = await allocationService.ReverseAsync(
+            id,
+            invoiceId,
+            cancellationToken);
+        return this.ToActionResult(result);
+    }
+
     [Authorize(Roles = ApplicationRoles.AdminOrAccountant)]
     [HttpGet]
     [ProducesResponseType<PagedResponse<CashVoucherResponse>>(

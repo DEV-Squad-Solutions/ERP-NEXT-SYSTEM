@@ -129,13 +129,13 @@ public sealed class InvoicePaymentConfiguration
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(payment => payment.CashVoucher)
-            .WithOne(voucher => voucher.InvoicePayment)
-            .HasForeignKey<InvoicePayment>(payment => new
+            .WithMany(voucher => voucher.InvoicePayments)
+            .HasForeignKey(payment => new
             {
                 payment.CompanyId,
                 payment.CashVoucherId
             })
-            .HasPrincipalKey<Domain.Entities.CashManagement.CashVoucher>(
+            .HasPrincipalKey(
                 voucher => new
                 {
                     voucher.CompanyId,

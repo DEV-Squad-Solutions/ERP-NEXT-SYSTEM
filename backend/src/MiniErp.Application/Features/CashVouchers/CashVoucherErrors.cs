@@ -197,6 +197,73 @@ public static class CashVoucherErrors
             "CashVouchers.PostingAccountRequired",
             "لا يمكن إنشاء القيد لعدم تحديد حساب مقابل للسند. اختر حساباً أو طرفاً مربوطاً محاسبياً.");
 
+    public static Error AllocationLinesRequired() =>
+        Error.Validation(
+            "CashVouchers.AllocationLinesRequired",
+            "حدد فاتورة واحدة على الأقل والمبلغ المخصص لها.");
+
+    public static Error AllocationInvalidAmount() =>
+        Error.Validation(
+            "CashVouchers.AllocationInvalidAmount",
+            "المبلغ المخصص لكل فاتورة يجب أن يكون رقماً صحيحاً أكبر من صفر.");
+
+    public static Error AllocationDuplicateInvoice(int invoiceId) =>
+        Error.Validation(
+            "CashVouchers.AllocationDuplicateInvoice",
+            $"الفاتورة رقم {invoiceId} مكررة في نفس التخصيص. اجمع مبالغها في سطر واحد.");
+
+    public static Error AllocationRequiresReceipt() =>
+        Error.Conflict(
+            "CashVouchers.AllocationRequiresReceipt",
+            "التخصيص على الفواتير متاح لسند القبض فقط.");
+
+    public static Error AllocationRequiresPosted() =>
+        Error.Conflict(
+            "CashVouchers.AllocationRequiresPosted",
+            "لا يمكن تخصيص سند قبل توصيفه وترحيله؛ المال لم يدخل الدفاتر بعد.");
+
+    public static Error AllocationRequiresPartner() =>
+        Error.Validation(
+            "CashVouchers.AllocationRequiresPartner",
+            "حدد العميل على السند أولاً حتى يمكن تخصيص المبلغ على فواتيره.");
+
+    public static Error AllocationNotAllowedOnInvoiceVoucher() =>
+        Error.Conflict(
+            "CashVouchers.AllocationNotAllowedOnInvoiceVoucher",
+            "هذا السند أُنشئ من الفاتورة نفسها ويخصمها بالكامل؛ لا يحتاج تخصيصاً إضافياً.");
+
+    public static Error AllocationExceedsVoucher(decimal unallocated) =>
+        Error.Validation(
+            "CashVouchers.AllocationExceedsVoucher",
+            $"المبلغ المطلوب تخصيصه أكبر من المتبقي غير المخصص على السند ({unallocated:0.##}).");
+
+    public static Error AllocationExceedsInvoiceRemaining(
+        string invoiceNumber,
+        decimal remaining) =>
+        Error.Validation(
+            "CashVouchers.AllocationExceedsInvoiceRemaining",
+            $"المبلغ أكبر من المتبقي على الفاتورة {invoiceNumber} ({remaining:0.##}).");
+
+    public static Error AllocationPartnerMismatch(string invoiceNumber) =>
+        Error.Validation(
+            "CashVouchers.AllocationPartnerMismatch",
+            $"الفاتورة {invoiceNumber} ليست لنفس العميل المسجل على السند.");
+
+    public static Error AllocationCurrencyMismatch(string invoiceNumber) =>
+        Error.Validation(
+            "CashVouchers.AllocationCurrencyMismatch",
+            $"عملة الفاتورة {invoiceNumber} مختلفة عن عملة السند.");
+
+    public static Error AllocationInvoiceNotFound(int invoiceId) =>
+        Error.NotFound(
+            "CashVouchers.AllocationInvoiceNotFound",
+            $"لم يتم العثور على الفاتورة رقم {invoiceId}.");
+
+    public static Error AllocationNotFound(int invoiceId) =>
+        Error.NotFound(
+            "CashVouchers.AllocationNotFound",
+            $"لا يوجد تخصيص لهذا السند على الفاتورة رقم {invoiceId}.");
+
     public static Error BulkItemFailure(
         int index,
         Error error,

@@ -221,7 +221,7 @@ export default function IncomeStatementPage({ companyName = "" }) {
         <button
           type="button"
           onClick={() => setApplied(draft)}
-          className="rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-600"
+          className="rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-600 print:hidden"
         >
           {t("عرض")}
         </button>

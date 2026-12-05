@@ -135,7 +135,7 @@ export default function CashFlowPage({ companyName = "" }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 print:hidden">
           <PrintButton onClick={() => printReport()} disabled={!data || flatRows.length === 0} title={t("طباعة")} />
           <button
             type="button"
@@ -217,7 +217,7 @@ export default function CashFlowPage({ companyName = "" }) {
         <button
           type="button"
           onClick={() => setApplied(draft)}
-          className="rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-600"
+          className="rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-600 print:hidden"
         >
           {t("عرض")}
         </button>

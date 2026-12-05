@@ -96,7 +96,7 @@ export default function BeforeAdjustmentTrialBalancePage() {
         <button
           type="button"
           onClick={refetch}
-          className="inline-flex items-center gap-2 rounded-xl border border-ink-400/20 px-4 py-2.5 text-sm font-medium text-ink-600 transition hover:bg-ink-400/5"
+          className="inline-flex items-center gap-2 rounded-xl border border-ink-400/20 px-4 py-2.5 text-sm font-medium text-ink-600 transition hover:bg-ink-400/5 print:hidden"
         >
           <RefreshCw
             size={16}
@@ -204,7 +204,7 @@ export default function BeforeAdjustmentTrialBalancePage() {
         <button
           type="button"
           onClick={handleShow}
-          className="mb-0 rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-600"
+          className="mb-0 rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-600 print:hidden"
         >
           {t("عرض")}
         </button>

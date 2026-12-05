@@ -30,6 +30,7 @@ import FinancialStatementLineDeleteModal from "../components/FinancialStatementL
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const STATEMENT_TYPES = [
   {
     value: "FinancialPosition",
@@ -96,7 +97,7 @@ const normalizeSelectOptions = (data) => {
 
   if (!Array.isArray(items)) return [];
 
-  return items.map((item) => ({
+  return asList(items).map((item) => ({
     value: item.id ?? item.Id ?? item.value ?? item.Value,
     label:
       item.name ??

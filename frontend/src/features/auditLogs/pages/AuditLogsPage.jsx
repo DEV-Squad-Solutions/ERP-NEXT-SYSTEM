@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import Pagination from "../../../shared/components/ui/Pagination";
 import Input from "../../../shared/components/ui/Input";
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 import {
   useGetAuditLogsQuery,
   useGetAuditLogFiltersQuery,
@@ -117,7 +118,7 @@ export default function AuditLogsPage() {
             </tr>
           </thead>
           <tbody>
-            {items.map((r) => (
+            {asList(items).map((r) => (
               <tr key={r.id} className="cursor-pointer border-t border-ink-400/10 hover:bg-ink-400/5" onClick={() => setOpen(open === r.id ? null : r.id)}>
                 <td className="whitespace-nowrap px-3 py-2">{fmt(r.occurredOn)}</td>
                 <td className="px-3 py-2">{r.userName}</td>

@@ -1,4 +1,5 @@
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 /**
  * =========================================================
  * توصيف حركات الخزنة (Cash Voucher Description)
@@ -70,7 +71,7 @@ export function buildDescriptionGroups(partySelect, { direction } = {}) {
     groups.push({
       key: "partners",
       label: t("عملاء وموردين"),
-      options: partners.map((p) => ({
+      options: asList(partners).map((p) => ({
         value: makeValue(PREFIX.partner, p.id),
         label: p.name,
         meta: { businessPartnerId: p.id },
@@ -84,7 +85,7 @@ export function buildDescriptionGroups(partySelect, { direction } = {}) {
     groups.push({
       key: "drivers",
       label: t("سائقين"),
-      options: drivers.map((d) => ({
+      options: asList(drivers).map((d) => ({
         value: makeValue(PREFIX.driver, d.id),
         label: d.name,
         meta: { driverId: d.id },
@@ -99,7 +100,7 @@ export function buildDescriptionGroups(partySelect, { direction } = {}) {
     groups.push({
       key: "employeeSalary",
       label: t("رواتب وأجور"),
-      options: employees.map((e) => ({
+      options: asList(employees).map((e) => ({
         value: makeValue(PREFIX.employeeSalary, e.id),
         label: e.name,
         meta: { employeeId: e.id },
@@ -109,7 +110,7 @@ export function buildDescriptionGroups(partySelect, { direction } = {}) {
     groups.push({
       key: "employeeAdvance",
       label: t("سلف"),
-      options: employees.map((e) => ({
+      options: asList(employees).map((e) => ({
         value: makeValue(PREFIX.employeeAdvance, e.id),
         label: e.name,
         meta: { employeeId: e.id },

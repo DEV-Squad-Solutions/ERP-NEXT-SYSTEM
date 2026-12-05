@@ -22,6 +22,7 @@ import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const PARTY_TYPES = [
   { value: "None", label: t("بدون طرف") },
   { value: "Partner", label: t("عميل / مورد") },
@@ -132,7 +133,7 @@ export default function ExpenseQuickEntryModal({ isOpen, onClose, onSaved }) {
   );
 
   const cashboxOptions = useMemo(
-    () => cashboxes.map((c) => ({ value: String(c.id), label: c.name })),
+    () => asList(cashboxes).map((c) => ({ value: String(c.id), label: c.name })),
     [cashboxes],
   );
 

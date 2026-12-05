@@ -39,6 +39,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const EMPLOYEE_TYPES = {
   DAILY: "Daily",
   MONTHLY: "Monthly",
@@ -194,7 +195,7 @@ export default function PayrollDashboardPage() {
 
   const employeeOptions = useMemo(
     () =>
-      employees.map((employee) => ({
+      asList(employees).map((employee) => ({
         value: employee.id ?? employee.employeeId,
         label:
           employee.name ??

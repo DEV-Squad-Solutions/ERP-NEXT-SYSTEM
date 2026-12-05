@@ -20,6 +20,7 @@ import DeleteCompanyPermanentlyModal from "../components/DeleteCompanyPermanentl
 import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const currencyLabels = {
   EGP: t("جنيه مصري"),
   USD: t("دولار أمريكي"),
@@ -182,7 +183,7 @@ export default function CompaniesTab() {
               </thead>
 
               <tbody>
-                {items.map((c) => (
+                {asList(items).map((c) => (
                   <tr
                     key={c.id}
                     className="border-b border-ink-400/5 transition-colors last:border-0 hover:bg-ink-900/[0.012]"

@@ -33,6 +33,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const emptyFilters = {
   Search: "",
   SourceCashboxId: "",
@@ -268,7 +269,7 @@ export default function CashboxTransfersPage() {
             >
               <option value="">{t("كل الخزائن")}</option>
 
-              {cashboxes.map((cashbox) => (
+              {asList(cashboxes).map((cashbox) => (
                 <option key={cashbox.id} value={cashbox.id}>
                   {cashbox.name}
                 </option>
@@ -289,7 +290,7 @@ export default function CashboxTransfersPage() {
             >
               <option value="">{t("كل الخزائن")}</option>
 
-              {cashboxes.map((cashbox) => (
+              {asList(cashboxes).map((cashbox) => (
                 <option key={cashbox.id} value={cashbox.id}>
                   {cashbox.name}
                 </option>

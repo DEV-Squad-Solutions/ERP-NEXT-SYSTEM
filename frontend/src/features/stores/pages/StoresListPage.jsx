@@ -13,6 +13,7 @@ import { EmptyState, ErrorState } from "../../../shared/components/ui/StateBlock
 import DeleteConfirmModal from "../../../shared/components/ui/DeleteConfirmModal";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function StoresListPage() {
   const navigate = useNavigate();
 
@@ -284,7 +285,7 @@ export default function StoresListPage() {
 
       {!isLoading && !isError && stores.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {stores.map((store) => (
+          {asList(stores).map((store) => (
             <StoreCard
               key={store.id}
               store={store}

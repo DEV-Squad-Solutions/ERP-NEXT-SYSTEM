@@ -9,6 +9,7 @@ import { formatDate } from "../../../lib/date.js";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
+import { asList } from "../../../lib/asList.js";
 const INVOICE_TYPE_LABELS = {
   Sales: t("مبيعات"),
   Purchase: t("مشتريات"),
@@ -122,7 +123,7 @@ export default function InvoiceItemPricingTable({
           </thead>
 
           <tbody>
-            {items.map((item, index) => (
+            {asList(items).map((item, index) => (
               <tr
                 key={item.invoiceLineId}
                 className="border-b border-ink-400/5 last:border-0 hover:bg-primary-50/30 transition-colors animate-fadeUp"

@@ -37,6 +37,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const today = new Date().toISOString().slice(0, 10);
 
 const initialFilters = {
@@ -314,7 +315,7 @@ function ItemProfitabilityPrint({ data, filters }) {
         </thead>
 
         <tbody>
-          {items.map((item) => {
+          {asList(items).map((item) => {
             const profitAvailable =
               item.grossProfit !== null && item.grossProfit !== undefined;
 

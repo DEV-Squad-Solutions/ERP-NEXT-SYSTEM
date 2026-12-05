@@ -36,6 +36,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const fmt = (n) => (n ?? 0).toLocaleString(getLocale(), { maximumFractionDigits: 2 });
 
 export default function EmployeeMovementsPage() {
@@ -333,7 +334,7 @@ export default function EmployeeMovementsPage() {
                 </tr>
               </thead>
               <tbody>
-                {items.map((item) => (
+                {asList(items).map((item) => (
                   <tr
                     key={item.id}
                     className="border-b border-ink-400/5 transition-colors hover:bg-ink-50 last:border-0"

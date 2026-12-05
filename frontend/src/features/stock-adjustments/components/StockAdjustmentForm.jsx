@@ -32,6 +32,7 @@ const lineSchema = z.object({
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
 import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
+import { asList } from "../../../lib/asList.js";
 const schema = z
   .object({
     storeId: z.coerce.number().min(1, t("اختر المخزن")),
@@ -167,7 +168,7 @@ export default function StockAdjustmentForm({ adjustment, isEditMode }) {
   }, [isEditMode, adjustment, reset]);
 
   const itemOptions =
-    items?.map((i) => ({ value: i.id, label: `${i.code} - ${i.name}` })) ?? [];
+    asList(items).map((i) => ({ value: i.id, label: `${i.code} - ${i.name}` })) ?? [];
 
   const onSubmit = async (data) => {
     if (getFiscalYearDateWarning(data.documentDate, selectedFiscalYear)) {
@@ -221,7 +222,7 @@ export default function StockAdjustmentForm({ adjustment, isEditMode }) {
               className="w-full rounded-xl border border-ink-400/15 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-primary-500"
             >
               <option value="">{t("اختر المخزن")}</option>
-              {stores?.map((s) => (
+              {asList(stores).map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.name}
                 </option>

@@ -21,6 +21,7 @@ import {
 import { useUpsertStoreContainersMutation } from "../../storeContainers/storeContainersApi";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const CURRENCIES = [
   { value: "EGP", label: t("جنيه مصري") },
   { value: "USD", label: t("دولار أمريكي") },
@@ -400,7 +401,7 @@ export default function PartnerSetupWizard({
       return;
     }
 
-    setSelectedContainerIds(containers.map((container) => container.id));
+    setSelectedContainerIds(asList(containers).map((container) => container.id));
   };
 
   const finishSetup = async () => {
@@ -692,7 +693,7 @@ export default function PartnerSetupWizard({
                     {t("لا توجد حاويات متاحة حاليًا.")}
                   </p>
                 ) : (
-                  containers.map((container) => (
+                  asList(containers).map((container) => (
                     <label
                       key={container.id}
                       className="flex items-center gap-3 px-4 py-2.5 text-sm cursor-pointer hover:bg-ink-900/[0.02]"

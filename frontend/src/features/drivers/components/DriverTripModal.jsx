@@ -22,6 +22,7 @@ import {
 import { t } from "../../../i18n";
 import { useFormValidation } from "../../../shared/hooks/useFormValidation";
 import { validateDriverTrip } from "../../../lib/formValidators";
+import { asList } from "../../../lib/asList.js";
 function todayISO() {
   return new Date().toLocaleDateString("en-CA");
 }
@@ -99,13 +100,13 @@ export default function DriverTripModal({ isOpen, onClose, editingItem }) {
   }, [isOpen, editingItem]);
 
   const driverOptions = useMemo(
-    () => drivers?.map((driver) => ({ value: driver.id, label: driver.name })) || [],
+    () => asList(drivers).map((driver) => ({ value: driver.id, label: driver.name })) || [],
     [drivers],
   );
 
   const partnerOptions = useMemo(
     () =>
-      parties?.map((partner) => ({
+      asList(parties).map((partner) => ({
         value: partner.id,
         label: partner.name,
       })) || [],

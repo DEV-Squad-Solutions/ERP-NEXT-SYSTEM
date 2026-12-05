@@ -20,6 +20,7 @@ import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFisc
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const emptyFilters = {
   documentNumber: "",
   storeId: "",
@@ -181,7 +182,7 @@ export default function StockOpeningBalancesPage() {
             </label>
             <CompactSelect
               options={
-                stores?.map((s) => ({ value: s.id, label: s.name })) || []
+                asList(stores).map((s) => ({ value: s.id, label: s.name })) || []
               }
               value={draft.storeId}
               onChange={(value) => setField("storeId", value)}

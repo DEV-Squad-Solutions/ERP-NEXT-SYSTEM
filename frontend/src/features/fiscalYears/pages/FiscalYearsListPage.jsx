@@ -45,6 +45,7 @@ import Pagination from "../../../shared/components/ui/Pagination";
 import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function FiscalYearsListPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
@@ -372,7 +373,7 @@ export default function FiscalYearsListPage() {
                 </tr>
               </thead>
               <tbody>
-                {items.map((fy, index) => {
+                {asList(items).map((fy, index) => {
                   const isBusy =
                     (closeTarget?.id === fy.id && isClosing) ||
                     (reopenTarget?.id === fy.id && isReopening);

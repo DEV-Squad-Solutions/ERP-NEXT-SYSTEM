@@ -32,6 +32,7 @@ import {
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 // =========================================================
 // Constants
 // =========================================================
@@ -209,7 +210,7 @@ export default function AttendanceQuickEntry({ onClose, onSaved }) {
   // =========================================================
 
   const employeeRows = useMemo(() => {
-    return employees.map((employee, index) => {
+    return asList(employees).map((employee, index) => {
       const row = rows[employee.id] || createDefaultRow();
 
       return {

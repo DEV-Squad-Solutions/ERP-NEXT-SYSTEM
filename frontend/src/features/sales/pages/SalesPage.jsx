@@ -20,6 +20,7 @@ import PrintPreviewDialog from "../../../shared/print/PrintPreviewDialog";
 
 import { t } from "../../../i18n";
 import ErrorBoundary from "../../../shared/components/ErrorBoundary";
+import { asList } from "../../../lib/asList.js";
 const emptyFilters = {
   invoiceNumber: "",
   movementType: "",
@@ -141,7 +142,7 @@ export default function SalesPage() {
     try {
       // بنجيب تفاصيل كل فاتورة (بأصنافها) بالتوازي
       const detailedInvoices = await Promise.all(
-        items.map(
+        asList(items).map(
           (invoice) =>
             fetchInvoiceById(invoice.id)
               .unwrap()

@@ -7,6 +7,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 /**
  * @param {{
  * data: Object,
@@ -136,7 +137,7 @@ export default function StatementTable({
           </thead>
 
           <tbody>
-            {items.map((item, index) => (
+            {asList(items).map((item, index) => (
               <tr
                 key={index}
                 className={`border-b border-ink-400/5 transition-colors hover:bg-ink-50 last:border-0 ${

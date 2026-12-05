@@ -14,6 +14,7 @@ import {
 } from "../../cashboxes/cashboxPermissionsApi";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const emptyGrant = { canView: false, canExecute: false };
 
 /**
@@ -222,7 +223,7 @@ export default function UserCashboxPermissionsModal({ isOpen, onClose, user }) {
                 </div>
               ) : (
                 <div className="max-h-72 overflow-y-auto custom-scroll">
-                  {cashboxes.map((cashbox) => {
+                  {asList(cashboxes).map((cashbox) => {
                     const grant = grants[cashbox.id] || emptyGrant;
                     return (
                       <div

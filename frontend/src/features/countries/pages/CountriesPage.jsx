@@ -19,6 +19,7 @@ import { EmptyState, ErrorState } from "../../../shared/components/ui/StateBlock
 import Pagination from "../../../shared/components/ui/Pagination";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function CountriesPage() {
   const [showFormModal, setShowFormModal] = useState(false);
   const [editingCountry, setEditingCountry] = useState(null);
@@ -209,7 +210,7 @@ export default function CountriesPage() {
               </tr>
             </thead>
             <tbody>
-              {countries.map((country) => (
+              {asList(countries).map((country) => (
                 <tr
                   key={country.id}
                   className="border-b border-ink-400/5 last:border-0"

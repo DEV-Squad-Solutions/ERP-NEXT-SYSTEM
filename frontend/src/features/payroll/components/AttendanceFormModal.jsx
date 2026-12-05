@@ -22,6 +22,7 @@ import { attendanceStatusOptions, dayRatioOptions } from "../payroll.constants";
 
 import { t } from "../../../i18n";
 import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
+import { asList } from "../../../lib/asList.js";
 const schema = z
   .object({
     employeeId: z.string().min(1, t("الموظف مطلوب")),
@@ -179,7 +180,7 @@ export default function AttendanceFormModal({ isOpen, onClose, attendance }) {
 
   const employeeOptions = useMemo(
     () =>
-      employees.map((employee) => ({
+      asList(employees).map((employee) => ({
         value: String(employee.id),
         label: employee.name,
       })),

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { lazyRetry as lazy } from "../lib/lazyRetry";
 import RouteError from "../shared/components/RouteError";
+import ErrorBoundary from "../shared/components/ErrorBoundary";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import LoginPage from "../features/auth/pages/LoginPage";
 import AboutPage from "../features/about/pages/AboutPage";
@@ -296,7 +297,7 @@ function LazyPage({ children }) {
         </div>
       }
     >
-      {children}
+      <ErrorBoundary>{children}</ErrorBoundary>
     </Suspense>
   );
 }

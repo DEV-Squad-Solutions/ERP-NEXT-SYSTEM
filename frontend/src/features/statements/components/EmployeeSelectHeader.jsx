@@ -4,6 +4,7 @@ import { useGetEmployeesSelectQuery } from "../../payroll/payrollApi";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function EmployeeSelectHeader({ employeeId, onChange }) {
   const { data, isLoading, isFetching } = useGetEmployeesSelectQuery();
 
@@ -11,7 +12,7 @@ export default function EmployeeSelectHeader({ employeeId, onChange }) {
 
   const options = useMemo(() => {
     const items = data || [];
-    return items.map((emp) => ({
+    return asList(items).map((emp) => ({
       value: String(emp.id),
       label: emp.code ? `${emp.name} (${emp.code})` : emp.name,
     }));

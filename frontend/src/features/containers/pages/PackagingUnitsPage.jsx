@@ -19,6 +19,7 @@ import { EmptyState, ErrorState } from "../../../shared/components/ui/StateBlock
 import Pagination from "../../../shared/components/ui/Pagination";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function PackagingUnitsPage() {
   const [showFormModal, setShowFormModal] = useState(false);
   const [editingContainer, setEditingContainer] = useState(null);
@@ -210,7 +211,7 @@ export default function PackagingUnitsPage() {
               </tr>
             </thead>
             <tbody>
-              {containers.map((container) => (
+              {asList(containers).map((container) => (
                 <tr
                   key={container.id}
                   className="border-b border-ink-400/5 last:border-0"

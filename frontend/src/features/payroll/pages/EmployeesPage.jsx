@@ -34,6 +34,7 @@ import Pagination from "../../../shared/components/ui/Pagination";
 
 import { t } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
+import { asList } from "../../../lib/asList.js";
 const emptyFilters = {
   search: "",
   employeeType: "",
@@ -323,7 +324,7 @@ export default function EmployeesPage() {
                 </tr>
               </thead>
               <tbody>
-                {employees.map((emp, idx) => (
+                {asList(employees).map((emp, idx) => (
                   <tr
                     key={emp.id}
                     className="border-b border-ink-400/5 last:border-0 hover:bg-primary-50/30 transition-colors animate-fadeUp"

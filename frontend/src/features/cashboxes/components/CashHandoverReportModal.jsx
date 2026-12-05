@@ -14,6 +14,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const currencySymbols = {
   EGP: t("ج.م"),
   USD: "$",
@@ -325,7 +326,7 @@ export default function CashHandoverReportModal({
                 </thead>
 
                 <tbody>
-                  {items.map((v) => (
+                  {asList(items).map((v) => (
                     <tr key={v.id} className="border-t border-ink-400/10">
                       <td className="px-3 py-2 font-medium">
                         {v.voucherNumber}

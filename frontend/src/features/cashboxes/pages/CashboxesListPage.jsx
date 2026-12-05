@@ -23,6 +23,7 @@ import DeleteConfirmModal from "../../../shared/components/ui/DeleteConfirmModal
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function CashboxesListPage() {
   const navigate = useNavigate();
 
@@ -364,7 +365,7 @@ export default function CashboxesListPage() {
             isFetching ? "opacity-60" : "opacity-100"
           }`}
         >
-          {items.map((cashbox) => (
+          {asList(items).map((cashbox) => (
             <CashboxCard
               key={cashbox.id}
               cashbox={cashbox}

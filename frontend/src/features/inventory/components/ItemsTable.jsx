@@ -4,6 +4,7 @@ import { Trash2, Boxes, AlertTriangle } from "lucide-react";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
+import { asList } from "../../../lib/asList.js";
 export default function ItemsTable() {
   const { data: items, isLoading, isError } = useGetItemsQuery();
   const [deleteItem] = useDeleteItemMutation();
@@ -48,7 +49,7 @@ export default function ItemsTable() {
           </tr>
         </thead>
         <tbody>
-          {items?.map((item) => {
+          {asList(items).map((item) => {
             const isLow = item.quantity <= item.minQuantity;
             return (
               <tr

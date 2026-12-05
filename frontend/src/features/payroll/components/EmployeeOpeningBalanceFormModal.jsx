@@ -20,6 +20,7 @@ import Button from "../../../shared/components/ui/Button";
 import { t } from "../../../i18n";
 import { useFormValidation } from "../../../shared/hooks/useFormValidation";
 import { validateEmployeeOpeningBalance } from "../../../lib/formValidators";
+import { asList } from "../../../lib/asList.js";
 function getToday() {
   const date = new Date();
   const year = date.getFullYear();
@@ -164,7 +165,7 @@ export default function EmployeeOpeningBalanceFormModal({
 
           <CompactSelect
             options={
-              employees?.map((employee) => ({
+              asList(employees).map((employee) => ({
                 value: String(employee.id),
                 label: employee.name,
               })) || []

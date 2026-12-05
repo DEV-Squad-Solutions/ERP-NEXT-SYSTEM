@@ -29,6 +29,7 @@ import CompactSelect from "../../../shared/components/ui/CompactSelect";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const emptyLine = () => ({
   _key: randomId(),
   itemId: null,
@@ -209,7 +210,7 @@ export default function StockOpeningBalanceForm({
             </div>
             <CompactSelect
               options={
-                stores?.map((s) => ({ value: s.id, label: s.name })) || []
+                asList(stores).map((s) => ({ value: s.id, label: s.name })) || []
               }
               value={header.storeId}
               onChange={(val) => setHeaderField("storeId", val)}
@@ -260,7 +261,7 @@ export default function StockOpeningBalanceForm({
                   <td className="p-1.5 min-w-[220px]">
                     <CompactSelect
                       options={
-                        items?.map((it) => ({
+                        asList(items).map((it) => ({
                           value: it.id,
                           label: it.name,
                         })) || []

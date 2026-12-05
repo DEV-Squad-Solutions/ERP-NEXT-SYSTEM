@@ -7,6 +7,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const CATEGORY_LABELS = {
   Cashbox: t("خزينة"),
   Partner: t("عميل / مورد"),
@@ -268,7 +269,7 @@ export default function BeforeAdjustmentTrialBalancePage() {
                     </td>
                   </tr>
                 ) : (
-                  items.map((row, idx) => (
+                  asList(items).map((row, idx) => (
                     <tr
                       key={`${row.category}-${row.accountId ?? idx}`}
                       className="border-t border-ink-400/10 transition-colors hover:bg-ink-900/[0.015]"

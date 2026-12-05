@@ -12,6 +12,7 @@ import { t } from "../../../i18n";
 import { saveBlob } from "../../../lib/native";
 import { validateBackupSettings } from "../../../lib/formValidators";
 import { failureToShow, toastDetail } from "../lib/lastFailure";
+import { asList } from "../../../lib/asList.js";
 import {
   useCreateBackupMutation,
   useGetBackupDashboardQuery,
@@ -895,7 +896,7 @@ function BackupsContent() {
             </tr>
           </thead>
           <tbody>
-            {items.map((r) => (
+            {asList(items).map((r) => (
               <tr key={r.id} className="border-t border-ink-400/10 align-top" >
                 <td data-label={t("التاريخ")} className="whitespace-nowrap px-3 py-2"><Ltr>{fmt(r.createdAtUtc)}</Ltr></td>
                 <td data-label={t("النوع")} className="px-3 py-2">{t(TYPE_AR[r.type] ?? r.type)}

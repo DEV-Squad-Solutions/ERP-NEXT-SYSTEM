@@ -22,6 +22,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 import { t } from "../../../i18n";
 import { useFormValidation } from "../../../shared/hooks/useFormValidation";
 import { validatePartnerOpeningBalance } from "../../../lib/formValidators";
+import { asList } from "../../../lib/asList.js";
 /* =========================================================
    OPTIONS
 ========================================================= */
@@ -390,7 +391,7 @@ export default function PartnerOpeningBalanceModal({
 
           <CompactSelect
             options={
-              parties?.map((party) => ({
+              asList(parties).map((party) => ({
                 value: party.id,
                 label: party.name,
               })) || []

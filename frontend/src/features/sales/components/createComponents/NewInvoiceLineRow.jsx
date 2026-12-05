@@ -20,6 +20,7 @@ import { useGetItemByIdQuery } from "../../../inventory/inventoryApi";
 
 import { t } from "../../../../i18n";
 import { getLocale } from "../../../../i18n";
+import { asList } from "../../../../lib/asList.js";
 /* =========================================================
    Helpers
 ========================================================= */
@@ -179,7 +180,7 @@ function InvoiceLineRow({
     }
 
     return (
-      items?.map((item) => ({
+      asList(items).map((item) => ({
         value: item.id,
         label: item.name,
       })) ?? []

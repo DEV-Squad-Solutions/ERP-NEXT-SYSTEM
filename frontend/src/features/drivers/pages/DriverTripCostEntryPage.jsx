@@ -37,6 +37,7 @@ import DriverTripModal from "../components/DriverTripModal";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
+import { asList } from "../../../lib/asList.js";
 const hasCostOptions = [
   { value: "", label: t("الكل") },
   { value: "true", label: t("بها تكلفة") },
@@ -283,7 +284,7 @@ export default function DriverTripCostEntryPage() {
           <CompactSelect
             label={t("السائق")}
             options={
-              drivers?.map((d) => ({ value: d.id, label: d.name })) || []
+              asList(drivers).map((d) => ({ value: d.id, label: d.name })) || []
             }
             value={draft.driverId}
             onChange={(val) => setField("driverId", val)}

@@ -22,6 +22,7 @@ import { formatDate as sharedFormatDate } from "../../../lib/date.js";
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const emptyItemFilters = {
   fromDate: "",
   toDate: "",
@@ -189,7 +190,7 @@ export default function PartnerItemsTab({ partnerId }) {
 
             <CompactSelect
               options={
-                countries?.map((country) => ({
+                asList(countries).map((country) => ({
                   value: country.id,
                   label: country.name,
                 })) ?? []
@@ -208,7 +209,7 @@ export default function PartnerItemsTab({ partnerId }) {
 
             <CompactSelect
               options={
-                items?.map((item) => ({
+                asList(items).map((item) => ({
                   value: item.id,
                   label: item.name,
                 })) ?? []

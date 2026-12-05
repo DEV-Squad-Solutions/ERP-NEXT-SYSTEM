@@ -22,6 +22,7 @@ import PartyListPrintTemplate from "../../../shared/components/print/PartyListPr
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const CURRENCIES = ["EGP", "USD", "EUR", "GBP", "SAR", "AED", "KWD"];
 
 export default function PartnersListPage() {
@@ -327,7 +328,7 @@ export default function PartnersListPage() {
                 </thead>
 
                 <tbody>
-                  {parties.map((party) => (
+                  {asList(parties).map((party) => (
                     <tr
                       key={party.id}
                       onClick={() =>

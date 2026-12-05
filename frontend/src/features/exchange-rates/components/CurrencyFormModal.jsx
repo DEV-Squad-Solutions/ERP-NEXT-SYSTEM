@@ -18,6 +18,7 @@ import { useGetCurrenciesSelectQuery } from "../../currencies/currenciesApi";
 
 import { t } from "../../../i18n";
 import { rules, applyChecks, LIMITS } from "../../../lib/formRules";
+import { asList } from "../../../lib/asList.js";
 const schema = z.object({
   currency: z.string().min(1, t("اختر العملة")),
   rate: z.coerce.number().positive(t("السعر لازم يكون أكبر من صفر")),
@@ -155,7 +156,7 @@ export default function CurrencyFormModal({ isOpen, rate, onClose, onSaved }) {
             render={({ field }) => (
               <CompactSelect
                 options={
-                  currencies?.map((c) => ({
+                  asList(currencies).map((c) => ({
                     value: c.value,
                     label: c.description
                       ? `${c.value} — ${c.description}`

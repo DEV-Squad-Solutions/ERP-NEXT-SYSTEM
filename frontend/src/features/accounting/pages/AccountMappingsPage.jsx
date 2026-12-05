@@ -19,6 +19,7 @@ import { selectSelectedFiscalYearId } from "../../fiscalYears/fiscalYearSlice";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 // تسميات الأنواع اللي مفردة (بدون مصدر)
 const SINGLE_TYPE_LABELS = {
   [AccountingMappingType.Sales]: t("المبيعات"),
@@ -57,7 +58,7 @@ const MOVEMENT_TYPE_CLASSIFICATION_LABEL = {
 };
 
 function buildSourceRows({ cashboxes, cashMovementTypes }) {
-  const cashboxRows = (cashboxes ?? []).map((cb) => ({
+  const cashboxRows = asList(cashboxes).map((cb) => ({
     key: `${AccountingMappingType.Cashbox}:${cb.id}`,
     mappingType: AccountingMappingType.Cashbox,
     sourceId: cb.id,
@@ -155,7 +156,7 @@ export default function AccountMappingsPage() {
 
   const fiscalYearOptions = useMemo(
     () =>
-      (fiscalYears ?? []).map((fy) => ({
+      asList(fiscalYears).map((fy) => ({
         value: fy.id,
         label: `${fy.name} · ${fy.status === "Open" ? t("مفتوحة") : t("مغلقة")}`,
       })),

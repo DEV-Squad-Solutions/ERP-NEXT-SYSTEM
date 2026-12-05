@@ -11,6 +11,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const currencyLabels = {
   EGP: t("جنيه مصري"),
   USD: t("دولار أمريكي"),
@@ -144,7 +145,7 @@ export default function DriverOpeningBalancesTable({
           </thead>
 
           <tbody>
-            {items.map((item) => {
+            {asList(items).map((item) => {
               const isCarriedForward = Boolean(item.isCarriedForward);
               const isReadOnly = Boolean(item.isReadOnly) || isCarriedForward;
               const canEditRow = canManage && !isReadOnly;

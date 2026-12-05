@@ -18,6 +18,7 @@ import {
 import { t } from "../../../i18n";
 import { useFormValidation } from "../../../shared/hooks/useFormValidation";
 import { validateDriverOpeningBalance } from "../../../lib/formValidators";
+import { asList } from "../../../lib/asList.js";
 const balanceTypeOptions = [
   { value: "Receivable", label: t("مدين (مستحق للشركة)") },
   { value: "Payable", label: t("دائن (مستحق على الشركة)") },
@@ -178,7 +179,7 @@ export default function DriverOpeningBalanceModal({
 
           <CompactSelect
             options={
-              drivers?.map((driver) => ({
+              asList(drivers).map((driver) => ({
                 value: driver.id,
                 label: driver.name,
               })) || []

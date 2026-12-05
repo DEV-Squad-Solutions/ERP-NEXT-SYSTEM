@@ -179,7 +179,7 @@ export default function InvoiceEditPage() {
   }, [itemsResponse]);
 
   const itemOptions = useMemo(() => {
-    return items.map((item) => ({
+    return asList(items).map((item) => ({
       value: item.id,
       label: item.code ? `${item.name} - ${item.code}` : item.name,
     }));
@@ -192,12 +192,12 @@ export default function InvoiceEditPage() {
   // =========================================================
 
   const partyOptions = useMemo(
-    () => parties?.map((p) => ({ value: p.id, label: p.name })) || [],
+    () => asList(parties).map((p) => ({ value: p.id, label: p.name })) || [],
     [parties],
   );
 
   const storeOptions = useMemo(
-    () => stores?.map((s) => ({ value: s.id, label: s.name })) || [],
+    () => asList(stores).map((s) => ({ value: s.id, label: s.name })) || [],
     [stores],
   );
 
@@ -207,7 +207,7 @@ export default function InvoiceEditPage() {
   );
 
   const driverOptions = useMemo(
-    () => drivers?.map((d) => ({ value: d.id, label: d.name })) || [],
+    () => asList(drivers).map((d) => ({ value: d.id, label: d.name })) || [],
     [drivers],
   );
 
@@ -247,7 +247,7 @@ export default function InvoiceEditPage() {
 
   const cashboxOptions = useMemo(
     () =>
-      cashboxes?.map((c) => ({
+      asList(cashboxes).map((c) => ({
         value: c.id,
         label: `${c.name} (${currencyLabels[c.currency] || c.currency})`,
       })) || [],

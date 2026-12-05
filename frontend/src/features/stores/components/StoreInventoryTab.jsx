@@ -24,6 +24,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const fmt = (v) =>
   Number(v || 0).toLocaleString(getLocale(), { maximumFractionDigits: 2 });
 
@@ -211,7 +212,7 @@ export default function StoreInventoryTab({
 
               <tbody>
                 {items.length ? (
-                  items.map((row) => (
+                  asList(items).map((row) => (
                     <tr
                       key={row.itemId}
                       className="border-b border-ink-50 hover:bg-ink-50/50 transition-colors"

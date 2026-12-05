@@ -42,6 +42,7 @@ import { formatDate } from "../../../lib/date.js";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
+import { asList } from "../../../lib/asList.js";
 const emptyFilters = {
   employeeId: "",
   search: "",
@@ -299,7 +300,7 @@ export default function EmployeeOpeningBalancesPage() {
 
             <CompactSelect
               options={
-                employees?.map((employee) => ({
+                asList(employees).map((employee) => ({
                   value: String(employee.id),
                   label: employee.name,
                 })) || []

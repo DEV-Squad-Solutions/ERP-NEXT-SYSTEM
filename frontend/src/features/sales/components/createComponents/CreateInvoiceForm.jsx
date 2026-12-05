@@ -273,7 +273,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
   } = useGetItemsSelectQuery();
 
   const itemOptions = useMemo(
-    () => items?.map((item) => ({ value: item.id, label: item.name })) || [],
+    () => asList(items).map((item) => ({ value: item.id, label: item.name })) || [],
     [items],
   );
 
@@ -282,7 +282,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
   // بيانات الطرف عشان تعرف عملته أو نوعه.
   const partyOptions = useMemo(
     () =>
-      parties?.map((p) => ({
+      asList(parties).map((p) => ({
         value: p.id,
         label: `${p.name} (${currencyLabels[p.currency] || p.currency})${
           p.special ? t(" · خاص") : ""
@@ -291,11 +291,11 @@ export default function CreateInvoiceForm({ onSuccess }) {
     [parties],
   );
   const driverOptions = useMemo(
-    () => drivers?.map((d) => ({ value: d.id, label: d.name })) || [],
+    () => asList(drivers).map((d) => ({ value: d.id, label: d.name })) || [],
     [drivers],
   );
   const storeOptions = useMemo(
-    () => stores?.map((s) => ({ value: s.id, label: s.name })) || [],
+    () => asList(stores).map((s) => ({ value: s.id, label: s.name })) || [],
     [stores],
   );
   const countryOptions = useMemo(
@@ -446,7 +446,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
 
   const cashboxOptions = useMemo(
     () =>
-      cashboxes?.map((c) => ({
+      asList(cashboxes).map((c) => ({
         value: c.id,
         label: `${c.name} (${currencyLabels[c.currency] || c.currency})`,
       })) || [],

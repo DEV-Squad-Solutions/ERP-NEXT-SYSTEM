@@ -13,6 +13,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 function lineTotal(line) {
   return Number(line.total ?? line.quantity * line.price ?? 0);
 }
@@ -220,7 +221,7 @@ export default function StockOpeningBalancesTable({
           </thead>
 
           <tbody>
-            {items.map((item) => (
+            {asList(items).map((item) => (
               <StockOpeningBalanceRow
                 key={item.id}
                 item={item}

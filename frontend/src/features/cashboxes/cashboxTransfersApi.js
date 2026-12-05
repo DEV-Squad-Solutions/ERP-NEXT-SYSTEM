@@ -1,5 +1,6 @@
 import { baseApi } from "../../lib/baseApi";
 import { tagsFor } from "../../lib/invalidation";
+import { asList } from "../../lib/asList.js";
 
 export const cashboxTransfersApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -34,7 +35,7 @@ export const cashboxTransfersApi = baseApi.injectEndpoints({
       }),
 
       providesTags: (result) => [
-        ...(result?.items?.map((transfer) => ({
+        ...(result?.asList(items).map((transfer) => ({
           type: "CashboxTransfer",
           id: transfer.id,
         })) ?? []),

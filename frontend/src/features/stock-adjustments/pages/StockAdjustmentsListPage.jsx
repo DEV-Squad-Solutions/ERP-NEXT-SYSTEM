@@ -28,6 +28,7 @@ import { formatDate } from "../../../lib/date";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function StockAdjustmentsListPage() {
   const navigate = useNavigate();
   const isAdmin = useSelector((state) => state.auth.roles?.includes("Admin"));
@@ -117,7 +118,7 @@ export default function StockAdjustmentsListPage() {
           className="px-3.5 py-2 text-sm rounded-xl border border-ink-100 bg-white"
         >
           <option value="">{t("كل المخازن")}</option>
-          {stores?.map((s) => (
+          {asList(stores).map((s) => (
             <option key={s.id} value={s.id}>
               {s.name}
             </option>

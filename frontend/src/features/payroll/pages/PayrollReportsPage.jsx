@@ -36,6 +36,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const getToday = () => {
   const date = new Date();
 
@@ -572,7 +573,7 @@ export default function PayrollReportsPage() {
               </thead>
 
               <tbody>
-                {employees.map((employee) => (
+                {asList(employees).map((employee) => (
                   <tr
                     key={`${employee.payrollEntryId}-${employee.employeeId}`}
                     className="border-b border-ink-400/10 transition hover:bg-ink-50/70"

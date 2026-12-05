@@ -19,6 +19,7 @@ import PartnerOpeningBalanceModal from "../components/PartnerOpeningBalanceModal
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const currencyOptions = [
   { value: "EGP", label: t("جنيه مصري") },
   { value: "USD", label: t("دولار أمريكي") },
@@ -165,7 +166,7 @@ export default function PartnerOpeningBalancesPage() {
             </label>
             <CompactSelect
               options={
-                parties?.map((p) => ({ value: p.id, label: p.name })) || []
+                asList(parties).map((p) => ({ value: p.id, label: p.name })) || []
               }
               value={draft.businessPartnerId}
               onChange={(value) => setField("businessPartnerId", value)}

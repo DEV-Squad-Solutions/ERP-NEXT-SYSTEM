@@ -39,6 +39,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const emptyFilters = {
   search: "",
   sourceStoreId: "",
@@ -93,7 +94,7 @@ export default function StockTransfersPage() {
 
   const storeOptions = useMemo(
     () =>
-      stores.map((store) => ({
+      asList(stores).map((store) => ({
         value: String(store.id),
         label: store.name,
       })),

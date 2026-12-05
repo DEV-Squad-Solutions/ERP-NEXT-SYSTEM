@@ -10,6 +10,7 @@ import CompactSelect from "../../../../shared/components/ui/CompactSelect";
 
 import { t } from "../../../../i18n";
 import { getLocale } from "../../../../i18n";
+import { asList } from "../../../../lib/asList.js";
 /* =========================================================
    Helpers — نفس المنطق المستخدم في نسخة التعديل (NewInvoiceLineRow)
    عشان الحسابات والـ payload يتصرفوا بنفس الطريقة في الإنشاء والتعديل
@@ -247,7 +248,7 @@ function InvoiceLineRow({ line, updateLine, removeLine, index }) {
 
   const itemOptions = useMemo(
     () =>
-      items?.map((i) => ({
+      asList(items).map((i) => ({
         value: i.id,
         label: i.name,
       })) || [],

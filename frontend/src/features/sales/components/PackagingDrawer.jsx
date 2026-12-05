@@ -5,6 +5,7 @@ import Button from "../../../shared/components/ui/Button";
 import Modal from "../../../shared/components/ui/Modal";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function PackagingDrawer({
   partyId,
   partyName,
@@ -109,7 +110,7 @@ export default function PackagingDrawer({
                   </tr>
                 </thead>
                 <tbody>
-                  {containers.map((c) => (
+                  {asList(containers).map((c) => (
                     <tr key={c.id} className="border-t border-ink-400/10">
                       <td className="p-2 text-xs num text-ink-400">{c.code}</td>
                       <td className="p-2 text-sm">{c.name}</td>

@@ -6,6 +6,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const SOURCE_TYPE_LABELS = {
   OpeningBalance: t("رصيد افتتاحي"),
   SalaryTransfer: t("تحويل راتب"),
@@ -184,7 +185,7 @@ export default function EmployeeStatementTable({
           </thead>
 
           <tbody>
-            {items.map((item, index) => {
+            {asList(items).map((item, index) => {
               const sourceLabel =
                 SOURCE_TYPE_LABELS[item.sourceType] ||
                 item.sourceType ||

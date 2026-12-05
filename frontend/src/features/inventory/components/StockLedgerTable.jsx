@@ -14,6 +14,7 @@ import { formatDate } from "../../../lib/date.js";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
+import { asList } from "../../../lib/asList.js";
 /**
  * @param {{ filters: Object }} props
  */
@@ -146,7 +147,7 @@ export default function StockLedgerTable({ filters }) {
         </thead>
 
         <tbody>
-          {rows?.map((row) => (
+          {asList(rows).map((row) => (
             <tr
               key={row.id}
               className="border-b border-ink-400/5 last:border-0 hover:bg-ink-900/[0.015] transition-colors"

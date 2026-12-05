@@ -20,6 +20,7 @@ import {
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const defaultValues = {
   startDate: "",
   endDate: "",
@@ -111,7 +112,7 @@ export default function PayrollEntryFormModal({ isOpen, onClose }) {
 
               <CompactSelect
                 options={
-                  employees?.map((employee) => ({
+                  asList(employees).map((employee) => ({
                     value: String(employee.id),
                     label: employee.name,
                   })) || []

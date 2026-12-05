@@ -3,12 +3,13 @@ import { useGetCashboxesSelectQuery } from "../cashboxesApi";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 /**
  * @param {{ cashboxId: string, onChange: (id: string) => void, onAddNew: () => void }} props
  */
 export default function CashboxSelector({ cashboxId, onChange, onAddNew }) {
   const { data: cashboxes, isLoading } = useGetCashboxesSelectQuery();
-  const options = cashboxes?.map((c) => ({ value: c.id, label: c.name })) || [];
+  const options = asList(cashboxes).map((c) => ({ value: c.id, label: c.name })) || [];
 
   return (
     <div className="bg-white rounded-2xl border border-ink-400/10 shadow-card p-4 mb-4">

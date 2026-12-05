@@ -23,6 +23,7 @@ import UserPermissionsModal from "../components/UserPermissionsModal";
 import StepUpDialog from "../../../shared/components/StepUpDialog";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function UsersTab() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
@@ -151,7 +152,7 @@ export default function UsersTab() {
               </thead>
 
               <tbody>
-                {items.map((u) => (
+                {asList(items).map((u) => (
                   <tr
                     key={u.id}
                     className="border-b border-ink-400/5 transition-colors last:border-0 hover:bg-ink-900/[0.012]"

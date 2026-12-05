@@ -21,6 +21,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
 import { LIMITS as FORM_LIMITS } from "../../../lib/formRules";
+import { asList } from "../../../lib/asList.js";
 const ENTRY_TYPE_LABELS = {
   [JournalEntryType.Manual]: t("يدوي"),
   [JournalEntryType.Adjustment]: t("تسوية"),
@@ -380,7 +381,7 @@ export default function JournalEntryFormPage() {
 
   const fiscalYearOptions = useMemo(
     () =>
-      (fiscalYears ?? []).map((fiscalYear) => ({
+      asList(fiscalYears).map((fiscalYear) => ({
         value: fiscalYear.id,
         label:
           fiscalYear.name ??

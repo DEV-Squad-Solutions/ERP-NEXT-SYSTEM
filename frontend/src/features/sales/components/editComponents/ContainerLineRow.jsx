@@ -4,6 +4,7 @@ import { useGetContainersSelectQuery } from "../../../containers/containersApi";
 import CompactSelect from "../../../../shared/components/ui/CompactSelect";
 
 import { t } from "../../../../i18n";
+import { asList } from "../../../../lib/asList.js";
 /**
  * @param {{ line: Object, onChange: (line: Object) => void, onRemove: () => void, index: number }} props
  */
@@ -23,7 +24,7 @@ function ContainerLineRow({ line, onChange, onRemove, index }) {
   };
 
   const containerOptions =
-    containers?.map((c) => ({ value: c.id, label: c.name })) || [];
+    asList(containers).map((c) => ({ value: c.id, label: c.name })) || [];
 
   const inputCls =
     "w-full rounded-lg border border-ink-400/15 px-2.5 py-2 text-sm num text-center bg-white focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10 transition-shadow";

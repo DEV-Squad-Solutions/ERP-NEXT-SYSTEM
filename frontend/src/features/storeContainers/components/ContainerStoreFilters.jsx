@@ -2,6 +2,7 @@ import { RotateCcw, Search } from "lucide-react";
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const fieldCls =
   "w-full rounded-lg border border-ink-400/20 bg-white px-3 py-1.5 text-sm text-ink-900 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500";
 
@@ -92,7 +93,7 @@ export default function ContainerStoreFilters({
             onChange={set("ContainerId")}
           >
             <option value="">{t("كل العبوات")}</option>
-            {containers.map((c) => (
+            {asList(containers).map((c) => (
               <option key={c.containerId} value={c.containerId}>
                 {c.containerCode} - {c.containerName}
               </option>

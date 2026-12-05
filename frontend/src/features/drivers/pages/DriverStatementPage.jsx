@@ -42,6 +42,7 @@ import { formatDate } from "../../../lib/date.js";
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
+import { asList } from "../../../lib/asList.js";
 const directionOptions = [
   { value: "Receipt", label: t("وارد") },
   { value: "Payment", label: t("صادر") },
@@ -278,7 +279,7 @@ export default function DriverStatementPage() {
             <CompactSelect
               label={t("السائق")}
               options={
-                drivers?.map((d) => ({
+                asList(drivers).map((d) => ({
                   value: d.id,
                   label: d.name,
                 })) || []

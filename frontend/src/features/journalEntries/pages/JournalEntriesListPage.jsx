@@ -43,6 +43,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 // =========================================================
 // Constants
 // =========================================================
@@ -384,7 +385,7 @@ export default function JournalEntriesListPage() {
 
   const { data: fiscalYears } = useGetFiscalYearsSelectQuery();
 
-  const fiscalYearOptions = (fiscalYears ?? []).map((fy) => ({
+  const fiscalYearOptions = asList(fiscalYears).map((fy) => ({
     value: fy.id,
     label: fy.name,
   }));

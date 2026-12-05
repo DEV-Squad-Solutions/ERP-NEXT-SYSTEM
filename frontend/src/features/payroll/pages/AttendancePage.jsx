@@ -46,6 +46,7 @@ import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFisc
 import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const emptyFilters = {
   employeeId: "",
   fromDate: "",
@@ -111,7 +112,7 @@ export default function AttendancePage() {
 
   const employeeOptions = useMemo(
     () =>
-      employees.map((employee) => ({
+      asList(employees).map((employee) => ({
         value: String(employee.id),
         label: employee.name,
       })),

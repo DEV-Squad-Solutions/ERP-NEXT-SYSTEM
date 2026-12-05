@@ -18,6 +18,7 @@ import QuickAddDriverModal from "../components/QuickAddDriverModal";
 import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function DriversListPage() {
   const navigate = useNavigate();
   const [showFormModal, setShowFormModal] = useState(false);
@@ -255,7 +256,7 @@ export default function DriversListPage() {
                 </tr>
               </thead>
               <tbody>
-                {drivers.map((driver) => {
+                {asList(drivers).map((driver) => {
                   const expired = isLicenseExpired(driver.licenseExpiryDate);
                   return (
                     <tr

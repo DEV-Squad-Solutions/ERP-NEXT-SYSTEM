@@ -21,6 +21,7 @@ import Pagination from "../../../shared/components/ui/Pagination";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const CLASSIFICATION_LABELS = {
   PartnerSettlement: t("تسوية عميل/مورد"),
   Expense: t("مصروفات"),
@@ -361,7 +362,7 @@ export default function CashMovementTypesListPage() {
                 </td>
               </tr>
             ) : (
-              items.map((type) => {
+              asList(items).map((type) => {
                 const effect = accountingEffect(type);
                 return (
                   <tr

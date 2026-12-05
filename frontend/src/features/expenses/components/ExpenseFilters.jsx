@@ -2,6 +2,7 @@ import { RotateCcw, Search } from "lucide-react";
 import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const fieldCls =
   "w-full rounded-lg border border-ink-400/20 bg-white px-3 py-1.5 text-sm text-ink-900 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500";
 
@@ -57,7 +58,7 @@ export default function ExpenseFilters({
             onChange={set("cashboxId")}
           >
             <option value="">{t("الكل")}</option>
-            {cashboxes.map((cb) => (
+            {asList(cashboxes).map((cb) => (
               <option key={cb.id} value={cb.id}>
                 {cb.name}
               </option>

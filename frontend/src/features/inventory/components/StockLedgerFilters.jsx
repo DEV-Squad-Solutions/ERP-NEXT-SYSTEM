@@ -2,6 +2,7 @@ import { useGetItemsSelectQuery } from "../inventoryApi";
 import Input from "../../../shared/components/ui/Input";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const movementTabs = [
   { value: "all", label: t("الكل") },
   { value: "purchase", label: t("شراء") },
@@ -51,7 +52,7 @@ export default function StockLedgerFilters({ filters, onChange }) {
             <CompactSelect
               label={t("الصنف")}
               options={
-                items?.map((item) => ({
+                asList(items).map((item) => ({
                   value: item.id,
                   label: item.name,
                 })) || []

@@ -22,6 +22,7 @@ import DriverOpeningBalancesTable from "../components/DriverOpeningBalancesTable
 import DriverOpeningBalanceModal from "../components/DriverOpeningBalanceModal";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const EMPTY_FILTERS = {
   driverId: "",
 };
@@ -167,7 +168,7 @@ export default function DriverOpeningBalancesPage() {
             </label>
             <CompactSelect
               options={
-                drivers?.map((driver) => ({
+                asList(drivers).map((driver) => ({
                   value: driver.id,
                   label: driver.name,
                 })) || []

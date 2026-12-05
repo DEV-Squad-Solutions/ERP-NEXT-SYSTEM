@@ -49,6 +49,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 /* =========================================================
    Constants
 ========================================================= */
@@ -298,7 +299,7 @@ function ContainersModal({ open, onClose, storeId }) {
   const assignedIds = useMemo(() => {
     return (
       assigned?.containerIds ??
-      assigned?.containers?.map((x) => x.id) ??
+      assigned?.asList(containers).map((x) => x.id) ??
       assigned?.data?.containerIds ??
       []
     );
@@ -1325,7 +1326,7 @@ export default function ContainerStoreStatementPage() {
                       </td>
                     </tr>
                   ) : (
-                    data.items?.map((item) => {
+                    data.asList(items).map((item) => {
                       const direction =
                         item.outgoingUnits > 0
                           ? "Outgoing"

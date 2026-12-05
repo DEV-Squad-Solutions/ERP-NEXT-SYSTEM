@@ -7,6 +7,7 @@ const fieldCls =
   "w-full rounded-lg border border-ink-400/20 bg-white px-3 py-1.5 text-sm text-ink-900 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 export default function CashboxTransferFilters({
   draft,
   onChange,
@@ -34,7 +35,7 @@ export default function CashboxTransferFilters({
         <div className="flex flex-col gap-1 text-sm">
           <span className="font-medium text-ink-400">{t("من خزينة")}</span>
           <CompactSelect
-            options={cashboxes.map((c) => ({
+            options={asList(cashboxes).map((c) => ({
               value: String(c.id),
               label: c.name,
             }))}
@@ -47,7 +48,7 @@ export default function CashboxTransferFilters({
         <div className="flex flex-col gap-1 text-sm">
           <span className="font-medium text-ink-400">{t("إلى خزينة")}</span>
           <CompactSelect
-            options={cashboxes.map((c) => ({
+            options={asList(cashboxes).map((c) => ({
               value: String(c.id),
               label: c.name,
             }))}

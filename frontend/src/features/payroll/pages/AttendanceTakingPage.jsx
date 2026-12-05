@@ -35,6 +35,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const DESKTOP_GRID = { gridTemplateColumns: "28px minmax(130px,1.2fr) 140px 104px 104px 112px 112px 112px minmax(150px,1.4fr)" };
 const DEFAULT_CHECK_IN = "09:00";
 const DEFAULT_CHECK_OUT = "17:00";
@@ -241,7 +242,7 @@ const AttendanceTakingPage = () => {
   }, [attendanceData]);
 
   const employeeRows = useMemo(() => {
-    return employees.map((employee) => {
+    return asList(employees).map((employee) => {
       const existing = existingAttendance.get(Number(employee.id));
 
       const serverRow = existing

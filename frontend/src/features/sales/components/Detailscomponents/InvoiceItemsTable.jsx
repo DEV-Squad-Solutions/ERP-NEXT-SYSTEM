@@ -2,6 +2,7 @@ import { Package } from "lucide-react";
 
 import { t } from "../../../../i18n";
 import { getLocale } from "../../../../i18n";
+import { asList } from "../../../../lib/asList.js";
 /**
  * @param {{ items: Array, currency?: string }} props
  */
@@ -49,7 +50,7 @@ export default function InvoiceItemsTable({ items, currency }) {
           </thead>
 
           <tbody>
-            {items.map((item) => (
+            {asList(items).map((item) => (
               <tr
                 key={item.id}
                 className="border-t border-ink-400/5 hover:bg-ink-900/[0.01] transition-colors"

@@ -178,3 +178,21 @@ Also worth knowing, not defects: the top-level error `title` is generic ("The re
 ## Progress file
 
 `docs/qa/api-sweep-progress.json` holds the last recorded result per endpoint, so the next pass can skip what is already green and pick up the parameterised ones.
+
+## Fixes applied (D1-D5)
+
+All five defects are fixed, tested and live. Commits: `c260cfef` (the five fixes) and `2c142a8c` (payroll report alias and the item-balance response type).
+
+| Defect | Endpoint | Before | After | Commit |
+| --- | --- | --- | --- | --- |
+| D1 | `GET /accountmappings` (no `fiscalYearId`) | 404 `AccountMappings.FiscalYearNotFound` | 400 `AccountMappings.InvalidFiscalYearId`, field `FiscalYearId` | `c260cfef` |
+| D2 | `GET /accountingreadiness?fiscalYearId=2` | 200, 239,480 bytes, 1,078 issues inline | 200, **11,750 bytes**, 50 issues + `issuesTotal: 1078`; `pageSize=500` clamps to 100 (22,801 bytes) | `c260cfef` |
+| D3 | `GET /businesspartners/item-report` | 200, 253,799 bytes with no parameters | no partner: 400 `PartnerItemReports.BusinessPartnerRequired` (415 bytes); with `businessPartnerId=4`: 200, **990 bytes**, `movementsTotal: 3`, page size 50 | `c260cfef` |
+| D4 | `GET /invoices/item-balance` (container store) | 409 `Invoices.ContainerStoreNotAllowed` | 400 `Invoices.ItemBalanceContainerStoreNotAllowed`, same Arabic message | `c260cfef` |
+| D5 | attendance + payroll reports | only `startDate`/`endDate` | both pairs accepted and give the identical response: attendance 192 bytes, payroll 554 bytes, `2026-01-01..2026-01-31` | `c260cfef`, `2c142a8c` |
+
+Paging defaults: 50 rows, capped at 100 (`AccountingReadinessPaging`, `PartnerItemReportPaging`), the same shape as `PaginationRequest`. Responses gained `issuesTotal`/`movementsTotal` plus `pageNumber`/`pageSize`, so a client can page without guessing.
+
+`fromDate`/`toDate` is now the documented standard; `startDate`/`endDate` keeps working everywhere it did before, and no existing parameter was renamed.
+
+Regression tests: `backend/tests/MiniErp.Tests/Qa/ApiSweepDefectTests.cs` covers D1, D3 (required filter, paging, clamp), D4 and D5 for both reports; `AccountingReadinessServiceTests` covers the D2 paging contract. Filtered run: 60 passed, 0 failed.

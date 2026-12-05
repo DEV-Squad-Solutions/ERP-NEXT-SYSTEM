@@ -8,6 +8,7 @@ import {
   buildPageRule,
   clearPageRule,
 } from "../print/printService";
+import { freezeFigureCells } from "../print/printFigures";
 
 /**
  * One print hook for every document.
@@ -67,6 +68,7 @@ export function usePrintDocument({
     onBeforePrint: async () => {
       applyPageRule(buildPageRule({ paper, orientation, margin }), undefined, ruleId.current);
       addDevFooter(printRef.current);
+      freezeFigureCells(printRef.current);
     },
     onAfterPrint: () => {
       removeDevFooter(printRef.current);

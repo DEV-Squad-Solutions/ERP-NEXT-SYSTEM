@@ -779,7 +779,18 @@ html:not(.dark) :where(.text-slate-500, .text-gray-500) {
   main, [class*="custom-scroll"] { overflow: visible !important; height: auto !important; }
   .page-enter { animation: none !important; transform: none !important; }
   button, [role="tablist"], input[type="search"] { break-inside: avoid; }
-  table { width: 100%; }
+  table { width: 100% !important; table-layout: auto !important; min-width: 0 !important; }
+  /* Paper is narrower than the screen: let columns wrap instead of pushing
+     amounts past the margin or ellipsizing the figure people read. */
+  th, td { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+  .truncate, [class*="truncate"], [class*="text-ellipsis"] {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+  [class*="min-w-"] { min-width: 0 !important; }
+  /* Full-height shells add a second, empty sheet after the document. */
+  .min-h-screen, [class*="min-h-screen"], [class*="h-screen"] { min-height: 0 !important; height: auto !important; }
   thead { display: table-header-group; }
   tr, .break-inside-avoid { break-inside: avoid; }
   .dark, [data-theme] { color-scheme: light; }

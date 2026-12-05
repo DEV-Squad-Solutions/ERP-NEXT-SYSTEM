@@ -4,6 +4,8 @@
  */
 export const isNativeApp = () => typeof window !== "undefined" && !!window.ErpNative;
 
+import { freezeFigureCells } from "../shared/print/printFigures.js";
+
 const escapeHtml = (v) =>
   String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -37,6 +39,7 @@ export function buildPrintDocumentHtml(main, title) {
       else n.removeAttribute("checked");
     } else n.setAttribute("value", src.value);
   });
+  freezeFigureCells(copy);
   const heading = copy.querySelector("h1, h2");
   const pageTitle = (title || heading?.textContent || document.title || "").trim();
   const styles = [...document.querySelectorAll("link[rel='stylesheet'], style")].map((n) => n.outerHTML).join("\n");

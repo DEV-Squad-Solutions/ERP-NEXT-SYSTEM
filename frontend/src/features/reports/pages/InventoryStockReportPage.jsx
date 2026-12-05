@@ -5,6 +5,7 @@ import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import Input from "../../../shared/components/ui/Input";
 import Pagination from "../../../shared/components/ui/Pagination";
 import { t, getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 
 const today = new Date().toISOString().slice(0, 10);
 
@@ -18,7 +19,7 @@ export default function InventoryStockReportPage() {
 
   const { data: stores, isLoading: storesLoading } = useGetStoresSelectQuery();
   const storeOptions = useMemo(
-    () => (stores?.items ?? stores ?? []).map((s) => ({ value: String(s.id), label: s.name })),
+    () => asList(stores?.items ?? stores).map((s) => ({ value: String(s.id), label: s.name })),
     [stores],
   );
   const activeStore = storeId || storeOptions[0]?.value || "";

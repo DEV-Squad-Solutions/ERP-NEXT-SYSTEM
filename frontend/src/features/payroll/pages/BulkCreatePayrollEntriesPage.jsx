@@ -41,6 +41,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
+import { asList } from "../../../lib/asList.js";
 function getToday() {
   const date = new Date();
   const year = date.getFullYear();
@@ -103,7 +104,7 @@ export default function BulkCreatePayrollEntriesPage() {
   const isSaving = isSavingInCompany || isSavingOutCompany;
 
   const employeeRows = useMemo(() => {
-    return (employees || []).map((employee) => {
+    return asList(employees).map((employee) => {
       const id = String(employee.id);
 
       return {

@@ -18,6 +18,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const emptyFilters = {
   search: "",
   voucherNumber: "",
@@ -265,7 +266,7 @@ export default function ExpensesPage() {
                     </td>
                   </tr>
                 ) : (
-                  data.items.map((v) => (
+                  asList(data?.items).map((v) => (
                     <tr
                       key={v.id}
                       className="border-t border-ink-400/10 transition-colors hover:bg-ink-900/[0.015]"

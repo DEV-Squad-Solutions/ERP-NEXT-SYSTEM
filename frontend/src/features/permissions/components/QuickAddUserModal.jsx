@@ -16,6 +16,7 @@ import { useGetCompaniesForSelectQuery } from "../companiesApi";
 import StepUpDialog from "../../../shared/components/StepUpDialog";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const baseShape = {
   userName: z.string().trim().min(1, t("اسم المستخدم مطلوب")).max(256, t("يجب ألا يتجاوز {max} حرفًا", { max: 256 })),
   email: z.string().trim().min(1, t("الإيميل مطلوب")).email(t("إيميل غير صحيح")).max(256, t("يجب ألا يتجاوز {max} حرفًا", { max: 256 })),
@@ -189,7 +190,7 @@ export default function QuickAddUserModal({
             control={control}
             render={({ field }) => (
               <div className="flex flex-wrap gap-2">
-                {(roles ?? []).map((role) => {
+                {asList(roles).map((role) => {
                   const checked = field.value?.includes(role);
                   return (
                     <button
@@ -229,7 +230,7 @@ export default function QuickAddUserModal({
             control={control}
             render={({ field }) => (
               <div className="flex flex-wrap gap-2">
-                {(companies ?? []).map((c) => {
+                {asList(companies).map((c) => {
                   const checked = field.value?.includes(c.id);
                   return (
                     <button

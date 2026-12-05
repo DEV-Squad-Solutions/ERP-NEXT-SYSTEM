@@ -39,6 +39,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const today = new Date().toISOString().slice(0, 10);
 
 const initialFilters = {
@@ -425,7 +426,7 @@ export default function InvoiceProfitabilityPage() {
   const partyOptions = useMemo(
     () => [
       { value: "", label: t("كل العملاء") },
-      ...(parties?.items ?? parties ?? []).map((item) => ({
+      ...asList(parties?.items ?? parties).map((item) => ({
         value: String(item.id),
         label: item.name,
       })),
@@ -436,7 +437,7 @@ export default function InvoiceProfitabilityPage() {
   const storeOptions = useMemo(
     () => [
       { value: "", label: t("كل المخازن") },
-      ...(stores?.items ?? stores ?? []).map((item) => ({
+      ...asList(stores?.items ?? stores).map((item) => ({
         value: String(item.id),
         label: item.name,
       })),
@@ -447,7 +448,7 @@ export default function InvoiceProfitabilityPage() {
   const itemOptions = useMemo(
     () => [
       { value: "", label: t("كل الأصناف") },
-      ...(items?.items ?? items ?? []).map((item) => ({
+      ...asList(items?.items ?? items).map((item) => ({
         value: String(item.id),
         label: item.name || item.itemName,
       })),
@@ -458,7 +459,7 @@ export default function InvoiceProfitabilityPage() {
   const categoryOptions = useMemo(
     () => [
       { value: "", label: t("كل التصنيفات") },
-      ...(categories?.items ?? categories ?? []).map((item) => ({
+      ...asList(categories?.items ?? categories).map((item) => ({
         value: String(item.id),
         label: item.name,
       })),

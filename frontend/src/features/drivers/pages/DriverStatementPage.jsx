@@ -247,7 +247,7 @@ export default function DriverStatementPage() {
   const summary = data?.summary;
 
   const selectedDriverName =
-    drivers?.find((d) => d.id === driverId)?.name || "";
+    asList(drivers).find((d) => d.id === driverId)?.name || "";
   const { printStatement, printRef } = useDriverStatementPrint({
     title: t("كشف حساب - {0}", { 0: selectedDriverName || "السائق" }),
   });
@@ -436,7 +436,7 @@ export default function DriverStatementPage() {
 
                       <CompactSelect
                         options={
-                          movementTypeOptions?.map((t) => ({
+                          asList(movementTypeOptions).map((t) => ({
                             value: t.id,
                             label: seededName(t.name),
                           })) || []

@@ -14,7 +14,7 @@ function ContainerLineRow({ line, onChange, onRemove, index }) {
   const set = (key, value) => onChange({ ...line, [key]: value });
 
   const handleContainerChange = (containerId) => {
-    const selected = containers?.find((c) => c.id === containerId);
+    const selected = asList(containers).find((c) => c.id === containerId);
     onChange({
       ...line,
       containerId,

@@ -212,7 +212,7 @@ export default function InvoiceEditPage() {
   );
 
   const itemsCategoryOptions = useMemo(
-    () => itemsCategories?.map((c) => ({ value: c.id, label: c.name })) || [],
+    () => asList(itemsCategories).map((c) => ({ value: c.id, label: c.name })) || [],
     [itemsCategories],
   );
 
@@ -480,7 +480,7 @@ export default function InvoiceEditPage() {
   };
 
   const handleCashboxChange = (cashboxId) => {
-    const cashbox = cashboxes?.find((c) => String(c.id) === String(cashboxId));
+    const cashbox = asList(cashboxes).find((c) => String(c.id) === String(cashboxId));
 
     setField("cashboxId", cashboxId);
 
@@ -488,7 +488,7 @@ export default function InvoiceEditPage() {
   };
 
   const handleCashMovementTypeChange = (typeId) => {
-    const type = cashMovementTypeOptions?.find(
+    const type = asList(cashMovementTypeOptions).find(
       (t) => String(t.id) === String(typeId),
     );
 

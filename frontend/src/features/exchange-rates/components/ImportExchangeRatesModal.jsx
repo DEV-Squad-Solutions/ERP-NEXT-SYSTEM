@@ -21,6 +21,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const STATUS_STYLES = {
   Imported: { label: t("تم الاستيراد"), cls: "bg-positive/10 text-positive" },
   Updated: { label: t("تم التحديث"), cls: "bg-primary-500/10 text-primary-600" },
@@ -163,7 +164,7 @@ export default function ImportExchangeRatesModal({ isOpen, onClose, onDone }) {
             </p>
 
             <div className="flex flex-wrap gap-2">
-              {(currencies || []).map((c) => {
+              {asList(currencies).map((c) => {
                 const active = selectedCurrencies.includes(c.value);
                 return (
                   <button

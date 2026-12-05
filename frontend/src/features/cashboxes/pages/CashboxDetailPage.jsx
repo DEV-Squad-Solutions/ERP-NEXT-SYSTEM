@@ -59,6 +59,7 @@ import CashHandoverReportModal from "../components/CashHandoverReportModal";
 
 import { t } from "../../../i18n";
 import { getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const currencySymbols = {
   EGP: t("ج.م"),
   USD: "$",
@@ -259,7 +260,7 @@ export default function CashboxDetailPage() {
 
   const movementTypeFilterOptions = useMemo(
     () =>
-      (movementTypesForFilter || []).map((type) => ({
+      asList(movementTypesForFilter).map((type) => ({
         value: String(type.id),
         label: seededName(type.name),
       })),
@@ -683,7 +684,7 @@ export default function CashboxDetailPage() {
                     </label>
 
                     <CompactSelect
-                      options={(employees || []).map((employee) => ({
+                      options={asList(employees).map((employee) => ({
                         value: employee.id,
                         label: employee.name,
                       }))}
@@ -704,7 +705,7 @@ export default function CashboxDetailPage() {
                     </label>
 
                     <CompactSelect
-                      options={(parties || []).map((party) => ({
+                      options={asList(parties).map((party) => ({
                         value: party.id,
                         label: party.name,
                       }))}
@@ -727,7 +728,7 @@ export default function CashboxDetailPage() {
                     </label>
 
                     <CompactSelect
-                      options={(drivers || []).map((driver) => ({
+                      options={asList(drivers).map((driver) => ({
                         value: driver.id,
                         label: driver.name,
                       }))}

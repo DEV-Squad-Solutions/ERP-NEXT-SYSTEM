@@ -67,7 +67,7 @@ export default function EmployeeMovementsPage() {
 
   const employeeOptions = useMemo(
     () =>
-      (employees || []).map((e) => ({ value: String(e.id), label: e.name })),
+      asList(employees).map((e) => ({ value: String(e.id), label: e.name })),
     [employees],
   );
 

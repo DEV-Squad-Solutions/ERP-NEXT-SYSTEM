@@ -8,6 +8,7 @@ import PartnerSetupWizard from "../../../features/partners/components/PartnerSet
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const CURRENCY_LABELS = {
   EGP: t("جنيه مصري"),
   USD: t("دولار أمريكي"),
@@ -40,7 +41,7 @@ function PartnerSelectHeader({
   );
 
   const options = useMemo(() => {
-    return parties
+    return asList(parties)
       .filter(
         (party) =>
           party?.id !== undefined &&

@@ -13,6 +13,7 @@ import Button from "../../../shared/components/ui/Button";
 import { useGetItemUnitsSelectQuery } from "../../units/itemUnitsApi";
 
 import { t } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const schema = z.object({
   itemUnitId: z.coerce.number().min(1, t("اختر الوحدة")),
 
@@ -145,7 +146,7 @@ export default function QuickAddItemModal({
           >
             <option value="">{t("اختر الوحدة")}</option>
 
-            {itemUnits?.map((unit) => (
+            {asList(itemUnits).map((unit) => (
               <option key={unit.id} value={unit.id}>
                 {unit.name}
               </option>

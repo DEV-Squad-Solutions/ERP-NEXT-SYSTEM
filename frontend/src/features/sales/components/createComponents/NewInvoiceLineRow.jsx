@@ -193,7 +193,7 @@ function InvoiceLineRow({
 
   const unitOptions = useMemo(
     () =>
-      itemUnits?.map((unit) => ({
+      asList(itemUnits).map((unit) => ({
         value: unit.id,
         label: unit.name,
       })) || [],

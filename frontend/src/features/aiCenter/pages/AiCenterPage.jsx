@@ -112,9 +112,11 @@ export default function AiCenterPage() {
         {analyticsErr && <p className="text-[0.8125rem] text-ink-600 dark:text-white/70">{t("التحليل متاح للمدير والمحاسب فقط")}</p>}
         {analytics && (
           <>
-            <p className="mb-3 text-[0.6875rem] text-ink-500">
-              {`${analytics.period.fromDate} → ${analytics.period.toDate} (${analytics.period.currency})`}
-            </p>
+            {analytics.period && (
+              <p className="mb-3 text-[0.6875rem] text-ink-500">
+                {`${analytics.period.fromDate} → ${analytics.period.toDate} (${analytics.period.currency})`}
+              </p>
+            )}
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               <RankTable title={t("الأصناف الأكثر مبيعا")} rows={analytics.topItems} valueKey="revenue" valueLabel={t("الإيراد")} nameLabel={t("الصنف")} />
               <RankTable title={t("أصناف راكدة (بدون مبيعات)")} rows={analytics.slowItems} valueKey="quantity" valueLabel={t("الكمية")} nameLabel={t("الصنف")} />

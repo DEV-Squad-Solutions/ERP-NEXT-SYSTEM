@@ -7,6 +7,7 @@ import { useGetItemsSelectQuery } from "../../inventory/inventoryApi";
 import CompactSelect from "../../../shared/components/ui/CompactSelect";
 import Input from "../../../shared/components/ui/Input";
 import { t, getLocale } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 
 export default function PartnerItemsReportPage() {
   const nf = useMemo(() => new Intl.NumberFormat(getLocale(), { maximumFractionDigits: 2 }), []);
@@ -17,8 +18,8 @@ export default function PartnerItemsReportPage() {
 
   const { data: parties } = useGetPartiesSelectQuery();
   const { data: items } = useGetItemsSelectQuery();
-  const partyOptions = useMemo(() => (parties?.items ?? parties ?? []).map((p) => ({ value: String(p.id), label: p.name })), [parties]);
-  const itemOptions = useMemo(() => (items?.items ?? items ?? []).map((p) => ({ value: String(p.id), label: p.name })), [items]);
+  const partyOptions = useMemo(() => asList(parties?.items ?? parties).map((p) => ({ value: String(p.id), label: p.name })), [parties]);
+  const itemOptions = useMemo(() => asList(items?.items ?? items).map((p) => ({ value: String(p.id), label: p.name })), [items]);
   const activeParty = partnerId || partyOptions[0]?.value || "";
   const activeItem = itemId || itemOptions[0]?.value || "";
 

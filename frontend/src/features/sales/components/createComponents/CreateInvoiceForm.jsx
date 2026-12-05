@@ -455,7 +455,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
 
   const handleCashboxChange = useCallback(
     (cashboxId) => {
-      const cashbox = cashboxes?.find(
+      const cashbox = asList(cashboxes).find(
         (c) => String(c.id) === String(cashboxId),
       );
       setHeaderField("cashboxId", cashboxId);
@@ -545,7 +545,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
 
   const handlePartyChange = useCallback(
     (id) => {
-      const party = parties?.find((p) => p.id === id);
+      const party = asList(parties).find((p) => p.id === id);
       setHeaderField("partyId", id);
       setHeaderField("partyName", party?.name || "");
 
@@ -626,7 +626,7 @@ export default function CreateInvoiceForm({ onSuccess }) {
 
   const handleDriverChange = useCallback(
     (driverId) => {
-      const driver = drivers?.find((d) => d.id === driverId);
+      const driver = asList(drivers).find((d) => d.id === driverId);
       setHeaderField("driverId", driverId);
       setHeaderField("driverName", driver?.name || "");
     },

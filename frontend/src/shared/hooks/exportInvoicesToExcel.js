@@ -1,5 +1,6 @@
 import { t } from "../../i18n";
 import { exportRowsToCsv, exportRowsToExcel } from "../export/exportService";
+import { asList } from "../../lib/asList.js";
 
 const typeLabels = {
   Sales: t("بيع"),
@@ -37,7 +38,7 @@ export const invoiceExportColumns = [
  */
 /** الصفوف اللي بتتصدّر للفاتورة الواحدة — نفسها لـ Excel ولـ CSV */
 export function buildInvoiceExportRows(invoices) {
-  return (invoices || []).map((inv, i) => ({
+  return asList(invoices).map((inv, i) => ({
     index: i + 1,
     invoiceNumber: inv.invoiceNumber,
     invoiceDate: inv.invoiceDate,

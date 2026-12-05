@@ -109,7 +109,7 @@ export default function StockOpeningBalanceForm({
   const addLine = () => setLines((prev) => [...prev, emptyLine()]);
 
   const handleItemChange = (index, itemId) => {
-    const item = items?.find((it) => it.id === itemId);
+    const item = asList(items).find((it) => it.id === itemId);
     updateLine(index, {
       itemId,
       itemName: item?.name || "",

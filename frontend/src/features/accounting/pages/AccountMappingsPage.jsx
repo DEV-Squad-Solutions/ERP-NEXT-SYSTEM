@@ -66,7 +66,7 @@ function buildSourceRows({ cashboxes, cashMovementTypes }) {
     sourceSubLabel: CASHBOX_ICON_LABEL,
   }));
 
-  const movementRows = (cashMovementTypes ?? []).map((mt) => ({
+  const movementRows = asList(cashMovementTypes).map((mt) => ({
     key: `${AccountingMappingType.CashMovementType}:${mt.id}`,
     mappingType: AccountingMappingType.CashMovementType,
     sourceId: mt.id,
@@ -104,7 +104,7 @@ export default function AccountMappingsPage() {
     setFiscalYearId(matchesGlobal ? globalFiscalYearId : fiscalYears[0].id);
   }, [fiscalYears, fiscalYearId, globalFiscalYearId]);
 
-  const selectedFiscalYear = fiscalYears?.find((fy) => fy.id === fiscalYearId);
+  const selectedFiscalYear = asList(fiscalYears).find((fy) => fy.id === fiscalYearId);
   const canEdit = selectedFiscalYear?.status === "Open";
   const { data: cashboxes } = useGetCashboxOptionsQuery();
   const { data: cashMovementTypes } = useGetCashMovementTypeOptionsQuery();
@@ -147,7 +147,7 @@ export default function AccountMappingsPage() {
   // لو لأ ضيف .filter((a) => a.isPostable && a.isActive) هنا.
   const accountOptions = useMemo(
     () =>
-      (accountOptionsRaw ?? []).map((a) => ({
+      asList(accountOptionsRaw).map((a) => ({
         value: a.id,
         label: a.code ? `${a.code} · ${a.name}` : a.name,
       })),

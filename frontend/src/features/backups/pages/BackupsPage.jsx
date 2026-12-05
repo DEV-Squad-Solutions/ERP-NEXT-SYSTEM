@@ -128,6 +128,13 @@ function Switch({ checked, onChange, disabled, title, hint }) {
 }
 
 function SettingsForm({ settings, driveReady }) {
+  // A payload that is not a settings object (an array or a scalar from a bad
+  // response) used to throw here and take the page down; render nothing instead.
+  if (!settings || typeof settings !== "object" || Array.isArray(settings)) return null;
+  return <SettingsFormBody settings={settings} driveReady={driveReady} />;
+}
+
+function SettingsFormBody({ settings, driveReady }) {
   const [form, setForm] = useState(() => ({
     ...settings,
     frequency: typeof settings.frequency === "number" ? settings.frequency : Object.keys(FREQ_NAME).indexOf(settings.frequency) + 1,

@@ -7,6 +7,7 @@ import { formatDate } from "../../../lib/date";
 
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
+import { asList } from "../../../lib/asList.js";
 const MOVEMENT_TYPE_LABELS = {
   Sales: t("فاتورة مبيعات"),
   SalesReturn: t("مرتجع مبيعات"),
@@ -54,7 +55,7 @@ export default function StoreMovementsTab({ storeId }) {
   );
 
   const itemSelectOptions =
-    itemsOptions?.map((i) => ({
+    asList(itemsOptions).map((i) => ({
       value: i.id,
       label: ` ${i.name}`,
     })) ?? [];

@@ -226,7 +226,7 @@ export default function JournalEntryFormPage() {
   // عشان المستخدم يقدر يختار سنة مفتوحة من القائمة)
   const isEntryFiscalYearClosed =
     isEdit &&
-    fiscalYears?.find((year) => year.id === fiscalYearId)?.status ===
+    asList(fiscalYears).find((year) => year.id === fiscalYearId)?.status ===
       "Closed";
 
   const isReadOnly =

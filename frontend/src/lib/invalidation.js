@@ -1,6 +1,7 @@
 import { resourceTagsMap } from "./realtime/resourceTagsMap";
 
 import { t } from "../i18n";
+import { asList } from "./asList.js";
 /**
  * tagsFor("CashVoucher")
  *   => [{type:"CashVoucher"}, {type:"Cashbox"}, {type:"Party"}, ...]
@@ -27,5 +28,5 @@ export function tagsFor(resource, extra = []) {
     );
   }
 
-  return [...(base || []).map((type) => ({ type })), ...extra];
+  return [...asList(base).map((type) => ({ type })), ...extra];
 }

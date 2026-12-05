@@ -1087,6 +1087,13 @@
   "size": 0,
   "status": 204
  },
+ "DELETE /api/v1/cashboxtransfers/{id}": {
+  "pass": "write-batch-8",
+  "path": "DELETE /api/v1/cashboxtransfers/{id}",
+  "sig": "ok, no version needed, posting reversed",
+  "size": 0,
+  "status": 204
+ },
  "DELETE /api/v1/cashmovementtypes/{id}": {
   "pass": "write-batch-1",
   "path": "DELETE /api/v1/cashmovementtypes/{id}",
@@ -1147,6 +1154,13 @@
   "pass": "write-batch-7",
   "path": "DELETE /api/v1/employeeattendances/{id}",
   "sig": "ok, hard delete",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/employeemovements/{id}": {
+  "pass": "write-batch-8",
+  "path": "DELETE /api/v1/employeemovements/{id}",
+  "sig": "ok",
   "size": 0,
   "status": 204
  },
@@ -1276,6 +1290,13 @@
   "size": 324,
   "status": 201
  },
+ "POST /api/v1/cashboxtransfers": {
+  "pass": "write-batch-8",
+  "path": "POST /api/v1/cashboxtransfers",
+  "sig": "ok",
+  "size": 750,
+  "status": 201
+ },
  "POST /api/v1/cashmovementtypes": {
   "pass": "write-batch-1",
   "path": "POST /api/v1/cashmovementtypes",
@@ -1338,6 +1359,13 @@
   "sig": "ok",
   "size": 300,
   "status": 200
+ },
+ "POST /api/v1/employeemovements": {
+  "pass": "write-batch-8",
+  "path": "POST /api/v1/employeemovements",
+  "sig": "ok",
+  "size": 423,
+  "status": 201
  },
  "POST /api/v1/employeeopeningbalances": {
   "pass": "write-batch-5",
@@ -1477,6 +1505,13 @@
   "path": "PUT /api/v1/cashboxes/{id}",
   "sig": "CBX-0002",
   "size": 328,
+  "status": 200
+ },
+ "PUT /api/v1/cashboxtransfers/{id}": {
+  "pass": "write-batch-8",
+  "path": "PUT /api/v1/cashboxtransfers/{id}",
+  "sig": "ok",
+  "size": 750,
   "status": 200
  },
  "PUT /api/v1/cashmovementtypes/{id}": {

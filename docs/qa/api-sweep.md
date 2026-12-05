@@ -458,3 +458,19 @@ Company 2, employee 2, work date 2026-12-05. All created records deleted; the da
 | `DELETE /employeeattendances/bulk` with `{attendanceIds: [...]}` | 204 | 0 | pass |
 
 Finding: the bulk delete reads `attendanceIds`, and an `ids` array is reported as an empty request with a message that says the identifiers must be specified, which points the caller at the wrong problem. Every other bulk delete in this API takes the module's own plural field name, so this is consistent in its own way, but the error text should name the expected field.
+
+## Write endpoints - batch 8: cashbox transfers, employee movements (5 endpoints)
+
+Company 2, cashboxes 3 and 2, employee 2, 2026-12-05. Journal entry count was 189 before and after both cycles, and no QA-SWEEP row remains in either module.
+
+| Endpoint | Result | Bytes | Verdict |
+| --- | --- | --- | --- |
+| `POST /cashboxtransfers` (5.00 from cashbox 3 to 2) | 201 | 750 | pass |
+| `GET /cashboxtransfers/{id}` | 200 | 750 | pass |
+| `PUT /cashboxtransfers/{id}` (5.00 to 6.00) | 200 | 750 | pass |
+| `DELETE /cashboxtransfers/{id}` | 204, then 404 | 0 | pass, posting reversed |
+| `POST /employeemovements` (bonus 5.00 on employee 2) | 201 | 423 | pass |
+| `GET /employeemovements/{id}` | 200 | 423 | pass |
+| `DELETE /employeemovements/{id}` | 204, then 404 | 0 | pass |
+
+Notes: the transfer delete needs no `rowVersion` although the update request accepts one, unlike the stock and journal documents; and the employee movement create returned a 201 whose body carries the new movement without a journal entry appearing, so a bonus movement only touches the employee account, not the ledger.

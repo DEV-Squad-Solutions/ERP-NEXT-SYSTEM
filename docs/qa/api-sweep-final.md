@@ -7,7 +7,7 @@ Sweep of the deployed API behind https://erp-next-system.vercel.app (frontend on
 | Area | Endpoints | Exercised | Notes |
 | --- | --- | --- | --- |
 | GET reads | 178 | 171 recorded calls | 141 answered 200, 23 answered 404 on a detail route, 7 answered a validation or conflict error with a correct message |
-| Write endpoints | 179 (85 POST, 53 PUT, 41 DELETE) | **83 (30 POST, 27 PUT, 26 DELETE)** | 46 percent, each with a create, read, update and delete where the module allowed it |
+| Write endpoints | 179 (85 POST, 53 PUT, 41 DELETE) | **88 (32 POST, 28 PUT, 28 DELETE)** | 49 percent, each with a create, read, update and delete where the module allowed it |
 | Total recorded | - | 248 endpoint results | `docs/qa/api-sweep-progress.json` |
 
 The 102 write endpoints not attempted fall into groups that are out of scope for this sweep on purpose:
@@ -19,7 +19,7 @@ The 102 write endpoints not attempted fall into groups that are out of scope for
 - **Users, permissions, screen access, theme (12)**: `POST /users` answers 403 `Security.StepUpRequired`; the rest need that same confirmation.
 - **Registration requests and setup (5)**: public onboarding and first-run initialization.
 - **AI (3)**: ask, history.
-- **Remaining CRUD, queued for the next pass (40)**: cashbox transfers and revaluations, container movements, employee movements, financial statement lines, accounts, account mappings, exchange-rate import, invoice price changes, monetary revaluations, cash voucher bulk and allocations, payroll move-salary and out-company, `drivertrips/bulk-costs`, `storecontainers/upsert`, invoice item pricing expenses, audit log retention.
+- **Remaining CRUD, queued for the next pass (35)**: cashbox revaluations, container movements, financial statement lines, accounts, account mappings, exchange-rate import, invoice price changes, monetary revaluations, cash voucher bulk and allocations, payroll move-salary and out-company, `drivertrips/bulk-costs`, `storecontainers/upsert`, invoice item pricing expenses, audit log retention.
 
 ## Modules proven only on the 404 path
 

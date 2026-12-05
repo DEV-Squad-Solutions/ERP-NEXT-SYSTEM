@@ -180,7 +180,7 @@ const AccountTreeNode = memo(function AccountTreeNode({
 
             {hasChildren && (
               <div className="text-[0.625rem] leading-4 text-ink-400">
-                {node.children.length} {t("حساب فرعي")}
+                {node.children.length} {node.children.length === 1 ? t("حساب فرعي") : t("حسابات فرعية")}
               </div>
             )}
           </button>

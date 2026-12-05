@@ -1901,6 +1901,7 @@ export default {
  "طي الحساب": "Collapse account",
  "فتح الحساب": "Expand account",
  "حساب فرعي": "Sub-account",
+ "حسابات فرعية": "Sub-accounts",
  "قابل للتسجيل": "Postable",
  "غير فعال": "Inactive",
  "إضافة حساب فرعي": "Add sub-account",

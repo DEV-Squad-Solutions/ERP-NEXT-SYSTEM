@@ -91,10 +91,13 @@ public sealed class InvoicePaymentConfiguration
                 ExchangeRateRules.BaseAmountScale)
             .IsRequired();
 
+        // A receipt may pay several invoices, so one voucher can own several
+        // allocation rows. What stays unique is one row per voucher and invoice.
         builder.HasIndex(payment => new
         {
             payment.CompanyId,
-            payment.CashVoucherId
+            payment.CashVoucherId,
+            payment.InvoiceId
         })
             .IsUnique()
             .HasFilter("[IsDeleted] = 0");

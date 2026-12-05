@@ -18,6 +18,8 @@ import { asList } from "../../../lib/asList.js";
 /**
  * @param {{ filters: Object }} props
  */
+// السيرفر بيرجع اسم الـ enum كنص (OpeningBalance...) مش رقم،
+// فالمفتاح بيتطبع بالاسم والرقم الاتنين.
 const MOVEMENT_LABELS = {
   1: { label: t("بيع"), tone: "negative", icon: "out" },
   2: { label: t("مرتجع بيع"), tone: "positive", icon: "in" },
@@ -28,6 +30,15 @@ const MOVEMENT_LABELS = {
   7: { label: t("تسوية بالنقص"), tone: "negative", icon: "out" },
   8: { label: t("تحويل وارد"), tone: "positive", icon: "in" },
   9: { label: t("تحويل صادر"), tone: "negative", icon: "out" },
+  Sales: { label: t("بيع"), tone: "negative", icon: "out" },
+  SalesReturn: { label: t("مرتجع بيع"), tone: "positive", icon: "in" },
+  Purchase: { label: t("شراء"), tone: "positive", icon: "in" },
+  PurchaseReturn: { label: t("مرتجع شراء"), tone: "negative", icon: "out" },
+  OpeningBalance: { label: t("رصيد افتتاحي"), tone: "positive", icon: "in" },
+  AdjustmentIncrease: { label: t("تسوية بالزيادة"), tone: "positive", icon: "in" },
+  AdjustmentDecrease: { label: t("تسوية بالنقص"), tone: "negative", icon: "out" },
+  TransferIn: { label: t("تحويل وارد"), tone: "positive", icon: "in" },
+  TransferOut: { label: t("تحويل صادر"), tone: "negative", icon: "out" },
 };
 
 const num = (value) =>

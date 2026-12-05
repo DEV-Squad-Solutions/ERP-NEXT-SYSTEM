@@ -170,29 +170,32 @@ export default function CompactSelect({
   const searchable = !phone || optionCount > 8;
 
   return (
-    <Select
-      className="w-full"
-      value={selectedOption}
-      onChange={(option) => onChange(option ? option.value : "")}
-      options={options}
-      isLoading={isLoading}
-      isDisabled={isDisabled}
-      isClearable
-      isRtl={getDir() === "rtl"}
-      placeholder={placeholder}
-      noOptionsMessage={() => t("لا توجد نتائج")}
-      loadingMessage={() => t("جاري التحميل...")}
-      styles={compactStyles}
-      formatOptionLabel={formatOptionLabel}
-      formatGroupLabel={formatGroupLabel}
-      menuPortalTarget={typeof document !== "undefined" ? document.body : null}
-      menuPosition="fixed"
-      isSearchable={searchable}
-      menuPlacement={phone ? "bottom" : "auto"}
-      maxMenuHeight={phone ? 220 : 300}
-      menuShouldScrollIntoView
-      classNamePrefix="compact-select"
-    />
+    <div className="compact-select-wrap w-full">
+      <Select
+        className="w-full"
+        value={selectedOption}
+        onChange={(option) => onChange(option ? option.value : "")}
+        options={options}
+        isLoading={isLoading}
+        isDisabled={isDisabled}
+        isClearable
+        isRtl={getDir() === "rtl"}
+        placeholder={placeholder}
+        aria-label={placeholder}
+        noOptionsMessage={() => t("لا توجد نتائج")}
+        loadingMessage={() => t("جاري التحميل...")}
+        styles={compactStyles}
+        formatOptionLabel={formatOptionLabel}
+        formatGroupLabel={formatGroupLabel}
+        menuPortalTarget={typeof document !== "undefined" ? document.body : null}
+        menuPosition="fixed"
+        isSearchable={searchable}
+        menuPlacement={phone ? "bottom" : "auto"}
+        maxMenuHeight={phone ? 220 : 300}
+        menuShouldScrollIntoView
+        classNamePrefix="compact-select"
+      />
+    </div>
   );
 }
 

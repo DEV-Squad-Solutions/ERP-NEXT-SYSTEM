@@ -194,13 +194,22 @@ export default function EmployeesPage() {
               <Search size={14} />
               {t("بحث")}
             </Button>
-            <Button variant="outline" onClick={handleReset} className="h-9">
+            <Button
+              variant="outline"
+              onClick={handleReset}
+              className="h-9"
+              aria-label={t("مسح الفلاتر")}
+              title={t("مسح الفلاتر")}
+            >
               <RotateCcw size={14} />
             </Button>
             <Button
               variant="outline"
               onClick={() => setShowAdvanced((s) => !s)}
               className="h-9"
+              aria-label={t("فلاتر متقدمة")}
+              aria-expanded={showAdvanced}
+              title={t("فلاتر متقدمة")}
             >
               <SlidersHorizontal size={14} />
               <ChevronDown

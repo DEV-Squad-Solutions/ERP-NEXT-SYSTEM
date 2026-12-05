@@ -12,7 +12,7 @@ import PagePrintBar from "./PagePrintBar";
 import UnauthorizedPage from "../UnauthorizedPage";
 import useHiddenScreens from "../../../features/screenAccess/useHiddenScreens";
 import { isPathHidden } from "../../../features/screenAccess/screenList";
-import { getDir } from "../../../i18n";
+import { getDir, t } from "../../../i18n";
 import { usePhone } from "../../../utils/viewport";
 
 export default function DashboardLayout() {
@@ -65,6 +65,14 @@ export default function DashboardLayout() {
         "print:h-auto print:overflow-visible",
       ].join(" ")}
     >
+      {/* Keyboard users land here first: one Tab to the content, past the whole navigation. */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[200] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        {t("تخطي إلى المحتوى")}
+      </a>
+
       {/* =====================================================
           SIDEBAR
       ===================================================== */}
@@ -99,6 +107,8 @@ export default function DashboardLayout() {
         =================================================== */}
 
         <main
+          id="main-content"
+          tabIndex={-1}
           ref={mainRef}
           className={[
             "relative",

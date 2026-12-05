@@ -45,9 +45,14 @@
     color: #fff;
   }
 
-  *:focus-visible {
-    outline: 2px solid rgb(var(--c-accent));
-    outline-offset: 2px;
+  /* Keyboard focus ring: one high-contrast colour per mode, strong enough to read on canvas and cards.
+     Light uses primary-700 (8.5:1 or better on every theme canvas), dark uses primary-300 (6.5:1 or better). */
+  :root {
+    --c-focus: rgb(var(--c-primary-700));
+  }
+
+  html.dark {
+    --c-focus: rgb(var(--c-primary-300));
   }
 
   /* =========================================================
@@ -381,10 +386,20 @@ html.dark .compact-select__option--is-selected { background-color: rgb(var(--c-p
   }
 }
 
-/* keyboard focus: visible, themed, never for mouse clicks */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid rgb(var(--c-primary-400) / 0.75);
-  outline-offset: 2px;
+/* keyboard focus: visible, themed, never for mouse clicks.
+   !important because Tailwind's outline-none utility (2px solid transparent) otherwise wins over any
+   :where() rule and leaves buttons, links and fields with no visible focus at all. */
+:where(a, button, input, select, textarea, summary, [tabindex]):not([aria-hidden="true"]):not(.compact-select__input):focus-visible {
+  outline: 2px solid var(--c-focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* react-select keeps its real input inside the control and styles the control with its own CSS:
+   the wrapper we own carries the focus ring, so the combobox shows the same ring as every other field. */
+.compact-select-wrap:focus-within {
+  outline: 2px solid var(--c-focus) !important;
+  outline-offset: 2px !important;
+  border-radius: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {

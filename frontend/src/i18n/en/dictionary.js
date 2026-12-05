@@ -2582,6 +2582,8 @@ export default {
  "المسودات دي سجلات عهدة تشغيلية فقط، ومش مؤثرة على رصيد الخزنة الفعلي ولا كشوف الحسابات ولا القيود المحاسبية لحد ما يتم ترحيلها.": "These drafts are operational custody records only, and do not affect the actual cashbox balance, account statements or accounting entries until they are posted.",
  "رقم السند أو البيان": "Voucher number or description",
  "مسح الفلاتر": "Clear filters",
+ "فلاتر متقدمة": "Advanced filters",
+ "تخطي إلى المحتوى": "Skip to content",
  "جاري تحميل التقرير...": "Loading the report...",
  "حصل خطأ أثناء تحميل التقرير": "An error occurred while loading the report",
  "لا يوجد سندات مطابقة لهذا الفلتر": "No vouchers match this filter",

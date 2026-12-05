@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import DateInput from "./DateInput";
 
 const baseInputClass = `
@@ -49,8 +51,12 @@ export default function Input({
   type,
   ...props
 }) {
-  const inputId = id || props.name;
+  const reactId = useId();
+  // A label needs a matching id: without one the label is decorative and the field is announced unnamed.
+  const inputId = id || props.name || reactId;
   const isDate = type === "date";
+  // No visible label: the placeholder becomes the accessible name, so screen readers announce the field.
+  const ariaLabel = props["aria-label"] || (label ? undefined : props.placeholder);
 
   const stateClass = error
     ? `
@@ -100,6 +106,7 @@ export default function Input({
           aria-describedby={error ? `${inputId}-error` : undefined}
           className={resolvedClass}
           {...props}
+          aria-label={ariaLabel}
         />
       ) : (
         <input
@@ -111,6 +118,7 @@ export default function Input({
           aria-describedby={error ? `${inputId}-error` : undefined}
           className={resolvedClass}
           {...props}
+          aria-label={ariaLabel}
         />
       )}
 

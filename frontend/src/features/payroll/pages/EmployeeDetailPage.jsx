@@ -115,7 +115,7 @@ export default function EmployeeDetailPage() {
       </button>
 
       <div className="rounded-xl border border-ink-400/20 bg-white p-6 shadow-sm">
-        <div className="flex items-start justify-between mb-6">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <span className="font-mono text-xs text-ink-400">
               {employee.code}
@@ -133,7 +133,7 @@ export default function EmployeeDetailPage() {
               {employee.isActive ? t("نشط") : t("غير نشط")}
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" onClick={() => setPreviewOpen(true)}>
               <Printer size={14} />
               {t("طباعة")}

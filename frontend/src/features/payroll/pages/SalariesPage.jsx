@@ -421,7 +421,7 @@ export default function SalariesPage() {
               {t("بحث")}
             </Button>
 
-            <Button variant="outline" onClick={handleReset} className="h-9">
+            <Button variant="outline" onClick={handleReset} className="h-9" aria-label={t("مسح البحث")} title={t("مسح البحث")}>
               <RotateCcw size={14} />
             </Button>
           </div>

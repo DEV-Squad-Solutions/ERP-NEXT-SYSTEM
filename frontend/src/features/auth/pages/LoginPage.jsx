@@ -237,9 +237,9 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <DevSquadInline className="mt-3 shrink-0" />
+            <DevSquadInline className="mt-3 shrink-0" label={t("روابط الشركة")} />
 
-            <div className="mt-3 flex shrink-0 items-center justify-center gap-1 text-[0.5625rem] text-ink-300 motion-safe:animate-[fadeUp_0.5s_ease-out_300ms_both]">
+            <div className="mt-3 flex shrink-0 items-center justify-center gap-1 text-[0.5625rem] text-ink-600 dark:text-white/70 motion-safe:animate-[fadeUp_0.5s_ease-out_300ms_both]">
               <span>© {new Date().getFullYear()}</span>
               <span>{t("نظام الدفتر")}</span>
               <span>•</span>

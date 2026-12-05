@@ -34,7 +34,7 @@ function Frame({ tone, icon: Icon, title, description, children, size, className
         "rounded-2xl border border-dashed px-6 text-center",
         isError
           ? "border-negative/25 bg-negative/[0.02]"
-          : "border-ink-400/20 bg-ink-50/40",
+          : "border-ink-400/20 bg-ink-50/40 dark:border-white/10 dark:bg-white/[0.04]",
         SIZES[size] || SIZES.md,
         className,
       ].join(" ")}

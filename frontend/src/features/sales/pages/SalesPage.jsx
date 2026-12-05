@@ -166,6 +166,7 @@ export default function SalesPage() {
 
   return (
     <div className="animate-fadeUp">
+      <h1 className="sr-only">{t("المبيعات")}</h1>
       <div className="flex flex-wrap items-center justify-end gap-2 mb-5">
         <Button onClick={() => navigate("/dashboard/sales/new")}>
           <Plus size={16} />

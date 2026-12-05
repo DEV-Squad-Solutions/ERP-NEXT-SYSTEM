@@ -12,14 +12,14 @@ const linkCls =
  * Compact brand card for the login, register and home pages.
  * Always dark so the logo (dark background) blends in on every theme.
  */
-export function DevSquadInline({ className = "", tone = "dark" }) {
+export function DevSquadInline({ className = "", tone = "dark", label = "Dev Squad Solutions" }) {
   const c =
     tone === "light"
-      ? "text-white/55 hover:text-gold-400"
-      : "text-ink-400 hover:text-primary-500";
+      ? "text-white hover:text-gold-400"
+      : "text-ink-600 hover:text-primary-500 dark:text-white/80";
   return (
     <nav
-      aria-label="Dev Squad Solutions"
+      aria-label={label}
       className={`flex items-center justify-center gap-3 text-[0.625rem] print:hidden ${className}`}
     >
       <a href={DEVSQUAD.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={`transition-colors ${c}`}>

@@ -37,10 +37,10 @@ const INVOICE_MODE_LABELS = {
 function Card({ title, icon: Icon, children }) {
   return (
     <section className="rounded-xl border border-ink-400/20 bg-white p-5 shadow-sm">
-      <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-ink-900">
+      <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-ink-900">
         {Icon && <Icon size={16} className="text-primary-600" aria-hidden="true" />}
         {title}
-      </h3>
+      </h2>
       {children}
     </section>
   );

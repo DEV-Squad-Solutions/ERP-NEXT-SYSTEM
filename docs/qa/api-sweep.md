@@ -421,3 +421,23 @@ Findings:
 4. **Opening-balance and trip postings are reversible.** Partner, employee, driver opening balances and the driver trip each wrote a journal entry on create, and each delete removed it: the entry count was 189 before the driver documents, 191 while both existed, and 189 again after both were deleted. Deleting any of them needs the current `rowVersion`; a stale or missing one answers 400.
 
 Leftovers in company 2 from this batch: driver 3 (`DRV-0002`, `QA-SWEEP-20261205-DRIVER2`, deactivated, not deletable). Everything else was deleted and verified 404.
+
+## Write endpoints - batch 6: payroll entries (6 endpoints)
+
+Company 2, employee 2, period 2026-11-26 to 2026-12-05. Both cycles ended with the payroll list back to zero entries and the journal entry count unchanged at 189.
+
+| Endpoint | Result | Bytes | Verdict |
+| --- | --- | --- | --- |
+| `POST /payrollentries` | 201 | 565 | pass |
+| `GET /payrollentries/{id}` | 200 | 532 | pass |
+| `PUT /payrollentries/{id}` (bonus 0 to 1) | 200 | 565 | pass |
+| `DELETE /payrollentries/{id}` | 204, then 404 `PayrollEntry.NotFound` | 0 | pass |
+| `POST /payrollentries/bulk` | 200 | 567 | pass |
+| `PUT /payrollentries/bulk` | 200 | 567 | pass |
+| `DELETE /payrollentries/bulk` | 204, then 404 | 0 | pass |
+
+Notes:
+
+1. **Payroll entries do not post accruals on create.** The journal entry count stayed at 189 through both the single and the bulk cycle, and `DeleteAsync` (`backend/src/MiniErp.Infrastructure/Services/PayrollEntries/PayrollEntryService.Part3.cs`) is a plain `Remove` with no posting to reverse. Accrual happens on the move-salary action, which this sweep has not exercised.
+2. **The bulk endpoints answer 200 with the created or updated rows**, while the single create answers 201.
+3. **Payroll list rows carry no entry number.** `GET /payrollentries` items have no `entryNumber`, only the detail read has it, so a list view has to open each row to show its number.

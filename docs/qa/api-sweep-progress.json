@@ -1206,6 +1206,20 @@
   "size": 0,
   "status": 204
  },
+ "DELETE /api/v1/payrollentries/bulk": {
+  "pass": "write-batch-6",
+  "path": "DELETE /api/v1/payrollentries/bulk",
+  "sig": "ok, hard delete",
+  "size": 0,
+  "status": 204
+ },
+ "DELETE /api/v1/payrollentries/{id}": {
+  "pass": "write-batch-6",
+  "path": "DELETE /api/v1/payrollentries/{id}",
+  "sig": "ok, hard delete",
+  "size": 0,
+  "status": 204
+ },
  "DELETE /api/v1/stockadjustments/{id}": {
   "pass": "write-batch-2",
   "path": "DELETE /api/v1/stockadjustments/{id}",
@@ -1374,6 +1388,20 @@
   "size": 399,
   "status": 201
  },
+ "POST /api/v1/payrollentries": {
+  "pass": "write-batch-6",
+  "path": "POST /api/v1/payrollentries",
+  "sig": "ok; no accrual posted on create",
+  "size": 565,
+  "status": 201
+ },
+ "POST /api/v1/payrollentries/bulk": {
+  "pass": "write-batch-6",
+  "path": "POST /api/v1/payrollentries/bulk",
+  "sig": "ok",
+  "size": 567,
+  "status": 200
+ },
  "POST /api/v1/stockadjustments": {
   "pass": "write-batch-2",
   "path": "POST /api/v1/stockadjustments",
@@ -1540,6 +1568,20 @@
   "path": "PUT /api/v1/partneropeningbalances/{id}",
   "sig": "ok",
   "size": 399,
+  "status": 200
+ },
+ "PUT /api/v1/payrollentries/bulk": {
+  "pass": "write-batch-6",
+  "path": "PUT /api/v1/payrollentries/bulk",
+  "sig": "ok",
+  "size": 567,
+  "status": 200
+ },
+ "PUT /api/v1/payrollentries/{id}": {
+  "pass": "write-batch-6",
+  "path": "PUT /api/v1/payrollentries/{id}",
+  "sig": "ok",
+  "size": 565,
   "status": 200
  },
  "PUT /api/v1/stockadjustments/{id}": {

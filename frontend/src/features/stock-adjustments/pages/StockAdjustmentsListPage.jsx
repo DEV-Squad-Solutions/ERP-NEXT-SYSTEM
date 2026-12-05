@@ -29,7 +29,7 @@ import { formatDate } from "../../../lib/date";
 import { t } from "../../../i18n";
 import { getDir } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
-import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
+import PrintFiltersLine from "../../../shared/components/layout/PrintFiltersLine";
 export default function StockAdjustmentsListPage() {
   const navigate = useNavigate();
   const isAdmin = useSelector((state) => state.auth.roles?.includes("Admin"));

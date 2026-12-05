@@ -6,15 +6,6 @@ import { t } from "../../../i18n";
  * hidden on paper. Invisible on screen; the values are already formatted by the
  * page that owns the filter state.
  */
-/** Format an ISO date for the printed line in the active language. */
-export const formatPrintDate = (value) => {
-  if (!value) return "";
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return value;
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
-};
-
 export default function PrintFiltersLine({ items = [] }) {
   const parts = items.filter((item) => item && item.value !== "" && item.value != null);
 

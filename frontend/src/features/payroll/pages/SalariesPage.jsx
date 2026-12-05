@@ -41,7 +41,8 @@ import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 import { useFiscalYearGuard } from "../../../lib/useFiscalYearGuard";
 import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFiscalYearBanner";
 import Pagination from "../../../shared/components/ui/Pagination";
-import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
+import PrintFiltersLine from "../../../shared/components/layout/PrintFiltersLine";
+import { formatPrintDate } from "../../../lib/printDate.js";
 
 import MoveSalaryModal from "../components/MoveSalaryModal";
 import BulkMoveSalaryModal from "../components/BulkMoveSalaryModal";

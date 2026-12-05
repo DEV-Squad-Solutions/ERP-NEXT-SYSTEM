@@ -35,7 +35,7 @@ import Pagination from "../../../shared/components/ui/Pagination";
 import { t } from "../../../i18n";
 import { EmptyState } from "../../../shared/components/ui/StateBlock";
 import { asList } from "../../../lib/asList.js";
-import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
+import PrintFiltersLine from "../../../shared/components/layout/PrintFiltersLine";
 const emptyFilters = {
   search: "",
   employeeType: "",

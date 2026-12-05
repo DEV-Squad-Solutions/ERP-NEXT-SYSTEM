@@ -46,7 +46,7 @@ import { formatDate } from "../../../lib/date.js";
 
 import { t } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
-import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
+import PrintFiltersLine from "../../../shared/components/layout/PrintFiltersLine";
 export default function FiscalYearsListPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);

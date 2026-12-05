@@ -43,7 +43,8 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import PrintLandscape from "../../../shared/components/PrintLandscape";
-import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
+import PrintFiltersLine from "../../../shared/components/layout/PrintFiltersLine";
+import { formatPrintDate } from "../../../lib/printDate.js";
 import { getDir, getLocale } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
 // =========================================================

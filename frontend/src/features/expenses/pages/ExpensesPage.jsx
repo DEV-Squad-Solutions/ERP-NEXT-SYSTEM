@@ -19,7 +19,8 @@ import { formatDate } from "../../../lib/date.js";
 import { t } from "../../../i18n";
 import { getDir, getLocale } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
-import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
+import PrintFiltersLine from "../../../shared/components/layout/PrintFiltersLine";
+import { formatPrintDate } from "../../../lib/printDate.js";
 const emptyFilters = {
   search: "",
   voucherNumber: "",

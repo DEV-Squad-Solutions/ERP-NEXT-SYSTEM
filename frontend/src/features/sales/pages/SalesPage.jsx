@@ -1,6 +1,7 @@
 import PrintButton from "../../../shared/components/ui/PrintButton";
 import PrintLandscape from "../../../shared/components/PrintLandscape";
-import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
+import PrintFiltersLine from "../../../shared/components/layout/PrintFiltersLine";
+import { formatPrintDate } from "../../../lib/printDate.js";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 import { useState, useEffect } from "react";

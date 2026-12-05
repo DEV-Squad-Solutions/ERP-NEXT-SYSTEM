@@ -28,7 +28,7 @@ export default function ReportsHubPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-ink-900">{t("كل التقارير")}</h1>
+        <h1 className="sr-only">{t("كل التقارير")}</h1>
         <p className="text-sm text-ink-500">{t("كل تقارير النظام في مكان واحد")}</p>
       </div>
       {GROUPS.map((g) => (

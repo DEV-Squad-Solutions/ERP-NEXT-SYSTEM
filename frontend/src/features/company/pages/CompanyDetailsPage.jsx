@@ -128,7 +128,7 @@ export default function CompanyDetailsPage() {
   return (
     <div className="animate-fadeUp space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-ink-900">{t("بيانات الشركة")}</h1>
+        <h1 className="sr-only">{t("بيانات الشركة")}</h1>
         <p className="mt-1 text-sm text-ink-400">
           {t("بيانات الشركة الحالية وإعداداتها وملخص محتواها.")}
         </p>

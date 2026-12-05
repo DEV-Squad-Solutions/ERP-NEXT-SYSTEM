@@ -213,12 +213,13 @@ async function main() {
           const b = el.getBoundingClientRect();
           return b.width > 0 && b.height > 0 && (b.right > vw + 1 || b.left < -1);
         }).slice(0, 6).map(el => ({ tag: el.tagName.toLowerCase(), cls: String(el.className || '').slice(0, 46), right: Math.round(el.getBoundingClientRect().right), text: (el.innerText || '').trim().slice(0, 30) }));
-        const heads = [...document.querySelectorAll('h1,h2,h3')].map(h => h.innerText.trim()).filter(Boolean);
+        const heads = [...document.querySelectorAll('h1,h2,h3')].filter(h => h.offsetParent !== null).map(h => h.innerText.trim()).filter(Boolean);
+        const headDetail = [...document.querySelectorAll('h1,h2,h3')].filter(h => h.offsetParent !== null).map(h => ({ t: h.innerText.trim().slice(0, 28), tag: h.tagName.toLowerCase(), cls: String(h.className || '').slice(0, 60), top: Math.round(h.getBoundingClientRect().top) })).filter(x => x.t);
         const dup = [...new Set(heads.filter((v, i) => heads.indexOf(v) !== i))];
         const samples = [...document.querySelectorAll('.num')].slice(0, 4).map(el => ({ t: el.innerText, sw: el.scrollWidth, cw: el.clientWidth, ws: getComputedStyle(el).whiteSpace, ov: getComputedStyle(el).overflow, to: getComputedStyle(el).textOverflow }));
         const authRaw = localStorage.getItem('auth');
         const authInfo = (() => { try { const a = JSON.parse(authRaw || 'null'); return a ? { keys: Object.keys(a).length, tok: a.accessToken ? a.accessToken.length : 0, comp: a.selectedCompany ? 'yes' : 'no' } : 'none'; } catch (e) { return 'parse-err'; } })();
-        return JSON.stringify({ vw, over, bad, dup, samples, lang: de.lang, dir: de.dir, path: location.pathname, title: (document.querySelector('h1') || {}).innerText || '', inj: window.__inj || null, injErr: window.__injErr || null, authInfo });
+        return JSON.stringify({ vw, over, bad, dup, samples, lang: de.lang, dir: de.dir, path: location.pathname, title: (document.querySelector('h1') || {}).innerText || '', inj: window.__inj || null, injErr: window.__injErr || null, authInfo, headDetail });
       })()`,
       returnByValue: true,
     });

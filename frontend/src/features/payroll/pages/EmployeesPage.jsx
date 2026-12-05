@@ -121,9 +121,7 @@ export default function EmployeesPage() {
     <div className="animate-fadeUp space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold text-ink-900">
-            {t("الموظفين")}
-          </h1>
+          <h1 className="sr-only">{t("الموظفين")}</h1>
           <p className="text-sm text-ink-400 mt-1">
             {t("إدارة بيانات الموظفين والأجور")}
           </p>

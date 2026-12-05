@@ -52,7 +52,7 @@ export default function AccountsPage() {
     <div dir={getDir()} className="mx-auto max-w-4xl p-6">
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-ink-900">{t("دليل الحسابات")}</h1>
+          <h1 className="sr-only">{t("دليل الحسابات")}</h1>
           <p className="text-sm text-ink-400">
             {t("إدارة الشجرة المحاسبية للشركة الحالية")}
           </p>

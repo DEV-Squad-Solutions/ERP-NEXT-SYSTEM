@@ -553,7 +553,7 @@ export default function JournalEntriesListPage() {
 
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="truncate text-xl font-bold tracking-tight text-ink-900 sm:text-2xl">
+                <h1 className="sr-only">
                   {t("قيود اليومية")}
                 </h1>
 

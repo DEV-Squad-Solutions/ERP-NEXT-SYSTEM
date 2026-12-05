@@ -1,6 +1,8 @@
 import { t } from "../../i18n";
 export const routeTitles = {
   "/dashboard": t("الرئيسية"),
+  "/dashboard/home": t("لوحة التحكم"),
+  "/dashboard/audit-log": t("سجل العمليات"),
   "/dashboard/price-changes": t("تعديل أسعار الأصناف"),
   "/dashboard/sales/price-changes": t("تعديل أسعار الأصناف"),
 

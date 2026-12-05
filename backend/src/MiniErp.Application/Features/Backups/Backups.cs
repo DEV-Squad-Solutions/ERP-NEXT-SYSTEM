@@ -57,7 +57,8 @@ public sealed record BackupHistoryItem(
     string? ErrorDetails,
     string CreatedBy,
     bool CanRestore,
-    string? FailureHint = null);
+    string? FailureHint = null,
+    string? EncryptionKeyId = null);
 
 public sealed class BackupHistoryFilter
 {

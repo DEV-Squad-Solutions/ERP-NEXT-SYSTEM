@@ -38,10 +38,10 @@ public sealed class SetupService(
     {
         var requiresSetup = !await AdminExistsAsync(cancellationToken);
         var tokenRequired = !string.IsNullOrWhiteSpace(SetupTokenPolicy.ExpectedToken(configuration));
-        // Only a token the server made itself is shown; a configured one stays out of the response.
-        var shownToken = requiresSetup ? SetupTokenPolicy.DisplayableToken(configuration) : null;
+        // The value never leaves the server: the response only says where to find it.
+        var tokenSource = requiresSetup ? SetupTokenPolicy.TokenSource(configuration) : null;
         return Result<SetupStatusResponse>.Success(
-            new SetupStatusResponse(requiresSetup, tokenRequired, shownToken));
+            new SetupStatusResponse(requiresSetup, tokenRequired, tokenSource));
     }
 
     public async Task<Result<SetupImportResponse>> ImportFromBackupAsync(

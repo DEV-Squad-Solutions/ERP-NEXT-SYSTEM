@@ -129,7 +129,8 @@ public sealed class BackupService(
 
     private static BackupHistoryItem ToItem(BackupRecord r) => new(r.Id, r.DatabaseName, r.FiscalYear, r.Type, NormalizeMode(r.Kind), r.Frequency, r.CreatedAtUtc, r.CompletedAtUtc,
         r.FileName, r.SizeBytes, r.LocalStatus, r.GoogleDriveStatus, r.GoogleDriveFileId, r.Sha256, r.VerificationStatus, r.OverallStatus, r.ErrorDetails, r.CreatedBy, CanRestoreRecord(r),
-        r.OverallStatus == BackupOverallStatus.Failed || r.ErrorDetails is not null ? BackupFailureAdvisor.Explain(r.ErrorDetails) : null);
+        r.OverallStatus == BackupOverallStatus.Failed || r.ErrorDetails is not null ? BackupFailureAdvisor.Explain(r.ErrorDetails) : null,
+        r.EncryptionKeyId);
 
     public async Task<Result<PagedResponse<BackupHistoryItem>>> GetHistoryAsync(PaginationRequest p, BackupHistoryFilter f, CancellationToken ct = default)
     {

@@ -3,14 +3,16 @@ using MiniErp.Application.Features.Companies;
 namespace MiniErp.Application.Features.Setup;
 
 /// <summary>
-/// What the install screen needs to start. <paramref name="SetupToken"/> is the
-/// token this server generated for itself, so the operator can see and copy it;
-/// it is null when the token comes from configuration or the install is done.
+/// What the install screen needs to start. It deliberately carries no token
+/// value: anyone who can reach the API can reach this endpoint, so handing the
+/// token out here would defeat the gate it protects. <paramref name="TokenSource"/>
+/// only says where the operator can find it ("generated" on this server, or
+/// "configured" by the deployment).
 /// </summary>
 public sealed record SetupStatusResponse(
     bool RequiresSetup,
     bool TokenRequired,
-    string? SetupToken = null);
+    string? TokenSource = null);
 
 public sealed record SetupAdminRequest(
     string UserName,

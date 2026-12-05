@@ -147,7 +147,7 @@ const Button = ({ loading, children, type = "submit", ...props }) => (
  * The server refuses unless the target is blank and first-run import is enabled,
  * and its message is what the operator sees.
  */
-function RestoreFromBackup({ tokenRequired, serverToken }) {
+function RestoreFromBackup({ tokenRequired, tokenSource }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [restore, { isLoading }] = useRestoreBackupMutation();
@@ -165,7 +165,7 @@ function RestoreFromBackup({ tokenRequired, serverToken }) {
       return;
     }
     try {
-      const result = await restore({ file, keyFile, setupToken: serverToken || typedToken || null }).unwrap();
+      const result = await restore({ file, keyFile, setupToken: typedToken || null }).unwrap();
       setDone(result || { tables: [], totalRows: 0 });
       dispatch(baseApi.util.resetApiState());
       toast.success(t("تمت استعادة البيانات"));
@@ -208,44 +208,18 @@ function RestoreFromBackup({ tokenRequired, serverToken }) {
             file={keyFile}
             onChange={setKeyFile}
           />
-          {serverToken ? (
-            <div>
-              <span className="mb-1.5 block text-[0.6875rem] font-semibold text-ink-600">
-                {t("رمز الإعداد (من السيرفر)")}
-              </span>
-              <div className="flex items-center gap-2">
-                <input
-                  readOnly
-                  value={serverToken}
-                  dir="ltr"
-                  aria-label={t("رمز الإعداد (من السيرفر)")}
-                  className="h-11 w-full rounded-xl border border-ink-200 bg-ink-50 px-3 font-mono text-sm text-ink-900 focus:border-primary-500"
-                />
-                <button
-                  type="button"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(serverToken);
-                      toast.success(t("تم نسخ الرمز"));
-                    } catch {
-                      toast.error(t("تعذر النسخ، حدد الرمز وانسخه يدويًا"));
-                    }
-                  }}
-                  className="h-11 shrink-0 rounded-xl border border-ink-200 bg-white px-3 text-xs font-semibold text-ink-700 hover:bg-ink-400/5"
-                >
-                  {t("نسخ")}
-                </button>
-              </div>
-              <span className="mt-1 block text-[0.6875rem] text-ink-400">
-                {t("السيرفر يولّده تلقائيًا ويحفظه مع التثبيت، فلا حاجة لكتابته أو البحث عنه.")}
-              </span>
-            </div>
-          ) : tokenRequired ? (
+          {tokenRequired ? (
             <>
               <Field label="Setup token" value={typedToken} onChange={setTypedToken} type="password" dir="ltr" />
-              <p className="text-[0.6875rem] text-amber-700">
-                {t("السيرفر يطلب رمز إعداد لكنه لا يعرضه لأن الرمز محدد في إعدادات الخادم. حدد Setup:Token في appsettings أو في متغيرات البيئة ثم ضعه هنا.")}
-              </p>
+              {tokenSource === "generated" ? (
+                <p className="text-[0.6875rem] text-ink-500">
+                  {t("السيرفر ولّد رمز الإعداد بنفسه عند أول تشغيل، ومحفوظ على السيرفر في الملف App_Data/setup-token جنب التطبيق (أو المسار اللي في Setup:TokenFile)، وطُبع مرة واحدة في سجل التشغيل. الرمز ما بيتبعتش عبر الشبكة، فخده من السيرفر والصقه هنا.")}
+                </p>
+              ) : (
+                <p className="text-[0.6875rem] text-amber-700">
+                  {t("السيرفر يطلب رمز إعداد والرمز محدد في إعدادات الخادم. هاته من مسؤول الخادم (Setup:Token) والصقه هنا.")}
+                </p>
+              )}
             </>
           ) : null}
           <p className="text-[0.6875rem] text-ink-400">
@@ -315,7 +289,7 @@ function FirstRunSetup() {
         ))}
       </div>
       {path === "restore" ? (
-        <RestoreFromBackup tokenRequired={Boolean(status?.tokenRequired)} serverToken={status?.setupToken || ""} />
+        <RestoreFromBackup tokenRequired={Boolean(status?.tokenRequired)} tokenSource={status?.tokenSource || ""} />
       ) : (
     <form onSubmit={submit} className="space-y-4">
       <Card title={t("1) بيانات الأدمن")}>

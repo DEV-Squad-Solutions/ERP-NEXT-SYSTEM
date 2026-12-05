@@ -3194,4 +3194,18 @@ export default {
     "Your current password",
   "تنزيل المفتاح":
     "Download the key",
+  "السيرفر ولّد رمز الإعداد بنفسه عند أول تشغيل، ومحفوظ على السيرفر في الملف App_Data/setup-token جنب التطبيق (أو المسار اللي في Setup:TokenFile)، وطُبع مرة واحدة في سجل التشغيل. الرمز ما بيتبعتش عبر الشبكة، فخده من السيرفر والصقه هنا.":
+    "The server generated the setup token itself on first run. It is stored on the server in App_Data/setup-token next to the application (or the path in Setup:TokenFile) and was printed once in the startup log. The token is never sent over the network, so read it on the server and paste it here.",
+  "السيرفر يطلب رمز إعداد والرمز محدد في إعدادات الخادم. هاته من مسؤول الخادم (Setup:Token) والصقه هنا.":
+    "The server requires a setup token and it is set in the server configuration. Get it from the server administrator (Setup:Token) and paste it here.",
+  "النسخة دي مش مسجّل معاها رقم المفتاح اللي شفرها، فمش هنقدر نتأكد إن المفتاح اللي هينزل هو مفتاحها. نزّل النسخة لوحدها.":
+    "This backup has no recorded key id, so we cannot confirm the key that would be downloaded is its key. Download the backup on its own.",
+  "النسخة دي متشفرة بمفتاح تاني ({a})، والمفتاح اللي على السيرفر دلوقتي هو ({b}). مفيش طريقة نطلع المفتاح القديم من هنا، فاستعمل ملف المفتاح اللي حفظته وقتها.":
+    "This backup was encrypted with a different key ({a}), and the key on the server now is ({b}). The older key cannot be exported from here, so use the key file you saved at the time.",
+  "المفتاح اللي رجع من السيرفر مش مفتاح النسخة دي، فمش هنحفظه معاها.":
+    "The key returned by the server is not this backup's key, so it was not saved with it.",
+  "مفتاح النسخة":
+    "Backup key",
+  "الملف اللي هينزل هو مفتاح الخادم الحالي، وبنسأل قبل الحفظ إنه نفس مفتاح النسخة دي. لو المفتاح اتغير بعد ما النسخة دي اتعملت، الاستخدام هيترفض ومحتاج المفتاح القديم اللي حفظته وقتها.":
+    "The file downloaded is the server's current key, and it is checked against this backup's key id before saving. If the key changed after this backup was made, the download is refused and you need the older key you saved at the time."
 };

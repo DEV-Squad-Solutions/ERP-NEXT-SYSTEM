@@ -181,14 +181,11 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-if (MiniErp.Infrastructure.Services.Setup.SetupTokenPolicy
-    .UsesGeneratedToken(app.Configuration))
-{
-    app.Logger.LogWarning(
-        "No Setup:Token is configured. If this server has no Admin yet, first-run setup needs this one-time token (valid until the API restarts): {SetupToken}",
-        MiniErp.Infrastructure.Services.Setup.SetupTokenPolicy
-            .ExpectedToken(app.Configuration));
-}
+// The setup token exists without anyone configuring it. It is created here, on
+// the server, and printed to the console of the machine that runs the install -
+// never handed out through the API.
+MiniErp.Infrastructure.Services.Setup.SetupTokenPolicy
+    .EnsureGeneratedToken(app.Configuration, app.Logger);
 
 if (app.Environment.IsProduction() && allowedOrigins.Length == 0)
 {

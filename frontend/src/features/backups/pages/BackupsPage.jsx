@@ -758,10 +758,19 @@ function BackupsContent() {
     }
   };
 
-  // تنزيل النسخة وملف مفتاحها مع بعض، عشان الاتنين ما يتفصلوش
+  // تنزيل النسخة وملف مفتاحها مع بعض، بشرط إن المفتاح هو فعلاً مفتاح النسخة دي.
   const keyFileName = (r) => `${r.fileName}.key.txt`;
+  const keyMismatch = (r) => {
+    if (!r.encryptionKeyId) return t("النسخة دي مش مسجّل معاها رقم المفتاح اللي شفرها، فمش هنقدر نتأكد إن المفتاح اللي هينزل هو مفتاحها. نزّل النسخة لوحدها.");
+    if (keyStatus?.activeKeyId && keyStatus.activeKeyId !== r.encryptionKeyId) {
+      return t("النسخة دي متشفرة بمفتاح تاني ({a})، والمفتاح اللي على السيرفر دلوقتي هو ({b}). مفيش طريقة نطلع المفتاح القديم من هنا، فاستعمل ملف المفتاح اللي حفظته وقتها.")
+        .replace("{a}", r.encryptionKeyId).replace("{b}", keyStatus.activeKeyId);
+    }
+    return "";
+  };
   const downloadWithKey = async (r) => {
-    await downloadBackup(r);
+    const mismatch = keyMismatch(r);
+    if (mismatch) { toast.error(mismatch); return; }
     if (keyStatus?.source === "config") {
       toast.error(t("المفتاح في هذه البيئة جاي من إعدادات الخادم، فمفيش ملف مفتاح ينزل من هنا. هاته من مسؤول الخادم."));
       return;
@@ -770,6 +779,7 @@ function BackupsContent() {
       toast.error(t("لسه مفيش مفتاح محفوظ على الخادم، اعمل مفتاح من كارت مفتاح التشفير الأول."));
       return;
     }
+    await downloadBackup(r);
     setPairPw("");
     setPairRow(r);
   };
@@ -778,6 +788,10 @@ function BackupsContent() {
     setPairBusy(true);
     try {
       const k = await revealKey({ password: pairPw }).unwrap();
+      if (pairRow?.encryptionKeyId && k.keyId !== pairRow.encryptionKeyId) {
+        toast.error(t("المفتاح اللي رجع من السيرفر مش مفتاح النسخة دي، فمش هنحفظه معاها."));
+        return;
+      }
       saveBlob(keyFileName(pairRow), new Blob([`${k.keyBase64}\n`], { type: "text/plain" }));
       toast.success(t("نزلت النسخة وملف المفتاح. خزّنهم في نفس المكان."));
       setPairRow(null); setPairPw("");
@@ -945,8 +959,11 @@ function BackupsContent() {
               <span className="font-mono break-all">{keyFileName(pairRow)}</span>
             </p>
           )}
+          <p className="rounded-lg bg-ink-400/10 p-3 text-[0.75rem]" dir="ltr">
+            {t("مفتاح النسخة")}: <span className="font-mono">{pairRow?.encryptionKeyId}</span>
+          </p>
           <p className="rounded-lg bg-amber-50 p-3 text-[0.75rem] text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
-            {t("المفتاح اللي بيتنزل هنا هو مفتاح الخادم الحالي. لو النسخة دي قديمة ومفتاحها اتغير، هتحتاج المفتاح القديم اللي نزلته وقتها.")}
+            {t("الملف اللي هينزل هو مفتاح الخادم الحالي، وبنسأل قبل الحفظ إنه نفس مفتاح النسخة دي. لو المفتاح اتغير بعد ما النسخة دي اتعملت، الاستخدام هيترفض ومحتاج المفتاح القديم اللي حفظته وقتها.")}
           </p>
           <Input type="password" autoComplete="current-password" label={t("كلمة سرك الحالية")} value={pairPw} onChange={(e) => setPairPw(e.target.value)} />
           <div className="flex gap-2">

@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 namespace MiniErp.Infrastructure.Services.Setup;
 
@@ -46,13 +47,40 @@ public static class SetupTokenPolicy
         return ReadOrCreateGeneratedToken(configuration);
     }
 
+    public const string GeneratedSource = "generated";
+    public const string ConfiguredSource = "configured";
+
     /// <summary>
-    /// The token the install screen may display: only one the server generated
-    /// itself. A configured token is never handed out, because it may be reused
-    /// by other parts of the deployment.
+    /// Where the operator can find the token. Never the token itself: the status
+    /// endpoint is anonymous, so returning the value would hand the gate away.
     /// </summary>
-    public static string? DisplayableToken(IConfiguration configuration) =>
-        UsesGeneratedToken(configuration) ? ReadOrCreateGeneratedToken(configuration) : null;
+    public static string TokenSource(IConfiguration configuration) =>
+        UsesGeneratedToken(configuration) ? GeneratedSource : ConfiguredSource;
+
+    /// <summary>
+    /// Writes the token for this server if it does not exist yet, and tells the
+    /// local operator where it is. The value itself goes to the console only on
+    /// the run that creates it; after that the file is the place to read it.
+    /// </summary>
+    public static void EnsureGeneratedToken(IConfiguration configuration, ILogger logger)
+    {
+        if (!UsesGeneratedToken(configuration)) return;
+
+        var path = TokenFilePath(configuration);
+        var existed = File.Exists(path);
+        var token = ReadOrCreateGeneratedToken(configuration);
+
+        if (existed)
+        {
+            logger.LogInformation("First-run setup token is read from {Path}.", path);
+            return;
+        }
+
+        logger.LogWarning(
+            "First-run setup token: {SetupToken}. It is stored in {Path} and stays the same after a restart. Delete that file once the system is set up.",
+            token,
+            path);
+    }
 
     private static string ReadOrCreateGeneratedToken(IConfiguration configuration)
     {

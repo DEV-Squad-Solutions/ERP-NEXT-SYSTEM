@@ -40,21 +40,46 @@ public sealed class SetupTokenPolicyTests
     {
         var config = Config(("ASPNETCORE_ENVIRONMENT", environment), ("Setup:TokenFile", TempFile()));
 
-        // The install screen shows this token, so the gate stays closed without anyone configuring one.
+        // The server makes its own token, so the gate stays closed without anyone configuring one.
         var token = SetupTokenPolicy.ExpectedToken(config);
 
         Assert.True(SetupTokenPolicy.UsesGeneratedToken(config));
         Assert.False(string.IsNullOrWhiteSpace(token));
         Assert.Equal(token, SetupTokenPolicy.ExpectedToken(config));
-        Assert.Equal(token, SetupTokenPolicy.DisplayableToken(config));
+        Assert.Equal(SetupTokenPolicy.GeneratedSource, SetupTokenPolicy.TokenSource(config));
     }
 
     [Fact]
-    public void ConfiguredToken_IsNeverDisplayed()
+    public void ConfiguredToken_ReportsConfiguredSource()
     {
         var config = Config(("Setup:Token", "my-own-token"));
 
-        Assert.Null(SetupTokenPolicy.DisplayableToken(config));
+        Assert.Equal(SetupTokenPolicy.ConfiguredSource, SetupTokenPolicy.TokenSource(config));
+    }
+
+    /// <summary>
+    /// The status endpoint is anonymous, so the token value must never travel in
+    /// its response. The response only says where the operator can find it.
+    /// </summary>
+    [Fact]
+    public void StatusResponse_NeverCarriesTheToken()
+    {
+        var config = Config(("Setup:TokenFile", TempFile()));
+        var token = SetupTokenPolicy.ExpectedToken(config)!;
+
+        var response = new MiniErp.Application.Features.Setup.SetupStatusResponse(
+            RequiresSetup: true,
+            TokenRequired: true,
+            TokenSource: SetupTokenPolicy.TokenSource(config));
+
+        var json = System.Text.Json.JsonSerializer.Serialize(response);
+
+        Assert.DoesNotContain(token, json);
+        Assert.DoesNotContain("SetupToken", json, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("generated", json);
+        Assert.False(typeof(MiniErp.Application.Features.Setup.SetupStatusResponse)
+            .GetProperties()
+            .Any(p => p.Name.Contains("Token") && p.Name != "TokenRequired" && p.Name != "TokenSource"));
     }
 
     private static string TempFile() =>

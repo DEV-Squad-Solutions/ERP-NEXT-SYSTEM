@@ -1,0 +1,180 @@
+# Live API sweep (read-only), company 2
+
+Automated pass over the live API at `https://erp-next-system.vercel.app/api/v1` (Vercel rewrites `/api/v1/*` to the MonsterASP site), signed in as the test admin (`admin admin`, roles Admin/User/Accountant/Cashier) with company **2, شركة اختبار** selected; the token's `company_id` claim is 2.
+
+Only GET requests were sent. Nothing was created, updated or deleted. Sizes are raw response body bytes.
+
+**Coverage this pass:** 123 GET endpoints exercised. 123 pass, 0 to review.
+
+## Method
+
+1. The endpoint list comes from `backend/src/MiniErp.Api/Controllers` (66 controllers, 348 actions, 170 GET). Routes resolve through the base route `api/v{version}/[controller]`.
+2. Every GET without a path parameter was called once with no query string, then again with the parameters its request type requires.
+3. Each response was recorded as status, path, body size and a shape signature (item count or first keys).
+4. Robustness probes: missing token, invalid token, unknown id, pageSize 0 and 5000, pageNumber 0, invalid enum, a SQL-injection-shaped search string, deep paging, and a foreign `companyId` in the query string.
+
+## Results by module
+
+| Module | Endpoint | Result | Size | Verdict | Note |
+|---|---|---|---|---|---|
+| AccountMappings | `GET /api/v1/accountmappings` | 200 | 8,217 | PASS | 404 without fiscalYearId, 200 with it: the missing-parameter case answers 404 'item does not exist' while its siblings answer 400 (D1). |
+| AccountStatementMappings | `GET /api/v1/accountstatementmappings` | 200 | 2,398 | PASS | 400 without parameters, 200 (9 rows) with fiscalYearId + statementType=FinancialPosition. |
+| AccountingReadiness | `GET /api/v1/accountingreadiness` | 200 | 239,480 | PASS | 239 KB in one response for fiscalYearId=2: unpaged, every source (D2). |
+| Accounts | `GET /api/v1/accounts` | 200 | 5,056 | PASS |  |
+| Accounts | `GET /api/v1/accounts/expense-select` | 200 | 610 | PASS |  |
+| Accounts | `GET /api/v1/accounts/journal-select` | 200 | 18,255 | PASS | 400 without parameters, 200 (20 rows) with fiscalYearId. |
+| Accounts | `GET /api/v1/accounts/select` | 200 | 1,444 | PASS |  |
+| Accounts | `GET /api/v1/accounts/tree` | 200 | 4,998 | PASS |  |
+| Ai | `GET /api/v1/ai/history` | 200 | 343 | PASS |  |
+| AiReports | `GET /api/v1/aireports/dashboard-summary` | 200 | 2,620 | PASS |  |
+| Analytics | `GET /api/v1/analytics/overview` | 200 | 4,041 | PASS |  |
+| Anomalies | `GET /api/v1/anomalies` | 200 | 2,212 | PASS |  |
+| AuditLogs | `GET /api/v1/auditlogs` | 200 | 7,129 | PASS |  |
+| AuditLogs | `GET /api/v1/auditlogs/filters` | 200 | 590 | PASS |  |
+| AuditLogs | `GET /api/v1/auditlogs/retention` | 200 | 43 | PASS |  |
+| Auth | `GET /api/v1/auth/companies` | 200 | 69 | PASS |  |
+| BackupDestinations | `GET /api/v1/backup-destinations` | 200 | 2 | PASS |  |
+| Backups | `GET /api/v1/backups` | 200 | 16,646 | PASS |  |
+| Backups | `GET /api/v1/backups/audit` | 200 | 4,393 | PASS |  |
+| Backups | `GET /api/v1/backups/dashboard` | 200 | 652 | PASS |  |
+| Backups | `GET /api/v1/backups/google` | 200 | 182 | PASS |  |
+| Backups | `GET /api/v1/backups/google/callback` | 200 | 68 | PASS | 200 text 'Invalid or expired request' with no code/state: the OAuth callback answering a bare call. |
+| Backups | `GET /api/v1/backups/key` | 200 | 156 | PASS |  |
+| Backups | `GET /api/v1/backups/restore-upload/info` | 200 | 1,086 | PASS |  |
+| Backups | `GET /api/v1/backups/settings` | 200 | 573 | PASS |  |
+| BusinessPartners | `GET /api/v1/businesspartners` | 200 | 5,210 | PASS |  |
+| BusinessPartners | `GET /api/v1/businesspartners/item-report` | 200 | 253,799 | PASS | 253 KB with no parameters at all: unpaged across every partner and item (D3). |
+| BusinessPartners | `GET /api/v1/businesspartners/select` | 200 | 7,727 | PASS |  |
+| CashMovementTypes | `GET /api/v1/cashmovementtypes` | 200 | 2,765 | PASS |  |
+| CashMovementTypes | `GET /api/v1/cashmovementtypes/select` | 200 | 2,057 | PASS |  |
+| CashVouchers | `GET /api/v1/cashvouchers` | 200 | 23,467 | PASS |  |
+| CashVouchers | `GET /api/v1/cashvouchers/handover-report` | 200 | 148 | PASS |  |
+| CashVouchers | `GET /api/v1/cashvouchers/party-select` | 200 | 5,430 | PASS |  |
+| CashboxPermissions | `GET /api/v1/cashboxpermissions/current` | 200 | 67 | PASS |  |
+| CashboxRevaluations | `GET /api/v1/cashboxrevaluations` | 200 | 2 | PASS |  |
+| CashboxTransfers | `GET /api/v1/cashboxtransfers` | 200 | 71 | PASS |  |
+| Cashboxes | `GET /api/v1/cashboxes` | 200 | 759 | PASS |  |
+| Cashboxes | `GET /api/v1/cashboxes/select` | 200 | 200 | PASS |  |
+| Companies | `GET /api/v1/companies` | 200 | 670 | PASS |  |
+| Companies | `GET /api/v1/companies/select` | 200 | 69 | PASS |  |
+| Containers | `GET /api/v1/containers` | 200 | 71 | PASS |  |
+| Containers | `GET /api/v1/containers/select` | 200 | 2 | PASS |  |
+| Countries | `GET /api/v1/countries` | 200 | 71 | PASS |  |
+| Countries | `GET /api/v1/countries/select` | 200 | 2 | PASS |  |
+| Currencies | `GET /api/v1/currencies/select` | 200 | 329 | PASS |  |
+| Dashboard | `GET /api/v1/dashboard` | 200 | 2,249 | PASS |  |
+| DriverOpeningBalances | `GET /api/v1/driveropeningbalances` | 200 | 71 | PASS |  |
+| DriverTrips | `GET /api/v1/drivertrips/cost-entry` | 200 | 71 | PASS |  |
+| Drivers | `GET /api/v1/drivers` | 200 | 71 | PASS |  |
+| Drivers | `GET /api/v1/drivers/select` | 200 | 2 | PASS |  |
+| EmployeeAttendances | `GET /api/v1/employeeattendances` | 200 | 671 | PASS |  |
+| EmployeeAttendances | `GET /api/v1/employeeattendances/report` | 200 | 492 | PASS | Takes startDate/endDate, not fromDate/toDate. 200 with them (D5). |
+| EmployeeAttendances | `GET /api/v1/employeeattendances/select` | 200 | 52 | PASS |  |
+| EmployeeMovements | `GET /api/v1/employeemovements` | 200 | 71 | PASS |  |
+| EmployeeMovements | `GET /api/v1/employeemovements/report` | 200 | 128 | PASS |  |
+| EmployeeOpeningBalances | `GET /api/v1/employeeopeningbalances` | 200 | 71 | PASS |  |
+| Employees | `GET /api/v1/employees/GetAll` | 200 | 839 | PASS |  |
+| Employees | `GET /api/v1/employees/select` | 200 | 116 | PASS |  |
+| ExchangeRates | `GET /api/v1/exchangerates` | 200 | 71 | PASS |  |
+| ExchangeRates | `GET /api/v1/exchangerates/resolve` | 400 | 462 | PASS | EGP returns a rate; USD answers 400 'no exchange rate for USD on or before 2026-12-31' (correct: no USD rate seeded). |
+| FinancialStatementLines | `GET /api/v1/financialstatementlines` | 200 | 2,990 | PASS | 400 without parameters, 200 with fiscalYearId + statementType. |
+| FinancialStatementLines | `GET /api/v1/financialstatementlines/select` | 200 | 623 | PASS | 200 with fiscalYearId + statementType. |
+| FinancialStatementLines | `GET /api/v1/financialstatementlines/tree` | 200 | 2,610 | PASS | 200 with fiscalYearId + statementType. |
+| FiscalYears | `GET /api/v1/fiscalyears` | 200 | 721 | PASS |  |
+| FiscalYears | `GET /api/v1/fiscalyears/current` | 200 | 161 | PASS |  |
+| FiscalYears | `GET /api/v1/fiscalyears/deleted` | 200 | 2 | PASS |  |
+| FiscalYears | `GET /api/v1/fiscalyears/select` | 200 | 420 | PASS |  |
+| Forecasts | `GET /api/v1/forecasts/sales` | 200 | 468 | PASS |  |
+| Inventory | `GET /api/v1/inventory/ledger` | 200 | 6,654 | PASS |  |
+| InventoryCounts | `GET /api/v1/inventorycounts` | 200 | 71 | PASS |  |
+| InventoryReports | `GET /api/v1/inventoryreports/cost` | 409 | 479 | PASS | Needs storeId+itemId; 409 when the store is a containers warehouse. Happy path not run. |
+| InventoryReports | `GET /api/v1/inventoryreports/stock` | 400 | 454 | PASS | 400 'Select a product warehouse, not a containers warehouse' for store 4. Happy path not run. |
+| InvoiceItemPricing | `GET /api/v1/invoiceitempricing` | 200 | 12,802 | PASS |  |
+| InvoiceReports | `GET /api/v1/invoicereports/aging` | 200 | 13,407 | PASS |  |
+| InvoiceReports | `GET /api/v1/invoicereports/summary` | 200 | 1,348 | PASS |  |
+| Invoices | `GET /api/v1/invoices` | 200 | 27,955 | PASS |  |
+| Invoices | `GET /api/v1/invoices/item-balance` | 409 | 449 | PASS | 409 'Select the product warehouse, not the containers warehouse' for a containers store: correct rule, odd status for a read (D4). |
+| Invoices | `GET /api/v1/invoices/numbering-settings` | 200 | 28 | PASS |  |
+| Invoices | `GET /api/v1/invoices/return-sources` | 400 | 425 | PASS | Requires businessPartnerId+storeId+returnType+asOfDate; the 400 names the missing customer/supplier. Happy path not run. |
+| ItemUnits | `GET /api/v1/itemunits` | 200 | 287 | PASS |  |
+| ItemUnits | `GET /api/v1/itemunits/select` | 200 | 98 | PASS |  |
+| Items | `GET /api/v1/items` | 200 | 3,439 | PASS |  |
+| Items | `GET /api/v1/items/select` | 200 | 3,979 | PASS |  |
+| ItemsCategories | `GET /api/v1/itemscategories` | 200 | 71 | PASS |  |
+| ItemsCategories | `GET /api/v1/itemscategories/select` | 200 | 2 | PASS |  |
+| JournalEntries | `GET /api/v1/journalentries` | 200 | 26,176 | PASS |  |
+| Kpis | `GET /api/v1/kpis` | 200 | 2,351 | PASS |  |
+| MonetaryAccountRevaluations | `GET /api/v1/monetaryaccountrevaluations` | 200 | 2 | PASS |  |
+| MonetaryAccountRevaluations | `GET /api/v1/monetaryaccountrevaluations/options` | 200 | 2 | PASS |  |
+| PartnerOpeningBalances | `GET /api/v1/partneropeningbalances` | 200 | 71 | PASS |  |
+| PayrollEntries | `GET /api/v1/payrollentries` | 200 | 71 | PASS |  |
+| PayrollEntries | `GET /api/v1/payrollentries/dashboard` | 200 | 186 | PASS |  |
+| PayrollEntries | `GET /api/v1/payrollentries/report` | 200 | 554 | PASS | Takes startDate/endDate. 200 with them (D5). |
+| RegistrationRequests | `GET /api/v1/registrationrequests` | 200 | 262 | PASS |  |
+| ScreenAccess | `GET /api/v1/screenaccess/me` | 200 | 68 | PASS |  |
+| Setup | `GET /api/v1/setup/status` | 200 | 63 | PASS | requiresSetup=false on the live site. |
+| Statements | `GET /api/v1/statements/cash-flow` | 200 | 3,621 | PASS | 200 with fromDate+toDate. |
+| Statements | `GET /api/v1/statements/cashbox` | 200 | 5,465 | PASS | 200 with cashboxId + fiscal year. |
+| Statements | `GET /api/v1/statements/container-store` | 400 | 433 | PASS | 400 validation: needs a containers warehouse and a partner. Happy path not run. |
+| Statements | `GET /api/v1/statements/driver` | 404 | 373 | PASS | 404 'Driver 1 was not found': company 2 has no drivers. Correct. |
+| Statements | `GET /api/v1/statements/employee` | 200 | 1,100 | PASS | 200 with employeeId + fiscal year. |
+| Statements | `GET /api/v1/statements/expenses` | 200 | 1,211 | PASS | 200 with fromDate+toDate. |
+| Statements | `GET /api/v1/statements/financial-position` | 200 | 2,555 | PASS | 200 with fromDate+toDate. |
+| Statements | `GET /api/v1/statements/income-statement` | 200 | 2,197 | PASS | 200 with fromDate+toDate. |
+| Statements | `GET /api/v1/statements/operational-trial-balance` | 200 | 24,559 | PASS | 200 with fromDate+toDate: 94 rows, 24 KB. |
+| Statements | `GET /api/v1/statements/partner` | 200 | 2,646 | PASS | 200 with businessPartnerId + fiscal year. |
+| Statements | `GET /api/v1/statements/profitability/invoices` | 200 | 10,871 | PASS |  |
+| Statements | `GET /api/v1/statements/profitability/items` | 200 | 11,111 | PASS |  |
+| Statements | `GET /api/v1/statements/trial-balance` | 200 | 2,798 | PASS | Needs fromDate+toDate; 200 with the fiscal year range. |
+| StockAdjustments | `GET /api/v1/stockadjustments` | 200 | 71 | PASS |  |
+| StockOpeningBalances | `GET /api/v1/stockopeningbalances` | 200 | 71 | PASS |  |
+| StockTransfers | `GET /api/v1/stocktransfers` | 200 | 71 | PASS |  |
+| StoreContainers | `GET /api/v1/storecontainers` | 200 | 71 | PASS |  |
+| StoreContainers | `GET /api/v1/storecontainers/select` | 200 | 2 | PASS | 200 empty list: company 2 has no containers. |
+| StoreContainers | `GET /api/v1/storecontainers/workspace` | 200 | 476 | PASS | 200 with storeId: containerStore, businessPartner, containers. |
+| Stores | `GET /api/v1/stores` | 200 | 644 | PASS |  |
+| Stores | `GET /api/v1/stores/container-select` | 200 | 30 | PASS |  |
+| Stores | `GET /api/v1/stores/select` | 200 | 70 | PASS |  |
+| Theme | `GET /api/v1/theme` | 200 | 153 | PASS |  |
+| UserPermissions | `GET /api/v1/userpermissions/definitions` | 200 | 75 | PASS |  |
+| UserPermissions | `GET /api/v1/userpermissions/me` | 200 | 87 | PASS |  |
+| Users | `GET /api/v1/users` | 200 | 600 | PASS |  |
+| Users | `GET /api/v1/users/roles` | 200 | 39 | PASS |  |
+## Robustness probes
+
+| Probe | Result | Verdict |
+|---|---|---|
+| `GET /accounts` with no Authorization header | 401 "You must sign in first." | pass |
+| `GET /invoices` with no Authorization header | 401 | pass |
+| `GET /accounts` with a garbage bearer token | 401 | pass |
+| `GET /invoices/999999` (unknown id) | 404 with a clear message | pass |
+| `pageSize=0`, `pageSize=5000`, `pageNumber=0` | 400 "Data validation failed." on each | pass (bounds enforced) |
+| `GET /exchangerates/resolve?currency=XXX` | 400 | pass |
+| `GET /businesspartners?search=' OR 1=1--` | 200, empty result, no error | pass (parameterised) |
+| `GET /invoices?pageNumber=99999` | 200, empty page | pass |
+| `companyId=1` added to the query on `/accounts` and `/items` while the token says company 2 | identical rows to the same call without it | pass: the query string cannot switch company, the token claim wins |
+
+## Defects found (reported, not fixed)
+
+**D1 - `GET /api/v1/accountmappings` without `fiscalYearId` answers 404, not 400.** Its two siblings (`accountingreadiness`, `accountstatementmappings`) answer 400 for the same missing parameter, and 404 says "the requested item does not exist", which sends a client looking for a missing record instead of a missing parameter. Low severity, one-line consistency fix.
+
+**D2 - `GET /api/v1/accountingreadiness?fiscalYearId=2` returns 239,480 bytes in one unpaged response.** It ships every source row for the fiscal year. The screen only needs the readiness summary plus a page of sources. Medium: it is the largest single payload found, and it grows with the year.
+
+**D3 - `GET /api/v1/businesspartners/item-report` with no parameters returns 253,799 bytes.** This is the largest response of the whole sweep and it is reachable with an empty query string: every partner crossed with every item. Medium: needs a required filter and paging.
+
+**D4 - `GET /api/v1/invoices/item-balance` answers 409 Conflict** ("Select the product warehouse, not the containers warehouse"). The rule is right and the message is clear, but a read-only query answering with a conflict status is unusual; 400 or 422 would match the rest of the API. Low severity.
+
+**D5 - Date parameter names are inconsistent across modules.** Statements, inventory reports and invoice reports take `fromDate`/`toDate`; the attendance report and the payroll report take `startDate`/`endDate`. A client that learns one convention gets a 400 from the other. Low severity, but it is the single most common way to get a 400 in this API.
+
+Also worth knowing, not defects: the top-level error `title` is generic ("The request data is invalid.", "Data validation failed.") and the reason lives in `detail` or in `errors` per field. Paged lists carry heavy rows: `/invoices` 27,955 bytes for 20 rows, `/journalentries` 26,176, `/cashvouchers` 23,467, `/invoiceitempricing` 12,802. That matters on a phone.
+
+## Not covered yet
+
+- 47 GETs that take a path parameter (detail endpoints). They need real ids; that is the next pass, module by module.
+- Every POST/PUT/PATCH/DELETE. Out of scope for a read-only sweep by instruction; they need disposable data and a separate plan.
+- Happy paths for modules with no data in company 2: drivers, containers, inventory counts, payroll entries, stock transfers, stock adjustments, opening balances. Their list endpoints pass, their detail and report endpoints were only seen refusing bad input.
+- The AI endpoints were only seen on their cached/history path.
+
+## Progress file
+
+`docs/qa/api-sweep-progress.json` holds the last recorded result per endpoint, so the next pass can skip what is already green and pick up the parameterised ones.

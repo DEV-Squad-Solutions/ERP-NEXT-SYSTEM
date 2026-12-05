@@ -1,0 +1,740 @@
+{
+ "/api/v1/accountingreadiness": {
+  "status": 200,
+  "path": "/api/v1/accountingreadiness?…",
+  "size": 239480,
+  "sig": "fiscalYearId,fiscalYearName,startDate,endDate,isReady,totalSources,postedSources"
+ },
+ "/api/v1/accountmappings": {
+  "status": 200,
+  "path": "/api/v1/accountmappings?…",
+  "size": 8217,
+  "sig": "arr:32"
+ },
+ "/api/v1/accounts": {
+  "status": 200,
+  "path": "/api/v1/accounts",
+  "size": 5056,
+  "sig": "items:20"
+ },
+ "/api/v1/accounts/expense-select": {
+  "status": 200,
+  "path": "/api/v1/accounts/expense-select",
+  "size": 610,
+  "sig": "arr:7"
+ },
+ "/api/v1/accounts/journal-select": {
+  "status": 200,
+  "path": "/api/v1/accounts/journal-select?…",
+  "size": 18255,
+  "sig": "arr:20"
+ },
+ "/api/v1/accounts/select": {
+  "status": 200,
+  "path": "/api/v1/accounts/select",
+  "size": 1444,
+  "sig": "arr:20"
+ },
+ "/api/v1/accounts/tree": {
+  "status": 200,
+  "path": "/api/v1/accounts/tree",
+  "size": 4998,
+  "sig": "arr:5"
+ },
+ "/api/v1/accountstatementmappings": {
+  "status": 200,
+  "path": "/api/v1/accountstatementmappings",
+  "size": 2398,
+  "sig": "arr:9"
+ },
+ "/api/v1/ai/history": {
+  "status": 200,
+  "path": "/api/v1/ai/history",
+  "size": 343,
+  "sig": "arr:1"
+ },
+ "/api/v1/aireports/dashboard-summary": {
+  "status": 200,
+  "path": "/api/v1/aireports/dashboard-summary",
+  "size": 2620,
+  "sig": "narrative,highlights,suggestedActions,source,provider,figures"
+ },
+ "/api/v1/analytics/overview": {
+  "status": 200,
+  "path": "/api/v1/analytics/overview",
+  "size": 4041,
+  "sig": "period,topItems,slowItems,topCustomers,topSuppliers,trend,aging"
+ },
+ "/api/v1/anomalies": {
+  "status": 200,
+  "path": "/api/v1/anomalies",
+  "size": 2212,
+  "sig": "items:9"
+ },
+ "/api/v1/auditlogs": {
+  "status": 200,
+  "path": "/api/v1/auditlogs",
+  "size": 7129,
+  "sig": "items:20"
+ },
+ "/api/v1/auditlogs/filters": {
+  "status": 200,
+  "path": "/api/v1/auditlogs/filters",
+  "size": 590,
+  "sig": "users,roles,actions,entityTypes"
+ },
+ "/api/v1/auditlogs/retention": {
+  "status": 200,
+  "path": "/api/v1/auditlogs/retention",
+  "size": 43,
+  "sig": "retentionDays,allowedDays"
+ },
+ "/api/v1/auth/companies": {
+  "status": 200,
+  "path": "/api/v1/auth/companies",
+  "size": 69,
+  "sig": "arr:2"
+ },
+ "/api/v1/backup-destinations": {
+  "status": 200,
+  "path": "/api/v1/backup-destinations",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/backups": {
+  "status": 200,
+  "path": "/api/v1/backups",
+  "size": 16646,
+  "sig": "items:18"
+ },
+ "/api/v1/backups/audit": {
+  "status": 200,
+  "path": "/api/v1/backups/audit",
+  "size": 4393,
+  "sig": "items:20"
+ },
+ "/api/v1/backups/dashboard": {
+  "status": 200,
+  "path": "/api/v1/backups/dashboard",
+  "size": 652,
+  "sig": "lastSuccessfulBackupUtc,nextScheduledBackupUtc,totalBackups,failedBackups,localHealth,googleDriveHealth,databaseName"
+ },
+ "/api/v1/backups/google": {
+  "status": 200,
+  "path": "/api/v1/backups/google",
+  "size": 182,
+  "sig": "clientConfigured,connected,accountEmail,clientId,redirectUri,connectedAtUtc"
+ },
+ "/api/v1/backups/google/callback": {
+  "status": 200,
+  "path": "/api/v1/backups/google/callback",
+  "size": 68,
+  "sig": "txt:Invalid or expired request. Start the co"
+ },
+ "/api/v1/backups/key": {
+  "status": 200,
+  "path": "/api/v1/backups/key",
+  "size": 156,
+  "sig": "source,activeKeyId,keys"
+ },
+ "/api/v1/backups/restore-upload/info": {
+  "status": 200,
+  "path": "/api/v1/backups/restore-upload/info",
+  "size": 1086,
+  "sig": "targetDatabase,confirmationPhrase,restoreEnabled,warnings"
+ },
+ "/api/v1/backups/settings": {
+  "status": 200,
+  "path": "/api/v1/backups/settings",
+  "size": 573,
+  "sig": "frequency,mode,timeOfDay,timeZoneId,weeklyDay,monthlyDay,threeDayAnchor"
+ },
+ "/api/v1/businesspartners": {
+  "status": 200,
+  "path": "/api/v1/businesspartners",
+  "size": 5210,
+  "sig": "items:20"
+ },
+ "/api/v1/businesspartners/item-report": {
+  "status": 200,
+  "path": "/api/v1/businesspartners/item-report",
+  "size": 253799,
+  "sig": "businessPartnerId,businessPartnerName,itemId,itemName,fromDate,toDate,summary"
+ },
+ "/api/v1/businesspartners/select": {
+  "status": 200,
+  "path": "/api/v1/businesspartners/select",
+  "size": 7727,
+  "sig": "arr:107"
+ },
+ "/api/v1/cashboxes": {
+  "status": 200,
+  "path": "/api/v1/cashboxes",
+  "size": 759,
+  "sig": "items:2"
+ },
+ "/api/v1/cashboxes/select": {
+  "status": 200,
+  "path": "/api/v1/cashboxes/select",
+  "size": 200,
+  "sig": "arr:2"
+ },
+ "/api/v1/cashboxpermissions/current": {
+  "status": 200,
+  "path": "/api/v1/cashboxpermissions/current",
+  "size": 67,
+  "sig": "hasAllCashboxes,viewCashboxIds,executeCashboxIds"
+ },
+ "/api/v1/cashboxrevaluations": {
+  "status": 200,
+  "path": "/api/v1/cashboxrevaluations",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/cashboxtransfers": {
+  "status": 200,
+  "path": "/api/v1/cashboxtransfers",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/cashmovementtypes": {
+  "status": 200,
+  "path": "/api/v1/cashmovementtypes",
+  "size": 2765,
+  "sig": "items:9"
+ },
+ "/api/v1/cashmovementtypes/select": {
+  "status": 200,
+  "path": "/api/v1/cashmovementtypes/select",
+  "size": 2057,
+  "sig": "arr:9"
+ },
+ "/api/v1/cashvouchers": {
+  "status": 200,
+  "path": "/api/v1/cashvouchers",
+  "size": 23467,
+  "sig": "items:20"
+ },
+ "/api/v1/cashvouchers/handover-report": {
+  "status": 200,
+  "path": "/api/v1/cashvouchers/handover-report",
+  "size": 148,
+  "sig": "items:0"
+ },
+ "/api/v1/cashvouchers/party-select": {
+  "status": 200,
+  "path": "/api/v1/cashvouchers/party-select",
+  "size": 5430,
+  "sig": "businessPartners,drivers,employees,expenses,revenues"
+ },
+ "/api/v1/companies": {
+  "status": 200,
+  "path": "/api/v1/companies",
+  "size": 670,
+  "sig": "items:2"
+ },
+ "/api/v1/companies/select": {
+  "status": 200,
+  "path": "/api/v1/companies/select",
+  "size": 69,
+  "sig": "arr:2"
+ },
+ "/api/v1/containers": {
+  "status": 200,
+  "path": "/api/v1/containers",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/containers/select": {
+  "status": 200,
+  "path": "/api/v1/containers/select",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/countries": {
+  "status": 200,
+  "path": "/api/v1/countries",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/countries/select": {
+  "status": 200,
+  "path": "/api/v1/countries/select",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/currencies/select": {
+  "status": 200,
+  "path": "/api/v1/currencies/select",
+  "size": 329,
+  "sig": "arr:7"
+ },
+ "/api/v1/dashboard": {
+  "status": 200,
+  "path": "/api/v1/dashboard",
+  "size": 2249,
+  "sig": "fiscalYearId,fiscalYearName,fromDate,toDate,baseCurrency,sales,purchases"
+ },
+ "/api/v1/driveropeningbalances": {
+  "status": 200,
+  "path": "/api/v1/driveropeningbalances",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/drivers": {
+  "status": 200,
+  "path": "/api/v1/drivers",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/drivers/select": {
+  "status": 200,
+  "path": "/api/v1/drivers/select",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/drivertrips/cost-entry": {
+  "status": 200,
+  "path": "/api/v1/drivertrips/cost-entry",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/employeeattendances": {
+  "status": 200,
+  "path": "/api/v1/employeeattendances",
+  "size": 671,
+  "sig": "items:2"
+ },
+ "/api/v1/employeeattendances/report": {
+  "status": 200,
+  "path": "/api/v1/employeeattendances/report?startDate=2026-01-01&endDate=2026-12-31",
+  "size": 492,
+  "sig": "startDate,endDate,totalEmployees,totalPresentDays,totalAbsentDays,totalWorkedUnits"
+ },
+ "/api/v1/employeeattendances/select": {
+  "status": 200,
+  "path": "/api/v1/employeeattendances/select",
+  "size": 52,
+  "sig": "arr:2"
+ },
+ "/api/v1/employeemovements": {
+  "status": 200,
+  "path": "/api/v1/employeemovements",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/employeemovements/report": {
+  "status": 200,
+  "path": "/api/v1/employeemovements/report",
+  "size": 128,
+  "sig": "items:0"
+ },
+ "/api/v1/employeeopeningbalances": {
+  "status": 200,
+  "path": "/api/v1/employeeopeningbalances",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/employees/GetAll": {
+  "status": 200,
+  "path": "/api/v1/employees/GetAll",
+  "size": 839,
+  "sig": "employees,pageNumber,pageSize,totalCount,totalPages,summary"
+ },
+ "/api/v1/employees/select": {
+  "status": 200,
+  "path": "/api/v1/employees/select",
+  "size": 116,
+  "sig": "arr:2"
+ },
+ "/api/v1/exchangerates": {
+  "status": 200,
+  "path": "/api/v1/exchangerates",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/exchangerates/resolve": {
+  "status": 400,
+  "path": "/api/v1/exchangerates/resolve",
+  "size": 462,
+  "sig": "err:The request data is invalid. :: There is no exchange rate for currency USD on or before 2026-12-31."
+ },
+ "/api/v1/financialstatementlines": {
+  "status": 200,
+  "path": "/api/v1/financialstatementlines",
+  "size": 2990,
+  "sig": "items:10"
+ },
+ "/api/v1/financialstatementlines/select": {
+  "status": 200,
+  "path": "/api/v1/financialstatementlines/select",
+  "size": 623,
+  "sig": "arr:9"
+ },
+ "/api/v1/financialstatementlines/tree": {
+  "status": 200,
+  "path": "/api/v1/financialstatementlines/tree",
+  "size": 2610,
+  "sig": "arr:3"
+ },
+ "/api/v1/fiscalyears": {
+  "status": 200,
+  "path": "/api/v1/fiscalyears",
+  "size": 721,
+  "sig": "items:4"
+ },
+ "/api/v1/fiscalyears/current": {
+  "status": 200,
+  "path": "/api/v1/fiscalyears/current",
+  "size": 161,
+  "sig": "id,companyId,name,startDate,endDate,status,isCurrent"
+ },
+ "/api/v1/fiscalyears/deleted": {
+  "status": 200,
+  "path": "/api/v1/fiscalyears/deleted",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/fiscalyears/select": {
+  "status": 200,
+  "path": "/api/v1/fiscalyears/select",
+  "size": 420,
+  "sig": "arr:4"
+ },
+ "/api/v1/forecasts/sales": {
+  "status": 200,
+  "path": "/api/v1/forecasts/sales",
+  "size": 468,
+  "sig": "metric,monthsOfHistory,produced,method,months,note"
+ },
+ "/api/v1/inventory/ledger": {
+  "status": 200,
+  "path": "/api/v1/inventory/ledger",
+  "size": 6654,
+  "sig": "items:20"
+ },
+ "/api/v1/inventorycounts": {
+  "status": 200,
+  "path": "/api/v1/inventorycounts",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/inventoryreports/cost": {
+  "status": 409,
+  "path": "/api/v1/inventoryreports/cost?storeId=4&itemId=106&fromDate=2026-01-01&toDate=2026-12-31",
+  "size": 479,
+  "sig": "err:There is a data conflict. :: The item average cost report is available for product warehouses only."
+ },
+ "/api/v1/inventoryreports/stock": {
+  "status": 400,
+  "path": "/api/v1/inventoryreports/stock?storeId=4&fromDate=2026-01-01&toDate=2026-12-31",
+  "size": 454,
+  "sig": "err:The request data is invalid. :: Select a product warehouse, not a containers warehouse."
+ },
+ "/api/v1/invoiceitempricing": {
+  "status": 200,
+  "path": "/api/v1/invoiceitempricing",
+  "size": 12802,
+  "sig": "items:20"
+ },
+ "/api/v1/invoicereports/aging": {
+  "status": 200,
+  "path": "/api/v1/invoicereports/aging",
+  "size": 13407,
+  "sig": "kind,asOfDate,baseCurrency,rows,totals"
+ },
+ "/api/v1/invoicereports/summary": {
+  "status": 200,
+  "path": "/api/v1/invoicereports/summary",
+  "size": 1348,
+  "sig": "fromDate,toDate,baseCurrency,types,months,netSales,netPurchases"
+ },
+ "/api/v1/invoices": {
+  "status": 200,
+  "path": "/api/v1/invoices",
+  "size": 27955,
+  "sig": "items:20"
+ },
+ "/api/v1/invoices/item-balance": {
+  "status": 409,
+  "path": "/api/v1/invoices/item-balance?…",
+  "size": 449,
+  "sig": "err:There is a data conflict."
+ },
+ "/api/v1/invoices/numbering-settings": {
+  "status": 200,
+  "path": "/api/v1/invoices/numbering-settings",
+  "size": 28,
+  "sig": "invoiceNumberMode"
+ },
+ "/api/v1/invoices/return-sources": {
+  "status": 400,
+  "path": "/api/v1/invoices/return-sources",
+  "size": 425,
+  "sig": "err:The request data is invalid. :: Select the customer or supplier first."
+ },
+ "/api/v1/items": {
+  "status": 200,
+  "path": "/api/v1/items",
+  "size": 3439,
+  "sig": "items:20"
+ },
+ "/api/v1/items/select": {
+  "status": 200,
+  "path": "/api/v1/items/select",
+  "size": 3979,
+  "sig": "arr:106"
+ },
+ "/api/v1/itemscategories": {
+  "status": 200,
+  "path": "/api/v1/itemscategories",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/itemscategories/select": {
+  "status": 200,
+  "path": "/api/v1/itemscategories/select",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/itemunits": {
+  "status": 200,
+  "path": "/api/v1/itemunits",
+  "size": 287,
+  "sig": "items:4"
+ },
+ "/api/v1/itemunits/select": {
+  "status": 200,
+  "path": "/api/v1/itemunits/select",
+  "size": 98,
+  "sig": "arr:4"
+ },
+ "/api/v1/journalentries": {
+  "status": 200,
+  "path": "/api/v1/journalentries",
+  "size": 26176,
+  "sig": "items:20"
+ },
+ "/api/v1/kpis": {
+  "status": 200,
+  "path": "/api/v1/kpis",
+  "size": 2351,
+  "sig": "items:14"
+ },
+ "/api/v1/monetaryaccountrevaluations": {
+  "status": 200,
+  "path": "/api/v1/monetaryaccountrevaluations",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/monetaryaccountrevaluations/options": {
+  "status": 200,
+  "path": "/api/v1/monetaryaccountrevaluations/options",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/partneropeningbalances": {
+  "status": 200,
+  "path": "/api/v1/partneropeningbalances",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/payrollentries": {
+  "status": 200,
+  "path": "/api/v1/payrollentries",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/payrollentries/dashboard": {
+  "status": 200,
+  "path": "/api/v1/payrollentries/dashboard",
+  "size": 186,
+  "sig": "fiscalYearId,fiscalYearName,totalPayrolls,netPayable,totalPaid,totalDeductions,totalDebits"
+ },
+ "/api/v1/payrollentries/report": {
+  "status": 200,
+  "path": "/api/v1/payrollentries/report?startDate=2026-01-01&endDate=2026-12-31",
+  "size": 554,
+  "sig": "fiscalYearId,fiscalYearName,startDate,endDate,summary,employees"
+ },
+ "/api/v1/registrationrequests": {
+  "status": 200,
+  "path": "/api/v1/registrationrequests",
+  "size": 262,
+  "sig": "arr:1"
+ },
+ "/api/v1/screenaccess/me": {
+  "status": 200,
+  "path": "/api/v1/screenaccess/me",
+  "size": 68,
+  "sig": "userId,hiddenScreens"
+ },
+ "/api/v1/setup/status": {
+  "status": 200,
+  "path": "/api/v1/setup/status",
+  "size": 63,
+  "sig": "requiresSetup,tokenRequired,tokenSource"
+ },
+ "/api/v1/statements/cash-flow": {
+  "status": 200,
+  "path": "/api/v1/statements/cash-flow",
+  "size": 3621,
+  "sig": "items:9"
+ },
+ "/api/v1/statements/cashbox": {
+  "status": 200,
+  "path": "/api/v1/statements/cashbox?…",
+  "size": 5465,
+  "sig": "items:9"
+ },
+ "/api/v1/statements/container-store": {
+  "status": 400,
+  "path": "/api/v1/statements/container-store",
+  "size": 433,
+  "sig": "err:Data validation failed. :: Please review the invalid fields and try again."
+ },
+ "/api/v1/statements/driver": {
+  "status": 404,
+  "path": "/api/v1/statements/driver",
+  "size": 373,
+  "sig": "err:The requested item does not exist. :: Driver 1 was not found."
+ },
+ "/api/v1/statements/employee": {
+  "status": 200,
+  "path": "/api/v1/statements/employee?…",
+  "size": 1100,
+  "sig": "items:1"
+ },
+ "/api/v1/statements/expenses": {
+  "status": 200,
+  "path": "/api/v1/statements/expenses",
+  "size": 1211,
+  "sig": "items:4"
+ },
+ "/api/v1/statements/financial-position": {
+  "status": 200,
+  "path": "/api/v1/statements/financial-position",
+  "size": 2555,
+  "sig": "items:6"
+ },
+ "/api/v1/statements/income-statement": {
+  "status": 200,
+  "path": "/api/v1/statements/income-statement",
+  "size": 2197,
+  "sig": "items:5"
+ },
+ "/api/v1/statements/operational-trial-balance": {
+  "status": 200,
+  "path": "/api/v1/statements/operational-trial-balance",
+  "size": 24559,
+  "sig": "items:94"
+ },
+ "/api/v1/statements/partner": {
+  "status": 200,
+  "path": "/api/v1/statements/partner?…",
+  "size": 2646,
+  "sig": "items:4"
+ },
+ "/api/v1/statements/profitability/invoices": {
+  "status": 200,
+  "path": "/api/v1/statements/profitability/invoices",
+  "size": 10871,
+  "sig": "includeReturns,baseCurrency,fromDate,toDate,invoices,pageNumber,pageSize"
+ },
+ "/api/v1/statements/profitability/items": {
+  "status": 200,
+  "path": "/api/v1/statements/profitability/items",
+  "size": 11111,
+  "sig": "items:20"
+ },
+ "/api/v1/statements/trial-balance": {
+  "status": 200,
+  "path": "/api/v1/statements/trial-balance",
+  "size": 2798,
+  "sig": "items:10"
+ },
+ "/api/v1/stockadjustments": {
+  "status": 200,
+  "path": "/api/v1/stockadjustments",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/stockopeningbalances": {
+  "status": 200,
+  "path": "/api/v1/stockopeningbalances",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/stocktransfers": {
+  "status": 200,
+  "path": "/api/v1/stocktransfers",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/storecontainers": {
+  "status": 200,
+  "path": "/api/v1/storecontainers",
+  "size": 71,
+  "sig": "items:0"
+ },
+ "/api/v1/storecontainers/select": {
+  "status": 200,
+  "path": "/api/v1/storecontainers/select?…",
+  "size": 2,
+  "sig": "arr:0"
+ },
+ "/api/v1/storecontainers/workspace": {
+  "status": 200,
+  "path": "/api/v1/storecontainers/workspace?…",
+  "size": 476,
+  "sig": "containerStore,businessPartner,containers"
+ },
+ "/api/v1/stores": {
+  "status": 200,
+  "path": "/api/v1/stores",
+  "size": 644,
+  "sig": "items:3"
+ },
+ "/api/v1/stores/container-select": {
+  "status": 200,
+  "path": "/api/v1/stores/container-select",
+  "size": 30,
+  "sig": "arr:1"
+ },
+ "/api/v1/stores/select": {
+  "status": 200,
+  "path": "/api/v1/stores/select",
+  "size": 70,
+  "sig": "arr:2"
+ },
+ "/api/v1/theme": {
+  "status": 200,
+  "path": "/api/v1/theme",
+  "size": 153,
+  "sig": "userColorTheme,userMode,companyColorTheme,companyMode,effectiveColorTheme,effectiveMode"
+ },
+ "/api/v1/userpermissions/definitions": {
+  "status": 200,
+  "path": "/api/v1/userpermissions/definitions",
+  "size": 75,
+  "sig": "arr:1"
+ },
+ "/api/v1/userpermissions/me": {
+  "status": 200,
+  "path": "/api/v1/userpermissions/me",
+  "size": 87,
+  "sig": "userId,permissions"
+ },
+ "/api/v1/users": {
+  "status": 200,
+  "path": "/api/v1/users",
+  "size": 600,
+  "sig": "items:2"
+ },
+ "/api/v1/users/roles": {
+  "status": 200,
+  "path": "/api/v1/users/roles",
+  "size": 39,
+  "sig": "arr:4"
+ }
+}

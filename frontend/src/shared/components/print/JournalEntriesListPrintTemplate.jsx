@@ -453,7 +453,9 @@ export default function JournalEntriesListPrintTemplate({
                   background: index % 2 === 0 ? "#ffffff" : "#F7F9F8",
                 }}
               >
-                <td style={cellCenter}>{index + 1}</td>
+                <td style={cellCenter}>
+                  {Number(index + 1).toLocaleString(getLocale(), { maximumFractionDigits: 0 })}
+                </td>
 
                 <td
                   style={{

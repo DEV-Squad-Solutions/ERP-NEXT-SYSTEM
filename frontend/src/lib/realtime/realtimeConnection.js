@@ -89,7 +89,7 @@ export function getOrCreateConnection(getAccessToken) {
   const hubUrl = import.meta.env.VITE_UPDATES_HUB_URL;
 
   if (!hubUrl) {
-    console.error("❌ SignalR: VITE_UPDATES_HUB_URL is not configured");
+    console.warn("SignalR: VITE_UPDATES_HUB_URL is not configured, live updates are off");
 
     return null;
   }

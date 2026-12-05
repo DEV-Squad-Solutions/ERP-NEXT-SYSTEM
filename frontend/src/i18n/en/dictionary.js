@@ -321,6 +321,7 @@ export default {
  "تصدير CSV": "Export CSV",
  "جاري تجهيز الملف...": "Preparing the file...",
  "طباعة السجلات المحددة ({0})": "Printing the selected records ({0})",
+ "كل السجلات (بدون فلاتر)": "All records (no filters)",
  "طباعة كل السجلات ({0})": "Printing all records ({0})",
  "اتجاه الورق": "Orientation",
  "معاينة الطباعة": "Print preview",

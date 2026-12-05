@@ -43,6 +43,7 @@ import DateInput from "../../../shared/components/ui/DateInput.jsx";
 
 import { t } from "../../../i18n";
 import PrintLandscape from "../../../shared/components/PrintLandscape";
+import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
 import { getDir, getLocale } from "../../../i18n";
 import { asList } from "../../../lib/asList.js";
 // =========================================================
@@ -512,6 +513,14 @@ export default function JournalEntriesListPage() {
   return (
     <>
       <PrintLandscape />
+
+      <PrintFiltersLine
+        items={[
+          { label: "من تاريخ", value: formatPrintDate(filters.fromDate) },
+          { label: "إلى تاريخ", value: formatPrintDate(filters.toDate) },
+          { label: "بحث", value: filters.search },
+        ]}
+      />
       <motion.div
         dir={getDir()}
         variants={pageVariants}

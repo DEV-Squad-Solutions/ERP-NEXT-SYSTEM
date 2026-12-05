@@ -16,6 +16,7 @@ import PartnerSetupWizard from "../components/PartnerSetupWizard";
 import EditPartyModal from "../components/EditPartyModal";
 
 import Button from "../../../shared/components/ui/Button";
+import PrintFiltersLine from "../../../shared/components/layout/PrintFiltersLine";
 import Pagination from "../../../shared/components/ui/Pagination";
 import { useInvoiceListPrint } from "../../../shared/hooks/useInvoiceListPrint";
 import PartyListPrintTemplate from "../../../shared/components/print/PartyListPrintTemplate";
@@ -135,6 +136,14 @@ export default function PartnersListPage() {
             {t("إجمالي العملاء والموردين:")} {data?.totalCount ?? 0}
           </p>
         </div>
+
+        <PrintFiltersLine
+          items={[
+            { label: "بحث", value: filters.search },
+            { label: "الكود", value: filters.code },
+            { label: "الرقم الضريبي", value: filters.taxNumber },
+          ]}
+        />
 
         <div className="flex items-center gap-2 print:hidden">
           {/* Filters */}

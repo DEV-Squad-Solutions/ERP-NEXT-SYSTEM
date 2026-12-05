@@ -14,6 +14,7 @@ import {
 } from "../itemUnitsApi";
 import UnitFormModal from "../components/UnitFormModal";
 import Modal from "../../../shared/components/ui/Modal";
+import PrintFiltersLine from "../../../shared/components/layout/PrintFiltersLine";
 import Button from "../../../shared/components/ui/Button";
 import { EmptyState, ErrorState } from "../../../shared/components/ui/StateBlock";
 import Pagination from "../../../shared/components/ui/Pagination";
@@ -86,6 +87,13 @@ export default function UnitsPage() {
             {t("إدارة وحدات القياس المستخدمة في الأصناف")}
           </p>
         </div>
+
+        <PrintFiltersLine
+          items={[
+            { label: "بحث", value: filters.search },
+            { label: "الحالة", value: filters.isActive === "true" ? t("نشط") : filters.isActive === "false" ? t("غير نشط") : "" },
+          ]}
+        />
 
         <div className="flex items-center gap-2 print:hidden">
           <div className="relative" ref={filtersRef}>

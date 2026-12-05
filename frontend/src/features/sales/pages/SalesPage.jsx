@@ -1,5 +1,6 @@
 import PrintButton from "../../../shared/components/ui/PrintButton";
 import PrintLandscape from "../../../shared/components/PrintLandscape";
+import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
 import { useOnFiscalYearChange } from "../../../lib/useOnFiscalYearChange";
 import { clampFilterDates } from "../../../lib/fiscalYearDateRange";
 import { useState, useEffect } from "react";
@@ -171,6 +172,14 @@ export default function SalesPage() {
     <ErrorBoundary>
     <div className="animate-fadeUp">
       <PrintLandscape />
+
+      <PrintFiltersLine
+        items={[
+          { label: "من تاريخ", value: formatPrintDate(appliedFilters.fromDate) },
+          { label: "إلى تاريخ", value: formatPrintDate(appliedFilters.toDate) },
+          { label: "رقم الفاتورة", value: appliedFilters.invoiceNumber },
+        ]}
+      />
       <h1 className="sr-only">{t("المبيعات")}</h1>
       <div className="flex flex-wrap items-center justify-end gap-2 mb-5 print:hidden">
         <Button onClick={() => navigate("/dashboard/sales/new")}>

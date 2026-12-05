@@ -41,6 +41,7 @@ import ConfirmModal from "../../../shared/components/ui/ConfirmModal";
 import { useFiscalYearGuard } from "../../../lib/useFiscalYearGuard";
 import ReadOnlyFiscalYearBanner from "../../../shared/components/ui/ReadOnlyFiscalYearBanner";
 import Pagination from "../../../shared/components/ui/Pagination";
+import PrintFiltersLine, { formatPrintDate } from "../../../shared/components/layout/PrintFiltersLine";
 
 import MoveSalaryModal from "../components/MoveSalaryModal";
 import BulkMoveSalaryModal from "../components/BulkMoveSalaryModal";
@@ -311,7 +312,15 @@ export default function SalariesPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
+        <PrintFiltersLine
+        items={[
+          { label: "من تاريخ", value: formatPrintDate(applied.startDate) },
+          { label: "إلى تاريخ", value: formatPrintDate(applied.endDate) },
+          { label: "بحث", value: applied.search },
+        ]}
+      />
+
+      <div className="flex flex-wrap items-center gap-2 print:hidden">
           <Button
             onClick={() => navigate("/dashboard/payroll/salaries/create")}
             className="h-9"
@@ -375,7 +384,7 @@ export default function SalariesPage() {
         <ReadOnlyFiscalYearBanner fiscalYear={fiscalYear} />
       )}
 
-      <div className="bg-white rounded-2xl border border-ink-400/10 shadow-card p-4">
+      <div className="bg-white rounded-2xl border border-ink-400/10 shadow-card p-4 print:hidden">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <Input
             label={t("من تاريخ")}

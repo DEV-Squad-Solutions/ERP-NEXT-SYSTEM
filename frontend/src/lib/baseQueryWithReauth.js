@@ -1,4 +1,5 @@
 import { fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { isShownInline } from "./inlineErrorScope.js";
 import { toast } from "sonner";
 import { isRouteNotFound, ROUTE_MISSING_MESSAGE } from "./routeNotFound";
 import { getLang } from "../i18n";
@@ -52,6 +53,9 @@ const syncFromErrorCode = (error, api) => {
 };
 
 const showErrors = (error) => {
+  // الخطأ ظاهر تحت الخانة اللي سبّبته، فمش محتاج توست فوقه كمان.
+  if (isShownInline(error)) return;
+
   if (isRouteNotFound(error)) {
     toast.error(ROUTE_MISSING_MESSAGE, {
       id: "route-missing",

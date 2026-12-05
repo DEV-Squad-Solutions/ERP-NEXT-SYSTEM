@@ -5,6 +5,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
+
+import {
+  applyServerFieldErrors,
+  serverErrorMessage,
+} from "../../../lib/serverFormErrors.js";
+import { registerInlineFields } from "../../../lib/inlineErrorScope.js";
 import { CalendarRange } from "lucide-react";
 import Modal from "../../../shared/components/ui/Modal";
 import Input from "../../../shared/components/ui/Input";
@@ -151,6 +157,13 @@ export default function FiscalYearFormModal({
     previousYearRef.current = year;
   }, [name, startDate, endDate, isEdit, isOpen, setValue]);
 
+  // الأخطاء بتظهر تحت الخانات، فبنبلّغ الطبقة العامة عشان ماتطلعش توست مكرر.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    return registerInlineFields("fiscal-year-form", ["name", "startDate", "endDate"]);
+  }, [isOpen]);
+
   const onSubmit = async (data) => {
     try {
       if (isEdit) {
@@ -187,35 +200,34 @@ export default function FiscalYearFormModal({
     } catch (error) {
       console.error("Save fiscal year error:", error);
 
-      const rowVersionError = error?.data?.errors?.RowVersion?.[0];
-
-      const message =
-        rowVersionError ||
-        error?.data?.detail ||
-        error?.data?.title ||
-        t("حدث خطأ أثناء حفظ السنة المالية");
+      const message = serverErrorMessage(
+        error,
+        t("حدث خطأ أثناء حفظ السنة المالية"),
+      );
 
       // علّم الخانة اللي فيها المشكلة بدل رسالة عامة بس.
-      const fieldErrors = error?.data?.errors || {};
-      let marked = false;
-      Object.entries(fieldErrors).forEach(([key, msgs]) => {
-        const field = key.charAt(0).toLowerCase() + key.slice(1);
-        if (["name", "startDate", "endDate"].includes(field)) {
-          setError(field, { type: "server", message: [].concat(msgs)[0] });
-          marked = true;
-        }
+      let marked = applyServerFieldErrors(error, setError, {
+        fields: ["name", "startDate", "endDate"],
       });
+
+      // السيرفر بيرجّع بعض الأخطاء كنص واحد مش مربوط بخانة، فبنطابق نصها.
       if (!marked) {
-        if (/اسم السنة/.test(message)) {
+        if (/اسم السنة|fiscal year name/i.test(message)) {
           setError("name", { type: "server", message });
-        } else if (/تاريخ البداية|تتداخل|تداخل|فترة/.test(message)) {
+          marked = true;
+        } else if (/تاريخ البداية|تتداخل|تداخل|فترة|start date|overlap|period/i.test(message)) {
           setError("startDate", { type: "server", message });
-        } else if (/تاريخ النهاية/.test(message)) {
+          marked = true;
+        } else if (/تاريخ النهاية|end date/i.test(message)) {
           setError("endDate", { type: "server", message });
+          marked = true;
         }
       }
 
-      toast.error(message);
+      // الرسالة اللي ظاهرة تحت الخانة مش محتاجة توست فوقها كمان.
+      if (!marked) {
+        toast.error(message);
+      }
     }
   };
 

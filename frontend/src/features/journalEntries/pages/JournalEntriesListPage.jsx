@@ -608,177 +608,6 @@ export default function JournalEntriesListPage() {
         )}
 
         {/* =================================================
-            Quick Summary
-        ================================================= */}
-
-        <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Debit */}
-
-          <div
-            className="
-              rounded-2xl
-              border
-              border-ink-400/20
-              bg-white
-              px-4
-              py-3.5
-              shadow-sm
-            "
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-[0.6875rem] font-medium text-ink-400">
-                  {t("إجمالي المدين")}
-                </p>
-
-                <p className="mt-1 text-lg font-bold tabular-nums text-ink-900">
-                  {money(summary.totalDebit)}
-                </p>
-              </div>
-
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                <ArrowDownLeft size={17} />
-              </div>
-            </div>
-          </div>
-
-          {/* Credit */}
-
-          <div
-            className="
-              rounded-2xl
-              border
-              border-ink-400/20
-              bg-white
-              px-4
-              py-3.5
-              shadow-sm
-            "
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-[0.6875rem] font-medium text-ink-400">
-                  {t("إجمالي الدائن")}
-                </p>
-
-                <p className="mt-1 text-lg font-bold tabular-nums text-ink-900">
-                  {money(summary.totalCredit)}
-                </p>
-              </div>
-
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
-                <ArrowUpRight size={17} />
-              </div>
-            </div>
-          </div>
-
-          {/* Currency */}
-
-          <div
-            className="
-              rounded-2xl
-              border
-              border-ink-400/20
-              bg-white
-              px-4
-              py-3.5
-              shadow-sm
-            "
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-[0.6875rem] font-medium text-ink-400">
-                  {t("العملات المستخدمة")}
-                </p>
-
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {summary.currencies.length > 0 ? (
-                    summary.currencies.map((currency) => (
-                      <span
-                        key={currency}
-                        className="
-                          rounded-md
-                          bg-emerald-50
-                          px-2
-                          py-0.5
-                          text-[0.625rem]
-                          font-bold
-                          text-emerald-700
-                        "
-                      >
-                        {currency}
-                      </span>
-                    ))
-                  ) : (
-                    <span className="text-sm font-semibold text-ink-400">
-                      -
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
-                <Coins size={17} />
-              </div>
-            </div>
-          </div>
-
-          {/* Difference */}
-
-          <div
-            className="
-              rounded-2xl
-              border
-              border-ink-400/20
-              bg-white
-              px-4
-              py-3.5
-              shadow-sm
-            "
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-[0.6875rem] font-medium text-ink-400">{t("الفرق")}</p>
-
-                <p
-                  className={`
-                    mt-1
-                    text-lg
-                    font-bold
-                    tabular-nums
-                    ${
-                      Math.abs(summary.difference) < 0.01
-                        ? "text-emerald-700"
-                        : "text-red-600"
-                    }
-                  `}
-                >
-                  {money(Math.abs(summary.difference))}
-                </p>
-              </div>
-
-              <div
-                className={`
-                  flex
-                  h-9
-                  w-9
-                  items-center
-                  justify-center
-                  rounded-xl
-                  ${
-                    Math.abs(summary.difference) < 0.01
-                      ? "bg-emerald-50 text-emerald-600"
-                      : "bg-red-50 text-red-600"
-                  }
-                `}
-              >
-                {Math.abs(summary.difference) < 0.01 ? "✓" : "!"}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* =================================================
             Filters
         ================================================= */}
 
@@ -1095,6 +924,177 @@ export default function JournalEntriesListPage() {
                     "
                   />
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* =================================================
+            Quick Summary
+        ================================================= */}
+
+        <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Debit */}
+
+          <div
+            className="
+              rounded-2xl
+              border
+              border-ink-400/20
+              bg-white
+              px-4
+              py-3.5
+              shadow-sm
+            "
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-[0.6875rem] font-medium text-ink-400">
+                  {t("إجمالي المدين")}
+                </p>
+
+                <p className="mt-1 text-lg font-bold tabular-nums text-ink-900">
+                  {money(summary.totalDebit)}
+                </p>
+              </div>
+
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <ArrowDownLeft size={17} />
+              </div>
+            </div>
+          </div>
+
+          {/* Credit */}
+
+          <div
+            className="
+              rounded-2xl
+              border
+              border-ink-400/20
+              bg-white
+              px-4
+              py-3.5
+              shadow-sm
+            "
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-[0.6875rem] font-medium text-ink-400">
+                  {t("إجمالي الدائن")}
+                </p>
+
+                <p className="mt-1 text-lg font-bold tabular-nums text-ink-900">
+                  {money(summary.totalCredit)}
+                </p>
+              </div>
+
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                <ArrowUpRight size={17} />
+              </div>
+            </div>
+          </div>
+
+          {/* Currency */}
+
+          <div
+            className="
+              rounded-2xl
+              border
+              border-ink-400/20
+              bg-white
+              px-4
+              py-3.5
+              shadow-sm
+            "
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[0.6875rem] font-medium text-ink-400">
+                  {t("العملات المستخدمة")}
+                </p>
+
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {summary.currencies.length > 0 ? (
+                    summary.currencies.map((currency) => (
+                      <span
+                        key={currency}
+                        className="
+                          rounded-md
+                          bg-emerald-50
+                          px-2
+                          py-0.5
+                          text-[0.625rem]
+                          font-bold
+                          text-emerald-700
+                        "
+                      >
+                        {currency}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-sm font-semibold text-ink-400">
+                      -
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                <Coins size={17} />
+              </div>
+            </div>
+          </div>
+
+          {/* Difference */}
+
+          <div
+            className="
+              rounded-2xl
+              border
+              border-ink-400/20
+              bg-white
+              px-4
+              py-3.5
+              shadow-sm
+            "
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-[0.6875rem] font-medium text-ink-400">{t("الفرق")}</p>
+
+                <p
+                  className={`
+                    mt-1
+                    text-lg
+                    font-bold
+                    tabular-nums
+                    ${
+                      Math.abs(summary.difference) < 0.01
+                        ? "text-emerald-700"
+                        : "text-red-600"
+                    }
+                  `}
+                >
+                  {money(Math.abs(summary.difference))}
+                </p>
+              </div>
+
+              <div
+                className={`
+                  flex
+                  h-9
+                  w-9
+                  items-center
+                  justify-center
+                  rounded-xl
+                  ${
+                    Math.abs(summary.difference) < 0.01
+                      ? "bg-emerald-50 text-emerald-600"
+                      : "bg-red-50 text-red-600"
+                  }
+                `}
+              >
+                {Math.abs(summary.difference) < 0.01 ? "✓" : "!"}
               </div>
             </div>
           </div>

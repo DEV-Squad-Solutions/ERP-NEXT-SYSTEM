@@ -194,14 +194,14 @@ export default function SalesPage() {
         </Button>
       </div>
 
-      <SalesStatsCards summary={Summary} />
-
       <SalesFiltersCard
         draft={draft}
         onChange={setDraft}
         onSearch={handleSearch}
         onReset={handleReset}
       />
+
+      <SalesStatsCards summary={Summary} />
 
       <SalesInvoicesTable
         data={data}

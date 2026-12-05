@@ -335,14 +335,14 @@ export default function PayrollReportsPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title={t("إجمالي كشوف الرواتب")}
-            value={summary.totalEntries ?? 0}
+            value={fmtMoney(summary.totalEntries ?? 0)}
             icon={ReceiptText}
             iconClassName="text-ink-600"
           />
 
           <StatCard
             title={t("عدد الموظفين")}
-            value={summary.totalEmployees ?? 0}
+            value={fmtMoney(summary.totalEmployees ?? 0)}
             icon={Users}
             iconClassName="text-violet-600"
           />

@@ -264,7 +264,7 @@ export default function EmployeeOpeningBalancesPage() {
       ====================================================== */}
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <SummaryCard label={t("عدد السجلات")} value={summary.count} />
+        <SummaryCard label={t("عدد السجلات")} value={fmt(summary.count)} />
 
         <SummaryCard
           label={t("إجمالي مدين")}

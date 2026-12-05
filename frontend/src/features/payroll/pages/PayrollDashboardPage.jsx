@@ -403,7 +403,7 @@ export default function PayrollDashboardPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
           title={t("إجمالي كشوف الرواتب")}
-          value={data?.totalPayrolls ?? 0}
+          value={fmtMoney(data?.totalPayrolls ?? 0)}
           icon={ReceiptText}
           iconClassName="text-ink-600"
         />
@@ -442,7 +442,7 @@ export default function PayrollDashboardPage() {
 
         <StatCard
           title={t("عدد الموظفين")}
-          value={data?.employeeCount ?? 0}
+          value={fmtMoney(data?.employeeCount ?? 0)}
           icon={Users}
           iconClassName="text-violet-600"
         />

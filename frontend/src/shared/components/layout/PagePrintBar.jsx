@@ -91,7 +91,14 @@ function fitHeaderRow(row) {
   const flow = getComputedStyle(row).flexDirection;
   if (flow === "column" || flow === "column-reverse") return;
   if (window.innerWidth >= 640 || !isWrapped(row)) return;
-  const controls = [...row.querySelectorAll("button, a[href]")];
+  // Only the cluster's own controls, never links buried deeper in page content: a holder that happens to
+  // contain a long list (the reports hub) was getting every item compacted to an invisible label.
+  const own = (el) => el.matches("button, a[href]");
+  const direct = [...row.children].flatMap((c) => (own(c) ? [c] : [...c.children].filter(own)));
+  const controls = direct.length ? direct : [...row.querySelectorAll("button, a[href]")];
+  // A real header cluster always holds the page's main action. Without one this is page content (the
+  // reports hub grid), and compacting it would blank every card label.
+  if (!controls.some(isPrimaryControl)) return;
   // 1) secondary buttons (refresh, export, filter, print...) shrink to icons; the main action keeps its text.
   controls.filter((el) => !isPrimaryControl(el)).forEach(compact);
   // 2) only if the row still does not fit, the main action shrinks too.
